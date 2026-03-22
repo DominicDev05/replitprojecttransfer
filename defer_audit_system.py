@@ -289,6 +289,97 @@ def compute_truth_layer(candle_data: Optional[list],
 
 
 # ─────────────────────────────────────────────────────────────────────────────
+# Task #19: Contextual FK / DT sub-tag helpers
+# ─────────────────────────────────────────────────────────────────────────────
+
+def _fk_sub_tags(record) -> list:
+    """
+    Derive specific why-was-the-FK-block-wrong tags from saved defer data.
+    Returns a list of zero or more tag strings (appended to root_causes_json).
+
+    Tags:
+      FK_NOT_A_KNIFE          — lower_low_count was below the FK threshold (≤2),
+                                so the block fired on a shallow dip, not a real knife.
+      FK_SHAKEOUT_MISREAD     — token was in accumulation/shakeout stage but FK fired anyway;
+                                likely a healthy pullback misread as a knife.
+      FK_BULLISH_PATTERN_PRESENT — truth layer detected a bullish chart pattern at defer time,
+                                confirming the signal was actually buying structure.
+      FK_VOLUME_ACCUMULATION  — candle data shows volume increasing during the alleged knife
+                                (accumulation signature, not distribution).
+    """
+    tags = []
+    detail = record.defer_detail_json or {}
+    candles = record.candles_json or []
+
+    # FK_NOT_A_KNIFE: lower_low_count below the standard FK threshold (3)
+    ll_count = detail.get('lower_low_count', None)
+    if ll_count is not None:
+        try:
+            if int(ll_count) <= 2:
+                tags.append('FK_NOT_A_KNIFE')
+        except (TypeError, ValueError):
+            pass
+
+    # FK_SHAKEOUT_MISREAD: token in a typically dip-heavy lifecycle stage
+    bot_stage = (record.bot_lifecycle_stage or '').lower()
+    if bot_stage in ('accumulation', 'shakeout', 'pre_breakout_pressure'):
+        tags.append('FK_SHAKEOUT_MISREAD')
+
+    # FK_BULLISH_PATTERN_PRESENT: truth layer found a bullish pattern
+    truth_pat = (record.truth_pattern or '').upper()
+    if truth_pat and truth_pat not in ('NO_PATTERN', 'NONE', ''):
+        tags.append('FK_BULLISH_PATTERN_PRESENT')
+
+    # FK_VOLUME_ACCUMULATION: last 5 candles show rising volume during the "knife"
+    if len(candles) >= 5:
+        try:
+            vols = [float(c.get('volume', 0) or 0) for c in candles[-5:] if c]
+            if len(vols) >= 4:
+                rising = sum(1 for i in range(1, len(vols)) if vols[i] > vols[i - 1])
+                if rising >= 3:
+                    tags.append('FK_VOLUME_ACCUMULATION')
+        except Exception:
+            pass
+
+    return tags
+
+
+def _dt_sub_tags(record) -> list:
+    """
+    Derive specific why-was-the-DT-block-wrong tags for Dead-Token defers.
+
+    Tags:
+      DT_RECOVERING     — price was already bouncing (truth trend is UPTREND or
+                          truth_hl_score > 0) at defer time.
+      DT_VOLUME_SPIKE   — a volume anomaly (spike > 2× median) is visible in saved
+                          candle data, suggesting a genuine re-ignition was in progress.
+    """
+    tags = []
+    candles = record.candles_json or []
+
+    # DT_RECOVERING: truth layer says uptrend or positive HL score
+    truth_trend = (record.truth_trend or '').upper()
+    truth_hl    = record.truth_hl_score or 0
+    if truth_trend == 'UPTREND' or (isinstance(truth_hl, (int, float)) and truth_hl > 0):
+        tags.append('DT_RECOVERING')
+
+    # DT_VOLUME_SPIKE: any candle volume > 2× median of the snapshot
+    if len(candles) >= 5:
+        try:
+            vols = sorted([float(c.get('volume', 0) or 0) for c in candles if c])
+            if vols:
+                median_vol = vols[len(vols) // 2]
+                if median_vol > 0:
+                    max_vol = max(vols)
+                    if max_vol >= 2 * median_vol:
+                        tags.append('DT_VOLUME_SPIKE')
+        except Exception:
+            pass
+
+    return tags
+
+
+# ─────────────────────────────────────────────────────────────────────────────
 # Main audit logger class
 # ─────────────────────────────────────────────────────────────────────────────
 
@@ -712,6 +803,13 @@ class DeferAuditLogger:
                 causes.append('TREND_CONFLICT')
             if truth_pat not in ('NO_PATTERN', ''):
                 causes.append('STAGE3_TOO_STRICT')
+
+            # Task #19: Contextual FK / DT sub-tags — explain *why* the block was wrong
+            defer_type_upper = (record.defer_type or '').upper()
+            if defer_type_upper == 'FK':
+                causes.extend(_fk_sub_tags(record))
+            elif defer_type_upper == 'DT':
+                causes.extend(_dt_sub_tags(record))
         else:
             causes.append('CORRECT_DECISION')
 
@@ -981,6 +1079,172 @@ class DeferAuditLogger:
             return {'gate_wrong_counts': gate_wrong_counts, 'top_tokens': top_tokens}
         except Exception:
             return _EMPTY
+
+    def get_fk_sub_reason_breakdown(self, _records=None) -> str:
+        """
+        Task #19: Returns a compact sub-reason breakdown for WINNER_MISSED FK/DT blocks
+        in the last hour, formatted for the Gate Accuracy section.
+
+        Example output:
+          FK wrong blocks: 5 total → 3× SHAKEOUT_MISREAD, 1× BULLISH_PATTERN, 1× NOT_A_KNIFE
+          DT wrong blocks: 2 total → 2× RECOVERING
+
+        Returns empty string if no FK/DT WINNER_MISSED records exist.
+        _records: optional list of records (for testing without DB access).
+        """
+        try:
+            if _records is None:
+                from app import db
+                from models import DeferAuditLog
+
+                since = datetime.utcnow() - timedelta(hours=1)
+                missed = db.session.query(DeferAuditLog).filter(
+                    DeferAuditLog.created_at >= since,
+                    DeferAuditLog.verdict == 'WINNER_MISSED',
+                    DeferAuditLog.defer_type.in_(['FK', 'DT']),
+                ).all()
+            else:
+                missed = _records
+
+            if not missed:
+                return ""
+
+            # Map readable short names for display
+            _TAG_LABELS = {
+                'FK_NOT_A_KNIFE':           'NOT_A_KNIFE',
+                'FK_SHAKEOUT_MISREAD':      'SHAKEOUT_MISREAD',
+                'FK_BULLISH_PATTERN_PRESENT': 'BULLISH_PATTERN',
+                'FK_VOLUME_ACCUMULATION':   'VOL_ACCUMULATION',
+                'DT_RECOVERING':            'RECOVERING',
+                'DT_VOLUME_SPIKE':          'VOL_SPIKE',
+            }
+
+            fk_tag_counts: dict = {}
+            dt_tag_counts: dict = {}
+            fk_total = 0
+            dt_total = 0
+
+            for r in missed:
+                causes = r.root_causes_json or []
+                sub_tags = [
+                    _TAG_LABELS.get(c, c)
+                    for c in causes
+                    if c.startswith('FK_') or c.startswith('DT_')
+                ]
+                if r.defer_type == 'FK':
+                    fk_total += 1
+                    for t in sub_tags:
+                        fk_tag_counts[t] = fk_tag_counts.get(t, 0) + 1
+                elif r.defer_type == 'DT':
+                    dt_total += 1
+                    for t in sub_tags:
+                        dt_tag_counts[t] = dt_tag_counts.get(t, 0) + 1
+
+            lines = []
+            if fk_total > 0:
+                sorted_fk = sorted(fk_tag_counts.items(), key=lambda x: x[1], reverse=True)
+                parts = [f"{v}× {k}" for k, v in sorted_fk]
+                fk_str = ", ".join(parts) if parts else "no sub-tags"
+                lines.append(f"  FK wrong blocks: {fk_total} total → {fk_str}")
+            if dt_total > 0:
+                sorted_dt = sorted(dt_tag_counts.items(), key=lambda x: x[1], reverse=True)
+                parts = [f"{v}× {k}" for k, v in sorted_dt]
+                dt_str = ", ".join(parts) if parts else "no sub-tags"
+                lines.append(f"  DT wrong blocks: {dt_total} total → {dt_str}")
+
+            return "\n".join(lines)
+
+        except Exception as exc:
+            logger.debug("[DeferAudit] get_fk_sub_reason_breakdown error: %s", exc)
+            return ""
+
+    def get_lifecycle_stage_accuracy(self, _records=None) -> str:
+        """
+        Task #19: Compute and return a per-stage accuracy summary for the last 24h.
+
+        "Correct" definition (stage-performance alignment):
+          accumulation / shakeout / pre_breakout / launch → correct if simulated_max_roi >= +10%
+          distribution / blow_off / dump / dead           → correct if simulated_max_roi < +10%
+          breakout / trend / reclassified_*               → correct if simulated_max_roi >= +20%
+          all others                                       → excluded (too ambiguous)
+
+        Only includes records where both bot_lifecycle_stage and simulated_max_roi are set.
+        Returns N/A section when < 5 resolved records exist.
+        _records: optional list of records (for testing without DB access).
+        """
+        BULLISH_STAGES = {
+            'accumulation': 10, 'shakeout': 10,
+            'pre_breakout': 10, 'pre_breakout_pressure': 10, 'launch': 10,
+        }
+        MOMENTUM_STAGES = {
+            'breakout': 20, 'trend': 20,
+            'reclassified_bounce': 20, 'reclassified_pressure': 20,
+        }
+        BEARISH_STAGES = {
+            'distribution', 'blow_off', 'blow-off', 'blowoff', 'dump', 'dead', 'decline',
+        }
+
+        try:
+            if _records is None:
+                from app import db
+                from models import DeferAuditLog
+
+                since = datetime.utcnow() - timedelta(hours=24)
+                records = db.session.query(DeferAuditLog).filter(
+                    DeferAuditLog.created_at >= since,
+                    DeferAuditLog.verdict.isnot(None),
+                    DeferAuditLog.bot_lifecycle_stage.isnot(None),
+                    DeferAuditLog.simulated_max_roi.isnot(None),
+                ).all()
+            else:
+                records = _records
+
+            header = "🗂️ LIFECYCLE STAGE ACCURACY (24h)"
+
+            if len(records) < 5:
+                return f"{header}\n  N/A — fewer than 5 resolved records"
+
+            # Accumulate per-stage correct/total
+            stage_stats: dict = {}
+            for r in records:
+                stage = (r.bot_lifecycle_stage or '').lower().strip()
+                roi   = r.simulated_max_roi or 0.0
+
+                if stage in BULLISH_STAGES:
+                    threshold = BULLISH_STAGES[stage]
+                    correct = roi >= threshold
+                elif stage in MOMENTUM_STAGES:
+                    threshold = MOMENTUM_STAGES[stage]
+                    correct = roi >= threshold
+                elif stage in BEARISH_STAGES:
+                    correct = roi < 10
+                else:
+                    continue  # skip ambiguous / unknown stages
+
+                if stage not in stage_stats:
+                    stage_stats[stage] = {'correct': 0, 'total': 0}
+                stage_stats[stage]['total'] += 1
+                if correct:
+                    stage_stats[stage]['correct'] += 1
+
+            if not stage_stats:
+                return f"{header}\n  N/A — no classifiable stage records"
+
+            lines = [header, ""]
+            for stage in sorted(stage_stats):
+                st = stage_stats[stage]
+                pct = st['correct'] / st['total'] * 100 if st['total'] else 0
+                flag = " ⚠️" if pct < 50 else ""
+                label = stage.replace('_', ' ').title()
+                lines.append(
+                    f"  {label}: {pct:.0f}% correct ({st['correct']}/{st['total']}){flag}"
+                )
+
+            return "\n".join(lines)
+
+        except Exception as exc:
+            logger.debug("[DeferAudit] get_lifecycle_stage_accuracy error: %s", exc)
+            return "🗂️ LIFECYCLE STAGE ACCURACY — N/A (error)"
 
     def get_hourly_accuracy_snippet(self) -> str:
         """

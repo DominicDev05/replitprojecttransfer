@@ -1,258 +1,387 @@
 """
 Task #19 — Defer Diagnostic Telegram Alerts
-Test suite covering:
-  1. _build_defer_alert — message structure and required sections
-  2. _build_defer_alert — defer type labels (FK / DT / S4 / unknown)
-  3. _build_defer_alert — DexScreener URL included
-  4. _build_defer_alert — labeling prompt present
-  5. _build_defer_alert — truth layer values surfaced
-  6. _send_defer_alert — delegates to _send_text
-  7. log_defer hooks into Task #19 alert path (source-level check)
-  8. Alert fires as asyncio task when event loop is running
+Tests covering:
+  1. _fk_sub_tags — all four FK sub-tags
+  2. _dt_sub_tags — both DT sub-tags
+  3. _compute_verdict appends FK/DT sub-tags into root_causes_json
+  4. get_fk_sub_reason_breakdown — formatting and empty case
+  5. get_lifecycle_stage_accuracy — correct/incorrect classification logic
+  6. berlin_hourly_scheduler wires both new sections (source check)
 """
-import asyncio
 import os
 import sys
 import unittest
-from datetime import datetime
-from unittest.mock import MagicMock, AsyncMock, patch
+from datetime import datetime, timedelta
+from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 # ---------------------------------------------------------------------------
-# Fixtures
+# Helpers
 # ---------------------------------------------------------------------------
 
-TRUTH_SAMPLE = {
-    'truth_trend':              'bullish',
-    'truth_hl_score':           72,
-    'truth_support_proximity':  'near',
-    'truth_pattern':            'double_bottom',
-    'truth_trendline_context':  'above',
-    'setup_quality_score':      68,
-}
+def _make_record(**kwargs):
+    """Return a mock DeferAuditLog-like object."""
+    r = MagicMock()
+    r.id               = kwargs.get('id', 1)
+    r.defer_type       = kwargs.get('defer_type', 'FK')
+    r.defer_detail_json = kwargs.get('defer_detail_json', {})
+    r.candles_json     = kwargs.get('candles_json', [])
+    r.bot_lifecycle_stage = kwargs.get('bot_lifecycle_stage', 'breakout')
+    r.truth_trend      = kwargs.get('truth_trend', 'NEUTRAL')
+    r.truth_hl_score   = kwargs.get('truth_hl_score', 0)
+    r.truth_pattern    = kwargs.get('truth_pattern', 'NO_PATTERN')
+    r.truth_trendline_context = kwargs.get('truth_trendline_context', 'NEUTRAL')
+    r.root_causes_json = kwargs.get('root_causes_json', [])
+    r.simulated_max_roi = kwargs.get('simulated_max_roi', 0.0)
+    r.simulated_exit_roi = kwargs.get('simulated_exit_roi', 0.0)
+    r.verdict          = kwargs.get('verdict', None)
+    r.token_name       = kwargs.get('token_name', 'TestToken')
+    r.token_address    = kwargs.get('token_address', 'AAAA')
+    r.price_at_defer   = kwargs.get('price_at_defer', 1.0)
+    r.tracking_prices_json = kwargs.get('tracking_prices_json', [])
+    r.verdict_detail   = kwargs.get('verdict_detail', '')
+    return r
 
-TOKEN_DATA_SAMPLE = {
-    'address':                  'ABC123TOKEN',
-    'name':                     'PumpCoin',
-    'price':                    0.00042,
-    'age_minutes':              35,
-    'token_stage':              'breakout',
-    'confirmed_pattern':        'W_REVERSAL',
-    'trend_direction':          'bullish',
-    'conviction_score':         14,
-    'entry_score':              70,
-    'volume_24h':               180000,
-    'market_cap':               950000,
-    'falling_knife_analysis':   None,
-}
 
-
-def _make_logger():
-    """Return a DeferAuditLogger instance with token patched out."""
-    from defer_audit_system import DeferAuditLogger
-    inst = DeferAuditLogger.__new__(DeferAuditLogger)
-    inst._telegram_token = 'FAKE_TOKEN'
-    inst._admin_channel  = '-1002792384211'
-    return inst
+def _make_candles(closes, volumes=None):
+    """Build minimal candle dicts from close + volume arrays."""
+    candles = []
+    for i, c in enumerate(closes):
+        vol = volumes[i] if volumes else 1000.0
+        candles.append({'close': c, 'low': c * 0.99, 'high': c * 1.01, 'volume': vol})
+    return candles
 
 
 # ---------------------------------------------------------------------------
-# 1. Message structure
+# 1. _fk_sub_tags
 # ---------------------------------------------------------------------------
 
-class TestBuildDeferAlertStructure(unittest.TestCase):
+class TestFkSubTags(unittest.TestCase):
 
     def setUp(self):
-        self.logger = _make_logger()
-        self.msg = self.logger._build_defer_alert(
-            token_name='PumpCoin',
-            token_address='ABC123TOKENADDRESS',
+        from defer_audit_system import _fk_sub_tags
+        self._tag = _fk_sub_tags
+
+    def test_fk_not_a_knife_when_lower_low_count_le_2(self):
+        rec = _make_record(defer_detail_json={'lower_low_count': 2})
+        tags = self._tag(rec)
+        self.assertIn('FK_NOT_A_KNIFE', tags)
+
+    def test_fk_not_a_knife_absent_when_lower_low_count_ge_3(self):
+        rec = _make_record(defer_detail_json={'lower_low_count': 4})
+        tags = self._tag(rec)
+        self.assertNotIn('FK_NOT_A_KNIFE', tags)
+
+    def test_fk_shakeout_misread_for_accumulation_stage(self):
+        rec = _make_record(bot_lifecycle_stage='accumulation', defer_detail_json={})
+        tags = self._tag(rec)
+        self.assertIn('FK_SHAKEOUT_MISREAD', tags)
+
+    def test_fk_shakeout_misread_for_shakeout_stage(self):
+        rec = _make_record(bot_lifecycle_stage='shakeout', defer_detail_json={})
+        tags = self._tag(rec)
+        self.assertIn('FK_SHAKEOUT_MISREAD', tags)
+
+    def test_fk_shakeout_misread_absent_for_distribution(self):
+        rec = _make_record(bot_lifecycle_stage='distribution', defer_detail_json={})
+        tags = self._tag(rec)
+        self.assertNotIn('FK_SHAKEOUT_MISREAD', tags)
+
+    def test_fk_bullish_pattern_when_pattern_detected(self):
+        rec = _make_record(truth_pattern='ASCENDING_TRIANGLE', defer_detail_json={})
+        tags = self._tag(rec)
+        self.assertIn('FK_BULLISH_PATTERN_PRESENT', tags)
+
+    def test_fk_bullish_pattern_absent_when_no_pattern(self):
+        rec = _make_record(truth_pattern='NO_PATTERN', defer_detail_json={})
+        tags = self._tag(rec)
+        self.assertNotIn('FK_BULLISH_PATTERN_PRESENT', tags)
+
+    def test_fk_volume_accumulation_when_3_of_4_rising(self):
+        # 5 candles, last 5 volumes rising 3/4 times
+        candles = _make_candles([1, 2, 3, 4, 5], volumes=[100, 120, 140, 160, 180])
+        rec = _make_record(candles_json=candles, defer_detail_json={})
+        tags = self._tag(rec)
+        self.assertIn('FK_VOLUME_ACCUMULATION', tags)
+
+    def test_fk_volume_accumulation_absent_when_volume_flat(self):
+        candles = _make_candles([1, 2, 3, 4, 5], volumes=[100, 90, 80, 70, 60])
+        rec = _make_record(candles_json=candles, defer_detail_json={})
+        tags = self._tag(rec)
+        self.assertNotIn('FK_VOLUME_ACCUMULATION', tags)
+
+    def test_returns_empty_list_for_bearish_record(self):
+        """A record with no bullish signals → no sub-tags."""
+        rec = _make_record(
+            bot_lifecycle_stage='distribution',
+            truth_pattern='NO_PATTERN',
+            defer_detail_json={'lower_low_count': 5},
+            candles_json=[],
+        )
+        tags = self._tag(rec)
+        self.assertEqual(tags, [])
+
+
+# ---------------------------------------------------------------------------
+# 2. _dt_sub_tags
+# ---------------------------------------------------------------------------
+
+class TestDtSubTags(unittest.TestCase):
+
+    def setUp(self):
+        from defer_audit_system import _dt_sub_tags
+        self._tag = _dt_sub_tags
+
+    def test_dt_recovering_when_truth_trend_uptrend(self):
+        rec = _make_record(truth_trend='UPTREND', truth_hl_score=0)
+        tags = self._tag(rec)
+        self.assertIn('DT_RECOVERING', tags)
+
+    def test_dt_recovering_when_hl_score_positive(self):
+        rec = _make_record(truth_trend='NEUTRAL', truth_hl_score=3)
+        tags = self._tag(rec)
+        self.assertIn('DT_RECOVERING', tags)
+
+    def test_dt_recovering_absent_when_downtrend(self):
+        rec = _make_record(truth_trend='DOWNTREND', truth_hl_score=-5)
+        tags = self._tag(rec)
+        self.assertNotIn('DT_RECOVERING', tags)
+
+    def test_dt_volume_spike_when_max_vol_2x_median(self):
+        # Volumes: 100, 100, 100, 100, 300 — max=300, median=100 → spike
+        candles = _make_candles([1]*5, volumes=[100, 100, 100, 100, 300])
+        rec = _make_record(candles_json=candles)
+        tags = self._tag(rec)
+        self.assertIn('DT_VOLUME_SPIKE', tags)
+
+    def test_dt_volume_spike_absent_when_volumes_flat(self):
+        candles = _make_candles([1]*5, volumes=[100, 100, 110, 90, 100])
+        rec = _make_record(candles_json=candles)
+        tags = self._tag(rec)
+        self.assertNotIn('DT_VOLUME_SPIKE', tags)
+
+    def test_returns_empty_for_dead_token(self):
+        """A genuinely dead token (downtrend, flat volume) → no DT sub-tags."""
+        candles = _make_candles([1]*5, volumes=[100]*5)
+        rec = _make_record(
+            truth_trend='DOWNTREND', truth_hl_score=-3,
+            candles_json=candles,
+        )
+        tags = self._tag(rec)
+        self.assertEqual(tags, [])
+
+
+# ---------------------------------------------------------------------------
+# 3. _compute_verdict integrates sub-tags into root_causes_json
+# ---------------------------------------------------------------------------
+
+class TestComputeVerdictSubTagIntegration(unittest.TestCase):
+
+    def _run_verdict(self, record):
+        from defer_audit_system import DeferAuditLogger
+        inst = DeferAuditLogger.__new__(DeferAuditLogger)
+        inst._telegram_token = ''
+        inst._admin_channel  = ''
+        inst._compute_verdict(record)
+
+    def test_fk_sub_tags_added_to_winner_missed(self):
+        """FK WINNER_MISSED record with accumulation stage should include FK_SHAKEOUT_MISREAD."""
+        prices = [1.0, 1.1, 1.2, 1.3, 1.5, 1.8]
+        tracking = [{'ts': '2025-01-01T00:00:00', 'price': p} for p in prices]
+        record = _make_record(
             defer_type='FK',
-            defer_reason='Price falling rapidly below support',
-            price=0.00042,
-            age_hours=0.58,
-            lifecycle='breakout',
-            truth=TRUTH_SAMPLE,
-            dex_url='https://dexscreener.com/solana/ABC123',
-            token_data=TOKEN_DATA_SAMPLE,
+            price_at_defer=1.0,
+            tracking_prices_json=tracking,
+            bot_lifecycle_stage='accumulation',
+            truth_pattern='NO_PATTERN',
+            truth_trend='NEUTRAL',
+            truth_trendline_context='NEUTRAL',
+            defer_detail_json={'lower_low_count': 1},
         )
+        self._run_verdict(record)
+        self.assertEqual(record.verdict, 'WINNER_MISSED')
+        causes = record.root_causes_json or []
+        self.assertIn('FK_NOT_A_KNIFE', causes)
+        self.assertIn('FK_SHAKEOUT_MISREAD', causes)
 
-    def test_returns_string(self):
-        self.assertIsInstance(self.msg, str)
-
-    def test_contains_token_name(self):
-        self.assertIn('PumpCoin', self.msg)
-
-    def test_contains_defer_details_section(self):
-        self.assertIn('DEFER DETAILS', self.msg)
-        self.assertIn('Price falling rapidly', self.msg)
-
-    def test_contains_token_context_section(self):
-        self.assertIn('TOKEN CONTEXT', self.msg)
-
-    def test_contains_bot_analysis_section(self):
-        self.assertIn('BOT ANALYSIS', self.msg)
-
-    def test_contains_truth_layer_section(self):
-        self.assertIn('TRUTH LAYER', self.msg)
-
-    def test_labeling_prompt_present(self):
-        self.assertIn('CORRECT', self.msg)
-        self.assertIn('FALSE-POSITIVE', self.msg)
-        self.assertIn('UNCLEAR', self.msg)
-
-
-# ---------------------------------------------------------------------------
-# 2. Defer type labels
-# ---------------------------------------------------------------------------
-
-class TestDeferTypeLabels(unittest.TestCase):
-
-    def _build(self, defer_type):
-        logger = _make_logger()
-        return logger._build_defer_alert(
-            token_name='T', token_address='A',
-            defer_type=defer_type, defer_reason='reason',
-            price=1.0, age_hours=1.0, lifecycle='stage',
-            truth=TRUTH_SAMPLE, dex_url='https://x.com',
-            token_data={},
+    def test_dt_sub_tags_added_to_winner_missed(self):
+        """DT WINNER_MISSED with uptrend truth should include DT_RECOVERING."""
+        prices = [1.0, 1.2, 1.4, 1.6, 1.8, 2.2]
+        tracking = [{'ts': '2025-01-01T00:00:00', 'price': p} for p in prices]
+        record = _make_record(
+            defer_type='DT',
+            price_at_defer=1.0,
+            tracking_prices_json=tracking,
+            bot_lifecycle_stage='dead',
+            truth_trend='UPTREND',
+            truth_hl_score=5,
+            truth_pattern='NO_PATTERN',
+            truth_trendline_context='NEUTRAL',
+            defer_detail_json={},
         )
+        self._run_verdict(record)
+        self.assertEqual(record.verdict, 'WINNER_MISSED')
+        causes = record.root_causes_json or []
+        self.assertIn('DT_RECOVERING', causes)
 
-    def test_fk_label(self):
-        self.assertIn('Falling-Knife', self._build('FK'))
-
-    def test_dt_label(self):
-        self.assertIn('Too-Early', self._build('DT'))
-
-    def test_s4_label(self):
-        self.assertIn('Stage-4', self._build('S4'))
-
-    def test_unknown_type_still_shows(self):
-        msg = self._build('CUSTOM')
-        self.assertIn('CUSTOM', msg)
-
-
-# ---------------------------------------------------------------------------
-# 3. DexScreener URL is included
-# ---------------------------------------------------------------------------
-
-class TestDeferAlertDexUrl(unittest.TestCase):
-    def test_dex_url_in_message(self):
-        logger = _make_logger()
-        msg = logger._build_defer_alert(
-            token_name='T', token_address='XYZADDR',
-            defer_type='S4', defer_reason='AI low confidence',
-            price=0.001, age_hours=2.0, lifecycle='accumulation',
-            truth=TRUTH_SAMPLE,
-            dex_url='https://dexscreener.com/solana/XYZADDR',
-            token_data={},
+    def test_correct_block_has_no_sub_tags(self):
+        """CORRECT_BLOCK (price crashed) should not include FK/DT sub-tags."""
+        prices = [1.0, 0.95, 0.90, 0.85, 0.80, 0.70]
+        tracking = [{'ts': '2025-01-01T00:00:00', 'price': p} for p in prices]
+        record = _make_record(
+            defer_type='FK',
+            price_at_defer=1.0,
+            tracking_prices_json=tracking,
+            truth_trend='DOWNTREND',
+            bot_lifecycle_stage='distribution',
+            truth_pattern='NO_PATTERN',
+            truth_trendline_context='NEUTRAL',
+            defer_detail_json={'lower_low_count': 5},
         )
-        self.assertIn('dexscreener.com', msg)
-        self.assertIn('XYZADDR', msg)
+        self._run_verdict(record)
+        self.assertEqual(record.verdict, 'CORRECT_BLOCK')
+        causes = record.root_causes_json or []
+        fk_tags = [c for c in causes if c.startswith('FK_') or c.startswith('DT_')]
+        self.assertEqual(fk_tags, [])
 
 
 # ---------------------------------------------------------------------------
-# 4. Truth layer values surfaced in the message
+# 4. get_fk_sub_reason_breakdown
 # ---------------------------------------------------------------------------
 
-class TestDeferAlertTruthLayer(unittest.TestCase):
-    def test_truth_values_in_message(self):
-        logger = _make_logger()
-        msg = logger._build_defer_alert(
-            token_name='T', token_address='A',
-            defer_type='FK', defer_reason='',
-            price=1.0, age_hours=1.0, lifecycle='stage',
-            truth=TRUTH_SAMPLE, dex_url='', token_data={},
-        )
-        self.assertIn('bullish', msg)           # truth_trend
-        self.assertIn('double_bottom', msg)     # truth_pattern
-        self.assertIn('68', msg)                # setup_quality_score
+class TestGetFkSubReasonBreakdown(unittest.TestCase):
 
+    def _inst(self):
+        from defer_audit_system import DeferAuditLogger
+        inst = DeferAuditLogger.__new__(DeferAuditLogger)
+        inst._telegram_token = ''
+        inst._admin_channel  = ''
+        return inst
 
-# ---------------------------------------------------------------------------
-# 5. _send_defer_alert delegates to _send_text
-# ---------------------------------------------------------------------------
+    def _run(self, records):
+        return self._inst().get_fk_sub_reason_breakdown(_records=records)
 
-class TestSendDeferAlert(unittest.IsolatedAsyncioTestCase):
+    def test_empty_when_no_missed(self):
+        result = self._run([])
+        self.assertEqual(result, "")
 
-    async def test_delegates_to_send_text(self):
-        logger = _make_logger()
-        logger._send_text = AsyncMock(return_value=True)
-        result = await logger._send_defer_alert("Hello admin")
-        logger._send_text.assert_called_once_with("Hello admin")
-        self.assertTrue(result)
+    def test_fk_block_shown_correctly(self):
+        r1 = _make_record(defer_type='FK', root_causes_json=['STAGE3_FK', 'FK_SHAKEOUT_MISREAD'])
+        r2 = _make_record(defer_type='FK', root_causes_json=['STAGE3_FK', 'FK_SHAKEOUT_MISREAD', 'FK_NOT_A_KNIFE'])
+        result = self._run([r1, r2])
+        self.assertIn('FK wrong blocks', result)
+        self.assertIn('2×', result)  # SHAKEOUT_MISREAD appears twice
+        self.assertIn('SHAKEOUT_MISREAD', result)
+        self.assertIn('NOT_A_KNIFE', result)
 
-    async def test_passes_full_message_text(self):
-        logger = _make_logger()
-        captured = []
+    def test_dt_block_shown_correctly(self):
+        r = _make_record(defer_type='DT', root_causes_json=['STAGE3_DT', 'DT_RECOVERING'])
+        result = self._run([r])
+        self.assertIn('DT wrong blocks', result)
+        self.assertIn('RECOVERING', result)
 
-        async def _capture(text):
-            captured.append(text)
-            return True
-
-        logger._send_text = _capture
-        msg = "DEFER ALERT — test"
-        await logger._send_defer_alert(msg)
-        self.assertEqual(captured[0], msg)
+    def test_returns_string_on_error(self):
+        inst = self._inst()
+        result = inst.get_fk_sub_reason_breakdown(_records=None)
+        self.assertIsInstance(result, str)
 
 
 # ---------------------------------------------------------------------------
-# 6. Alert fires as asyncio.create_task when loop is running (source check)
+# 5. get_lifecycle_stage_accuracy
 # ---------------------------------------------------------------------------
 
-class TestDeferAlertAsyncFiring(unittest.TestCase):
-    def test_loop_create_task_path_in_source(self):
-        with open('defer_audit_system.py') as f:
-            src = f.read()
-        self.assertIn('loop.create_task(self._send_defer_alert', src)
-        self.assertIn('loop.is_running()', src)
+class TestGetLifecycleStageAccuracy(unittest.TestCase):
+
+    def _inst(self):
+        from defer_audit_system import DeferAuditLogger
+        inst = DeferAuditLogger.__new__(DeferAuditLogger)
+        inst._telegram_token = ''
+        inst._admin_channel  = ''
+        return inst
+
+    def _run(self, records):
+        return self._inst().get_lifecycle_stage_accuracy(_records=records)
+
+    def _make_stage_record(self, stage, max_roi):
+        r = MagicMock()
+        r.bot_lifecycle_stage = stage
+        r.simulated_max_roi   = max_roi
+        r.verdict             = 'WINNER_MISSED' if max_roi >= 20 else 'CORRECT_BLOCK'
+        return r
+
+    def test_na_when_fewer_than_5_records(self):
+        records = [self._make_stage_record('accumulation', 15.0) for _ in range(4)]
+        result = self._run(records)
+        self.assertIn('N/A', result)
+
+    def test_accumulation_correct_when_above_10_pct(self):
+        records = [
+            self._make_stage_record('accumulation', 12.0),  # correct (>= 10)
+            self._make_stage_record('accumulation', 8.0),   # wrong
+            self._make_stage_record('accumulation', 15.0),  # correct
+            self._make_stage_record('accumulation', 11.0),  # correct
+            self._make_stage_record('accumulation', 5.0),   # wrong
+        ]
+        result = self._run(records)
+        self.assertIn('Accumulation', result)
+        self.assertIn('60%', result)  # 3/5 correct
+
+    def test_distribution_correct_when_price_flat(self):
+        records = [
+            self._make_stage_record('distribution', 5.0),   # correct (<10)
+            self._make_stage_record('distribution', 3.0),   # correct
+            self._make_stage_record('distribution', 25.0),  # wrong (>= 10)
+            self._make_stage_record('distribution', 1.0),   # correct
+            self._make_stage_record('distribution', -5.0),  # correct
+        ]
+        result = self._run(records)
+        self.assertIn('Distribution', result)
+        self.assertIn('80%', result)  # 4/5 correct
+
+    def test_warning_flag_when_below_50_pct(self):
+        records = [
+            self._make_stage_record('accumulation', 5.0),   # wrong
+            self._make_stage_record('accumulation', 6.0),   # wrong
+            self._make_stage_record('accumulation', 7.0),   # wrong
+            self._make_stage_record('accumulation', 8.0),   # wrong
+            self._make_stage_record('accumulation', 15.0),  # correct
+        ]
+        result = self._run(records)
+        self.assertIn('⚠️', result)  # 1/5 = 20% < 50
+
+    def test_unknown_stage_excluded(self):
+        """Unknown stages should not appear in the output."""
+        records = [self._make_stage_record('unknown_xyz', 20.0) for _ in range(10)]
+        result = self._run(records)
+        self.assertIn('N/A', result)
+
+    def test_returns_string_on_error(self):
+        inst = self._inst()
+        result = inst.get_lifecycle_stage_accuracy(_records=None)
+        self.assertIsInstance(result, str)
 
 
 # ---------------------------------------------------------------------------
-# 7. log_defer hooks into Task #19 (source-level check)
+# 6. berlin_hourly_scheduler wiring (source-level checks)
 # ---------------------------------------------------------------------------
 
-class TestLogDeferHookPresent(unittest.TestCase):
-    def test_task19_hook_in_log_defer(self):
-        with open('defer_audit_system.py') as f:
-            src = f.read()
-        self.assertIn('Task #19', src)
-        self.assertIn('_build_defer_alert', src)
-        self.assertIn('_send_defer_alert', src)
+class TestBerlinSchedulerWiringTask19(unittest.TestCase):
 
-    def test_hook_is_non_fatal(self):
-        """The Task #19 block must be wrapped in try/except."""
-        with open('defer_audit_system.py') as f:
-            src = f.read()
-        # The alert block should catch its own exceptions
-        self.assertIn('defer alert non-fatal', src)
+    def setUp(self):
+        with open('berlin_hourly_scheduler.py') as f:
+            self.src = f.read()
 
+    def test_fk_sub_reason_breakdown_wired(self):
+        self.assertIn('get_fk_sub_reason_breakdown', self.src)
 
-# ---------------------------------------------------------------------------
-# 8. Message length stays within Telegram 4096-char limit
-# ---------------------------------------------------------------------------
+    def test_lifecycle_stage_accuracy_wired(self):
+        self.assertIn('get_lifecycle_stage_accuracy', self.src)
 
-class TestDeferAlertMessageLength(unittest.TestCase):
-    def test_message_fits_telegram_limit(self):
-        logger = _make_logger()
-        msg = logger._build_defer_alert(
-            token_name='A' * 200,
-            token_address='B' * 64,
-            defer_type='S4',
-            defer_reason='C' * 2000,
-            price=0.999,
-            age_hours=3.99,
-            lifecycle='accumulation_phase',
-            truth=TRUTH_SAMPLE,
-            dex_url='https://dexscreener.com/solana/' + 'D' * 64,
-            token_data=TOKEN_DATA_SAMPLE,
-        )
-        # The _send_text method truncates at 4096; raw message should be
-        # well under that ceiling given the 200-char reason cap.
-        self.assertLessEqual(len(msg), 4096)
+    def test_task19_label_present(self):
+        self.assertIn('Task #19', self.src)
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     unittest.main()

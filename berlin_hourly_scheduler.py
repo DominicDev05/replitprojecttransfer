@@ -394,6 +394,15 @@ class BerlinHourlyScheduler:
                 )
             gate_accuracy_text += "\n" + "\n".join(winner_missed_lines) + "\n"
 
+        # Task #19: FK/DT sub-reason breakdown
+        try:
+            from defer_audit_system import defer_audit_logger as _dal19
+            _fk_sub = _dal19.get_fk_sub_reason_breakdown()
+            if _fk_sub:
+                gate_accuracy_text += "\n" + _fk_sub + "\n"
+        except Exception:
+            pass
+
         blocking_text = gate_accuracy_text
 
         # ── Section D: PIPELINE PRESSURE (compact bottom block) ────────────────
@@ -522,6 +531,16 @@ class BerlinHourlyScheduler:
             pass
         if signal_outcome_snippet:
             report += f"{sep}\n{signal_outcome_snippet}\n"
+
+        # Task #19: Lifecycle stage accuracy
+        lifecycle_accuracy_snippet = ""
+        try:
+            from defer_audit_system import defer_audit_logger as _dal19b
+            lifecycle_accuracy_snippet = _dal19b.get_lifecycle_stage_accuracy()
+        except Exception:
+            pass
+        if lifecycle_accuracy_snippet:
+            report += f"{sep}\n{lifecycle_accuracy_snippet}\n"
 
         report += f"{sep}\n{pipeline_pressure_text}"
         report += f"⏱️ NEXT REPORT: {next_report_time}\n"
