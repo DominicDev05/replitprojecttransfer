@@ -220,10 +220,11 @@ GATE_CONFIG = {
     
     # Dead Token Filter (Jan 10, 2026)
     # 🔧 Jan 22, 2026: Lowered from 35% to 20% - expert recommendation
-    # Early winners often show only 20-25% before real ignition
+    # 🔧 Mar 2026 Task #20: Raised age 90→120, pump 20%→30% (53% wrong-block rate on 24h audit)
+    # Early winners often show only 20-25% before real ignition; now only truly stagnant tokens earn defer
     'enable_dead_token_filter': True,
-    'dead_token_age_threshold_min': 90,  # Check tokens >90 min old
-    'dead_token_pump_threshold_pct': 20.0,  # Must have pumped ≥20% from first range (was 35%)
+    'dead_token_age_threshold_min': 120,  # Check tokens >120 min old (was 90)
+    'dead_token_pump_threshold_pct': 30.0,  # Must have pumped ≥30% from first range (was 20%)
     
     # Pump History Killer - Enhanced P&D detection
     'pump_history_killer_pump_pct': 300.0,  # ≥300% pump
@@ -925,13 +926,47 @@ class EntryGates:
                     pass
         
         # =========================================================================
+        # 🔥 Task #20: GLOBAL MOMENTUM BYPASS
+        # If vol_ratio ≥ 2.0 AND 5m price change ≥ 3%, skip FK and DT Stage 3 gates.
+        # Explosive momentum is a revival / ignition signal; DT/FK context gates are
+        # wrong in these conditions and cause the most missed-winner cases.
+        # Other hard-block gates (rug, security, P&D) remain unaffected.
+        # =========================================================================
+        _momentum_bypass = False
+        try:
+            _mb_vols = [float(c.get('volume', 0) or 0) for c in (candle_data or []) if c]
+            _mb_price_chg_5m = float(
+                token_data.get('price_change_5min_pct', 0) or
+                (chart_data.get('price_change_5m', 0) if chart_data else 0) or 0
+            )
+            if len(_mb_vols) >= 4:
+                _mb_last_vol = _mb_vols[-1]
+                _mb_prior_vols = _mb_vols[:-1]
+                _mb_avg_vol = sum(_mb_prior_vols) / len(_mb_prior_vols) if _mb_prior_vols else 0
+                _mb_vol_ratio = _mb_last_vol / _mb_avg_vol if _mb_avg_vol > 0 else 0
+                if _mb_vol_ratio >= 2.0 and _mb_price_chg_5m >= 3.0:
+                    _momentum_bypass = True
+                    token_data['momentum_bypass_fired'] = True
+                    logger.info(
+                        f"   ⚡ MOMENTUM_BYPASS [{token_name}]: vol_ratio={_mb_vol_ratio:.1f}x "
+                        f"price_5m={_mb_price_chg_5m:.1f}% — skipping FK/DT Stage 3 gates"
+                    )
+        except Exception:
+            pass
+
+        # =========================================================================
         # 🔥 GATE 12: FALLING KNIFE DETECTION (Jan 28, 2026) - Expert analysis
         # Detects tokens in sustained lower-low downtrend and DEFERs them
         # We keep buying into crashes (-20% to -60% before recovery)
         # This gate ensures we buy STRENGTH (higher-lows) not WEAKNESS (lower-lows)
         # =========================================================================
-        falling_knife_result = self._check_falling_knife(candle_data, token_data)
-        falling_knife_passed, falling_knife_reason, falling_knife_should_defer = falling_knife_result
+        if _momentum_bypass:
+            falling_knife_passed = True
+            falling_knife_reason = ""
+            falling_knife_should_defer = False
+        else:
+            falling_knife_result = self._check_falling_knife(candle_data, token_data)
+            falling_knife_passed, falling_knife_reason, falling_knife_should_defer = falling_knife_result
         
         if not falling_knife_passed:
             rejection_reasons.append(falling_knife_reason)
@@ -1108,26 +1143,44 @@ class EntryGates:
             # 🔥 Mar 2026: Converted from hard block to Stage 3 REAL flag DEFER (60s).
             # Task #5 — DEAD_TOKEN is a Stage 3 REAL flag: 1-min defer, resume_stage=3.
             # Only LIFETIME_PND-style irrecoverables remain permanent hard blocks.
-            dead_token_result = ignition_engine.check_dead_token(token_age_minutes, candle_data, token_data)
-            if not dead_token_result[0]:
-                _dt_reason = f"STAGE3_REAL_FLAG: Dead token — {dead_token_result[1]}"
-                rejection_reasons.append(_dt_reason)
-                token_data['defer_recheck'] = True
-                token_data['defer_reason'] = _dt_reason
-                token_data['defer_resume_stage'] = 3
-                token_data['token_state'] = 'DEAD_TOKEN'
-                logger.info(f"   ⏳ DEFER Stage3/REAL (Dead Token): {token_name} - 60s recheck")
-                if METRICS_DB_AVAILABLE and metrics_db:
-                    try:
-                        metrics_db.add_rejection_reason('STAGE3_REAL_FLAG')
-                        metrics_db.add_rejection_reason('STAGE3_DT')
-                    except Exception:
-                        pass
-                if DEFER_AUDIT_AVAILABLE and defer_audit_logger:
-                    try:
-                        defer_audit_logger.log_defer(token_data, candle_data, _dt_reason, 'DT', chart_data)
-                    except Exception:
-                        pass
+            # 🔧 Task #20: Volume spike bypass → penalty path instead of defer.
+            #              Momentum bypass (Gate 12/13 block above) skips this gate entirely.
+            if not _momentum_bypass:
+                dead_token_result = ignition_engine.check_dead_token(token_age_minutes, candle_data, token_data)
+                if not dead_token_result[0]:
+                    _dt_result_mode = dead_token_result[2] if len(dead_token_result) > 2 else 'DEFER'
+                    if _dt_result_mode == 'PENALTY':
+                        # Volume spike detected: apply pre-set penalty, don't defer
+                        token_data['s3_dead_token_penalty'] = 15
+                        logger.info(
+                            f"   ⚡ DT_VOL_SPIKE_BYPASS [{token_name}]: dead criteria met but revival spike "
+                            f"→ pre-set penalty -15pts, no defer"
+                        )
+                        if METRICS_DB_AVAILABLE and metrics_db:
+                            try:
+                                metrics_db.add_rejection_reason('STAGE3_DT')
+                            except Exception:
+                                pass
+                    else:
+                        # Standard DEFER path
+                        _dt_reason = f"STAGE3_REAL_FLAG: Dead token — {dead_token_result[1]}"
+                        rejection_reasons.append(_dt_reason)
+                        token_data['defer_recheck'] = True
+                        token_data['defer_reason'] = _dt_reason
+                        token_data['defer_resume_stage'] = 3
+                        token_data['token_state'] = 'DEAD_TOKEN'
+                        logger.info(f"   ⏳ DEFER Stage3/REAL (Dead Token): {token_name} - 60s recheck")
+                        if METRICS_DB_AVAILABLE and metrics_db:
+                            try:
+                                metrics_db.add_rejection_reason('STAGE3_REAL_FLAG')
+                                metrics_db.add_rejection_reason('STAGE3_DT')
+                            except Exception:
+                                pass
+                        if DEFER_AUDIT_AVAILABLE and defer_audit_logger:
+                            try:
+                                defer_audit_logger.log_defer(token_data, candle_data, _dt_reason, 'DT', chart_data)
+                            except Exception:
+                                pass
             
             # Gate 14: Straight Line Pump Check (for EARLY/CORE zones)
             if age_zone in ["EARLY_ZONE", "CORE_ZONE"]:
@@ -3559,6 +3612,9 @@ class EntryGates:
 
             # SPEC: DEFER if 3+ lower-lows AND drop exceeds stage-aware threshold
             # (HL rising series = shakeout exemption, unless young-token override fires)
+            # 🔧 Task #20: Distinguish STRONG FK (lower_low_count ≥ 4 AND is_falling_fast)
+            # from BORDERLINE FK (lower_low_count == threshold OR has_higher_low) and
+            # apply only a -12pt penalty for borderline cases rather than a full DEFER.
             if lower_low_count >= falling_knife_threshold and price_change_pct < fast_drop_threshold:
                 if in_shakeout_retest:
                     logger.info(
@@ -3566,7 +3622,17 @@ class EntryGates:
                         f"{lower_low_count} lower-lows / {price_change_pct:.1f}% drop BUT "
                         f"{hl_count} rising HLs → shakeout retest, not a falling knife"
                     )
+                elif lower_low_count == falling_knife_threshold or has_higher_low:
+                    # BORDERLINE: not yet a confirmed strong downtrend — penalty only
+                    token_data['fk_borderline_penalty'] = 12
+                    token_data['falling_knife_detected'] = False
+                    logger.info(
+                        f"   ⚠️ [FALLING_KNIFE_GATE | BORDERLINE_PENALTY] {token_name}: "
+                        f"lower_lows={lower_low_count} (min={falling_knife_threshold}), "
+                        f"has_higher_low={has_higher_low} → -12pt penalty (no defer)"
+                    )
                 else:
+                    # STRONG: lower_low_count ≥ 4 AND is_falling_fast — full DEFER
                     reason = (
                         f"FALLING_KNIFE_DEFER: {lower_low_count} lower-lows, "
                         f"falling {price_change_pct:.1f}% (stage={_token_stage_fk or 'unknown'}, "
@@ -3579,14 +3645,24 @@ class EntryGates:
 
             # Emergency fast-drop check — REQUIRES 3+ lower-lows (Task #9 rev2).
             # HL rising-series exemption also applies here.
+            # 🔧 Task #20: Borderline (lower_low_count == threshold OR has_higher_low) → penalty
             if price_change_pct < -10 and lower_low_count >= falling_knife_threshold and not in_shakeout_retest:
-                reason = (
-                    f"FALLING_KNIFE_FAST_DROP: Price falling {price_change_pct:.1f}% "
-                    f"with {lower_low_count} lower-lows — waiting for stabilization"
-                )
-                logger.warning(f"   🔪 [FALLING_KNIFE_GATE | DEFER] {token_name}: {reason}")
-                token_data['falling_knife_detected'] = True
-                return False, reason, True  # DEFER (not hard block)
+                if lower_low_count == falling_knife_threshold or has_higher_low:
+                    token_data['fk_borderline_penalty'] = 12
+                    token_data['falling_knife_detected'] = False
+                    logger.info(
+                        f"   ⚠️ [FALLING_KNIFE_GATE | FAST_DROP_BORDERLINE] {token_name}: "
+                        f"lower_lows={lower_low_count}, drop={price_change_pct:.1f}%, "
+                        f"has_higher_low={has_higher_low} → -12pt penalty (no defer)"
+                    )
+                else:
+                    reason = (
+                        f"FALLING_KNIFE_FAST_DROP: Price falling {price_change_pct:.1f}% "
+                        f"with {lower_low_count} lower-lows — waiting for stabilization"
+                    )
+                    logger.warning(f"   🔪 [FALLING_KNIFE_GATE | DEFER] {token_name}: {reason}")
+                    token_data['falling_knife_detected'] = True
+                    return False, reason, True  # DEFER (not hard block)
             
             # PASSED - no falling knife detected
             logger.info(f"   ✅ [FALLING_KNIFE_GATE | PASS] {token_name}: Lower-lows={lower_low_count}, change={price_change_pct:+.1f}%, HL={has_higher_low}")
@@ -5286,9 +5362,14 @@ class EntryGates:
         if resume_from_stage <= 3:
             # REAL flag: falling knife — re-evaluated on every Stage 3 pass (including resumes).
             # This ensures resume-stage=3 rechecks do not skip this safety signal.
+            # 🔧 Task #20: momentum_bypass_fired tokens skip FK/DT Stage 3 gates (same as Gate 12/13).
+            _s3_momentum_bypass = bool(token_data.get('momentum_bypass_fired', False))
             try:
-                _fk_result = self._check_falling_knife(candle_data, token_data)
-                _fk_passed, _fk_reason, _fk_should_defer = _fk_result
+                if _s3_momentum_bypass:
+                    _fk_passed, _fk_reason, _fk_should_defer = True, "", False
+                else:
+                    _fk_result = self._check_falling_knife(candle_data, token_data)
+                    _fk_passed, _fk_reason, _fk_should_defer = _fk_result
                 if not _fk_passed and _fk_should_defer:
                     if METRICS_DB_AVAILABLE and metrics_db:
                         try:
@@ -5323,23 +5404,34 @@ class EntryGates:
                 token_data.get('prior_pump_pct', 0) or 0
             )
             # Task #16 fix: instead of hard DEFER (infinite 60s loop), apply a tiered
-            # contextual score penalty based on max-gain severity (age > 90 min, gain < 20%).
-            # A truly dead token (0–4% max gain) gets the harshest penalty;
-            # a sluggish token (10–19% max gain) gets a lighter penalty.
+            # contextual score penalty based on max-gain severity.
+            # 🔧 Task #20: Raised thresholds (age > 120 min, gain < 30%) and updated tiers:
             #   SEVERE   (max_gain  0– 4%) → -20 pts
-            #   MODERATE (max_gain  5– 9%) → -15 pts
-            #   MILD     (max_gain 10–19%) → -10 pts
+            #   MODERATE (max_gain  5–14%) → -15 pts
+            #   MILD     (max_gain 15–29%) → -10 pts
+            # Volume spike bypass (dt_volume_spike_bypass=True): use pre-set penalty from Gate 13.
             # Use dead_token_max_gain if explicitly set (including 0 = SEVERE tier);
             # fall back to prior_pump_pct only when the key is truly absent.
             # Explicit-None check avoids Python `or` treating 0 as falsy and
             # silently overriding a legitimately-zero max_gain with prior_pump_pct.
             _dt_raw = token_data.get('dead_token_max_gain', None)
             _dt_max_gain = float(_dt_raw if _dt_raw is not None else prior_pump_pct)
-            if age_min > 90 and _dt_max_gain < 20:
+            if _s3_momentum_bypass:
+                # Momentum bypass active — skip DT penalty entirely
+                token_data['s3_dead_token_penalty'] = 0
+                logger.info(f"   ⚡ STAGE3_DT_SKIP [{token_data.get('name', '?')}]: momentum bypass active — DT penalty skipped")
+            elif token_data.get('dt_volume_spike_bypass'):
+                # Penalty was pre-set by Gate 13 volume spike handler — use as-is, don't overwrite
+                _dt_preset = int(token_data.get('s3_dead_token_penalty', 15) or 15)
+                logger.info(
+                    f"   ⚡ STAGE3_DT_VOL_SPIKE [{token_data.get('name', '?')}]: "
+                    f"using Gate-13 pre-set penalty -{_dt_preset}pts (revival signal)"
+                )
+            elif age_min > 120 and _dt_max_gain < 30:
                 if _dt_max_gain < 5:
                     _dt_penalty = 20
                     _dt_tier    = 'SEVERE'
-                elif _dt_max_gain < 10:
+                elif _dt_max_gain < 15:
                     _dt_penalty = 15
                     _dt_tier    = 'MODERATE'
                 else:
@@ -5374,6 +5466,14 @@ class EntryGates:
                 ctx_penalty += 6
             if token_data.get('s3_past_pump'):
                 ctx_penalty += 4
+            # 🔧 Task #20: FK borderline penalty — applies when FK was borderline, not deferred
+            if token_data.get('fk_borderline_penalty'):
+                _fk_bp = int(token_data['fk_borderline_penalty'])
+                ctx_penalty += _fk_bp
+                logger.info(
+                    f"   ⚠️ STAGE3_FK_BORDERLINE [{token_data.get('name', '?')}]: "
+                    f"+{_fk_bp}pt contextual penalty (borderline lower-low structure)"
+                )
             token_data['s3_contextual_penalty'] = ctx_penalty
 
         # Task #17: Stage 3 pass counter — only when Stage 3 actually ran
@@ -5745,9 +5845,32 @@ class IgnitionEngine:
             token_data['dead_token_max_gain'] = max_gain_from_range
             
             if max_gain_from_range < pump_threshold:
+                # 🔧 Task #20: Check for volume spike (revival signal) before deferring
+                # If recent volume is spiking, the token may be reviving — use penalty path instead
+                _dt_has_vol_spike = False
+                try:
+                    if candle_data and len(candle_data) >= 10:
+                        _recent_vols = [float(c.get('volume', 0) or 0) for c in candle_data[-5:] if c]
+                        _all10_vols = [float(c.get('volume', 0) or 0) for c in candle_data[-10:] if c]
+                        _positive_vols = [v for v in _all10_vols if v > 0]
+                        if _recent_vols and _positive_vols:
+                            _sorted = sorted(_positive_vols)
+                            _median_vol = _sorted[len(_sorted) // 2]
+                            _max_recent = max(_recent_vols)
+                            if _median_vol > 0 and _max_recent >= _median_vol * 2.0:
+                                _dt_has_vol_spike = True
+                except Exception:
+                    pass
+
+                if _dt_has_vol_spike:
+                    reason = f"DEAD_TOKEN_VOL_SPIKE: +{max_gain_from_range:.1f}% ever (need ≥+{pump_threshold:.0f}%) but volume spike detected — revival signal"
+                    logger.info(f"   ⚡ Dead Token [{token_name}]: vol spike detected → penalty path, not defer")
+                    token_data['dt_volume_spike_bypass'] = True
+                    return False, reason, 'PENALTY'
+
                 reason = f"DEAD_TOKEN: Only +{max_gain_from_range:.1f}% gain ever (need ≥+{pump_threshold:.0f}%) - token never pumped"
                 logger.warning(f"   🚫 Dead Token Filter [{token_name}]: {reason}")
-                return False, reason
+                return False, reason, 'DEFER'
             
             logger.info(f"   ✅ Dead Token Filter [{token_name}]: Max gain +{max_gain_from_range:.1f}% (passed)")
             return True, ""
