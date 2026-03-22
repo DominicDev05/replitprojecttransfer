@@ -552,26 +552,76 @@ class DeferAuditLogger:
         t_quality = truth.get('setup_quality_score', 0)
 
         # Bot context
-        b_pattern = token_data.get('confirmed_pattern') or token_data.get('bullish_pattern_detected') or 'none'
+        b_pattern_raw = token_data.get('confirmed_pattern') or token_data.get('bullish_pattern_detected') or ''
+        b_pattern = b_pattern_raw if b_pattern_raw else 'Checked ✓ — none found'
         b_trend   = token_data.get('trend_direction') or token_data.get('chart_trend') or 'unknown'
         b_conv    = token_data.get('conviction_score') or token_data.get('ai_confidence') or 'n/a'
         b_score   = token_data.get('entry_score') or 'n/a'
         b_vol     = token_data.get('volume_24h') or token_data.get('volume') or 'n/a'
         b_mcap    = token_data.get('market_cap') or token_data.get('fdv') or 'n/a'
 
+        # Support / stop-loss level from token_data
+        support_level      = token_data.get('support_level')
+        dist_to_support    = token_data.get('distance_to_support_pct')
+
         # Format large numbers
         def _fmt(v):
             try:
                 v = float(v)
-                return f"${v:,.0f}" if v >= 1000 else f"${v:.4f}"
+                return f"${v:,.0f}" if v >= 1000 else f"${v:.6f}"
             except Exception:
                 return str(v)
+
+        def _fmt_price(v):
+            """Price display with enough precision for small-cap tokens."""
+            try:
+                v = float(v)
+                if v >= 1:
+                    return f"${v:,.4f}"
+                elif v >= 0.001:
+                    return f"${v:.6f}"
+                else:
+                    return f"${v:.8f}"
+            except Exception:
+                return str(v)
+
+        # Build support/stop-loss line
+        if support_level:
+            support_str = _fmt_price(support_level)
+            if dist_to_support is not None:
+                try:
+                    support_str += f" ({float(dist_to_support):.1f}% away)"
+                except Exception:
+                    pass
+            stop_loss_line = f"Stop/Support: {support_str}"
+        else:
+            stop_loss_line = "Stop/Support: n/a (no S/R data)"
+
+        # Stage label — flag if stage says bullish but truth says bearish
+        bearish_trends = {'downtrend', 'downtrend_weak', 'bearish', 'DOWNTREND', 'BEARISH'}
+        bullish_stages = {'breakout', 'markup', 'expansion', 'impulse'}
+        stage_flag = ''
+        if lifecycle.lower() in bullish_stages and t_trend.upper() in {t.upper() for t in bearish_trends}:
+            stage_flag = ' ⚠️'
+
+        # Trend mismatch detection
+        trend_mismatch_lines = []
+        bot_trend_norm  = (b_trend or '').lower().replace('_', ' ')
+        truth_trend_norm = (t_trend or '').lower().replace('_', ' ')
+        bot_is_bearish   = any(w in bot_trend_norm  for w in ('down', 'bear', 'neutral'))
+        truth_is_bearish = any(w in truth_trend_norm for w in ('down', 'bear'))
+        if truth_is_bearish and not bot_is_bearish and b_trend not in ('unknown', 'n/a', ''):
+            trend_mismatch_lines = [
+                f"",
+                f"⚠️ TREND MISMATCH: Bot={b_trend.upper()} → Truth={t_trend.upper()}",
+                f"   Bot underestimated bearish conditions.",
+            ]
 
         lines = [
             f"🚨 DEFER ALERT — {type_label}",
             f"━━━━━━━━━━━━━━━━━━━━━━",
             f"Token:   {token_name}",
-            f"Address: {token_address[:20]}…",
+            f"CA:      {token_address}",
             f"Time:    {ts}",
             f"",
             f"📋 DEFER DETAILS",
@@ -579,11 +629,12 @@ class DeferAuditLogger:
             f"Reason: {defer_reason[:200]}",
             f"",
             f"📊 TOKEN CONTEXT",
-            f"Price:    {_fmt(price) if price else 'n/a'}",
-            f"Age:      {age_hours:.1f}h",
-            f"Stage:    {lifecycle}",
-            f"Volume:   {_fmt(b_vol)}",
             f"MCap:     {_fmt(b_mcap)}",
+            f"Price:    {_fmt_price(price) if price else 'n/a'}",
+            f"Age:      {age_hours:.1f}h",
+            f"Stage:    {lifecycle}{stage_flag}",
+            f"Volume:   {_fmt(b_vol)}",
+            f"{stop_loss_line}",
             f"",
             f"🤖 BOT ANALYSIS",
             f"Pattern:    {b_pattern}",
@@ -597,6 +648,7 @@ class DeferAuditLogger:
             f"Support:  {t_support}",
             f"Pattern:  {t_pattern}",
             f"Quality:  {t_quality}/100",
+        ] + trend_mismatch_lines + [
             f"",
             f"🔗 {dex_url}",
             f"",
