@@ -60,18 +60,21 @@ except ImportError:
 def _log_eval_outcome(token_data: dict, outcome_type: str,
                       stage_blocked: str, reason: str = '') -> None:
     """
-    Task #21: Log the FIRST non-buy pipeline outcome for a token this cycle.
-    Deduplication: skips if token_data['_outcome_logged'] is already set.
+    Task #21: Log the FIRST non-buy pipeline outcome for a token this evaluation hour.
+    Deduplication: skips if token_data['_outcome_logged_hour'] matches the current UTC hour.
     outcome_type: HOLDER / FK / DT / S4 / NO_PATTERN / HARD_BLOCK / LOW_SCORE
     """
-    if token_data.get('_outcome_logged'):
+    from datetime import datetime as _dt
+    _current_hour = _dt.utcnow().strftime('%Y%m%d%H')
+    if token_data.get('_outcome_logged_hour') == _current_hour:
         return
     if DEFER_AUDIT_AVAILABLE and defer_audit_logger:
         try:
             defer_audit_logger.log_pipeline_outcome(
                 token_data, outcome_type, stage_blocked, reason
             )
-            token_data['_outcome_logged'] = True
+            token_data['_outcome_logged_hour'] = _current_hour
+            token_data['_outcome_logged'] = True  # keep for backwards compat
         except Exception:
             pass
 
@@ -1602,8 +1605,10 @@ class EntryGates:
             _log_eval_outcome(token_data, 'HARD_BLOCK', _hb_stage, _hb_reason)
 
         # Task #21: Catch-all — log any non-buy outcome that was not yet recorded
-        # (soft rejects and defers not hooked above). Preserves _outcome_logged dedup.
-        if not passed and not token_data.get('_outcome_logged'):
+        # (soft rejects and defers not hooked above). Preserves hourly dedup.
+        from datetime import datetime as _dt2
+        _cur_h = _dt2.utcnow().strftime('%Y%m%d%H')
+        if not passed and token_data.get('_outcome_logged_hour') != _cur_h:
             _fallback_stage = 'ENTRY_GATES_REJECT'
             _fallback_reason = (
                 '; '.join(rejection_reasons) or

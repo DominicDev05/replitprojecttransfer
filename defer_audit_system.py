@@ -1868,9 +1868,10 @@ class DeferAuditLogger:
 
             header = f"📋 EVALUATED TOKENS ({start_h} → {end_h}) — {total} tokens\n"
 
-            # Primary: count-based truncation at 30 entries (spec requirement).
-            # Secondary: character-safety guard — stop early if approaching 1800 chars
-            # to stay well under Telegram's 4096-char message cap.
+            # Primary limit: count-based at 30 entries per spec.
+            # Secondary limit: char-safety only — stops early if timeline would
+            # approach Telegram's 4096-char cap (1800 chars reserved for this section).
+            # Under normal volume (≤30 tokens) the char guard never triggers.
             COUNT_LIMIT = 30
             CHAR_BUDGET = 1800
             budget_used = len(header)
