@@ -75,7 +75,7 @@ import json as _json_mod
 
 # Signal score floor: minimum total_score to pass Stage 4 and produce a signal
 # STRONG_BUY >= 75, BUY >= 60, SPECULATIVE >= 50; floor = 50 (any signal tier)
-_SIGNAL_BUY_FLOOR = 60  # minimum score for a standard BUY signal (non-speculative)
+_SIGNAL_BUY_FLOOR = 50  # absolute minimum score for any signal (SPECULATIVE tier threshold)
 
 _TOP_CANDIDATES_FILE = '/tmp/pipeline_top_candidates.json'
 
@@ -733,11 +733,20 @@ class EntryGates:
             else:
                 logger.info(f"   ✅ Holder Gate [{token_name}]: top1={_top_holder:.0%}, top5={_top5:.0%}, cluster_risk={_cluster_risk or 'n/a'} — within limits")
 
-            if _holder_triggered and METRICS_DB_AVAILABLE and metrics_db:
-                try:
-                    metrics_db.add_rejection_reason('STAGE3_HOLDER')
-                except Exception:
-                    pass
+            if _holder_triggered:
+                if METRICS_DB_AVAILABLE and metrics_db:
+                    try:
+                        metrics_db.add_rejection_reason('STAGE3_HOLDER')
+                    except Exception:
+                        pass
+                # Log defer audit record so WINNER_MISSED tracking can attribute to STAGE3_HOLDER
+                if DEFER_AUDIT_AVAILABLE and defer_audit_logger:
+                    try:
+                        defer_audit_logger.log_defer(
+                            token_data, candle_data, _holder_defer_reason, 'HOLDER', chart_data
+                        )
+                    except Exception:
+                        pass
         except Exception as _hg_err:
             logger.debug(f"   Holder gate error for {token_name}: {_hg_err}")
 
@@ -807,7 +816,8 @@ class EntryGates:
                 token_data['s3_wyckoff_weak'] = True
                 token_data['s3_wyckoff_reason'] = _wyckoff_reason
                 logger.info(f"   ⚠️ Stage3 CONTEXTUAL (Wyckoff weak): {token_name} — -4pt penalty")
-                if METRICS_DB_AVAILABLE and metrics_db:
+                if METRICS_DB_AVAILABLE and metrics_db and not token_data.get('_s3_gate_counted'):
+                    token_data['_s3_gate_counted'] = True
                     try:
                         metrics_db.add_rejection_reason('STAGE3_WYCKOFF')
                     except Exception:
@@ -851,7 +861,8 @@ class EntryGates:
                 token_data['s3_continuation_weak'] = True
                 token_data['s3_continuation_reason'] = _cont_reason
                 logger.info(f"   ⚠️ Stage3 CONTEXTUAL (Continuation weak): {token_name} — -5pt penalty")
-                if METRICS_DB_AVAILABLE and metrics_db:
+                if METRICS_DB_AVAILABLE and metrics_db and not token_data.get('_s3_gate_counted'):
+                    token_data['_s3_gate_counted'] = True
                     try:
                         metrics_db.add_rejection_reason('STAGE3_CONT')
                     except Exception:
@@ -865,7 +876,8 @@ class EntryGates:
             token_data['s3_pump_speed_high'] = True
             token_data['s3_pump_speed_reason'] = pump_speed_result[1]
             logger.info(f"   ⚠️ Stage3 CONTEXTUAL (Pump speed): {token_name} — -6pt penalty")
-            if METRICS_DB_AVAILABLE and metrics_db:
+            if METRICS_DB_AVAILABLE and metrics_db and not token_data.get('_s3_gate_counted'):
+                token_data['_s3_gate_counted'] = True
                 try:
                     metrics_db.add_rejection_reason('STAGE3_VERT_PUMP')
                 except Exception:
@@ -879,7 +891,8 @@ class EntryGates:
             token_data['s3_past_pump'] = True
             token_data['s3_past_pump_reason'] = past_pump_result[1]
             logger.info(f"   ⚠️ Stage3 CONTEXTUAL (Past pump): {token_name} — -4pt penalty")
-            if METRICS_DB_AVAILABLE and metrics_db:
+            if METRICS_DB_AVAILABLE and metrics_db and not token_data.get('_s3_gate_counted'):
+                token_data['_s3_gate_counted'] = True
                 try:
                     metrics_db.add_rejection_reason('STAGE3_PAST_PUMP')
                 except Exception:
@@ -1182,7 +1195,8 @@ class EntryGates:
                         f"   ⚠️ Stage3 CONTEXTUAL (Near resistance): {token_name} — "
                         f"ignition={_ign_score:.0f}, dist_to_resistance={_dist_to_res_mb:.1f}% — -8pt penalty"
                     )
-                    if METRICS_DB_AVAILABLE and metrics_db:
+                    if METRICS_DB_AVAILABLE and metrics_db and not token_data.get('_s3_gate_counted'):
+                        token_data['_s3_gate_counted'] = True
                         try:
                             metrics_db.add_rejection_reason('STAGE3_NEAR_RES')
                         except Exception:
@@ -5485,7 +5499,10 @@ class EntryGates:
                 )
                 if DEFER_AUDIT_AVAILABLE and defer_audit_logger:
                     try:
-                        defer_audit_logger.log_defer(token_data, candle_data, _defer_msg, 'S4', chart_data)
+                        # Use specific defer_type for YOUNG_DOWN so WINNER_MISSED breakdown
+                        # can attribute wrong-blocks to STAGE3_YOUNG_DOWN via _DEFER_TO_GATE_KEY
+                        _s4_defer_type = 'YOUNG_DOWN' if _young_dt_reason else 'S4'
+                        defer_audit_logger.log_defer(token_data, candle_data, _defer_msg, _s4_defer_type, chart_data)
                     except Exception:
                         pass
                 return {

@@ -340,6 +340,14 @@ class TestWinnerMissedBreakdown(unittest.TestCase):
         # Must use causes[0] as the gate key for wrong-count grouping
         self.assertIn('causes[0]', DAS_SRC)
 
+    def test_defer_to_gate_key_includes_holder(self):
+        # HOLDER defer_type must map to STAGE3_HOLDER for WINNER_MISSED attribution
+        self.assertIn("'HOLDER': 'STAGE3_HOLDER'", DAS_SRC)
+
+    def test_defer_to_gate_key_includes_young_down(self):
+        # YOUNG_DOWN defer_type must map to STAGE3_YOUNG_DOWN for WINNER_MISSED attribution
+        self.assertIn("'YOUNG_DOWN': 'STAGE3_YOUNG_DOWN'", DAS_SRC)
+
     def test_method_uses_1h_lookback(self):
         self.assertIn('hours=1', DAS_SRC)
 
@@ -440,6 +448,27 @@ class TestSignalThresholdSource(unittest.TestCase):
 
     def test_signal_threshold_in_stats_snapshot(self):
         self.assertIn("'signal_threshold'", HMD_SRC)
+
+    def test_signal_floor_is_50(self):
+        # Floor must be 50 (SPECULATIVE min) not 60 so report accurately reflects pipeline minimum
+        self.assertIn('_SIGNAL_BUY_FLOOR = 50', EG_SRC)
+
+    def test_first_gate_only_sentinel_in_entry_gates(self):
+        # Soft-penalty Stage 3 gates must use _s3_gate_counted sentinel
+        # so only the first one increments its counter per token (first-gate-only rule)
+        self.assertIn('_s3_gate_counted', EG_SRC)
+
+    def test_holder_calls_log_defer_with_holder_type(self):
+        # HOLDER gate must call log_defer() with defer_type='HOLDER'
+        # so its wrong-blocks appear in WINNER_MISSED breakdown
+        self.assertIn("'HOLDER'", EG_SRC)
+        self.assertIn('log_defer', EG_SRC)
+
+    def test_young_down_uses_own_defer_type(self):
+        # YOUNG_DOWN should log a DeferAuditLog with defer_type='YOUNG_DOWN'
+        # not generic 'S4', so WINNER_MISSED attribution maps to STAGE3_YOUNG_DOWN
+        self.assertIn("'YOUNG_DOWN'", EG_SRC)
+        self.assertIn('_s4_defer_type', EG_SRC)
 
 
 # ---------------------------------------------------------------------------

@@ -563,7 +563,11 @@ class DeferAuditLogger:
         if record.verdict == 'WINNER_MISSED':
             # First cause is always the gate key (derived from defer_type) — first-gate-only rule.
             # This enables get_hourly_winner_missed_breakdown() to group by root_causes_json[0].
-            _DEFER_TO_GATE_KEY = {'FK': 'STAGE3_FK', 'DT': 'STAGE3_DT', 'S4': 'STAGE4'}
+            _DEFER_TO_GATE_KEY = {
+                'FK': 'STAGE3_FK', 'DT': 'STAGE3_DT', 'S4': 'STAGE4',
+                # Hard-DEFER gates that log their own DeferAuditLog entries:
+                'HOLDER': 'STAGE3_HOLDER', 'YOUNG_DOWN': 'STAGE3_YOUNG_DOWN',
+            }
             _gate_key = _DEFER_TO_GATE_KEY.get((record.defer_type or '').upper(), 'OTHER')
             causes.append(_gate_key)
 

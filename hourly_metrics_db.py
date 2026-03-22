@@ -24,7 +24,7 @@ def _get_signal_threshold() -> int:
         from entry_gates import _SIGNAL_BUY_FLOOR
         return int(_SIGNAL_BUY_FLOOR)
     except Exception:
-        return 60  # fallback: matches entry_gates._SIGNAL_BUY_FLOOR default
+        return 50  # fallback: matches entry_gates._SIGNAL_BUY_FLOOR default (SPECULATIVE min)
 
 
 def _is_ssl_connection_error(error: Exception) -> bool:
