@@ -228,35 +228,34 @@ Tokens that fail Stage 4 get a short deferral (30 seconds to 3 minutes) and are 
 
 ---
 
-## 7. Dual-Path Analysis: MOMENTUM vs. STRUCTURE
+## 7. MOMENTUM vs. STRUCTURE: What the Dual Path Actually Does
 
-After the 4 stages, tokens are routed into one of two analysis paths based on their lifecycle stage:
+This is probably the most misunderstood part of the system, so it's worth being precise.
 
-### MOMENTUM Path
-**Triggered by:** `breakout`, `pre_breakout_pressure`
+**The 4-stage gate pipeline runs identically for every token.** The same security checks, holder gates, falling knife checks, and entry timing checks fire regardless of path. There is no separate track where MOMENTUM tokens skip the security gate or STRUCTURE tokens get a different rug check. All gates are shared.
 
-Looking for: **Volume expansion breaking through resistance**
+What `pipeline_path` (set in Stage 1) actually controls is **two specific behaviours inside Stage 4's confidence scoring:**
 
-Key signals:
-- Volume ratio ≥2.0x the 20-candle average
-- Price cleared a key S/R level
-- RSI climbing but not yet overbought (50–75 range)
-- Momentum bypass: if volume spikes ≥2x AND price moves ≥3% in 5 minutes, some entry gates are relaxed to avoid missing fast-moving breakouts (requires 21+ candles of history for validity)
+### 1. How volume is measured for scoring
 
-**Logic:** MOMENTUM tokens need to be bought fast. The bot prioritizes speed over perfection here.
+| Path | Volume Measurement | Why |
+|---|---|---|
+| **MOMENTUM** | Last candle volume ÷ average of all prior candles | Looks for one explosive breakout candle |
+| **STRUCTURE** | 5-minute rolling average volume ratio | Looks for sustained, healthy volume over time |
 
-### STRUCTURE Path
-**Triggered by:** `accumulation`, `shakeout`, `trend_continuation`
+Both feed into the same 0–25 point volume score bucket. The difference is purely in the measurement window — a breakout needs a sharp spike, an accumulation setup needs consistent buying.
 
-Looking for: **Higher-lows staircase with support holding**
+### 2. Whether the momentum fast-track applies
 
-Key signals:
-- HL Score ≥3 (three confirmed higher lows)
-- Price bouncing off a known S/R level
-- Volume declining on pullbacks (healthy — means sellers are exhausted)
-- ATR-adaptive S/R validation (support levels are only considered valid if price respects them within ATR tolerance)
+MOMENTUM tokens (breakout, pre_breakout_pressure) get one extra check: if price is clearly above resistance AND volume ≥1.5x average, the bot flags a `BREAKOUT_CONFIRMED`. This:
+- Allows skipping the "no structure" guard (since the breakout itself IS the structure)
+- Fast-tracks to a higher pattern score immediately
 
-**Logic:** STRUCTURE tokens are more patient plays. The bot can wait for confirmation before entry.
+STRUCTURE tokens never get this skip — they must have a confirmed bullish pattern (ascending triangle, bull flag, higher-low staircase) to pass.
+
+### What this means in practice
+
+The dual path is a **scoring modifier**, not a fork in the pipeline. Think of it less as "two different roads" and more as "the same road, but the final scoring formula adjusts based on what type of token this is." A MOMENTUM token that has no explosive candle scores poorly on volume. A STRUCTURE token that has no pattern gets deferred. Both are correct outcomes for the wrong signal in each context.
 
 ---
 
