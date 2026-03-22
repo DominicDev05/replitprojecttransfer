@@ -458,6 +458,17 @@ class TestSignalThresholdSource(unittest.TestCase):
         # so only the first one increments its counter per token (first-gate-only rule)
         self.assertIn('_s3_gate_counted', EG_SRC)
 
+    def test_s3_first_gate_stored_in_token_data(self):
+        # Each soft-penalty gate must store its short key in token_data['_s3_first_gate']
+        # so Stage 4 log_defer can use it as defer_type for WINNER_MISSED attribution
+        self.assertIn("'_s3_first_gate'", EG_SRC)
+
+    def test_stage4_uses_s3_first_gate_as_defer_type(self):
+        # Stage 4 log_defer must read _s3_first_gate from token_data as defer_type
+        # so all soft-penalty Stage 3 gate defers attribute correctly in WINNER_MISSED
+        self.assertIn('_s4_defer_type', EG_SRC)
+        self.assertIn("token_data.get('_s3_first_gate')", EG_SRC)
+
     def test_holder_calls_log_defer_with_holder_type(self):
         # HOLDER gate must call log_defer() with defer_type='HOLDER'
         # so its wrong-blocks appear in WINNER_MISSED breakdown
@@ -469,6 +480,11 @@ class TestSignalThresholdSource(unittest.TestCase):
         # not generic 'S4', so WINNER_MISSED attribution maps to STAGE3_YOUNG_DOWN
         self.assertIn("'YOUNG_DOWN'", EG_SRC)
         self.assertIn('_s4_defer_type', EG_SRC)
+
+    def test_all_soft_penalty_gates_in_defer_to_gate_key(self):
+        # All soft-penalty gate short keys must be in _DEFER_TO_GATE_KEY in defer_audit_system
+        for key in ("'WYCKOFF'", "'CONT'", "'VERT_PUMP'", "'PAST_PUMP'", "'NEAR_RES'"):
+            self.assertIn(key, DAS_SRC, f"Missing {key} in _DEFER_TO_GATE_KEY")
 
 
 # ---------------------------------------------------------------------------

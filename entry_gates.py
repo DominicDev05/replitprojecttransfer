@@ -818,6 +818,7 @@ class EntryGates:
                 logger.info(f"   ⚠️ Stage3 CONTEXTUAL (Wyckoff weak): {token_name} — -4pt penalty")
                 if METRICS_DB_AVAILABLE and metrics_db and not token_data.get('_s3_gate_counted'):
                     token_data['_s3_gate_counted'] = True
+                    token_data['_s3_first_gate'] = 'WYCKOFF'
                     try:
                         metrics_db.add_rejection_reason('STAGE3_WYCKOFF')
                     except Exception:
@@ -863,6 +864,7 @@ class EntryGates:
                 logger.info(f"   ⚠️ Stage3 CONTEXTUAL (Continuation weak): {token_name} — -5pt penalty")
                 if METRICS_DB_AVAILABLE and metrics_db and not token_data.get('_s3_gate_counted'):
                     token_data['_s3_gate_counted'] = True
+                    token_data['_s3_first_gate'] = 'CONT'
                     try:
                         metrics_db.add_rejection_reason('STAGE3_CONT')
                     except Exception:
@@ -878,6 +880,7 @@ class EntryGates:
             logger.info(f"   ⚠️ Stage3 CONTEXTUAL (Pump speed): {token_name} — -6pt penalty")
             if METRICS_DB_AVAILABLE and metrics_db and not token_data.get('_s3_gate_counted'):
                 token_data['_s3_gate_counted'] = True
+                token_data['_s3_first_gate'] = 'VERT_PUMP'
                 try:
                     metrics_db.add_rejection_reason('STAGE3_VERT_PUMP')
                 except Exception:
@@ -893,6 +896,7 @@ class EntryGates:
             logger.info(f"   ⚠️ Stage3 CONTEXTUAL (Past pump): {token_name} — -4pt penalty")
             if METRICS_DB_AVAILABLE and metrics_db and not token_data.get('_s3_gate_counted'):
                 token_data['_s3_gate_counted'] = True
+                token_data['_s3_first_gate'] = 'PAST_PUMP'
                 try:
                     metrics_db.add_rejection_reason('STAGE3_PAST_PUMP')
                 except Exception:
@@ -1197,6 +1201,7 @@ class EntryGates:
                     )
                     if METRICS_DB_AVAILABLE and metrics_db and not token_data.get('_s3_gate_counted'):
                         token_data['_s3_gate_counted'] = True
+                        token_data['_s3_first_gate'] = 'NEAR_RES'
                         try:
                             metrics_db.add_rejection_reason('STAGE3_NEAR_RES')
                         except Exception:
@@ -5499,9 +5504,15 @@ class EntryGates:
                 )
                 if DEFER_AUDIT_AVAILABLE and defer_audit_logger:
                     try:
-                        # Use specific defer_type for YOUNG_DOWN so WINNER_MISSED breakdown
-                        # can attribute wrong-blocks to STAGE3_YOUNG_DOWN via _DEFER_TO_GATE_KEY
-                        _s4_defer_type = 'YOUNG_DOWN' if _young_dt_reason else 'S4'
+                        # Use first-fired Stage 3 gate key as defer_type for WINNER_MISSED attribution.
+                        # Priority: YOUNG_DOWN (hard gate) > _s3_first_gate (soft-penalty gate) > 'S4'.
+                        # This ensures get_hourly_winner_missed_breakdown() groups wrong-blocks by the
+                        # true first-fired Stage 3 gate rather than the generic STAGE4 bucket.
+                        _s4_defer_type = (
+                            'YOUNG_DOWN' if _young_dt_reason
+                            else token_data.get('_s3_first_gate')
+                            or 'S4'
+                        )
                         defer_audit_logger.log_defer(token_data, candle_data, _defer_msg, _s4_defer_type, chart_data)
                     except Exception:
                         pass
