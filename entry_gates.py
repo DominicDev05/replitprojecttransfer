@@ -5370,7 +5370,7 @@ class EntryGates:
                     except Exception:
                         pass
                 _log_eval_outcome(
-                    token_data, 'STAGE2_NO_PATTERN',
+                    token_data, 'NO_PATTERN', 'STAGE2_NO_PATTERN',
                     f"Pressure {pressure_score}/100 insufficient, no confirmed bullish pattern"
                 )
                 return {
@@ -5653,7 +5653,7 @@ class EntryGates:
             # Task spec: resistance gap must be >12% — no validation qualifier required
             if 0 < _res_dist < 12:
                 _log_eval_outcome(
-                    token_data, 'SPECULATIVE_SAFETY_LOCK',
+                    token_data, 'LOW_SCORE', 'SPECULATIVE_SAFETY_LOCK',
                     f"resistance only {_res_dist:.1f}% away, need >12% gap"
                 )
                 return {

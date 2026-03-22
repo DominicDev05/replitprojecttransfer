@@ -1865,15 +1865,17 @@ class DeferAuditLogger:
 
             sorted_records = sorted(records, key=_sort_key)
             total          = len(sorted_records)
-            shown          = sorted_records[:30]
-            remainder      = total - 30
 
-            header = (
-                f"📋 EVALUATED TOKENS ({start_h} → {end_h}) — {total} tokens\n"
-            )
-            lines = [header]
+            header = f"📋 EVALUATED TOKENS ({start_h} → {end_h}) — {total} tokens\n"
 
-            for r in shown:
+            # Character-budget truncation: keep well under Telegram's 4096 limit.
+            # Reserve 2048 chars for other report sections; timeline gets 1800 chars max.
+            CHAR_BUDGET = 1800
+            budget_used = len(header)
+            entry_lines = []
+            shown_count = 0
+
+            for r in sorted_records:
                 ts      = r.evaluated_at.strftime('%H:%M')
                 ca      = r.token_address or ''
                 ca_fmt  = f"{ca[:6]}...pump" if len(ca) >= 6 else ca
@@ -1886,18 +1888,27 @@ class DeferAuditLogger:
                     mcap_s = f"${mcap_v:.0f}"
                 else:
                     mcap_s = "?"
-                label   = _DISPLAY.get(r.outcome_type or '', r.outcome_type or '?')
-                reason  = (r.defer_reason or '')[:120]
-                name    = (r.token_name or '?')[:20]
-                lines.append(
+                label  = _DISPLAY.get(r.outcome_type or '', r.outcome_type or '?')
+                reason = (r.defer_reason or '')[:80]
+                name   = (r.token_name or '?')[:18]
+                entry  = (
                     f"{ts} → {name} | {label} | {mcap_s} | {ca_fmt}\n"
                     f"         {reason}"
                 )
+                entry_len = len(entry) + 1  # +1 for join newline
+                # Reserve 30 chars for the trailing "... and N more" line
+                if budget_used + entry_len + 30 > CHAR_BUDGET:
+                    break
+                entry_lines.append(entry)
+                budget_used += entry_len
+                shown_count += 1
 
+            remainder = total - shown_count
+            result_parts = [header] + entry_lines
             if remainder > 0:
-                lines.append(f"... and {remainder} more")
+                result_parts.append(f"... and {remainder} more")
 
-            return "\n".join(lines)
+            return "\n".join(result_parts)
 
         except Exception as _e:
             logger.debug("[DeferAudit] get_hourly_evaluation_timeline error: %s", _e)
