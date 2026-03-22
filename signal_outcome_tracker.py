@@ -89,6 +89,10 @@ class SignalOutcomeTracker:
             except Exception:
                 pass
 
+    async def check_signal_outcomes(self) -> None:
+        """Alias for check_pending_outcomes() — spec-aligned name."""
+        return await self.check_pending_outcomes()
+
     async def check_pending_outcomes(self) -> None:
         """
         Run every 30 minutes.  For each pending (unresolved) SignalOutcome:
