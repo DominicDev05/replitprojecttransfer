@@ -670,6 +670,12 @@ class EntryGates:
             token_data['token_state'] = None
             token_data['waiting_reason'] = None
         
+        # Reset per-evaluation sentinel for Stage 3 first-gate-only counting.
+        # Must be cleared at the start of every pass so re-evaluations of the same
+        # token (after a defer) get a fresh gate counter for this pass.
+        token_data.pop('_s3_gate_counted', None)
+        token_data.pop('_s3_first_gate', None)
+
         # =========================================================================
         # Mar 2026: HOLDER CONCENTRATION / API-FAILURE GATE
         # Four-layer rug protection that catches what the security gate misses:

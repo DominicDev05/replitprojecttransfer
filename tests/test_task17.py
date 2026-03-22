@@ -502,6 +502,12 @@ class TestSignalThresholdSource(unittest.TestCase):
         # ATH helper also uses sentinel check
         self.assertIn("not token_data.get('_s3_gate_counted')", EG_SRC)
 
+    def test_sentinel_reset_at_start_of_each_pass(self):
+        # Sentinel keys must be popped (reset) at the start of every evaluation pass
+        # so re-evaluations of the same token after a defer get a fresh first-gate count.
+        self.assertIn("token_data.pop('_s3_gate_counted', None)", EG_SRC)
+        self.assertIn("token_data.pop('_s3_first_gate', None)", EG_SRC)
+
 
 # ---------------------------------------------------------------------------
 # 12. Integration: WINNER_MISSED breakdown dict format
