@@ -482,9 +482,15 @@ class TestSignalThresholdSource(unittest.TestCase):
         self.assertIn('_s4_defer_type', EG_SRC)
 
     def test_all_soft_penalty_gates_in_defer_to_gate_key(self):
-        # All soft-penalty gate short keys must be in _DEFER_TO_GATE_KEY in defer_audit_system
-        for key in ("'WYCKOFF'", "'CONT'", "'VERT_PUMP'", "'PAST_PUMP'", "'NEAR_RES'"):
+        # All Stage 3 gate short keys must be in _DEFER_TO_GATE_KEY in defer_audit_system
+        for key in ("'WYCKOFF'", "'CONT'", "'VERT_PUMP'", "'PAST_PUMP'", "'NEAR_RES'", "'ATH'"):
             self.assertIn(key, DAS_SRC, f"Missing {key} in _DEFER_TO_GATE_KEY")
+
+    def test_holder_and_ath_set_sentinel_before_soft_gates(self):
+        # HOLDER must set _s3_gate_counted to prevent soft-penalty gates from double-counting
+        self.assertIn("token_data['_s3_gate_counted'] = True", EG_SRC)
+        # ATH helper also uses sentinel check
+        self.assertIn("not token_data.get('_s3_gate_counted')", EG_SRC)
 
 
 # ---------------------------------------------------------------------------

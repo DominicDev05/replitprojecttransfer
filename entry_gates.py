@@ -734,6 +734,9 @@ class EntryGates:
                 logger.info(f"   ✅ Holder Gate [{token_name}]: top1={_top_holder:.0%}, top5={_top5:.0%}, cluster_risk={_cluster_risk or 'n/a'} — within limits")
 
             if _holder_triggered:
+                # First-gate-only: set sentinel so subsequent soft-penalty gates skip their counter
+                token_data['_s3_gate_counted'] = True
+                token_data['_s3_first_gate'] = 'HOLDER'
                 if METRICS_DB_AVAILABLE and metrics_db:
                     try:
                         metrics_db.add_rejection_reason('STAGE3_HOLDER')
@@ -1584,7 +1587,9 @@ class EntryGates:
                     f"only {distance_from_ath_pct:.1f}% below ATH — buying the top, will reverse"
                 )
                 logger.warning(f"   ⏳ DEFER (ATH Spike Top): {token_name} — {reason}")
-                if metrics_db:
+                if metrics_db and not token_data.get('_s3_gate_counted'):
+                    token_data['_s3_gate_counted'] = True
+                    token_data['_s3_first_gate'] = 'ATH'
                     try:
                         metrics_db.add_rejection_reason('STAGE3_ATH')
                     except Exception:

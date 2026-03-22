@@ -568,11 +568,11 @@ class DeferAuditLogger:
                 'FK': 'STAGE3_FK', 'DT': 'STAGE3_DT', 'S4': 'STAGE4',
                 # Hard-DEFER gates that explicitly call log_defer() with their own type:
                 'HOLDER': 'STAGE3_HOLDER', 'YOUNG_DOWN': 'STAGE3_YOUNG_DOWN',
-                # Soft-penalty Stage 3 gates: defer_type is set from token_data['_s3_first_gate']
+                # Soft-penalty/hard-defer Stage 3 gates: defer_type set from token_data['_s3_first_gate']
                 # when Stage 4 creates the DeferAuditLog, enabling per-gate WINNER_MISSED attribution.
                 'WYCKOFF': 'STAGE3_WYCKOFF', 'CONT': 'STAGE3_CONT',
                 'VERT_PUMP': 'STAGE3_VERT_PUMP', 'PAST_PUMP': 'STAGE3_PAST_PUMP',
-                'NEAR_RES': 'STAGE3_NEAR_RES',
+                'NEAR_RES': 'STAGE3_NEAR_RES', 'ATH': 'STAGE3_ATH',
             }
             _gate_key = _DEFER_TO_GATE_KEY.get((record.defer_type or '').upper(), 'OTHER')
             causes.append(_gate_key)
