@@ -74,17 +74,32 @@ class TestFkSubTags(unittest.TestCase):
         tags = self._tag(rec)
         self.assertNotIn('FK_NOT_A_KNIFE', tags)
 
-    def test_fk_shakeout_misread_for_accumulation_stage(self):
+    def test_fk_shakeout_misread_when_has_higher_low_true(self):
+        """Primary signal: has_higher_low=True in defer_detail_json means exemption was active."""
+        rec = _make_record(defer_detail_json={'has_higher_low': True})
+        tags = self._tag(rec)
+        self.assertIn('FK_SHAKEOUT_MISREAD', tags)
+
+    def test_fk_shakeout_misread_absent_when_has_higher_low_false(self):
+        """has_higher_low=False in defer_detail_json means no exemption was active."""
+        rec = _make_record(defer_detail_json={'has_higher_low': False})
+        tags = self._tag(rec)
+        self.assertNotIn('FK_SHAKEOUT_MISREAD', tags)
+
+    def test_fk_shakeout_misread_fallback_for_accumulation_stage(self):
+        """Fallback heuristic: accumulation stage when has_higher_low key is absent."""
         rec = _make_record(bot_lifecycle_stage='accumulation', defer_detail_json={})
         tags = self._tag(rec)
         self.assertIn('FK_SHAKEOUT_MISREAD', tags)
 
-    def test_fk_shakeout_misread_for_shakeout_stage(self):
+    def test_fk_shakeout_misread_fallback_for_shakeout_stage(self):
+        """Fallback heuristic: shakeout stage when has_higher_low key is absent."""
         rec = _make_record(bot_lifecycle_stage='shakeout', defer_detail_json={})
         tags = self._tag(rec)
         self.assertIn('FK_SHAKEOUT_MISREAD', tags)
 
     def test_fk_shakeout_misread_absent_for_distribution(self):
+        """distribution stage with no has_higher_low → no SHAKEOUT_MISREAD."""
         rec = _make_record(bot_lifecycle_stage='distribution', defer_detail_json={})
         tags = self._tag(rec)
         self.assertNotIn('FK_SHAKEOUT_MISREAD', tags)
@@ -304,56 +319,60 @@ class TestGetLifecycleStageAccuracy(unittest.TestCase):
     def _run(self, records):
         return self._inst().get_lifecycle_stage_accuracy(_records=records)
 
-    def _make_stage_record(self, stage, max_roi):
+    def _make_stage_record(self, stage, max_roi, truth_trend='NEUTRAL'):
         r = MagicMock()
         r.bot_lifecycle_stage = stage
         r.simulated_max_roi   = max_roi
+        r.truth_trend         = truth_trend
         r.verdict             = 'WINNER_MISSED' if max_roi >= 20 else 'CORRECT_BLOCK'
         return r
 
     def test_na_when_fewer_than_5_records(self):
-        records = [self._make_stage_record('accumulation', 15.0) for _ in range(4)]
+        records = [self._make_stage_record('accumulation', 15.0, 'UPTREND') for _ in range(4)]
         result = self._run(records)
         self.assertIn('N/A', result)
 
-    def test_accumulation_correct_when_above_10_pct(self):
+    def test_accumulation_correct_when_uptrend(self):
+        """Accumulation stage: correct when UPTREND (even if roi < threshold)."""
         records = [
-            self._make_stage_record('accumulation', 12.0),  # correct (>= 10)
-            self._make_stage_record('accumulation', 8.0),   # wrong
-            self._make_stage_record('accumulation', 15.0),  # correct
-            self._make_stage_record('accumulation', 11.0),  # correct
-            self._make_stage_record('accumulation', 5.0),   # wrong
+            self._make_stage_record('accumulation', 5.0,  'UPTREND'),    # correct (uptrend)
+            self._make_stage_record('accumulation', 12.0, 'UPTREND'),    # correct (uptrend + roi)
+            self._make_stage_record('accumulation', 8.0,  'DOWNTREND'),  # wrong (downtrend + roi<10)
+            self._make_stage_record('accumulation', 15.0, 'NEUTRAL'),    # correct (roi >= 10)
+            self._make_stage_record('accumulation', 3.0,  'DOWNTREND'),  # wrong
         ]
         result = self._run(records)
         self.assertIn('Accumulation', result)
         self.assertIn('60%', result)  # 3/5 correct
 
-    def test_distribution_correct_when_price_flat(self):
+    def test_distribution_correct_when_downtrend_or_flat(self):
+        """Distribution: correct when DOWNTREND OR roi < 10."""
         records = [
-            self._make_stage_record('distribution', 5.0),   # correct (<10)
-            self._make_stage_record('distribution', 3.0),   # correct
-            self._make_stage_record('distribution', 25.0),  # wrong (>= 10)
-            self._make_stage_record('distribution', 1.0),   # correct
-            self._make_stage_record('distribution', -5.0),  # correct
+            self._make_stage_record('distribution', 5.0,  'NEUTRAL'),    # correct (roi < 10)
+            self._make_stage_record('distribution', 3.0,  'DOWNTREND'),  # correct (downtrend + roi<10)
+            self._make_stage_record('distribution', 25.0, 'UPTREND'),    # wrong (uptrend + roi>=10)
+            self._make_stage_record('distribution', 1.0,  'NEUTRAL'),    # correct (roi < 10)
+            self._make_stage_record('distribution', -5.0, 'DOWNTREND'),  # correct (downtrend + roi<10)
         ]
         result = self._run(records)
         self.assertIn('Distribution', result)
         self.assertIn('80%', result)  # 4/5 correct
 
     def test_warning_flag_when_below_50_pct(self):
+        """Breakout stage needs BOTH uptrend AND roi >= 20 — so wrong unless both met."""
         records = [
-            self._make_stage_record('accumulation', 5.0),   # wrong
-            self._make_stage_record('accumulation', 6.0),   # wrong
-            self._make_stage_record('accumulation', 7.0),   # wrong
-            self._make_stage_record('accumulation', 8.0),   # wrong
-            self._make_stage_record('accumulation', 15.0),  # correct
+            self._make_stage_record('breakout', 15.0, 'UPTREND'),    # wrong: roi < 20
+            self._make_stage_record('breakout', 5.0,  'DOWNTREND'),  # wrong: downtrend + roi<20
+            self._make_stage_record('breakout', 8.0,  'NEUTRAL'),    # wrong: neutral + roi<20
+            self._make_stage_record('breakout', 10.0, 'DOWNTREND'),  # wrong
+            self._make_stage_record('breakout', 25.0, 'UPTREND'),    # correct: uptrend + roi>=20
         ]
         result = self._run(records)
         self.assertIn('⚠️', result)  # 1/5 = 20% < 50
 
     def test_unknown_stage_excluded(self):
         """Unknown stages should not appear in the output."""
-        records = [self._make_stage_record('unknown_xyz', 20.0) for _ in range(10)]
+        records = [self._make_stage_record('unknown_xyz', 20.0, 'UPTREND') for _ in range(10)]
         result = self._run(records)
         self.assertIn('N/A', result)
 

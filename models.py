@@ -426,6 +426,9 @@ class HourlyStatistics(db.Model):
     stage2_passed = db.Column(db.Integer, default=0)    # tokens passing Stage 2
     stage3_passed = db.Column(db.Integer, default=0)    # tokens passing Stage 3
 
+    # Task #19: Lifecycle stage accuracy cache (JSON: {stage: {correct: N, total: N}})
+    lifecycle_stage_accuracy_json = db.Column(db.Text, default='{}')
+
     # Timestamps
     last_report_time = db.Column(db.DateTime, default=datetime.utcnow)
     last_report_slot = db.Column(db.DateTime, default=datetime.utcnow)  # Hour-slot for deduplication

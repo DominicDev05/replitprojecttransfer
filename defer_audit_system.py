@@ -320,10 +320,17 @@ def _fk_sub_tags(record) -> list:
         except (TypeError, ValueError):
             pass
 
-    # FK_SHAKEOUT_MISREAD: token in a typically dip-heavy lifecycle stage
-    bot_stage = (record.bot_lifecycle_stage or '').lower()
-    if bot_stage in ('accumulation', 'shakeout', 'pre_breakout_pressure'):
+    # FK_SHAKEOUT_MISREAD: shakeout exemption was active (has_higher_low=True in defer_detail_json)
+    # but the FK gate still fired (e.g. young-token override or lower_low threshold hit).
+    # Falls back to lifecycle stage heuristic when has_higher_low key is absent.
+    has_higher_low = detail.get('has_higher_low', None)
+    if has_higher_low is True:
         tags.append('FK_SHAKEOUT_MISREAD')
+    elif has_higher_low is None:
+        # Fallback: infer from lifecycle stage when defer context doesn't include the field
+        bot_stage = (record.bot_lifecycle_stage or '').lower()
+        if bot_stage in ('accumulation', 'shakeout', 'pre_breakout_pressure'):
+            tags.append('FK_SHAKEOUT_MISREAD')
 
     # FK_BULLISH_PATTERN_PRESENT: truth layer found a bullish pattern
     truth_pat = (record.truth_pattern or '').upper()
@@ -1204,20 +1211,30 @@ class DeferAuditLogger:
             if len(records) < 5:
                 return f"{header}\n  N/A — fewer than 5 resolved records"
 
+            # "Correct" uses both truth_trend AND simulated_max_roi:
+            #   Bullish stages  → correct when truth_trend is UPTREND   OR roi >= threshold
+            #   Momentum stages → correct when truth_trend is UPTREND   AND roi >= threshold
+            #   Bearish stages  → correct when truth_trend is DOWNTREND OR roi < 10
+            # This matches the spec: "compare bot_lifecycle_stage against truth_trend + simulated_max_roi"
+
             # Accumulate per-stage correct/total
             stage_stats: dict = {}
             for r in records:
                 stage = (r.bot_lifecycle_stage or '').lower().strip()
                 roi   = r.simulated_max_roi or 0.0
+                trend = (r.truth_trend or 'NEUTRAL').upper()
 
                 if stage in BULLISH_STAGES:
                     threshold = BULLISH_STAGES[stage]
-                    correct = roi >= threshold
+                    # Bullish stage was correct if price went up (uptrend) OR it made a meaningful gain
+                    correct = (trend == 'UPTREND') or (roi >= threshold)
                 elif stage in MOMENTUM_STAGES:
                     threshold = MOMENTUM_STAGES[stage]
-                    correct = roi >= threshold
+                    # Momentum stage requires both uptrend AND strong gain to count as correct
+                    correct = (trend == 'UPTREND') and (roi >= threshold)
                 elif stage in BEARISH_STAGES:
-                    correct = roi < 10
+                    # Bearish stage correct if price actually fell (downtrend) OR flat/negative gain
+                    correct = (trend == 'DOWNTREND') or (roi < 10)
                 else:
                     continue  # skip ambiguous / unknown stages
 
@@ -1229,6 +1246,13 @@ class DeferAuditLogger:
 
             if not stage_stats:
                 return f"{header}\n  N/A — no classifiable stage records"
+
+            # Cache the stage_stats dict into hourly_metrics_db (fire-and-forget)
+            try:
+                from hourly_metrics_db import metrics_db as _mdb19
+                _mdb19.cache_lifecycle_stage_accuracy(stage_stats)
+            except Exception:
+                pass
 
             lines = [header, ""]
             for stage in sorted(stage_stats):

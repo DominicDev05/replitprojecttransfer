@@ -852,4 +852,49 @@ class HourlyMetricsDB:
             logger.error(f"Failed to get hourly reports: {e}")
             return []
 
+    # ── Task #19: Lifecycle stage accuracy caching ───────────────────────────
+
+    def cache_lifecycle_stage_accuracy(self, stage_stats: dict) -> None:
+        """
+        Task #19: Persist per-stage accuracy dict into hourly_statistics for
+        fast retrieval in the hourly report without re-querying DeferAuditLog.
+
+        stage_stats format: {stage_name: {'correct': int, 'total': int}}
+        """
+        if not stage_stats:
+            return
+
+        def _do_cache():
+            stats = db.session.query(HourlyStatistics).first()
+            if stats:
+                stats.lifecycle_stage_accuracy_json = json.dumps(stage_stats)
+                stats.updated_at = datetime.utcnow()
+                logger.debug("[HourlyMetrics] Cached lifecycle stage accuracy: %d stages", len(stage_stats))
+
+        try:
+            self._execute_with_retry(_do_cache, "cache_lifecycle_stage_accuracy")
+        except Exception as exc:
+            logger.debug("[HourlyMetrics] cache_lifecycle_stage_accuracy error: %s", exc)
+
+    def get_cached_lifecycle_stage_accuracy(self) -> dict:
+        """
+        Task #19: Retrieve the last cached per-stage accuracy dict.
+        Returns empty dict when no cache exists.
+        """
+        def _do_get():
+            stats = db.session.query(HourlyStatistics).first()
+            if not stats or not stats.lifecycle_stage_accuracy_json:
+                return {}
+            try:
+                return json.loads(stats.lifecycle_stage_accuracy_json)
+            except (json.JSONDecodeError, TypeError):
+                return {}
+
+        try:
+            return self._execute_with_retry(_do_get, "get_cached_lifecycle_stage_accuracy")
+        except Exception as exc:
+            logger.debug("[HourlyMetrics] get_cached_lifecycle_stage_accuracy error: %s", exc)
+            return {}
+
+
 metrics_db = HourlyMetricsDB()
