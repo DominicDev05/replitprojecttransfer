@@ -617,6 +617,68 @@ class DeferAuditLogger:
                 f"   Bot underestimated bearish conditions.",
             ]
 
+        # ── Build ALL CONCERNS list ─────────────────────────────────────────────
+        # Compile every known issue about this token beyond the primary trigger,
+        # so the reviewer sees the full picture at a glance.
+        concerns = []
+
+        # 1. Trend
+        if any(w in truth_trend_norm for w in ('down', 'bear')):
+            concerns.append(f"❌ Downtrend confirmed by Truth Layer ({t_trend})")
+        elif bot_trend_norm in ('neutral', 'unknown', ''):
+            concerns.append(f"⚠️ Trend unclear (Bot: {b_trend or 'unknown'})")
+
+        # 2. Pattern
+        if not b_pattern_raw:
+            concerns.append("❌ No bullish pattern detected by bot")
+        if t_pattern.lower() in ('none', 'unknown', ''):
+            concerns.append("❌ No pattern identified by Truth Layer")
+        elif t_pattern.lower() == 'higher_low_only':
+            concerns.append(f"⚠️ Truth Layer pattern: {t_pattern} (weak — not a full reversal)")
+
+        # 3. Expansion / size-down flags
+        size_downs = token_data.get('size_down_reasons') or []
+        if 'NO_EXPANSION_TRIGGER' in size_downs:
+            concerns.append("⚠️ No expansion trigger — price hasn't broken out of range")
+        for sd in size_downs:
+            if sd != 'NO_EXPANSION_TRIGGER':
+                concerns.append(f"⚠️ Size-down: {sd}")
+
+        # 4. Stage vs trend mismatch
+        if stage_flag:
+            concerns.append(f"⚠️ Stage '{lifecycle}' contradicts bearish Truth Layer trend")
+
+        # 5. S3 accumulated penalties (FK / DT / contextual)
+        fk_pen = int(token_data.get('fk_borderline_penalty', 0) or 0)
+        dt_pen = int(token_data.get('s3_dead_token_penalty', 0) or 0)
+        ctx_pen = int(token_data.get('s3_contextual_penalty', 0) or 0)
+        if fk_pen:
+            concerns.append(f"⚠️ Falling-knife borderline penalty: -{fk_pen}pts")
+        if dt_pen:
+            concerns.append(f"⚠️ Dead-token penalty: -{dt_pen}pts")
+        if ctx_pen:
+            concerns.append(f"⚠️ Contextual penalty: -{ctx_pen}pts")
+
+        # 6. Setup quality from Truth Layer
+        try:
+            if int(t_quality) < 50:
+                concerns.append(f"❌ Low setup quality ({t_quality}/100)")
+            elif int(t_quality) < 65:
+                concerns.append(f"⚠️ Moderate setup quality ({t_quality}/100)")
+        except Exception:
+            pass
+
+        # 7. Any extra pre-defer soft rejections stored by the gate
+        for extra in (token_data.get('_pre_defer_soft_reasons') or []):
+            if extra and extra not in (defer_reason,):
+                concerns.append(f"⚠️ {extra[:120]}")
+
+        concerns_lines: list
+        if concerns:
+            concerns_lines = ["", "📋 ALL CONCERNS"] + [f"  {c}" for c in concerns]
+        else:
+            concerns_lines = []
+
         lines = [
             f"🚨 DEFER ALERT — {type_label}",
             f"━━━━━━━━━━━━━━━━━━━━━━",
@@ -627,6 +689,7 @@ class DeferAuditLogger:
             f"📋 DEFER DETAILS",
             f"Type:   {defer_type}",
             f"Reason: {defer_reason[:200]}",
+        ] + concerns_lines + [
             f"",
             f"📊 TOKEN CONTEXT",
             f"MCap:     {_fmt(b_mcap)}",

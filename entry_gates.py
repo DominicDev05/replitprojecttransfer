@@ -752,6 +752,11 @@ class EntryGates:
                 # Log defer audit record so WINNER_MISSED tracking can attribute to STAGE3_HOLDER
                 if DEFER_AUDIT_AVAILABLE and defer_audit_logger:
                     try:
+                        # Store any pre-HOLDER soft rejections so the defer alert shows all concerns
+                        if rejection_reasons:
+                            token_data['_pre_defer_soft_reasons'] = [
+                                r for r in rejection_reasons if r != _holder_defer_reason
+                            ]
                         defer_audit_logger.log_defer(
                             token_data, candle_data, _holder_defer_reason, 'HOLDER', chart_data
                         )
