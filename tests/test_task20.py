@@ -384,6 +384,40 @@ class TestMomentumBypassInCheckGates(unittest.TestCase):
         eg.evaluate(token_data, chart_data)
         self.assertFalse(token_data.get('momentum_bypass_fired', False))
 
+    def test_momentum_bypass_non_sticky_across_cycles(self):
+        """bypass=True on cycle 1, bypass=False on cycle 2 → flag is False after cycle 2."""
+        from entry_gates import EntryGates, GATE_CONFIG
+        cfg = dict(GATE_CONFIG)
+        cfg['enable_ignition_engine'] = False
+        cfg['enable_rsi_gate'] = False
+        cfg['enable_wyckoff_gate'] = False
+        cfg['enable_continuation_gate'] = False
+        cfg['enable_pump_speed_gate'] = False
+        cfg['enable_past_pump_gate'] = False
+        cfg['enable_pnd_history_gate'] = False
+        cfg['enable_falling_knife_gate'] = False
+        cfg['enable_dead_token_filter'] = True
+        cfg['enable_live_regime_classifier'] = False
+        cfg['enable_expansion_trigger'] = False
+        cfg['enable_structure_state_machine'] = False
+        cfg['enable_lifetime_pnd_gate'] = False
+        cfg['enable_breakout_quality_filter'] = False
+        eg = EntryGates(cfg)
+
+        # Cycle 1: high vol + price → bypass fires
+        token_data, candles = self._make_momentum_token(price_chg_5m=5.0, vol_spike=3.0, age_min=150, max_gain=10.0)
+        chart_data = {}
+        eg.evaluate(token_data, chart_data)
+        self.assertTrue(token_data.get('momentum_bypass_fired'))
+
+        # Cycle 2: same token_data dict, now low vol (bypass should NOT persist)
+        flat_candles = [{'open': 1.0, 'high': 1.01, 'low': 0.99, 'close': 1.0, 'volume': 100} for _ in range(20)]
+        token_data['candle_data'] = flat_candles
+        token_data['price_change_5min_pct'] = 0.5  # low price change
+        eg.evaluate(token_data, chart_data)
+        # Flag must be False — not sticky from cycle 1
+        self.assertFalse(token_data.get('momentum_bypass_fired', False))
+
 
 class TestStage3ThresholdUpdates(unittest.TestCase):
     """_run_stages_2_to_4(): DT penalty thresholds updated to age>120, gain<30."""

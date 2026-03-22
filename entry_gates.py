@@ -939,18 +939,22 @@ class EntryGates:
                 token_data.get('price_change_5min_pct', 0) or
                 (chart_data.get('price_change_5m', 0) if chart_data else 0) or 0
             )
-            if len(_mb_vols) >= 4:
+            # Require at least 10 candles for a reliable baseline.
+            # Use the last 20 prior candles (excluding current) as the average baseline
+            # per spec: vol_ratio = last_candle_vol / 20-candle-avg ≥ 2.0.
+            if len(_mb_vols) >= 10:
                 _mb_last_vol = _mb_vols[-1]
-                _mb_prior_vols = _mb_vols[:-1]
+                _mb_prior_vols = _mb_vols[-21:-1]  # up to 20 prior candles
                 _mb_avg_vol = sum(_mb_prior_vols) / len(_mb_prior_vols) if _mb_prior_vols else 0
                 _mb_vol_ratio = _mb_last_vol / _mb_avg_vol if _mb_avg_vol > 0 else 0
                 if _mb_vol_ratio >= 2.0 and _mb_price_chg_5m >= 3.0:
                     _momentum_bypass = True
-                    token_data['momentum_bypass_fired'] = True
                     logger.info(
                         f"   ⚡ MOMENTUM_BYPASS [{token_name}]: vol_ratio={_mb_vol_ratio:.1f}x "
                         f"price_5m={_mb_price_chg_5m:.1f}% — skipping FK/DT Stage 3 gates"
                     )
+            # Always write the flag so stale True values from prior cycles are cleared.
+            token_data['momentum_bypass_fired'] = _momentum_bypass
         except Exception:
             pass
 
