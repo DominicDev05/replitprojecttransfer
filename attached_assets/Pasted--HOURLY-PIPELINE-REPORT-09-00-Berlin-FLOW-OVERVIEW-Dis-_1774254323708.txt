@@ -1,0 +1,161 @@
+📊 HOURLY PIPELINE REPORT
+⏰ 09:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          175
+After Volume:        94
+After Security:      63
+→ Entered Pipeline:  23
+
+Signals Sent:        0
+• Strong:            0
+• Standard:          0
+• Speculative:       0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Shakeout: 10
+   Accumulation: 5
+   Trend Continuation: 2
+   Pre Breakout Pressure: 2
+
+Bad Stages:
+• Distribution: 4
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   0 tokens
+Structure Path:  17 tokens
+Both Path:       2 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+
+Stage 1 (Bad Phase):               4
+Stage 2 (No Pattern / Pressure):   11 ⚠️
+Stage 3 (Real Red Flags):          4
+Stage 3 breakdown:
+   Falling Knife: 0
+   Dead Token:    12
+Stage 4 (Entry Timing):            7
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  7
+40–59:  10
+20–39:  11
+0–19:   1
+
+Avg: 47 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: DT(12 ✅) CONT(2 ✅) PAST_PUMP(3 ✅) HOLDER(8 ✅)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👀 WATCHLIST HEALTH
+
+Tracked:              2
+High priority:        0
+Watching (MEDIUM):    0
+Low priority:         2
+Re-check triggered:   0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+1. CHIBILAND
+   Score: 58 | Stage: Shakeout | Path: STRUCTURE
+   Status: Deferred (SPECULATIVE_SAFETY_LOCK: Score 58 speculative but )
+
+
+⚠️ PIPELINE BOTTLENECK: Stage 2 (No Pattern / Pressure)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+175 → 94 → 63 → 23 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 11/23 (47%) | Stage 3: 12/11 (109%) | Signal: 0/12 (0%)
+⏱️ NEXT REPORT: 10:00
+📋 EVALUATED TOKENS (07:00 → 08:00) — 11 tokens
+
+
+07:24 → CHIBI TREASURE LAND | DT defer | $378k
+CA: H1MUX3RHxaeFth1smxGYBKCKAaNBbojFVyVt2Y2Epump
+[STAGE3_DT] STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +0.0% gain ever (need ≥+30%) - token never pumped
+
+07:28 → CHIBI TREASURE LAND | DT defer | $391k
+CA: H1MUX3RHxaeFth1smxGYBKCKAaNBbojFVyVt2Y2Epump
+[STAGE3_DT] STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +0.0% gain ever (need ≥+30%) - token never pumped
+
+07:17 → Pumpfun ruined my li | Low score | $178k
+CA: n3ShrNZRCoMrw5Gww7rPMxVbDq3to3YwsGkDz19pump
+[ENTRY_GATES_REJECT] RESISTANCE_PROXIMITY: 0.2% to resistance (< 3% hard buffer, vol=1.0x, btl=True, liq=$35,032, confirmed_break=False) — too close, wait for breakout
+
+07:18 → The survivor | Low score | $141k
+CA: FdADAP27BApNGBx6uaMeK4CazFCUZgAkXgKPmHoYpump
+[ENTRY_GATES_REJECT] LOW_VOLUME: $4,049 5min vol (2.9% of MC) - need $5,000 or 3.0%; RESISTANCE_PROXIMITY: 2.5% to resistance (< 3% hard buffer, vol=1.0x, btl=True, liq=$31,275, confirmed_break=False) — too close, wait fo
+
+07:21 → Pumpfun ruined my li | Low score | $176k
+CA: n3ShrNZRCoMrw5Gww7rPMxVbDq3to3YwsGkDz19pump
+[ENTRY_GATES_REJECT] LOW_VOLUME: $4,032 5min vol (2.3% of MC) - need $5,000 or 3.0%; RESISTANCE_PROXIMITY: 0.2% to resistance (< 3% hard buffer, vol=1.0x, btl=True, liq=$35,032, confirmed_break=False) — too close, wait fo
+
+07:21 → The survivor | Low score | $135k
+CA: FdADAP27BApNGBx6uaMeK4CazFCUZgAkXgKPmHoYpump
+[ENTRY_GATES_REJECT] RESISTANCE_PROXIMITY: 2.5% to resistance (< 3% hard buffer, vol=1.0x, btl=True, liq=$31,275, confirmed_break=False) — too close, wait for breakout
+
+07:24 → The survivor | Low score | $126k
+CA: FdADAP27BApNGBx6uaMeK4CazFCUZgAkXgKPmHoYpump
+[ENTRY_GATES_REJECT] BEARISH_TREND_STRUCTURE: weighted trend_score=-8 over last 20 candles (HH=8, HL=9 vs LH=11, LL=10) — net-bearish structure. Await HH+HL reversal before entry.; RESISTANCE_PROXIMITY: 1.4% to resistance
+
+07:38 → Pumpfun ruined my li | Low score | $193k
+CA: n3ShrNZRCoMrw5Gww7rPMxVbDq3to3YwsGkDz19pump
+[ENTRY_GATES_REJECT] BEARISH_TREND_STRUCTURE: weighted trend_score=-12 over last 20 candles (HH=5, HL=3 vs LH=7, LL=7) — net-bearish structure. Await HH+HL reversal before entry.; LOW_VOLUME: $3,521 5min vol (1.8% of MC) 
+
+07:42 → Pumpfun ruined my li | Low score | $194k
+CA: n3ShrNZRCoMrw5Gww7rPMxVbDq3to3YwsGkDz19pump
+[ENTRY_GATES_REJECT] BEARISH_TREND_STRUCTURE: weighted trend_score=-12 over last 20 candles (HH=5, HL=3 vs LH=7, LL=7) — net-bearish structure. Await HH+HL reversal before entry.; RESISTANCE_AUTHORITY: 4.7% to validated-t
+
+07:42 → Claude's Skin | Low score | $165k
+CA: 4gQznR57QoKXkeqMYB7HYqvCX9GECG5jCLams1GWpump
+[ENTRY_GATES_REJECT] BEARISH_TREND_STRUCTURE: weighted trend_score=-12 over last 20 candles (HH=7, HL=5 vs LH=9, LL=9) — net-bearish structure. Await HH+HL reversal before entry.; LOW_VOLUME: $4,178 5min vol (2.5% of MC) 
+
+07:46 → Pumpfun ruined my li | Low score | $210k
+CA: n3ShrNZRCoMrw5Gww7rPMxVbDq3to3YwsGkDz19pump
+[ENTRY_GATES_REJECT] LOW_VOLUME: $3,440 5min vol (1.6% of MC) - need $5,000 or 3.0%; RESISTANCE_AUTHORITY: 5.6% to validated-touch resistance (threshold=18%) — wait for breakout+retest
