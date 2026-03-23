@@ -1,0 +1,167 @@
+📊 HOURLY PIPELINE REPORT
+⏰ 07:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          108
+After Volume:        67
+After Security:      61
+→ Entered Pipeline:  27
+
+Signals Sent:        0
+• Strong:            0
+• Standard:          2
+• Speculative:       0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Shakeout: 14
+   Accumulation: 7
+   Trend Continuation: 2
+
+Bad Stages:
+• Distribution: 4
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   0 tokens
+Structure Path:  23 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     2
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+
+Stage 1 (Bad Phase):               4
+Stage 2 (No Pattern / Pressure):   4
+Stage 3 (Real Red Flags):          6
+Stage 3 breakdown:
+   Falling Knife: 0
+   Dead Token:    17
+Stage 4 (Entry Timing):            1
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  6
+40–59:  20
+20–39:  3
+0–19:   1
+
+Avg: 49 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    2
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: DT(17 ✅) HOLDER(23 ✅)
+
+  FK/DT sub-reasons: N/A — no WINNER_MISSED blocks this hour
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+1. Lost
+   Score: 64 | Stage: Accumulation | Path: STRUCTURE
+   Status: Deferred (STAGE4_ENTRY_TIMING: No SUPPORT/BREAKOUT/TREND tri)
+
+2. one
+   Score: 60 | Stage: Pre Breakout Pressure | Path: BOTH
+   Status: Deferred (STAGE_FLOOR_VOL: Volume ratio 0.6x below 1.0x mini)
+
+
+⚠️ PIPELINE BOTTLENECK: Stage 3 (Real Red Flags)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+🎯 Defer accuracy (24h, 422 resolved): ✅ 54% correct | ❌ 39% false positive | ❓ 7% unclear ⚠️
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY (24h)
+
+  Accumulation: 72% correct (103/143)
+  Breakout: 10% correct (4/40) ⚠️
+  Pre Breakout Pressure: 70% correct (35/50)
+  Shakeout: 58% correct (103/178)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+108 → 67 → 61 → 27 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 8/27 (29%) | Stage 3: 9/8 (112%) | Signal: 0/9 (0%)
+⏱️ NEXT REPORT: 08:00
+📋 EVALUATED TOKENS (05:00 → 06:00) — 12 tokens
+
+
+05:21 → The survivor | HOLDER defer | $112k
+CA: FdADAP27BApNGBx6uaMeK4CazFCUZgAkXgKPmHoYpump
+[STAGE3_HOLDER] HOLDER_DATA_UNAVAILABLE: Helius API failed — holder distribution unverified. Cannot confirm supply is not concentrated. Deferring to protect against rug.
+
+05:25 → if memecoins have a  | HOLDER defer | $373k
+CA: 3mecmcGqs4q9RMzFKZFZTBEcbtA7SPFKPKb9kDvxpump
+[STAGE3_HOLDER] HOLDER_DATA_UNAVAILABLE: Helius API failed — holder distribution unverified. Cannot confirm supply is not concentrated. Deferring to protect against rug.
+
+05:28 → if memecoins have a  | HOLDER defer | $398k
+CA: 3mecmcGqs4q9RMzFKZFZTBEcbtA7SPFKPKb9kDvxpump
+[STAGE3_HOLDER] HOLDER_DATA_UNAVAILABLE: Helius API failed — holder distribution unverified. Cannot confirm supply is not concentrated. Deferring to protect against rug.
+
+05:28 → The survivor | HOLDER defer | $116k
+CA: FdADAP27BApNGBx6uaMeK4CazFCUZgAkXgKPmHoYpump
+[STAGE3_HOLDER] HOLDER_DATA_UNAVAILABLE: Helius API failed — holder distribution unverified. Cannot confirm supply is not concentrated. Deferring to protect against rug.
+
+05:35 → Pumpfun ruined my li | HOLDER defer | $110k
+CA: n3ShrNZRCoMrw5Gww7rPMxVbDq3to3YwsGkDz19pump
+[STAGE3_HOLDER] HOLDER_DATA_UNAVAILABLE: Helius API failed — holder distribution unverified. Cannot confirm supply is not concentrated. Deferring to protect against rug.
+
+05:39 → Pumpfun ruined my li | HOLDER defer | $114k
+CA: n3ShrNZRCoMrw5Gww7rPMxVbDq3to3YwsGkDz19pump
+[STAGE3_HOLDER] HOLDER_DATA_UNAVAILABLE: Helius API failed — holder distribution unverified. Cannot confirm supply is not concentrated. Deferring to protect against rug.
+
+05:42 → if memecoins have a  | HOLDER defer | $376k
+CA: 3mecmcGqs4q9RMzFKZFZTBEcbtA7SPFKPKb9kDvxpump
+[STAGE3_HOLDER] HOLDER_DATA_UNAVAILABLE: Helius API failed — holder distribution unverified. Cannot confirm supply is not concentrated. Deferring to protect against rug.
+
+05:43 → Pumpfun ruined my li | HOLDER defer | $107k
+CA: n3ShrNZRCoMrw5Gww7rPMxVbDq3to3YwsGkDz19pump
+[STAGE3_HOLDER] HOLDER_DATA_UNAVAILABLE: Helius API failed — holder distribution unverified. Cannot confirm supply is not concentrated. Deferring to protect against rug.
+
+05:49 → Claude's Skin | HOLDER defer | $164k
+CA: 4gQznR57QoKXkeqMYB7HYqvCX9GECG5jCLams1GWpump
+[STAGE3_HOLDER] HOLDER_DATA_UNAVAILABLE: Helius API failed — holder distribution unverified. Cannot confirm supply is not concentrated. Deferring to protect against rug.
+
+05:50 → Pumpfun ruined my li | HOLDER defer | $118k
+CA: n3ShrNZRCoMrw5Gww7rPMxVbDq3to3YwsGkDz19pump
+[STAGE3_HOLDER] HOLDER_DATA_UNAVAILABLE: Helius API failed — holder distribution unverified. Cannot confirm supply is not concentrated. Deferring to protect against rug.
+
+05:53 → Pumpfun ruined my li | HOLDER defer | $137k
+CA: n3ShrNZRCoMrw5Gww7rPMxVbDq3to3YwsGkDz19pump
+[STAGE3_HOLDER] HOLDER_DATA_UNAVAILABLE: Helius API failed — holder distribution unverified. Cannot confirm supply is not concentrated. Deferring to protect against rug.
+
+05:56 → if memecoins have a  | HOLDER defer | $388k
+CA: 3mecmcGqs4q9RMzFKZFZTBEcbtA7SPFKPKb9kDvxpump
+[STAGE3_HOLDER] HOLDER_DATA_UNAVAILABLE: Helius API failed — holder distribution unverified. Cannot confirm supply is not concentrated. Deferring to protect against rug.
