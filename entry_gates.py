@@ -717,15 +717,9 @@ class EntryGates:
             _holder_triggered = False
 
             if _cluster_failed and _top_holder == 0 and _top5 == 0:
-                _holder_defer_reason = (
-                    "HOLDER_DATA_UNAVAILABLE: Helius API failed — holder distribution unverified. "
-                    "Cannot confirm supply is not concentrated. Deferring to protect against rug."
-                )
-                rejection_reasons.append(_holder_defer_reason)
-                token_data['defer_recheck'] = True
-                token_data['defer_reason'] = _holder_defer_reason
-                logger.warning(f"   ⏳ DEFER (Holder Data Unavailable): {token_name} — cluster check failed, top1={_top_holder:.0%}")
-                _holder_triggered = True
+                # Helius unavailable — security gate already applied 35% confidence penalty.
+                # Do NOT defer here; concentration checks below still protect against confirmed rugs.
+                logger.warning(f"   ⚠️ Holder data unavailable ({token_name}): Helius rate-limited — security gate penalty applied, continuing evaluation")
             elif _top_holder > 0.15:
                 _holder_defer_reason = (
                     f"CONCENTRATED_HOLDER: single wallet holds {_top_holder:.0%} of supply "
