@@ -860,16 +860,28 @@ class HolderConcentrationAnalyzer:
         largest_accounts = None
         total_supply = 0
         holder_data_source = "none"
+
+        # 🔥 FIX Mar 2026: Initialize holder metrics BEFORE DexScreener read so they
+        # are not overwritten to 0 later. DexScreener values serve as fallback if
+        # Helius fails — prevents every token being deferred for HOLDER_DATA_UNAVAILABLE.
+        top_holder_pct = 0.0
+        top3_combined = 0.0
+        top5_combined = 0.0
+        top10_combined = 0.0
+        lp_excluded_pct = 0.0
+        lp_excluded_count = 0
+        filtered_accounts = []
+        raw_top10_combined = 0.0
         
         try:
             # Step 1: Get holder data (for cluster detection)
-            # Try DexScreener first
+            # Try DexScreener first — sets fallback holder metrics if Helius unavailable
             if dexscreener_data:
                 holders = dexscreener_data.get('topHolders', [])
                 if holders and len(holders) > 0:
                     holder_data_source = "dexscreener"
                     # DexScreener doesn't have transaction history, so we still need Helius for clusters
-                    # But we can log holder stats
+                    # But we can log holder stats and use as fallback if Helius unavailable
                     top_holder_pct = float(holders[0].get('percent', 0)) / 100.0 if len(holders) > 0 else 0.0
                     top5_combined = sum(float(h.get('percent', 0)) / 100.0 for h in holders[:5])
                     logger.info(f"✅ Holders (DexScreener): {token_address[:8]} top1={top_holder_pct:.1%}, top5={top5_combined:.1%}")
@@ -951,16 +963,9 @@ class HolderConcentrationAnalyzer:
         # bonding curve or LP pool. We skip the top 1-2 holders and calculate from #3 onwards.
         # This is a practical heuristic since Helius returns token accounts, not wallet owners.
         
-        top_holder_pct = 0.0
-        top3_combined = 0.0
-        top5_combined = 0.0
-        top10_combined = 0.0
-        lp_excluded_pct = 0.0
-        lp_excluded_count = 0
-        filtered_accounts = []  # Initialize to prevent unbound error
-        
-        # Calculate raw (unfiltered) metrics for logging
-        raw_top10_combined = 0.0
+        # 🔥 FIX Mar 2026: Initialization moved BEFORE DexScreener read above.
+        # Do NOT re-zero here — DexScreener values serve as fallback when Helius fails.
+        # Only override below if Helius returned data (largest_accounts non-empty).
         
         if largest_accounts and total_supply > 0:
             # Calculate RAW concentration first (for comparison logging)

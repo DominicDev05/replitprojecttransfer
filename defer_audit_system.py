@@ -1868,22 +1868,12 @@ class DeferAuditLogger:
 
             header = f"📋 EVALUATED TOKENS ({start_h} → {end_h}) — {total} tokens\n"
 
-            # Primary limit: count-based at 30 entries per spec.
-            # Secondary limit: char-safety only — stops early if timeline would
-            # approach Telegram's 4096-char cap (1800 chars reserved for this section).
-            # Under normal volume (≤30 tokens) the char guard never triggers.
-            COUNT_LIMIT = 30
-            CHAR_BUDGET = 1800
-            budget_used = len(header)
+            # Return ALL entries with full CA so the user can copy-paste for analysis.
+            # Caller is responsible for splitting into multiple Telegram messages if needed.
             entry_lines = []
-            shown_count = 0
-
             for r in sorted_records:
-                if shown_count >= COUNT_LIMIT:
-                    break
                 ts      = r.evaluated_at.strftime('%H:%M')
                 ca      = r.token_address or ''
-                ca_fmt  = f"{ca[:6]}...pump" if len(ca) >= 6 else ca
                 mcap_v  = r.market_cap_usd or 0
                 if mcap_v >= 1_000_000:
                     mcap_s = f"${mcap_v/1_000_000:.1f}M"
@@ -1895,26 +1885,17 @@ class DeferAuditLogger:
                     mcap_s = "?"
                 label  = _DISPLAY.get(r.outcome_type or '', r.outcome_type or '?')
                 reason = (r.defer_reason or '')[:200]
-                name   = (r.token_name or '?')[:18]
-                stage  = (r.stage_blocked or '')[:25]
+                name   = (r.token_name or '?')[:20]
+                stage  = (r.stage_blocked or '')[:30]
                 entry  = (
-                    f"{ts} → {name} | {label} | {mcap_s} | {ca_fmt}\n"
-                    f"         [{stage}] {reason}"
+                    f"{ts} → {name} | {label} | {mcap_s}\n"
+                    f"CA: {ca}\n"
+                    f"[{stage}] {reason}"
                 )
-                entry_len = len(entry) + 1  # +1 for join newline
-                # Secondary char guard: stop early only if char budget would be exceeded
-                if budget_used + entry_len + 30 > CHAR_BUDGET:
-                    break
                 entry_lines.append(entry)
-                budget_used += entry_len
-                shown_count += 1
 
-            remainder = total - shown_count
             result_parts = [header] + entry_lines
-            if remainder > 0:
-                result_parts.append(f"... and {remainder} more")
-
-            return "\n".join(result_parts)
+            return "\n\n".join(result_parts)
 
         except Exception as _e:
             logger.debug("[DeferAudit] get_hourly_evaluation_timeline error: %s", _e)

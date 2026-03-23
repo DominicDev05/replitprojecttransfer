@@ -551,8 +551,6 @@ class BerlinHourlyScheduler:
             report += f"{sep}\n{lifecycle_accuracy_snippet}\n"
 
         report += f"{sep}\n{pipeline_pressure_text}"
-        if evaluation_timeline_text:
-            report += f"{sep}\n{evaluation_timeline_text}\n"
         report += f"⏱️ NEXT REPORT: {next_report_time}\n"
         
         # Send to Admin Telegram channel
@@ -588,6 +586,36 @@ class BerlinHourlyScheduler:
                     
                     # Stats already reset atomically by get_and_reset_stats() - no separate reset needed
                     logger.info("✅ Report sent and stats reset atomically")
+
+                    # ── Task #21: Send evaluated-token timeline as separate follow-up ──────
+                    # Sent AFTER the main report, chunked at 4096 chars so every token
+                    # and its full CA are visible without truncation.
+                    if evaluation_timeline_text:
+                        try:
+                            CHUNK = 4000
+                            chunks = []
+                            remaining = evaluation_timeline_text
+                            while remaining:
+                                if len(remaining) <= CHUNK:
+                                    chunks.append(remaining)
+                                    break
+                                # Split at last newline before the limit
+                                cut = remaining[:CHUNK].rfind('\n')
+                                if cut == -1:
+                                    cut = CHUNK
+                                chunks.append(remaining[:cut])
+                                remaining = remaining[cut:].lstrip('\n')
+                            for i, chunk in enumerate(chunks, 1):
+                                prefix = f"(part {i}/{len(chunks)})\n" if len(chunks) > 1 else ""
+                                tl_payload = {
+                                    'chat_id': self.admin_channel,
+                                    'text': prefix + chunk,
+                                    'disable_web_page_preview': True
+                                }
+                                requests.post(url, json=tl_payload, timeout=10)
+                            logger.info(f"✅ Evaluation timeline sent ({len(chunks)} part(s))")
+                        except Exception as _tl_err:
+                            logger.warning(f"⚠️ Timeline follow-up failed: {_tl_err}")
                 else:
                     logger.error(f"❌ Telegram API error: {response.status_code}")
                     logger.error(f"❌ Response: {response.text}")
