@@ -1,0 +1,32 @@
+Deatiled defer analysis: 
+09:51 → Nazification | Hard block | $339k CA: 8cjPVUpzYyJ4Hf87odLdRxsMLRQC9GrtWiM74HTdpump [LIVE_REGIME_DISTRIBUTION] LIVE_REGIME_DISTRIBUTION: Immediate post-pump dump - pumped +397%, now at 54% of ATH, only 11min since peak
+09:55 → Nazification | Hard block | $290k CA: 8cjPVUpzYyJ4Hf87odLdRxsMLRQC9GrtWiM74HTdpump [LIVE_REGIME_DISTRIBUTION] LIVE_REGIME_DISTRIBUTION: Immediate post-pump dump - pumped +397%, now at 54% of ATH, only 11min since peak 
+09:43 → Nazification | FK defer | $282k CA: 8cjPVUpzYyJ4Hf87odLdRxsMLRQC9GrtWiM74HTdpump [STAGE3_FK] FALLING_KNIFE_DEFER: 4 lower-lows, falling -29.8% (stage=accumulation, threshold=-8.0%, HLs=3) - waiting for bullish structure 
+09:47 → Nazification | FK defer | $378k CA: 8cjPVUpzYyJ4Hf87odLdRxsMLRQC9GrtWiM74HTdpump [STAGE3_FK] FALLING_KNIFE_DEFER: 4 lower-lows, falling -29.8% (stage=accumulation, threshold=-8.0%, HLs=3) - waiting for bullish structure 
+09:52 → The survivor | FK defer | $124k CA: FdADAP27BApNGBx6uaMeK4CazFCUZgAkXgKPmHoYpump [STAGE3_FK] FALLING_KNIFE_DEFER: 4 lower-lows, fall
+
+ 
+As we can tell by the chart all 4 defers were correct! The falling knife also the understanding of it being in the Immediate post-pump dump! We see the chart went dpwn another like 60% from where entyr would have been! So well done deferring it! 
+
+09:52 → The survivor | FK defer | $124k CA: FdADAP27BApNGBx6uaMeK4CazFCUZgAkXgKPmHoYpump [STAGE3_FK] FALLING_KNIFE_DEFER: 4 lower-lows, falling -11.8% (stage=shakeout, threshold=-8.0%, HLs=1) - waiting for bullish structure 
+09:56 → The survivor | FK defer | $129k CA: FdADAP27BApNGBx6uaMeK4CazFCUZgAkXgKPmHoYpump [STAGE3_FK] FALLING_KNIFE_DEFER: 4 lower-lows, falling -11.8% (stage=shakeout, threshold=-8.0%, HLs=1) - waiting for bullish structure
+ 
+Okay so I agree with the defer, why? : 4 lower-lows, falling -11.8%, its good that we are waiting for bullish structure! That’s the right move! Starting from 19:30 tho, we can clearly see a ascending triangle forming so exited to see what happens with the token! 
+
+09:03 → Piss Trader | DT defer | $90k CA: 5xiAT4osdQ6aLvNcPw4sQA4VQbbtETVvDkDiK6zWpump [STAGE3_DT] STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +15.2% gain ever (need ≥+30%) - token never pumped 09:06 → Piss Trader | DT defer | $91k CA: 5xiAT4osdQ6aLvNcPw4sQA4VQbbtETVvDkDiK6zWpump [STAGE3_DT] STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +15.2% gain ever (need ≥+30%) - token never pumped 09:10 → Piss Trader | DT defer | $94k CA: 5xiAT4osdQ6aLvNcPw4sQA4VQbbtETVvDkDiK6zWpump [STAGE3_DT] STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +6.0% gain ever (need ≥+30%) - token never pumped 09:14 → Piss Trader | DT defer | $97k CA: 5xiAT4osdQ6aLvNcPw4sQA4VQbbtETVvDkDiK6zWpump [STAGE3_DT] STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +6.0% gain ever (need ≥+30%) - token never pumped 09:17 → Piss Trader | DT defer | $103k CA: 5xiAT4osdQ6aLvNcPw4sQA4VQbbtETVvDkDiK6zWpump [STAGE3_DT] STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +10.1% gain ever (need ≥+30%) - token never pumped 09:21 → Piss Trader | DT defer | $107k CA: 5xiAT4osdQ6aLvNcPw4sQA4VQbbtETVvDkDiK6zWpump [STAGE3_DT] STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +10.1% gain ever (need ≥+30%) - token never pumped 09:25 → Piss Trader | DT defer | $108k CA: 5xiAT4osdQ6aLvNcPw4sQA4VQbbtETVvDkDiK6zWpump [STAGE3_DT] STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +18.6% gain ever (need ≥+30%) - token never pumped 09:28 → Piss Trader | DT defer | $111k CA: 5xiAT4osdQ6aLvNcPw4sQA4VQbbtETVvDkDiK6zWpump [STAGE3_DT] STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +18.6% gain ever (need ≥+30%) - token never pumped 09:32 → Piss Trader | DT defer | $99k CA: 5xiAT4osdQ6aLvNcPw4sQA4VQbbtETVvDkDiK6zWpump [STAGE3_DT] STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +11.6% gain ever (need ≥+30%) - token never pumped
+
+ 
+Okay so here we deferred, always because the token never pumped before! Not sure what to think of this! I do think there was a bullish setup especially for the defer between 9:03 – 9:17! I marked an ascending triangle! The token overall is kinda suspicious tho! The holder count is a lot, the bubblemap seems fine, but the chart also looks kina unnatural! 
+
+09:02 → Pumpfun ruined my li | Stage 2 no-pattern | $193k CA: n3ShrNZRCoMrw5Gww7rPMxVbDq3to3YwsGkDz19pump [STAGE2_NO_PATTERN] Pressure 33/100 insufficient, no confirmed bullish pattern 
+
+ 
+Correctly deferred, I don’t see any bullish pattern! 
+
+
+09:06 → The Dino | Low score | $103k CA: H5aYB8F9zUJERDeojp2TXxph7azDPbghD93cbdTtpump [ENTRY_GATES_REJECT] RESISTANCE_AUTHORITY: 5.1% to validated-touch resistance (threshold=18%) — wait for breakout+retest 09:10 → The Dino | Low score | $117k
+(part 2/3) CA: H5aYB8F9zUJERDeojp2TXxph7azDPbghD93cbdTtpump [ENTRY_GATES_REJECT] RESISTANCE_AUTHORITY: 5.1% to validated-touch resistance (threshold=18%) — wait for breakout+retest 09:14 → The Dino | Low score | $107k CA: H5aYB8F9zUJERDeojp2TXxph7azDPbghD93cbdTtpump [ENTRY_GATES_REJECT] RESISTANCE_PROXIMITY: 1.0% to resistance (< 3% hard buffer, vol=1.0x, btl=True, liq=$25,998, confirmed_break=False) — too close, wait for breakout 09:17 → The Dino | Low score | $120k CA: H5aYB8F9zUJERDeojp2TXxph7azDPbghD93cbdTtpump [ENTRY_GATES_REJECT] RESISTANCE_PROXIMITY: 1.0% to resistance (< 3% hard buffer, vol=1.0x, btl=True, liq=$25,998, confirmed_break=False) — too close, wait for breakout 09:21 → The Dino | Low score | $120k CA: H5aYB8F9zUJERDeojp2TXxph7azDPbghD93cbdTtpump [ENTRY_GATES_REJECT] RESISTANCE_PROXIMITY: 1.6% to resistance (< 3% hard buffer, vol=1.0x, btl=True, liq=$27,254, confirmed_break=False) — too close, wait for breakout 09:25 → The Dino | Low score | $106k CA: H5aYB8F9zUJERDeojp2TXxph7azDPbghD93cbdTtpump [ENTRY_GATES_REJECT] RESISTANCE_PROXIMITY: 1.6% to resistance (< 3% hard buffer, vol=1.0x, btl=True, liq=$27,254, confirmed_break=False) — too close, wait for breakout
+
+ 
+This is again kinda weird, because the chart looks just perfect! Huge holder count! Here in fact the bubblemap shows that this token is a scam and will later rug!  
+This must have das been caught by security! Why did it not? 

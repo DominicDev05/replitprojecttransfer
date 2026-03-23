@@ -424,7 +424,7 @@ class HolderConcentrationAnalyzer:
         self.helius_429_backoff_until = 0  # If we hit 429, back off until this time
         self.helius_429_consecutive_count = 0  # Track consecutive 429s for exponential backoff
         self.helius_cluster_cache = {}  # Separate cache for cluster detection results
-        self.helius_cluster_cache_expiry = 600  # 10 minutes cache for cluster results
+        self.helius_cluster_cache_expiry = 1800  # 30 minutes cache for cluster results
         
         # ============================================================================
         # 🔥 4-TIER HOLDER CLASSIFICATION SYSTEM (Jan 7, 2026)
@@ -886,6 +886,32 @@ class HolderConcentrationAnalyzer:
                     top5_combined = sum(float(h.get('percent', 0)) / 100.0 for h in holders[:5])
                     logger.info(f"✅ Holders (DexScreener): {token_address[:8]} top1={top_holder_pct:.1%}, top5={top5_combined:.1%}")
             
+            # Step 1.5: RugCheck topHolders fallback — used when DexScreener has no holder data
+            # (DexScreener does not return topHolders for PumpFun tokens)
+            # RugCheck is free, fast, and returns top-holder % directly. This gives partial
+            # concentration protection when Helius is unavailable.
+            if holder_data_source == "none":
+                try:
+                    from rugcheck_adapter import get_rugcheck_adapter as _get_rc
+                    _rc = _get_rc()
+                    _rc_result = _rc.get_token_report(token_address)
+                    if _rc_result and _rc_result.raw_data:
+                        _rc_holders = _rc_result.raw_data.get('topHolders', [])
+                        if _rc_holders and len(_rc_holders) > 0:
+                            # RugCheck pct is already in percentage (e.g. 16.11 = 16.11%)
+                            holder_data_source = "rugcheck"
+                            top_holder_pct  = float(_rc_holders[0].get('pct', 0) or 0) / 100.0
+                            top5_combined   = sum(float(h.get('pct', 0) or 0) / 100.0 for h in _rc_holders[:5])
+                            top10_combined  = sum(float(h.get('pct', 0) or 0) / 100.0 for h in _rc_holders[:10])
+                            logger.info(
+                                f"✅ Holders (RugCheck fallback): {token_address[:8]} "
+                                f"top1={top_holder_pct:.1%}, top5={top5_combined:.1%}, top10={top10_combined:.1%}"
+                            )
+                        else:
+                            logger.debug(f"ℹ️ RugCheck: No topHolders data for {token_address[:8]}")
+                except Exception as _rc_err:
+                    logger.debug(f"ℹ️ RugCheck holder fallback skipped: {_rc_err}")
+
             # Step 2: 🔥 JAN 16, 2026: Use rate-limited Helius call with caching and backoff
             # This fixes the 429 rate limit issue that was blocking 100% of tokens
             logger.info(f"🔍 Cluster Detection: Fetching Helius data for {token_address[:8]}...")
