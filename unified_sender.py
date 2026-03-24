@@ -2511,11 +2511,28 @@ class TelegramSignalService:
             # Clean reason string for user-facing display
             clean_reason = _clean_tp_reason(reason)
 
+            # Task #25 (Mar 2026): Compute Action/Remaining lines for trader clarity.
+            tp_exit_pct = token_data.get('tp_exit_percent', 0.0) or 0.0
+            tp_cumulative_before = token_data.get('tp_cumulative_before', 0.0) or 0.0
+            tp_cumulative_after = min(100.0, tp_cumulative_before + tp_exit_pct)
+            tp_remaining = max(0.0, 100.0 - tp_cumulative_after)
+
+            if tp_exit_pct > 0:
+                action_line = f"\n📤 **Action**: Sell {tp_exit_pct:.0f}% of your position"
+                remaining_line = (
+                    f"\n📊 **Remaining**: ~{tp_remaining:.0f}% still open"
+                    if tp_remaining > 0 else
+                    "\n📊 **Remaining**: position fully closed"
+                )
+            else:
+                action_line = ""
+                remaining_line = ""
+
             # Create take-profit message with proper formatting
             message = f"""🎯 **TAKE PROFIT {tp_position}** 🎯
 
 💰 **{token_name}** ({token_data.get('symbol', 'N/A')})
-📈 **ROI**: {roi_sign}{roi_percent:.1f}% ({_format_multiplier(roi_percent)})
+📈 **ROI**: {roi_sign}{roi_percent:.1f}% ({_format_multiplier(roi_percent)}){action_line}{remaining_line}
 📤 **Exit**: {clean_reason}{monitoring_status}
 
 🔗 **Contract**: `{token_address}`

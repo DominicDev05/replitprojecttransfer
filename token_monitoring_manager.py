@@ -1071,8 +1071,17 @@ class TokenMonitor:
                             tl_data = diagonal['ascending_support']
                             tl_touches = tl_data.get('touches', 0) if isinstance(tl_data, dict) else 0
                             tl_value = tl_data.get('current_value', 0) if isinstance(tl_data, dict) else 0
-                            if tl_touches >= 2 and tl_value > 0 and current_price > tl_value * 0.95:
-                                btl_intact = True
+                            if tl_touches >= 2 and tl_value > 0:
+                                # Task #25 (Mar 2026): Dynamic trendline tolerance.
+                                # Standard tolerance 0.94 (6% below); expand to 0.90 (10%) in high
+                                # volatility because price can spike through the trendline projection
+                                # momentarily during a volatile support re-test without invalidating it.
+                                _vol = (chart_result.get('volatility') or
+                                        chart_result.get('indicators', {}).get('volatility') or
+                                        getattr(self.state, 'volatility', None))
+                                _tl_tolerance = 0.90 if str(_vol).upper() in ('HIGH', 'VERY_HIGH') else 0.94
+                                if current_price > tl_value * _tl_tolerance:
+                                    btl_intact = True
                 except Exception:
                     pass
                 
@@ -2940,6 +2949,10 @@ class TokenMonitoringManager:
                 'ascending_support': getattr(state, 'ascending_support', None),
                 'trendlines_available': getattr(state, 'trendlines_available', False),
                 'bucket_status': getattr(state, 'bucket_status', None),
+                # Task #25 (Mar 2026): Pass TP exit % so unified_sender can display
+                # "Action: Sell X%" and "Remaining: Y% still open" in the TP message.
+                'tp_exit_percent': percent_to_exit,
+                'tp_cumulative_before': getattr(state, 'cumulative_tp_pct', 0.0),
             }
             
             # Calculate ROI

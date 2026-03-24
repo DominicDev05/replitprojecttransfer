@@ -521,6 +521,22 @@ async def main():
     # Dict of {token_address: {'token_data': data, 'defer_until': timestamp, 'discovered_at': timestamp}}
     deferred_tokens = {}
 
+    # Task #23 (Mar 2026): ADAPTIVE REJECTION COOLDOWN
+    # Hard-blocked tokens are cached here to skip re-evaluation until the cooldown expires.
+    # Format: {token_address: {'expires': float, 'reason': str}}
+    _rejection_cooldown: Dict[str, dict] = {}
+
+    # Cooldown durations by blocking check type (seconds)
+    _REJECTION_COOLDOWN_MAP = {
+        'PND_VERTICAL_DUMPS': 3600,
+        'DEAD_TOKEN': 3600,
+        'NO_STRUCTURE': 1800,
+        'LIVE_REGIME_DEAD_REBOUND': 1200,
+        'STRUCTURE_TYPE_D': 900,
+        'ENTRY_GATE_HARD_BLOCK': 1200,
+    }
+    _REJECTION_COOLDOWN_DEFAULT = 1200  # 20 min fallback
+
     while True:
         try:
             # Send heartbeat to reliability monitor
@@ -673,6 +689,24 @@ async def main():
 
                         if not token_address or not token_name:
                             continue
+
+                        # Task #23 (Mar 2026): BYPASS GUARD — initialize decision to REJECT at the
+                        # start of every iteration so a stale "BUY" from a previous token can NEVER
+                        # propagate to the final signal-send check at line ~1930.
+                        decision = "REJECT"
+
+                        # Task #23 (Mar 2026): ADAPTIVE REJECTION COOLDOWN
+                        # Skip re-evaluation of hard-blocked tokens until their cooldown expires.
+                        _rc_entry = _rejection_cooldown.get(token_address)
+                        if _rc_entry and time.time() < _rc_entry['expires']:
+                            _rc_remaining = int(_rc_entry['expires'] - time.time())
+                            logger.debug(
+                                f"⏳ REJECTION_COOLDOWN: {token_name} ({token_address[:8]}) "
+                                f"hard-blocked — {_rc_remaining}s remaining ({_rc_entry['reason']})"
+                            )
+                            continue
+                        elif _rc_entry:
+                            del _rejection_cooldown[token_address]  # Expired — clean up
 
                         # T006 (Mar 2026): RE-ENTRY COOLDOWN — skip tokens closed in last 30 minutes
                         # Prevents the FRED problem: re-discovering a token we just exited and
@@ -1078,6 +1112,20 @@ async def main():
                                 logger.warning(f"   🔍 Blocking check: {blocking_check}")
                                 logger.warning(f"   📋 Details: {blocking_details}")
                                 rejection_tracker.log_rejection(token_data, "SECURITY", rejection_reason)
+
+                                # Task #23: Store in rejection cooldown so we don't re-check this
+                                # token every 3 min when it's a clear hard block.
+                                if token_address:
+                                    _cooldown_key = blocking_check.upper().replace(' ', '_')
+                                    _cooldown_secs = _REJECTION_COOLDOWN_MAP.get(_cooldown_key, _REJECTION_COOLDOWN_DEFAULT)
+                                    _rejection_cooldown[token_address] = {
+                                        'expires': time.time() + _cooldown_secs,
+                                        'reason': blocking_check,
+                                    }
+                                    logger.info(
+                                        f"⏳ REJECTION_COOLDOWN SET: {token_name} → {_cooldown_key} "
+                                        f"for {_cooldown_secs//60}min"
+                                    )
                                 continue
 
                             # Add security data to token profile
@@ -1909,6 +1957,20 @@ async def main():
                             rejection_tracker.log_rejection(token_data, "SUPER_AI_ERROR", str(e))
                             continue
 
+                        # Task #23 (Mar 2026): FINAL AUTHORITY CHECK
+                        # Both `decision` AND `signal_type_decision` must independently agree
+                        # on BUY/LEARNING before any signal is dispatched.  This catches:
+                        #   a) Stale `decision` carried from a previous loop iteration.
+                        #   b) Any unknown bypass path where the REJECT `continue` was skipped.
+                        # `decision` was initialized to "REJECT" at the top of this iteration,
+                        # so if it's now "BUY"/"LEARNING" it must have been explicitly set.
+                        if decision in ["BUY", "LEARNING"] and signal_type_decision not in ["BUY", "LEARNING"]:
+                            logger.error(
+                                f"🚨 [BYPASS_BLOCKED] {token_name}: decision='{decision}' but "
+                                f"signal_type_decision='{signal_type_decision}' — enforcing REJECT"
+                            )
+                            decision = "REJECT"
+
                         if decision in ["BUY", "LEARNING"]:
                                 logger.info(f"🎯 {decision} SIGNAL: {token_name} | {signal_type} Mode | Confidence: {final_confidence:.1f}%")
 
@@ -2134,6 +2196,49 @@ async def main():
                                         logger.debug(f"[TradeAudit] Entry logged for {token_name}")
                                     except Exception as _ta_err:
                                         logger.debug(f"[TradeAudit] log_trade_entry non-fatal: {_ta_err}")
+
+                                # ─────────────────────────────────────────────────────────────
+                                # Task #25 (Mar 2026): FRESH PRICE VALIDATION BEFORE SEND
+                                # Re-fetch live price from DexScreener and compare against the
+                                # price embedded in token_data (which was set during discovery,
+                                # potentially several minutes ago). If price has moved >25%,
+                                # the setup may be stale — apply a 10% AI confidence penalty.
+                                try:
+                                    _stale_price = float(token_data.get('price', 0) or 0)
+                                    if _stale_price > 0:
+                                        import asyncio as _aio
+                                        _dex_url = f"https://api.dexscreener.com/latest/dex/tokens/{token_address}"
+                                        _fresh_resp = await _aio.get_event_loop().run_in_executor(
+                                            None, lambda: __import__('requests').get(_dex_url, timeout=5)
+                                        )
+                                        if _fresh_resp.status_code == 200:
+                                            _dex_data = _fresh_resp.json()
+                                            _pairs = _dex_data.get('pairs') or []
+                                            if _pairs:
+                                                _fresh_price = float(_pairs[0].get('priceUsd', 0) or 0)
+                                                if _fresh_price > 0:
+                                                    _drift = abs(_fresh_price - _stale_price) / _stale_price
+                                                    if _drift > 0.25:
+                                                        _direction = "↑" if _fresh_price > _stale_price else "↓"
+                                                        logger.warning(
+                                                            f"⚠️ [STALE_PRICE] {token_name}: "
+                                                            f"discovery={_stale_price:.8f} → live={_fresh_price:.8f} "
+                                                            f"({_direction}{_drift:.1%} drift) — "
+                                                            f"applying 10% confidence penalty"
+                                                        )
+                                                        _old_conf = token_data.get('ai_confidence', 0)
+                                                        token_data['ai_confidence'] = round(_old_conf * 0.90, 4)
+                                                        token_data['price'] = _fresh_price
+                                                        token_data['stale_price_drift'] = round(_drift, 4)
+                                                    else:
+                                                        logger.debug(
+                                                            f"✅ [FRESH_PRICE] {token_name}: "
+                                                            f"drift={_drift:.1%} — price still valid"
+                                                        )
+                                                        token_data['price'] = _fresh_price
+                                except Exception as _fp_err:
+                                    logger.debug(f"[FRESH_PRICE] Non-fatal error for {token_name}: {_fp_err}")
+                                # ─────────────────────────────────────────────────────────────
 
                                 # BULLETPROOF DEDUPLICATION - Unified sender with cross-process protection
                                 # 🔥 FIX (Nov 22, 2025): Pass super_ai_result to enable chart pattern saving

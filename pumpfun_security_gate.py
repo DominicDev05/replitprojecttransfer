@@ -425,6 +425,11 @@ class HolderConcentrationAnalyzer:
         self.helius_429_consecutive_count = 0  # Track consecutive 429s for exponential backoff
         self.helius_cluster_cache = {}  # Separate cache for cluster detection results
         self.helius_cluster_cache_expiry = 1800  # 30 minutes cache for cluster results
+
+        # Task #24 (Mar 2026): SHARED-FUNDER CLUSTER DETECTION
+        # Caches recent-signature lookups per wallet address (1-hour TTL).
+        self._shared_funder_sig_cache: Dict[str, tuple] = {}
+        self._shared_funder_sig_cache_expiry = 3600
         
         # ============================================================================
         # 🔥 4-TIER HOLDER CLASSIFICATION SYSTEM (Jan 7, 2026)
@@ -1095,6 +1100,34 @@ class HolderConcentrationAnalyzer:
             logger.info(f"   Top5={top5_combined:.1%} (≤{self.max_top5_combined_pct:.0%}), Top10={top10_combined:.1%} (≤{self.max_top10_combined_pct:.0%})")
             logger.info(f"   LP Excluded: {lp_excluded_count} addresses ({lp_excluded_pct:.1%})")
         
+        # Step 5a (Task #24, Mar 2026): SHARED-FUNDER CLUSTER CHECK
+        # Run only when we have a usable holder list (from RugCheck or Helius).
+        # Checks if multiple top-holders share early distribution transactions —
+        # the Bubblemaps-visible "connected wallets from the same funder" pattern.
+        try:
+            _sf_holders: List[Dict] = []
+            _local_vars = locals()
+            _rc_holders_local = _local_vars.get('_rc_holders', None)
+            _filtered_accounts_local = _local_vars.get('filtered_accounts', None)
+            if _rc_holders_local:
+                # RugCheck format: {'address': ..., 'pct': ...} (pct is 0-100 scale)
+                _sf_holders = list(_rc_holders_local)
+            elif _filtered_accounts_local and total_supply > 0:
+                # Helius format: {'address': ..., 'amount': ...}
+                _sf_holders = [
+                    {'address': acc.get('address', ''), 'pct': float(acc.get('amount', 0)) / total_supply * 100}
+                    for acc in _filtered_accounts_local[:10]
+                    if acc.get('address')
+                ]
+            if _sf_holders:
+                _sf_result = self._detect_shared_funder_clusters(_sf_holders, token_address)
+                if _sf_result and _sf_result.result == CheckResult.BLOCK:
+                    logger.warning(f"🚨 [SHARED_FUNDER_BLOCK] {token_address[:8]}: {_sf_result.reason}")
+                    self._add_to_cache(token_address, _sf_result)
+                    return _sf_result
+        except Exception as _sf_err:
+            logger.debug(f"[SHARED_FUNDER] Outer wrapper error for {token_address[:8]}: {_sf_err}")
+
         # Step 5: Return PASS (Pump.fun locked liquidity protects us)
         
         # 🆕 Dec 9, 2025: Derive whale_activity_tier for AI learning
@@ -1343,6 +1376,144 @@ class HolderConcentrationAnalyzer:
         self._add_to_cache(token_address, result)
         return result
     
+    # ─────────────────────────────────────────────────────────────────────────
+    # Task #24 (Mar 2026): SHARED-FUNDER SYBIL CLUSTER DETECTION
+    # Detects coordinated holder wallets that participated in the same early
+    # distribution transactions (i.e. funded by the same entity / "Bubblemaps cluster").
+    # ─────────────────────────────────────────────────────────────────────────
+
+    def _get_recent_signatures(self, wallet_addr: str, limit: int = 5) -> List[str]:
+        """Fetch `limit` most-recent transaction signatures for a Solana wallet via Helius RPC.
+
+        Returns a list of signature strings (may be empty on API failure or rate-limit).
+        Results are cached for 1 hour to save quota.
+        """
+        cache_key = f"sigs_{wallet_addr}"
+        cached = self._shared_funder_sig_cache.get(cache_key)
+        if cached and time.time() < cached[1]:
+            return cached[0]
+
+        # Never call when Helius is in exponential-backoff cooldown
+        if time.time() < self.helius_429_backoff_until:
+            return []
+
+        try:
+            payload = {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "getSignaturesForAddress",
+                "params": [wallet_addr, {"limit": limit}],
+            }
+            resp = requests.post(self.rpc_url, json=payload, timeout=5)
+            if resp.status_code == 429:
+                self.helius_429_backoff_until = time.time() + 30
+                self.helius_429_consecutive_count += 1
+                return []
+            if resp.status_code == 200:
+                result = resp.json().get("result", []) or []
+                sigs = [tx.get("signature", "") for tx in result if tx.get("signature")]
+                self._shared_funder_sig_cache[cache_key] = (sigs, time.time() + self._shared_funder_sig_cache_expiry)
+                return sigs
+        except Exception as _e:
+            logger.debug(f"[SHARED_FUNDER] getSignaturesForAddress error for {wallet_addr[:8]}: {_e}")
+        return []
+
+    def _detect_shared_funder_clusters(self, top_holders: List[Dict], token_address: str) -> Optional[SecurityCheckResponse]:
+        """Detect sybil wallets funded by the same entity.
+
+        Algorithm:
+        1. For each top holder with >1% supply (max 6), fetch the 5 most recent signatures.
+        2. Any signature that appears in the recent-tx sets of 3+ different holders indicates
+           those holders were all participants in the same early distribution transaction —
+           a strong signal that a single funder controls multiple wallets.
+        3. If the combined supply of the co-signers ≥ 15%, BLOCK the token.
+
+        Always fails open (returns None) on API errors or rate limits.
+        """
+        if not top_holders or len(top_holders) < 3:
+            return None
+
+        # Skip when Helius is in backoff to protect rate-limit quota
+        if time.time() < self.helius_429_backoff_until:
+            logger.debug(f"[SHARED_FUNDER] Skipping for {token_address[:8]} — Helius in backoff")
+            return None
+
+        try:
+            from collections import Counter
+
+            # Normalise holder dicts (support both DexScreener and RugCheck formats)
+            significant: List[Dict] = []
+            for h in top_holders[:10]:
+                pct_raw = float(h.get("pct", h.get("percent", 0)) or 0)
+                pct_decimal = pct_raw / 100.0 if pct_raw > 1.0 else pct_raw
+                addr = h.get("address", h.get("owner", h.get("wallet", "")))
+                if pct_decimal >= 0.01 and addr:
+                    significant.append({"address": addr, "pct": pct_decimal})
+                if len(significant) >= 6:
+                    break
+
+            if len(significant) < 3:
+                return None
+
+            # Fetch signatures for each significant holder (throttle between calls)
+            sig_sets: Dict[str, set] = {}
+            for holder in significant:
+                addr = holder["address"]
+                # Minimal inter-call delay to respect rate limits
+                elapsed = time.time() - self.last_helius_call_time
+                if elapsed < 0.5:
+                    time.sleep(max(0.0, 0.5 - elapsed))
+                sigs = self._get_recent_signatures(addr, limit=5)
+                self.last_helius_call_time = time.time()
+                if sigs:
+                    sig_sets[addr] = set(sigs)
+
+            if len(sig_sets) < 3:
+                return None  # Not enough data — fail open
+
+            # Count how many distinct holders share each signature
+            all_sigs: List[str] = []
+            for s in sig_sets.values():
+                all_sigs.extend(s)
+            sig_counts = Counter(all_sigs)
+            shared_sigs = {sig: cnt for sig, cnt in sig_counts.items() if cnt >= 3}
+
+            if not shared_sigs:
+                logger.info(f"✅ [SHARED_FUNDER] {token_address[:8]}: no shared distribution tx found")
+                return None
+
+            max_overlap = max(shared_sigs.values())
+            # Which holders share a common transaction?
+            cosigner_addrs = {addr for addr, sset in sig_sets.items() if any(s in shared_sigs for s in sset)}
+            combined_pct = sum(h["pct"] for h in significant if h["address"] in cosigner_addrs)
+
+            logger.warning(
+                f"🔍 [SHARED_FUNDER] {token_address[:8]}: {max_overlap} wallets share "
+                f"{len(shared_sigs)} common tx(s) — combined {combined_pct:.1%}"
+            )
+
+            if combined_pct >= 0.15:  # 15%+ combined → coordinated control
+                return SecurityCheckResponse(
+                    result=CheckResult.BLOCK,
+                    reason=(
+                        f"SHARED_FUNDER_CLUSTER: {max_overlap} top-holders participated in the "
+                        f"same early distribution transactions (combined {combined_pct:.1%}) — "
+                        f"likely sybil wallets from one funding source (Bubblemaps cluster)"
+                    ),
+                    details={
+                        "shared_wallets": max_overlap,
+                        "shared_transactions": len(shared_sigs),
+                        "combined_pct": round(combined_pct, 4),
+                        "cosigner_addresses": list(cosigner_addrs)[:5],
+                    },
+                )
+
+            return None  # Detected overlap but below block threshold
+
+        except Exception as _e:
+            logger.debug(f"[SHARED_FUNDER] Detection error for {token_address[:8]}: {_e}")
+            return None  # Always fail open
+
     async def _detect_wallet_clusters(self, token_address: str, largest_accounts: List[Dict], total_supply: float, is_pumpfun_origin: bool = False) -> SecurityCheckResponse:
         """
         🆕 Dec 2025: Detect wallet clusters (multiple wallets controlled by same entity)

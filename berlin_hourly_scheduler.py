@@ -183,23 +183,40 @@ class BerlinHourlyScheduler:
         vol_passed   = stats.get('validation_passed', 0)
         sec_passed   = stats.get('security_passed', 0)
         pipeline_in  = stats.get('pipeline_entered', sec_passed)
+        ai_analyzed  = stats.get('ai_analyzed', 0)
         total_signals= stats.get('total_signals', 0)
         
         tier_counts  = stats.get('signal_tier_counts', {})
         strong_cnt   = tier_counts.get('STRONG_BUY', 0)
         buy_cnt      = tier_counts.get('BUY', 0)
         spec_cnt     = tier_counts.get('SPECULATIVE', 0)
-        
+
+        # Task #25 (Mar 2026): OVERFILTERING METRIC
+        # If fewer than 5% of AI-analyzed tokens become signals, the bot is likely
+        # over-filtering and missing real opportunities.  Alert the admin channel.
+        _overfilter_alert = ""
+        if ai_analyzed >= 10 and total_signals == 0:
+            _overfilter_alert = f"\n⚠️ OVERFILTER ALERT: 0 signals from {ai_analyzed} AI-analyzed tokens — check gate thresholds!"
+        elif ai_analyzed >= 10:
+            _conversion_rate = total_signals / ai_analyzed
+            if _conversion_rate < 0.05:
+                _overfilter_alert = (
+                    f"\n⚠️ OVERFILTER ALERT: {_conversion_rate:.1%} AI→Signal conversion "
+                    f"({total_signals}/{ai_analyzed}) — possible threshold misconfiguration!"
+                )
+
         flow_text = (
             f"🚦 FLOW OVERVIEW\n\n"
             f"Discovered:          {discovered}\n"
             f"After Volume:        {vol_passed}\n"
             f"After Security:      {sec_passed}\n"
-            f"→ Entered Pipeline:  {pipeline_in}\n\n"
+            f"→ Entered Pipeline:  {pipeline_in}\n"
+            f"→ AI Analyzed:       {ai_analyzed}\n\n"
             f"Signals Sent:        {total_signals}\n"
             f"• Strong:            {strong_cnt}\n"
             f"• Standard:          {buy_cnt}\n"
             f"• Speculative:       {spec_cnt}\n"
+            f"{_overfilter_alert}"
         )
         
         # ── Section 2: STAGE DISTRIBUTION ─────────────────────────────────────
