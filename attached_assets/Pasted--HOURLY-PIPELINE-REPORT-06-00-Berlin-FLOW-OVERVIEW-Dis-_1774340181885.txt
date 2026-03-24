@@ -1,0 +1,574 @@
+📊 HOURLY PIPELINE REPORT
+⏰ 06:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          129
+After Volume:        74
+After Security:      12
+→ Entered Pipeline:  4
+
+Signals Sent:        0
+• Strong:            0
+• Standard:          1
+• Speculative:       0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Shakeout: 2
+   Accumulation: 1
+   Pre Breakout Pressure: 1
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   0 tokens
+Structure Path:  3 tokens
+Both Path:       1 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     1
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+
+Stage 1 (Bad Phase):               0
+Stage 2 (No Pattern / Pressure):   3
+Stage 3 (Real Red Flags):          0
+Stage 3 breakdown:
+   Falling Knife: 0
+   Dead Token:    2
+Stage 4 (Entry Timing):            0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  1
+40–59:  3
+20–39:  0
+0–19:   1
+
+Avg: 47 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    1
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: DT(2 ✅) WYCKOFF(2 ✅)
+
+  FK/DT sub-reasons: N/A — no WINNER_MISSED blocks this hour
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👀 WATCHLIST HEALTH
+
+Tracked:              13
+High priority:        0
+Watching (MEDIUM):    0
+Low priority:         13
+Re-check triggered:   0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+1. Seven
+   Score: 67 | Stage: Pre Breakout Pressure | Path: BOTH
+   Status: Signal
+
+
+⚠️ PIPELINE BOTTLENECK: Stage 2 (No Pattern / Pressure)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 1 positions | TP: 0 | Sell: 0
+🎯 Defer accuracy (24h, 235 resolved): ✅ 35% correct | ❌ 60% false positive | ❓ 5% unclear ⚠️
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY (24h)
+
+  Accumulation: 79% correct (63/80)
+  Breakout: 11% correct (2/18) ⚠️
+  Distribution: 100% correct (2/2)
+  Pre Breakout Pressure: 86% correct (32/37)
+  Shakeout: 60% correct (53/88)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+129 → 74 → 12 → 4 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 1/4 (25%) | Stage 3: 1/1 (100%) | Signal: 0/1 (0%)
+⏱️ NEXT REPORT: 07:00
+📋 EVALUATED TOKENS (04:00 → 05:00) — 6 tokens
+
+
+04:15 → Dà Pàng | Hard block | $394k
+CA: CpP36fvZmbcDUH9tQihQZTcvH2ApwRzHh2pPojyWpump
+[STRUCTURE_TYPE_D] STRUCTURE_TYPE_D: Dead range - volume 28% of avg, range 14.6%, age 531min
+
+04:19 → Nemocoin | Hard block | $151k
+CA: EAjpEwg8BFpDFdHFoDsR8RBiJRMou36YDacpxsYPpump
+[NO_STRUCTURE] NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk); PND_VERTICAL_DUMPS: 16 vertical dumps detected (threshold: 2) - manipulated token
+
+04:22 → Nemocoin | Hard block | $180k
+CA: EAjpEwg8BFpDFdHFoDsR8RBiJRMou36YDacpxsYPpump
+[NO_STRUCTURE] NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk); PND_VERTICAL_DUMPS: 16 vertical dumps detected (threshold: 2) - manipulated token
+
+04:00 → Seven Dogs | Low score | $375k
+CA: 3kk2vZZUDWHTTFs9i4t5ZpVzc7AgTMpgMNDmodWepump
+[STAGE_FLOOR_VOL] vol_ratio 0.5x below 1.0x minimum
+
+04:01 → WTF | Low score | $298k
+CA: 2gNqgLE31QdbQjzw17MMfBuuQraNxFJYeXGUzrgHpump
+[ENTRY_GATES_REJECT] DESCENDING_RESISTANCE: -35.5% to descending resistance line
+
+04:01 → Nemocoin | Low score | $157k
+CA: EAjpEwg8BFpDFdHFoDsR8RBiJRMou36YDacpxsYPpump
+[STAGE_SCORE_LOW] score 15/100 below 50 (stage=10 pat=12 vol=10 penalty=-31)
+📊 HOURLY PIPELINE REPORT
+⏰ 07:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          134
+After Volume:        60
+After Security:      21
+→ Entered Pipeline:  9
+
+Signals Sent:        0
+• Strong:            0
+• Standard:          0
+• Speculative:       0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Breakout: 5
+   Dump Bleed Out: 2
+   Accumulation: 1
+
+Bad Stages:
+• Distribution: 1
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   5 tokens
+Structure Path:  1 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+
+Stage 1 (Bad Phase):               3
+Stage 2 (No Pattern / Pressure):   2
+Stage 3 (Real Red Flags):          0
+Stage 3 breakdown:
+   Falling Knife: 0
+   Dead Token:    1
+Stage 4 (Entry Timing):            2
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  1
+40–59:  5
+20–39:  4
+0–19:   0
+
+Avg: 48 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: DT(1 ✅) WYCKOFF(5 ✅)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👀 WATCHLIST HEALTH
+
+Tracked:              14
+High priority:        0
+Watching (MEDIUM):    0
+Low priority:         14
+Re-check triggered:   0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+1. WOJAK
+   Score: 56 | Stage: Accumulation | Path: STRUCTURE
+   Status: Deferred (STAGE_FLOOR_PRESSURE: Pressure 35/100 below 40 min)
+
+
+⚠️ PIPELINE BOTTLENECK: Stage 1 (Bad Phase)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+134 → 60 → 21 → 9 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 1/9 (11%) | Stage 3: 1/1 (100%) | Signal: 0/1 (0%)
+⏱️ NEXT REPORT: 08:00
+📋 EVALUATED TOKENS (05:00 → 06:00) — 6 tokens
+
+
+05:01 → WOJAK COIN | Hard block | $89k
+CA: 4Z9BHajcGCUQNpdPyuw5Unh31XvX2nu5CGdi9j7jpump
+[LIVE_REGIME_DEAD_REBOUND] LIVE_REGIME_DEAD_REBOUND: Late dead bounce trap - pumped +895%, now at 28% of ATH, 58min since peak, volume stable
+
+05:05 → Dà Pàng | Low score | $237k
+CA: CpP36fvZmbcDUH9tQihQZTcvH2ApwRzHh2pPojyWpump
+[ENTRY_GATES_REJECT] BROKEN_BULLISH_STRUCTURE: bullish TL peaked at 0.00027342, closed below break-level 0.00024061 for 12 consecutive candles with no reclaim in 10-candle window (17% below peak) — uptrend broken.; LOW_VO
+
+05:07 → WOJAK COIN | Low score | $97k
+CA: 4Z9BHajcGCUQNpdPyuw5Unh31XvX2nu5CGdi9j7jpump
+[ENTRY_GATES_REJECT] DESCENDING_RESISTANCE: -60.8% to descending resistance line
+
+05:11 → WOJAK COIN | Low score | $130k
+CA: 4Z9BHajcGCUQNpdPyuw5Unh31XvX2nu5CGdi9j7jpump
+[ENTRY_GATES_REJECT] BLOW_OFF_TOP: max 3-candle spike +32% (peak 0.00010735), vol=17% of MC (sell exhaustion), lower high at 0.00009483, net_selling=proxy, price -22% off spike — blow-off distribution in progress.; DESCEN
+
+05:14 → WOJAK COIN | Low score | $145k
+CA: 4Z9BHajcGCUQNpdPyuw5Unh31XvX2nu5CGdi9j7jpump
+[ENTRY_GATES_REJECT] DESCENDING_RESISTANCE: -84.0% to descending resistance line
+
+05:18 → WOJAK COIN | Low score | $304k
+CA: 4Z9BHajcGCUQNpdPyuw5Unh31XvX2nu5CGdi9j7jpump
+[ENTRY_GATES_REJECT] DESCENDING_RESISTANCE: -84.0% to descending resistance line
+📊 HOURLY PIPELINE REPORT
+⏰ 08:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          220
+After Volume:        69
+After Security:      8
+→ Entered Pipeline:  2
+
+Signals Sent:        0
+• Strong:            0
+• Standard:          0
+• Speculative:       0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Accumulation: 1
+   Shakeout: 1
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   0 tokens
+Structure Path:  2 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+
+Stage 1 (Bad Phase):               0
+Stage 2 (No Pattern / Pressure):   0
+Stage 3 (Real Red Flags):          2
+Stage 3 breakdown:
+   Falling Knife: 0
+   Dead Token:    4
+Stage 4 (Entry Timing):            0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  0
+40–59:  0
+20–39:  4
+0–19:   2
+
+Avg: 22 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: DT(4 ✅)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👀 WATCHLIST HEALTH
+
+Tracked:              14
+High priority:        0
+Watching (MEDIUM):    0
+Low priority:         14
+Re-check triggered:   1
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+   No candidates tracked yet
+
+⚠️ PIPELINE BOTTLENECK: Stage 3 (Real Red Flags)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+220 → 69 → 8 → 2 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 0/2 (0%) | Stage 3: 0/0 (0%) | Signal: 0/2 (0%)
+⏱️ NEXT REPORT: 09:00
+📋 EVALUATED TOKENS (06:00 → 07:00) — 2 tokens
+
+
+06:25 → WOJAK COIN | DT defer | $387k
+CA: 4Z9BHajcGCUQNpdPyuw5Unh31XvX2nu5CGdi9j7jpump
+[STAGE3_DT] STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +0.0% gain ever (need ≥+30%) - token never pumped
+
+06:51 → WOJAK COIN | DT defer | $351k
+CA: 4Z9BHajcGCUQNpdPyuw5Unh31XvX2nu5CGdi9j7jpump
+[STAGE3_DT] STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +3.1% gain ever (need ≥+30%) - token never pumped
+📊 HOURLY PIPELINE REPORT
+⏰ 09:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          222
+After Volume:        104
+After Security:      22
+→ Entered Pipeline:  13
+
+Signals Sent:        0
+• Strong:            0
+• Standard:          0
+• Speculative:       0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Accumulation: 6
+   Shakeout: 3
+   Pre Breakout Pressure: 2
+
+Bad Stages:
+• Distribution: 2
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   0 tokens
+Structure Path:  9 tokens
+Both Path:       2 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+
+Stage 1 (Bad Phase):               2
+Stage 2 (No Pattern / Pressure):   5
+Stage 3 (Real Red Flags):          0
+Stage 3 breakdown:
+   Falling Knife: 0
+   Dead Token:    4
+Stage 4 (Entry Timing):            0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  0
+40–59:  4
+20–39:  0
+0–19:   0
+
+Avg: 45 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: DT(4 ✅) CONT(4 ✅) VERT_PUMP(2 ✅)
+
+  FK/DT sub-reasons: N/A — no WINNER_MISSED blocks this hour
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👀 WATCHLIST HEALTH
+
+Tracked:              14
+High priority:        0
+Watching (MEDIUM):    1
+Low priority:         13
+Re-check triggered:   0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+1. WOJAK
+   Score: 58 | Stage: Shakeout | Path: STRUCTURE
+   Status: Deferred (STAGE_FLOOR_VOL: Volume ratio 0.6x below 1.0x mini)
+
+
+⚠️ PIPELINE BOTTLENECK: Stage 2 (No Pattern / Pressure)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+🎯 Defer accuracy (24h, 180 resolved): ✅ 38% correct | ❌ 56% false positive | ❓ 6% unclear ⚠️
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY (24h)
+
+  Accumulation: 75% correct (47/63)
+  Breakout: 12% correct (2/17) ⚠️
+  Distribution: 100% correct (2/2)
+  Pre Breakout Pressure: 82% correct (27/33)
+  Shakeout: 57% correct (36/63)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+222 → 104 → 22 → 13 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 1/13 (7%) | Stage 3: 1/1 (100%) | Signal: 0/1 (0%)
+⏱️ NEXT REPORT: 10:00
+📋 EVALUATED TOKENS (07:00 → 08:00) — 11 tokens
+
+
+07:10 → WOJAK COIN | Hard block | $293k
+CA: 4Z9BHajcGCUQNpdPyuw5Unh31XvX2nu5CGdi9j7jpump
+[PND_VERTICAL_DUMPS] PND_VERTICAL_DUMPS: 10 vertical dumps detected (threshold: 2) - manipulated token
+
+07:34 → Jew Sheriff Michael  | Hard block | $140k
+CA: 99LGmE8bsGiXLrpM4imD8XVVYXD4uqmGNrmqVMr5pump
+[NO_STRUCTURE] NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk); PND_VERTICAL_DUMPS: 2 vertical dumps detected (threshold: 2) - manipulated token
+
+07:37 → Jew Sheriff Michael  | Hard block | $145k
+CA: 99LGmE8bsGiXLrpM4imD8XVVYXD4uqmGNrmqVMr5pump
+[NO_STRUCTURE] NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk); PND_VERTICAL_DUMPS: 2 vertical dumps detected (threshold: 2) - manipulated token
+
+07:41 → Jew Sheriff Michael  | Hard block | $143k
+CA: 99LGmE8bsGiXLrpM4imD8XVVYXD4uqmGNrmqVMr5pump
+[PND_VERTICAL_DUMPS] PND_VERTICAL_DUMPS: 2 vertical dumps detected (threshold: 2) - manipulated token
+
+07:44 → Jew Sheriff Michael  | Hard block | $116k
+CA: 99LGmE8bsGiXLrpM4imD8XVVYXD4uqmGNrmqVMr5pump
+[PND_VERTICAL_DUMPS] PND_VERTICAL_DUMPS: 2 vertical dumps detected (threshold: 2) - manipulated token
+
+07:54 → Jew Sheriff Michael  | Hard block | $162k
+CA: 99LGmE8bsGiXLrpM4imD8XVVYXD4uqmGNrmqVMr5pump
+[PND_VERTICAL_DUMPS] PND_VERTICAL_DUMPS: 2 vertical dumps detected (threshold: 2) - manipulated token
+
+07:58 → WOJAK COIN | Hard block | $235k
+CA: 4Z9BHajcGCUQNpdPyuw5Unh31XvX2nu5CGdi9j7jpump
+[PND_VERTICAL_DUMPS] PND_VERTICAL_DUMPS: 2 vertical dumps detected (threshold: 2) - manipulated token
+
+07:58 → Jew Sheriff Michael  | Hard block | $148k
+CA: 99LGmE8bsGiXLrpM4imD8XVVYXD4uqmGNrmqVMr5pump
+[PND_VERTICAL_DUMPS] PND_VERTICAL_DUMPS: 2 vertical dumps detected (threshold: 2) - manipulated token
+
+07:51 → Dà Pàng | Low score | $303k
+CA: CpP36fvZmbcDUH9tQihQZTcvH2ApwRzHh2pPojyWpump
+[ENTRY_GATES_REJECT] LOW_VOLUME: $4,100 5min vol (1.4% of MC) - need $5,000 or 3.0%; RESISTANCE_PROXIMITY: 1.9% to resistance (< 3% hard buffer, vol=1.0x, btl=True, liq=$46,655, confirmed_break=False) — too close, wait fo
+
+07:54 → Dà Pàng | Low score | $370k
+CA: CpP36fvZmbcDUH9tQihQZTcvH2ApwRzHh2pPojyWpump
+[ENTRY_GATES_REJECT] RESISTANCE_PROXIMITY: 1.9% to resistance (< 3% hard buffer, vol=1.0x, btl=True, liq=$46,655, confirmed_break=False) — too close, wait for breakout
+
+07:58 → Dà Pàng | Low score | $353k
+CA: CpP36fvZmbcDUH9tQihQZTcvH2ApwRzHh2pPojyWpump
+[ENTRY_GATES_REJECT] RESISTANCE_AUTHORITY: 5.6% to validated-touch resistance (threshold=18%) — wait for breakout+retest
