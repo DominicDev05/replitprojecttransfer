@@ -1982,17 +1982,27 @@ class HolderConcentrationAnalyzer:
     def _detect_fresh_wallet_cluster(
         self, holders_list: List[Dict], token_address: str
     ) -> Optional[SecurityCheckResponse]:
-        """Block tokens where >50% of significant holders are brand-new wallets (<24h old).
+        """Detect suspiciously new wallet clusters among top holders.
 
-        New wallets created specifically for a launch = coordinated Sybil attack.
-        Uses public Solana RPC; fails open on API errors.
+        Uses a tiered model — hard block only for extreme, high-confidence cases;
+        soft penalty for suspicious-but-ambiguous; pass everything else.
+
+        Thresholds revised (Task #27 follow-up):
+        - Freshness window raised 24h → 7 days (168h): many legit Pump.fun
+          traders use relatively new Solana wallets; 24h was too aggressive
+          for a platform targeting 1-24h old tokens.
+        - Minimum sample raised 2 → 4 wallets before any action is taken.
+        - Hard block only when 100% fresh AND >= 5 queried wallets (high confidence).
+        - Penalty (-20%) for 80%+ fresh with >= 4 queried wallets.
+        - Everything below 80% or small samples: PASS.
+        Fails open on RPC errors.
         """
         if not holders_list or len(holders_list) < 3:
             return None
 
         try:
             now = time.time()
-            cutoff_24h = now - 86400  # 24 hours ago
+            cutoff_7d = now - (7 * 86400)  # 7 days ago (168h)
 
             # Take up to 6 holders with >1% supply
             significant: List[Dict] = []
@@ -2015,34 +2025,62 @@ class HolderConcentrationAnalyzer:
                 if creation_ts is None:
                     continue  # Can't determine age — skip this wallet
                 queried_count += 1
-                if creation_ts > cutoff_24h:
+                age_hours = (now - creation_ts) / 3600
+                if creation_ts > cutoff_7d:
                     fresh_count += 1
                     logger.debug(
                         f"[FRESH_WALLET] {holder['address'][:8]} created "
-                        f"{(now - creation_ts) / 3600:.1f}h ago ({holder['pct']:.1%} supply)"
+                        f"{age_hours:.1f}h ago ({holder['pct']:.1%} supply)"
                     )
 
-            if queried_count < 2:
-                return None  # Not enough data — fail open
+            # Need at least 4 successfully queried wallets for any action
+            if queried_count < 4:
+                logger.debug(
+                    f"[FRESH_WALLETS] {token_address[:8]}: only {queried_count} wallets queried — "
+                    f"insufficient sample, failing open"
+                )
+                return None
 
             fresh_ratio = fresh_count / queried_count
             logger.info(
                 f"🔍 [FRESH_WALLETS] {token_address[:8]}: "
-                f"{fresh_count}/{queried_count} holders created <24h ({fresh_ratio:.0%})"
+                f"{fresh_count}/{queried_count} holders created <7d ({fresh_ratio:.0%})"
             )
 
-            if fresh_ratio >= 0.50:  # >50% of checked wallets are brand new
+            # Tier 1 — HARD BLOCK: 100% fresh AND large sample (very high confidence)
+            if fresh_ratio >= 1.0 and queried_count >= 5:
                 return SecurityCheckResponse(
                     result=CheckResult.BLOCK,
                     reason=f"SYBIL_FRESH_WALLETS: {fresh_count}/{queried_count} top holders "
-                           f"({fresh_ratio:.0%}) were created within last 24h — coordinated Sybil launch",
+                           f"({fresh_ratio:.0%}) all created within last 7 days — coordinated Sybil launch",
                     details={
                         'fresh_wallet_count': fresh_count,
                         'queried_count': queried_count,
                         'fresh_ratio': round(fresh_ratio, 3),
                     }
                 )
+
+            # Tier 2 — PENALTY (-20%): 80%+ fresh with good sample
+            if fresh_ratio >= 0.80 and queried_count >= 4:
+                logger.warning(
+                    f"⚠️ [FRESH_WALLETS] {token_address[:8]}: {fresh_count}/{queried_count} "
+                    f"holders fresh ({fresh_ratio:.0%}) — applying penalty, passing to AI"
+                )
+                return SecurityCheckResponse(
+                    result=CheckResult.PASS,
+                    reason=f"FRESH_WALLETS_SOFT: {fresh_count}/{queried_count} holders "
+                           f"({fresh_ratio:.0%}) created <7d — suspicious but not conclusive",
+                    details={
+                        'fresh_wallet_penalty': 0.20,
+                        'fresh_wallet_count': fresh_count,
+                        'queried_count': queried_count,
+                        'fresh_ratio': round(fresh_ratio, 3),
+                    }
+                )
+
+            # Tier 3 — PASS: anything below 80% is likely organic
             return None
+
         except Exception as _e:
             logger.debug(f"[FRESH_WALLETS] Error for {token_address[:8]}: {_e}")
             return None

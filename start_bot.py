@@ -1178,6 +1178,13 @@ async def main():
                                     security_confidence_penalty += sybil_mid_penalty
                                     token_data['security_confidence_penalty'] = security_confidence_penalty
 
+                                # Task #27: Fresh wallet soft penalty (80%+ fresh wallets but not 100% confirmed)
+                                fresh_wallet_penalty = holders_details.get('fresh_wallet_penalty', 0)
+                                if fresh_wallet_penalty > 0:
+                                    logger.warning(f"⚠️ FRESH_WALLET PENALTY: -{fresh_wallet_penalty*100:.0f}% (80%+ holders have wallets <7d old — suspicious but passing to AI)")
+                                    security_confidence_penalty += fresh_wallet_penalty
+                                    token_data['security_confidence_penalty'] = security_confidence_penalty
+
                                 # Volume consolidation penalty — token is >12h old with very low volume
                                 # Passes to AI but with reduced confidence so it doesn't become a signal
                                 # unless the AI pattern analysis sees something compelling
