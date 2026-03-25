@@ -1,0 +1,219 @@
+Short answer: **Your filter is too aggressive at the wrong place.**
+You’re likely killing **future runners**, not just dead tokens.
+
+Let’s break it down cleanly 👇
+
+---
+
+# 🧠 What’s actually happening
+
+You go from:
+
+* 194 → 56 (volume stage)
+* 56 → 0 (security nukes everything)
+
+👉 This is a **double over-filtering problem**
+
+But the **main damage is here:**
+
+> “Post-pump dead zone”
+
+---
+
+# ⚠️ The REAL issue: your “dead zone” rule
+
+### Current rule:
+
+> Age > 6h AND Volume < 10% of MC → ❌ BLOCK
+
+### Why this is dangerous:
+
+This removes:
+
+* consolidation phases
+* accumulation phases
+* second-leg pumps
+
+👉 Which are EXACTLY where smart money enters
+
+---
+
+# 📉 Real-world behavior (important)
+
+Most good tokens look like this:
+
+1. Launch → pump
+2. Dump → looks “dead”
+3. Quiet accumulation (LOW volume)
+4. 🚀 Second pump (big move)
+
+👉 Your bot:
+
+* sees step 3
+* says: “dead”
+* ❌ removes it
+
+---
+
+# 🔍 Your other filters (quick evaluation)
+
+### ✅ Good (keep these)
+
+* Vol/MC > 200x + low liquidity
+  → pure manipulation
+
+* Liquidity < 8%
+  → very dangerous
+
+👉 These are **correct**
+
+---
+
+### ⚠️ Problematic (main issue)
+
+#### ❌ Post-pump dead zone
+
+This is removing:
+👉 probably **70–80% of your 138 tokens**
+
+And some of those are:
+
+* legit setups
+* just cooling down
+
+---
+
+# 🔥 What I would change (exactly)
+
+## ✅ FIX 1 — Relax the dead zone
+
+### Replace:
+
+> Age > 6h AND Vol < 10%
+
+### With:
+
+👉 Option A (simple):
+
+* Age > 12h
+* Vol < **5%**
+
+---
+
+👉 Option B (better):
+
+* Age > 8h
+* Vol < 5%
+* AND price trend = down
+
+(only kill actual dead coins)
+
+---
+
+## 🧠 FIX 2 — Turn it into a PENALTY, not a BLOCK
+
+Instead of:
+→ ❌ remove token
+
+Do:
+→ ⚠️ lower score / confidence
+
+👉 This is HUGE
+
+Because:
+
+* AI stage can still evaluate it
+* you don’t lose hidden gems
+
+---
+
+## 🧠 FIX 3 — Add “revival detection”
+
+If:
+
+* volume suddenly increases again
+* after a quiet phase
+
+👉 boost score instead of blocking
+
+---
+
+# ⚠️ Bigger problem: 56 → 0
+
+Even if volume filter is fixed:
+
+👉 Your **security stage is too strict**
+
+You are likely:
+
+* stacking multiple hard blocks
+* instead of scoring
+
+---
+
+# 🚀 My honest diagnosis
+
+### Volume filter:
+
+👉 **7/10 (too aggressive on dead zone)**
+
+### Security stage:
+
+👉 probably **overfitted / too binary**
+
+---
+
+# 💡 Best setup (what pros do)
+
+Instead of:
+
+* pass / fail
+
+Use:
+
+* scoring system
+
+Example:
+
+* bad liquidity → -40
+* sybil pattern → -60
+* low volume → -20
+
+Then:
+
+* threshold = -70 → block
+* otherwise → pass to AI
+
+---
+
+# 🧠 Final answer
+
+👉 Yes, your suspicion is correct
+
+You are **filtering out valid tokens**
+mainly because of:
+
+> ❌ “Age > 6h AND Vol < 10%”
+
+---
+
+# ⚡ My recommendation
+
+Do this immediately:
+
+1. Change to:
+
+   * Age > 10–12h
+   * Vol < 5%
+
+2. Make it a **penalty instead of block**
+
+3. Let AI decide the final call
+
+---
+
+If you want, I can:
+👉 simulate your pipeline with better thresholds
+👉 or design a **perfect scoring model** so you stop getting 0 tokens through
+
+That’s the next step to actually make CoinCatcher profitable.

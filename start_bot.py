@@ -1161,10 +1161,28 @@ async def main():
                                 
                                 if cluster_confidence_penalty > 0:
                                     logger.warning(f"⚠️ CLUSTER DETECTION PENALTY: -{cluster_confidence_penalty*100:.0f}% (cluster check failed/skipped)")
-                                    # Add to total security penalty
                                     security_confidence_penalty += cluster_confidence_penalty
                                     token_data['security_confidence_penalty'] = security_confidence_penalty
-                                
+
+                                # Task #26: Bubblemaps unavailability penalty
+                                bubblemaps_penalty = holders_details.get('bubblemaps_confidence_penalty', 0)
+                                if bubblemaps_penalty > 0:
+                                    logger.warning(f"⚠️ BUBBLEMAPS PENALTY: -{bubblemaps_penalty*100:.0f}% (Bubblemaps API unavailable)")
+                                    security_confidence_penalty += bubblemaps_penalty
+                                    token_data['security_confidence_penalty'] = security_confidence_penalty
+
+                                # Volume consolidation penalty — token is >12h old with very low volume
+                                # Passes to AI but with reduced confidence so it doesn't become a signal
+                                # unless the AI pattern analysis sees something compelling
+                                if token_data.get('low_volume_consolidation'):
+                                    _lvc_penalty = 0.20
+                                    logger.warning(
+                                        f"⚠️ LOW_VOL_CONSOLIDATION PENALTY: -{_lvc_penalty*100:.0f}% "
+                                        f"(>12h old, <5% vol/MC — possible accumulation phase)"
+                                    )
+                                    security_confidence_penalty += _lvc_penalty
+                                    token_data['security_confidence_penalty'] = security_confidence_penalty
+
                                 # Extract whale data for AI learning
                                 token_data['whale_activity_tier'] = holders_details.get('whale_activity_tier')
                                 token_data['whale_buy_ratio'] = holders_details.get('whale_buy_ratio')

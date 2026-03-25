@@ -639,13 +639,24 @@ class SolanaTrackerFilteredDiscovery:
                 elif liquidity_mc_ratio > 1.00:
                     rejection_reason = f"Liquidity/MC ratio {liquidity_mc_ratio:.1%} too high (max 100%)"
             
-            # 🚨 POST-PUMP DETECTION: Avoid tokens that already pumped and dumped (USER REQUEST)
-            # If token is >6 hours old with very low volume, it likely already had its pump
-            if not rejection_reason and token_age_minutes > 360:  # >6 hours old
-                vol_mc_ratio = volume_24h / market_cap if market_cap > 0 else 0
-                if vol_mc_ratio < 0.1:  # Volume <10% of MC = dead/post-pump token
-                    rejection_reason = f"POST-PUMP: Token is {token_age_minutes/60:.1f}h old with only {vol_mc_ratio:.2f}x vol/MC - likely missed the pump"
-            
+            # 🚨 POST-PUMP DETECTION (relaxed Mar 2026):
+            # Previous rule: >6h old AND vol < 10% → hard BLOCK
+            # Problem: was killing consolidation / accumulation / second-leg setups
+            # New rule: >12h old AND vol < 5% → soft PENALTY (pass to AI with flag)
+            # Only hard-block truly dead tokens (>18h, <2% vol/MC)
+            low_volume_consolidation = False
+            if not rejection_reason and market_cap > 0:
+                vol_mc_ratio_check = volume_24h / market_cap
+                if token_age_minutes > 1080 and vol_mc_ratio_check < 0.02:  # >18h AND <2% = genuinely dead
+                    rejection_reason = f"DEAD_TOKEN: {token_age_minutes/60:.1f}h old, {vol_mc_ratio_check:.3f}x vol/MC — no trading activity"
+                elif token_age_minutes > 720 and vol_mc_ratio_check < 0.05:  # >12h AND <5% = likely consolidating
+                    # Pass through with penalty flag — AI will apply confidence reduction
+                    low_volume_consolidation = True
+                    logger.info(
+                        f"⚠️ [LOW_VOL_CONSOLIDATION] {token_name}: {token_age_minutes/60:.1f}h old, "
+                        f"{vol_mc_ratio_check:.3f}x vol/MC — passing to AI with penalty flag"
+                    )
+
             # Handle rejection or acceptance
             if rejection_reason:
                 logger.info(f"🚫 PRE-SCREEN BLOCK: {token_name} - {rejection_reason}")
@@ -653,9 +664,11 @@ class SolanaTrackerFilteredDiscovery:
                     retry_system.record_rejection(token_data, rejection_reason)
             else:
                 # Token passed all pre-screening checks
-                # B2F SUCCESS TRACKING: Log tokens that pass sweet spot screening
                 vol_mc_ratio = volume_24h/market_cap if market_cap > 0 else 0
                 liq_mc_ratio = liquidity/market_cap if market_cap > 0 else 0
+
+                if low_volume_consolidation:
+                    token['low_volume_consolidation'] = True  # AI scoring will apply -20% confidence penalty
                 
                 if market_cap >= 150000 and market_cap <= 400000:
                     logger.info(f"🎯 SWEET SPOT SUCCESS: {token_name} - MC=${market_cap:,.0f}, Vol/MC: {vol_mc_ratio:.1f}x, Age: {token_age_minutes:.1f}m - EXACTLY THE B2F WINDOW!")
@@ -738,6 +751,10 @@ class SolanaTrackerFilteredDiscovery:
                 normalized["volume_5min"] = float(token.get("volume_5m", 0))  # Backward compatibility
                 normalized["volume_30min_avg"] = float(token.get("volume_30m", 0))  # 30-minute volume for ratio calc
                 
+                # Carry forward penalty flags set during pre-screening
+                if token.get('low_volume_consolidation'):
+                    normalized['low_volume_consolidation'] = True  # AI stage will apply -20% confidence penalty
+
                 # Add basic token data without security filtering - let pipeline handle security
                 if normalized["address"] and normalized["market_cap"] > 0:
                     normalized_tokens.append(normalized)
