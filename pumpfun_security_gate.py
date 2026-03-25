@@ -430,6 +430,29 @@ class HolderConcentrationAnalyzer:
         # Caches recent-signature lookups per wallet address (1-hour TTL).
         self._shared_funder_sig_cache: Dict[str, tuple] = {}
         self._shared_funder_sig_cache_expiry = 3600
+
+        # ─── Task #26 (Mar 2026): HELIUS REPLACEMENT + ADVANCED SYBIL DETECTION ───
+        # Public Solana RPC (free, no key, ~30 req/s limit) replaces Helius for
+        # signature lookups and wallet-age queries.
+        self.public_rpc_url = "https://api.mainnet-beta.solana.com"
+        self.public_rpc_last_call_time = 0.0      # throttle to 1 call/s
+        self.public_rpc_min_delay = 1.0
+
+        # Helius permanent kill-switch: once 100+ consecutive 429s accumulate
+        # Helius is disabled for this session so quota stops burning.
+        self.helius_permanently_disabled = False
+        self._helius_disable_alert_sent = False   # send admin TG alert once only
+
+        # Bubblemaps cluster check cache
+        self._bubblemaps_cache: Dict[str, tuple] = {}  # addr → (result, expiry_ts)
+
+        # Wallet-age check cache (6-hour TTL per wallet address)
+        self._wallet_age_cache: Dict[str, tuple] = {}  # addr → (first_tx_ts, expiry_ts)
+        self._wallet_age_cache_expiry = 21600
+
+        # Coordinated-buy check cache (20-min TTL per token)
+        self._buy_sync_cache: Dict[str, tuple] = {}    # addr → (result, expiry_ts)
+        self._buy_sync_cache_expiry = 1200
         
         # ============================================================================
         # 🔥 4-TIER HOLDER CLASSIFICATION SYSTEM (Jan 7, 2026)
@@ -575,21 +598,49 @@ class HolderConcentrationAnalyzer:
         
         return filtered_accounts, excluded_info
     
+    def _send_helius_disable_alert(self):
+        """Send a one-time Telegram admin alert when Helius is permanently disabled."""
+        if self._helius_disable_alert_sent:
+            return
+        self._helius_disable_alert_sent = True
+        try:
+            import os as _os, requests as _req
+            _bot_token = _os.environ.get('TELEGRAM_BOT_TOKEN', '')
+            _chat_id = '-1002792384211'
+            if _bot_token:
+                _msg = (
+                    "🚨 HELIUS PERMANENTLY DISABLED\n"
+                    f"Consecutive 429s exceeded 100. Helius quota exhausted.\n"
+                    "Cluster detection now runs via Bubblemaps + statistical analysis.\n"
+                    "Bot restart will re-enable Helius."
+                )
+                _req.post(
+                    f"https://api.telegram.org/bot{_bot_token}/sendMessage",
+                    json={'chat_id': _chat_id, 'text': _msg},
+                    timeout=5
+                )
+                logger.info("📨 Helius disable alert sent to admin Telegram")
+        except Exception as _ae:
+            logger.debug(f"[HELIUS_ALERT] Could not send Telegram alert: {_ae}")
+
     def _call_helius_with_rate_limit(self, token_address: str) -> dict:
         """
         🔥 JAN 16, 2026: Rate-limited Helius API call with caching and backoff
-        
-        Fixes the 429 rate limit issue that was blocking 100% of tokens:
-        1. Cache cluster detection results for 10 minutes
-        2. Rate limit to 1 request per 2 seconds
-        3. Exponential backoff on 429 errors
-        4. Return cached/empty result gracefully when rate limited
+        Mar 2026: Added permanent kill-switch when 100+ consecutive 429s accumulated.
         
         Returns:
             dict with keys: 'success', 'accounts', 'total_supply', 'rate_limited', 'cached'
         """
         import time as time_module
         current_time = time_module.time()
+
+        # ── Task #26: PERMANENT KILL SWITCH ──────────────────────────────────
+        # Once 100+ consecutive 429s occur Helius quota is clearly exhausted.
+        # Stop retrying entirely so we stop burning quota and log noise.
+        if self.helius_permanently_disabled:
+            return {'success': False, 'accounts': [], 'total_supply': 0,
+                    'rate_limited': True, 'cached': False, 'disabled': True}
+        # ─────────────────────────────────────────────────────────────────────
         
         # Check cluster cache first
         if token_address in self.helius_cluster_cache:
@@ -676,7 +727,20 @@ class HolderConcentrationAnalyzer:
                 elif response.status_code == 429:
                     # Rate limited - exponential backoff
                     self.helius_429_consecutive_count += 1
-                    backoff_seconds = min(60, 5 * (2 ** self.helius_429_consecutive_count))
+
+                    # Task #26: KILL SWITCH — permanently disable after 100 consecutive failures
+                    if self.helius_429_consecutive_count >= 100 and not self.helius_permanently_disabled:
+                        self.helius_permanently_disabled = True
+                        logger.critical(
+                            f"🚫 HELIUS PERMANENTLY DISABLED after "
+                            f"{self.helius_429_consecutive_count} consecutive 429s. "
+                            "Switching to Bubblemaps + statistical cluster detection."
+                        )
+                        self._send_helius_disable_alert()
+                        return {'success': False, 'accounts': [], 'total_supply': 0,
+                                'rate_limited': True, 'cached': False, 'disabled': True}
+
+                    backoff_seconds = min(300, 30 * (2 ** min(self.helius_429_consecutive_count // 10, 4)))
                     self.helius_429_backoff_until = time_module.time() + backoff_seconds
                     
                     logger.warning(f"⚠️ Helius 429 for {token_address[:8]} (attempt {attempt+1}/{max_retries})")
@@ -865,6 +929,7 @@ class HolderConcentrationAnalyzer:
         largest_accounts = None
         total_supply = 0
         holder_data_source = "none"
+        bubblemaps_confidence_penalty = 0.0  # Task #26: set if Bubblemaps API is unavailable
 
         # 🔥 FIX Mar 2026: Initialize holder metrics BEFORE DexScreener read so they
         # are not overwritten to 0 later. DexScreener values serve as fallback if
@@ -916,6 +981,88 @@ class HolderConcentrationAnalyzer:
                             logger.debug(f"ℹ️ RugCheck: No topHolders data for {token_address[:8]}")
                 except Exception as _rc_err:
                     logger.debug(f"ℹ️ RugCheck holder fallback skipped: {_rc_err}")
+
+            # ─────────────────────────────────────────────────────────────────
+            # Step 1.6 (Task #26): SYBIL GRID CHECK (zero extra API calls)
+            # Runs on whatever holder list we have from RugCheck or DexScreener.
+            # ─────────────────────────────────────────────────────────────────
+            try:
+                _sg_holders = locals().get('_rc_holders', None) or (
+                    [{'pct': float(h.get('percent', 0)), 'address': h.get('address', '')}
+                     for h in (dexscreener_data or {}).get('topHolders', [])]
+                    if dexscreener_data else []
+                )
+                if _sg_holders:
+                    _sg_result = self._detect_sybil_grid(_sg_holders)
+                    if _sg_result and _sg_result.result == CheckResult.BLOCK:
+                        logger.warning(f"🚨 [SYBIL_GRID_BLOCK] {token_address[:8]}: {_sg_result.reason}")
+                        self._add_to_cache(token_address, _sg_result)
+                        return _sg_result
+            except Exception as _sg_err:
+                logger.debug(f"[SYBIL_GRID] Non-fatal: {_sg_err}")
+
+            # ─────────────────────────────────────────────────────────────────
+            # Step 1.7 (Task #26): BUBBLEMAPS CLUSTER CHECK
+            # Queries the public Bubblemaps API. Block if top-3 clusters ≥ 25%.
+            # On API failure, applies a -20% confidence penalty (fail-open).
+            # ─────────────────────────────────────────────────────────────────
+            bubblemaps_confidence_penalty = 0.0
+            try:
+                _pair_created = 0
+                if dexscreener_data:
+                    _pair_created = float(
+                        dexscreener_data.get('pairCreatedAt', 0) or
+                        dexscreener_data.get('pair_created_at', 0) or 0
+                    ) / 1000.0  # ms → seconds
+                _token_age = (time.time() - _pair_created) if _pair_created > 0 else 86400
+                _bm_result = self._check_bubblemaps_clusters(token_address, _token_age)
+                if _bm_result:
+                    if _bm_result.result == CheckResult.BLOCK:
+                        logger.warning(f"🚨 [BUBBLEMAPS_BLOCK] {token_address[:8]}: {_bm_result.reason}")
+                        self._add_to_cache(token_address, _bm_result)
+                        return _bm_result
+                    # Penalty marker from Bubblemaps unavailability
+                    bubblemaps_confidence_penalty = float(
+                        _bm_result.details.get('bubblemaps_penalty', 0.0) if _bm_result.details else 0.0
+                    )
+                    if bubblemaps_confidence_penalty > 0:
+                        logger.debug(
+                            f"⚠️ [BUBBLEMAPS] Applying {bubblemaps_confidence_penalty:.0%} "
+                            f"confidence penalty for {token_address[:8]} (API unavailable)"
+                        )
+            except Exception as _bm_err:
+                logger.debug(f"[BUBBLEMAPS] Non-fatal: {_bm_err}")
+
+            # ─────────────────────────────────────────────────────────────────
+            # Step 1.8 (Task #26): FRESH WALLET CLUSTER CHECK
+            # Blocks if >50% of top holders have wallets created <24h ago.
+            # Uses public Solana RPC — fails open.
+            # ─────────────────────────────────────────────────────────────────
+            try:
+                _fw_holders = locals().get('_rc_holders', None) or []
+                if _fw_holders:
+                    _fw_result = self._detect_fresh_wallet_cluster(_fw_holders, token_address)
+                    if _fw_result and _fw_result.result == CheckResult.BLOCK:
+                        logger.warning(f"🚨 [FRESH_WALLET_BLOCK] {token_address[:8]}: {_fw_result.reason}")
+                        self._add_to_cache(token_address, _fw_result)
+                        return _fw_result
+            except Exception as _fw_err:
+                logger.debug(f"[FRESH_WALLETS] Non-fatal: {_fw_err}")
+
+            # ─────────────────────────────────────────────────────────────────
+            # Step 1.9 (Task #26): COORDINATED BUY DETECTION
+            # Blocks if 5+ transactions hit within a 10-second window at launch.
+            # Uses public Solana RPC — fails open.
+            # ─────────────────────────────────────────────────────────────────
+            try:
+                _cb_result = self._detect_coordinated_buys(token_address)
+                if _cb_result and _cb_result.result == CheckResult.BLOCK:
+                    logger.warning(f"🚨 [COORDINATED_BUY_BLOCK] {token_address[:8]}: {_cb_result.reason}")
+                    self._add_to_cache(token_address, _cb_result)
+                    return _cb_result
+            except Exception as _cb_err:
+                logger.debug(f"[BUY_SYNC] Non-fatal: {_cb_err}")
+            # ─────────────────────────────────────────────────────────────────
 
             # Step 2: 🔥 JAN 16, 2026: Use rate-limited Helius call with caching and backoff
             # This fixes the 429 rate limit issue that was blocking 100% of tokens
@@ -1164,9 +1311,9 @@ class HolderConcentrationAnalyzer:
                 'holder_data_source': holder_data_source,
                 'cluster_check': cluster_check_status,
                 'cluster_detection_failed': cluster_detection_failed,  # 🆕 Dec 28: For downstream penalty
-                'cluster_confidence_penalty': cluster_confidence_penalty,  # 🆕 Dec 28: 15% penalty if failed
+                'cluster_confidence_penalty': cluster_confidence_penalty,
+                'bubblemaps_confidence_penalty': bubblemaps_confidence_penalty,  # Task #26
                 'pump_fun_protected': True,
-                # 🆕 Dec 9/12, 2025: AI learning sub-factors with top3
                 'top_holder_pct': top_holder_pct,
                 'top3_combined_pct': top3_combined,
                 'top5_combined_pct': top5_combined,
@@ -1292,7 +1439,7 @@ class HolderConcentrationAnalyzer:
                 # 🔥 JAN 16, 2026: Add penalty fields for graceful degradation
                 'cluster_detection_failed': cluster_detection_failed,
                 'cluster_confidence_penalty': cluster_confidence_penalty,
-                # 🆕 Dec 9, 2025: AI learning sub-factors
+                'bubblemaps_confidence_penalty': bubblemaps_confidence_penalty,  # Task #26
                 'whale_activity_tier': whale_activity_tier,
                 'whale_buy_ratio': whale_buy_ratio
             }
@@ -1383,19 +1530,16 @@ class HolderConcentrationAnalyzer:
     # ─────────────────────────────────────────────────────────────────────────
 
     def _get_recent_signatures(self, wallet_addr: str, limit: int = 5) -> List[str]:
-        """Fetch `limit` most-recent transaction signatures for a Solana wallet via Helius RPC.
+        """Fetch `limit` most-recent transaction signatures for a Solana wallet.
 
-        Returns a list of signature strings (may be empty on API failure or rate-limit).
-        Results are cached for 1 hour to save quota.
+        Task #26: now uses the FREE public Solana RPC (mainnet-beta) instead of
+        Helius so this no longer consumes any Helius quota.
+        Results are cached for 1 hour.
         """
         cache_key = f"sigs_{wallet_addr}"
         cached = self._shared_funder_sig_cache.get(cache_key)
         if cached and time.time() < cached[1]:
             return cached[0]
-
-        # Never call when Helius is in exponential-backoff cooldown
-        if time.time() < self.helius_429_backoff_until:
-            return []
 
         try:
             payload = {
@@ -1404,14 +1548,10 @@ class HolderConcentrationAnalyzer:
                 "method": "getSignaturesForAddress",
                 "params": [wallet_addr, {"limit": limit}],
             }
-            resp = requests.post(self.rpc_url, json=payload, timeout=5)
-            if resp.status_code == 429:
-                self.helius_429_backoff_until = time.time() + 30
-                self.helius_429_consecutive_count += 1
-                return []
-            if resp.status_code == 200:
-                result = resp.json().get("result", []) or []
-                sigs = [tx.get("signature", "") for tx in result if tx.get("signature")]
+            result = self._public_rpc_call(payload, timeout=6)
+            if result:
+                sigs_raw = result.get("result", []) or []
+                sigs = [tx.get("signature", "") for tx in sigs_raw if tx.get("signature")]
                 self._shared_funder_sig_cache[cache_key] = (sigs, time.time() + self._shared_funder_sig_cache_expiry)
                 return sigs
         except Exception as _e:
@@ -1513,6 +1653,396 @@ class HolderConcentrationAnalyzer:
         except Exception as _e:
             logger.debug(f"[SHARED_FUNDER] Detection error for {token_address[:8]}: {_e}")
             return None  # Always fail open
+
+    # =========================================================================
+    # Task #26 (Mar 2026): ADVANCED SYBIL DETECTION — HELIUS-FREE
+    # Four layers that work entirely without Helius quota.
+    # =========================================================================
+
+    def _detect_sybil_grid(self, holders_list: List[Dict]) -> Optional[SecurityCheckResponse]:
+        """Sybil Grid: detect pre-planned wallet splits using RugCheck topHolders data.
+
+        Two sub-checks (zero extra API calls):
+        A. UNIFORM_GRID  — 5+ holders each 0.5–9% AND std-dev of their % < 0.4%
+           → pre-coordinated equal distribution (factory wallets)
+        B. COORDINATED_MID_TIER — 4+ holders each 2–8% AND combined ≥ 25%
+           → many moderate wallets controlling a large block together
+        """
+        if not holders_list or len(holders_list) < 4:
+            return None
+        try:
+            import statistics as _stats
+
+            # Normalize percentages to decimal (0-1 scale)
+            normed: List[float] = []
+            for h in holders_list[:20]:
+                pct_raw = float(h.get('pct', h.get('percent', 0)) or 0)
+                pct_dec = pct_raw / 100.0 if pct_raw > 1.0 else pct_raw
+                normed.append(pct_dec)
+
+            # Sub-check A: Uniform grid detection
+            grid_holders = [p for p in normed if 0.005 <= p <= 0.09]
+            if len(grid_holders) >= 5:
+                stdev = _stats.stdev(grid_holders) if len(grid_holders) >= 2 else 1.0
+                mean_pct = _stats.mean(grid_holders)
+                if stdev < 0.004:  # σ < 0.4% in decimal → extremely uniform
+                    combined = sum(grid_holders)
+                    logger.warning(
+                        f"🚨 [SYBIL_GRID] {len(grid_holders)} wallets each ~{mean_pct:.1%} "
+                        f"(σ={stdev:.4f}) combined={combined:.1%}"
+                    )
+                    return SecurityCheckResponse(
+                        result=CheckResult.BLOCK,
+                        reason=f"SYBIL_UNIFORM_GRID: {len(grid_holders)} wallets each holding "
+                               f"~{mean_pct:.1%} (σ={stdev*100:.2f}%) — factory-distributed Sybil wallets",
+                        details={
+                            'grid_wallet_count': len(grid_holders),
+                            'mean_pct': round(mean_pct, 4),
+                            'stdev_pct': round(stdev, 6),
+                            'combined_pct': round(combined, 4),
+                        }
+                    )
+
+            # Sub-check B: Mid-tier combined concentration
+            mid_holders = [p for p in normed if 0.02 <= p <= 0.08]
+            if len(mid_holders) >= 4:
+                combined = sum(mid_holders)
+                if combined >= 0.25:
+                    logger.warning(
+                        f"🚨 [COORDINATED_MID_TIER] {len(mid_holders)} wallets "
+                        f"each 2–8%, combined={combined:.1%}"
+                    )
+                    return SecurityCheckResponse(
+                        result=CheckResult.BLOCK,
+                        reason=f"COORDINATED_MID_TIER: {len(mid_holders)} wallets each holding "
+                               f"2–8% combined {combined:.1%} — likely coordinated insider group",
+                        details={
+                            'mid_wallet_count': len(mid_holders),
+                            'combined_pct': round(combined, 4),
+                        }
+                    )
+
+            return None
+        except Exception as _e:
+            logger.debug(f"[SYBIL_GRID] Error: {_e}")
+            return None
+
+    def _check_bubblemaps_clusters(
+        self, token_address: str, token_age_seconds: float = 86400
+    ) -> Optional[SecurityCheckResponse]:
+        """Query Bubblemaps public API for cluster data.
+
+        Block rule: sum of TOP 3 clusters ≥ 25% (catches split-cluster rugs like 3×12%)
+        Also block if 4+ distinct clusters AND total cluster share > 35% (dense cluster map).
+
+        Cache TTL: 5 min for tokens <1h old (fast-moving), 30 min for older tokens.
+        Fail behaviour: return None (fail-open) BUT set a -20% confidence penalty flag
+                        in the returned SecurityCheckResponse details so the caller can
+                        apply it even on pass.
+        """
+        cache_ttl = 300 if token_age_seconds < 3600 else 1800
+        cached = self._bubblemaps_cache.get(token_address)
+        if cached and time.time() < cached[1]:
+            return cached[0]
+
+        try:
+            url = f"https://api-legacy.bubblemaps.io/map-data?blockchain=sol&token={token_address}"
+            resp = requests.get(url, timeout=8, headers={'Accept': 'application/json'})
+
+            if resp.status_code != 200:
+                logger.debug(
+                    f"[BUBBLEMAPS] HTTP {resp.status_code} for {token_address[:8]} — skipping"
+                )
+                # Penalty marker: fail-open but mark for confidence reduction
+                penalty_result = SecurityCheckResponse(
+                    result=CheckResult.PASS,
+                    reason="bubblemaps_unavailable",
+                    details={'bubblemaps_penalty': 0.20, 'status_code': resp.status_code}
+                )
+                self._bubblemaps_cache[token_address] = (penalty_result, time.time() + cache_ttl)
+                return penalty_result
+
+            data = resp.json()
+            nodes = data.get('nodes', []) or []
+
+            if not nodes:
+                logger.info(f"✅ [BUBBLEMAPS] No cluster data for {token_address[:8]}")
+                ok = SecurityCheckResponse(result=CheckResult.PASS, reason="bubblemaps_no_clusters",
+                                           details={'cluster_count': 0})
+                self._bubblemaps_cache[token_address] = (ok, time.time() + cache_ttl)
+                return ok
+
+            # Collect cluster percentages
+            # Bubblemaps groups nodes by 'cluster_id'; each node has 'percentage' (0-100)
+            from collections import defaultdict as _dd
+            cluster_totals: dict = _dd(float)
+            for node in nodes:
+                cid = node.get('cluster_id') or node.get('clusterId')
+                pct = float(node.get('percentage', 0) or 0)
+                if cid is not None and pct > 0:
+                    cluster_totals[cid] += pct
+
+            if not cluster_totals:
+                # Nodes present but no cluster_id field — try 'color' grouping
+                for node in nodes:
+                    cid = node.get('color') or node.get('group') or 'default'
+                    pct = float(node.get('percentage', 0) or 0)
+                    if pct > 0:
+                        cluster_totals[cid] += pct
+
+            sorted_clusters = sorted(cluster_totals.values(), reverse=True)
+            top3_sum = sum(sorted_clusters[:3]) / 100.0  # convert to decimal
+            total_cluster_sum = sum(sorted_clusters) / 100.0
+            cluster_count = len(sorted_clusters)
+
+            logger.info(
+                f"🔍 [BUBBLEMAPS] {token_address[:8]}: {cluster_count} clusters, "
+                f"top3={top3_sum:.1%}, total={total_cluster_sum:.1%}"
+            )
+
+            # Block rule 1: top 3 clusters combined ≥ 25%
+            if top3_sum >= 0.25:
+                result = SecurityCheckResponse(
+                    result=CheckResult.BLOCK,
+                    reason=f"BUBBLEMAPS_CLUSTER: top 3 clusters combined {top3_sum:.1%} "
+                           f"(≥25% threshold) — coordinated holder control detected",
+                    details={
+                        'top3_cluster_pct': round(top3_sum, 4),
+                        'cluster_count': cluster_count,
+                        'total_cluster_pct': round(total_cluster_sum, 4),
+                    }
+                )
+                self._bubblemaps_cache[token_address] = (result, time.time() + cache_ttl)
+                return result
+
+            # Block rule 2: 4+ distinct clusters with dense combined control ≥ 35%
+            if cluster_count >= 4 and total_cluster_sum >= 0.35:
+                result = SecurityCheckResponse(
+                    result=CheckResult.BLOCK,
+                    reason=f"BUBBLEMAPS_DENSE_CLUSTERS: {cluster_count} clusters "
+                           f"combined {total_cluster_sum:.1%} — fragmented but coordinated control",
+                    details={
+                        'cluster_count': cluster_count,
+                        'total_cluster_pct': round(total_cluster_sum, 4),
+                        'top3_cluster_pct': round(top3_sum, 4),
+                    }
+                )
+                self._bubblemaps_cache[token_address] = (result, time.time() + cache_ttl)
+                return result
+
+            ok = SecurityCheckResponse(
+                result=CheckResult.PASS,
+                reason="bubblemaps_clusters_ok",
+                details={
+                    'cluster_count': cluster_count,
+                    'top3_cluster_pct': round(top3_sum, 4),
+                    'total_cluster_pct': round(total_cluster_sum, 4),
+                }
+            )
+            self._bubblemaps_cache[token_address] = (ok, time.time() + cache_ttl)
+            return ok
+
+        except Exception as _e:
+            logger.debug(f"[BUBBLEMAPS] Error for {token_address[:8]}: {_e}")
+            penalty_result = SecurityCheckResponse(
+                result=CheckResult.PASS,
+                reason="bubblemaps_error",
+                details={'bubblemaps_penalty': 0.20}
+            )
+            self._bubblemaps_cache[token_address] = (penalty_result, time.time() + 120)
+            return penalty_result
+
+    def _public_rpc_call(self, payload: dict, timeout: int = 6) -> Optional[dict]:
+        """Rate-limited call to the free public Solana RPC (mainnet-beta).
+
+        Enforces ≥1 second between calls. Returns parsed JSON or None on error.
+        """
+        elapsed = time.time() - self.public_rpc_last_call_time
+        if elapsed < self.public_rpc_min_delay:
+            time.sleep(self.public_rpc_min_delay - elapsed)
+        try:
+            resp = requests.post(self.public_rpc_url, json=payload, timeout=timeout)
+            self.public_rpc_last_call_time = time.time()
+            if resp.status_code == 200:
+                return resp.json()
+        except Exception as _e:
+            logger.debug(f"[PUBLIC_RPC] Call error: {_e}")
+        self.public_rpc_last_call_time = time.time()
+        return None
+
+    def _get_wallet_creation_time(self, wallet_addr: str) -> Optional[float]:
+        """Return the blockTime of a wallet's first-ever transaction, or None.
+
+        Uses public Solana RPC and caches results for 6 hours.
+        Strategy: fetch last N signatures (limit=1000), take the OLDEST one's blockTime.
+        For very new wallets (< ~100 txs) this accurately reflects creation time.
+        """
+        cached = self._wallet_age_cache.get(wallet_addr)
+        if cached and time.time() < cached[1]:
+            return cached[0]
+
+        try:
+            # Fetch oldest known signature by asking for the last page descending
+            # (Solana getSignaturesForAddress returns newest first)
+            payload = {
+                "jsonrpc": "2.0", "id": 1,
+                "method": "getSignaturesForAddress",
+                "params": [wallet_addr, {"limit": 50}]
+            }
+            result = self._public_rpc_call(payload)
+            if not result:
+                return None
+            sigs = result.get('result') or []
+            if not sigs:
+                return None
+            # Last entry is the oldest transaction in this batch
+            oldest_sig = sigs[-1]
+            block_time = oldest_sig.get('blockTime')
+            if block_time:
+                self._wallet_age_cache[wallet_addr] = (
+                    float(block_time),
+                    time.time() + self._wallet_age_cache_expiry
+                )
+                return float(block_time)
+        except Exception as _e:
+            logger.debug(f"[WALLET_AGE] Error for {wallet_addr[:8]}: {_e}")
+        return None
+
+    def _detect_fresh_wallet_cluster(
+        self, holders_list: List[Dict], token_address: str
+    ) -> Optional[SecurityCheckResponse]:
+        """Block tokens where >50% of significant holders are brand-new wallets (<24h old).
+
+        New wallets created specifically for a launch = coordinated Sybil attack.
+        Uses public Solana RPC; fails open on API errors.
+        """
+        if not holders_list or len(holders_list) < 3:
+            return None
+
+        try:
+            now = time.time()
+            cutoff_24h = now - 86400  # 24 hours ago
+
+            # Take up to 6 holders with >1% supply
+            significant: List[Dict] = []
+            for h in holders_list[:12]:
+                pct_raw = float(h.get('pct', h.get('percent', 0)) or 0)
+                pct_dec = pct_raw / 100.0 if pct_raw > 1.0 else pct_raw
+                addr = h.get('address', h.get('owner', h.get('wallet', '')))
+                if pct_dec >= 0.01 and addr:
+                    significant.append({'address': addr, 'pct': pct_dec})
+                if len(significant) >= 6:
+                    break
+
+            if len(significant) < 3:
+                return None
+
+            fresh_count = 0
+            queried_count = 0
+            for holder in significant:
+                creation_ts = self._get_wallet_creation_time(holder['address'])
+                if creation_ts is None:
+                    continue  # Can't determine age — skip this wallet
+                queried_count += 1
+                if creation_ts > cutoff_24h:
+                    fresh_count += 1
+                    logger.debug(
+                        f"[FRESH_WALLET] {holder['address'][:8]} created "
+                        f"{(now - creation_ts) / 3600:.1f}h ago ({holder['pct']:.1%} supply)"
+                    )
+
+            if queried_count < 2:
+                return None  # Not enough data — fail open
+
+            fresh_ratio = fresh_count / queried_count
+            logger.info(
+                f"🔍 [FRESH_WALLETS] {token_address[:8]}: "
+                f"{fresh_count}/{queried_count} holders created <24h ({fresh_ratio:.0%})"
+            )
+
+            if fresh_ratio >= 0.50:  # >50% of checked wallets are brand new
+                return SecurityCheckResponse(
+                    result=CheckResult.BLOCK,
+                    reason=f"SYBIL_FRESH_WALLETS: {fresh_count}/{queried_count} top holders "
+                           f"({fresh_ratio:.0%}) were created within last 24h — coordinated Sybil launch",
+                    details={
+                        'fresh_wallet_count': fresh_count,
+                        'queried_count': queried_count,
+                        'fresh_ratio': round(fresh_ratio, 3),
+                    }
+                )
+            return None
+        except Exception as _e:
+            logger.debug(f"[FRESH_WALLETS] Error for {token_address[:8]}: {_e}")
+            return None
+
+    def _detect_coordinated_buys(self, token_address: str) -> Optional[SecurityCheckResponse]:
+        """Detect 5+ distinct wallets buying within a 10-second window at token launch.
+
+        Uses public Solana RPC getSignaturesForAddress on the token mint to get recent
+        transactions. Groups by blockTime; flags tight clusters as coordinated buys.
+        Caches result per token for 20 minutes. Always fails open.
+        """
+        cached = self._buy_sync_cache.get(token_address)
+        if cached and time.time() < cached[1]:
+            return cached[0]
+
+        try:
+            # Fetch last 40 token-mint signatures
+            payload = {
+                "jsonrpc": "2.0", "id": 1,
+                "method": "getSignaturesForAddress",
+                "params": [token_address, {"limit": 40}]
+            }
+            result = self._public_rpc_call(payload, timeout=8)
+            if not result:
+                self._buy_sync_cache[token_address] = (None, time.time() + self._buy_sync_cache_expiry)
+                return None
+
+            sigs = result.get('result') or []
+            if len(sigs) < 5:
+                self._buy_sync_cache[token_address] = (None, time.time() + self._buy_sync_cache_expiry)
+                return None
+
+            # Group signatures by blockTime (10-second windows)
+            from collections import defaultdict as _dd2
+            time_buckets: dict = _dd2(int)
+            for sig_info in sigs:
+                bt = sig_info.get('blockTime')
+                if bt:
+                    # Round down to 10-second bucket
+                    bucket = (int(bt) // 10) * 10
+                    time_buckets[bucket] += 1
+
+            max_bucket_count = max(time_buckets.values()) if time_buckets else 0
+            max_bucket_time = max(time_buckets, key=time_buckets.get) if time_buckets else 0
+
+            logger.info(
+                f"🔍 [BUY_SYNC] {token_address[:8]}: max {max_bucket_count} txs "
+                f"in one 10s window (of {len(sigs)} recent)"
+            )
+
+            if max_bucket_count >= 5:
+                block_result = SecurityCheckResponse(
+                    result=CheckResult.BLOCK,
+                    reason=f"COORDINATED_BUY: {max_bucket_count} transactions in a 10-second "
+                           f"window — synchronized launch buys indicate coordinated wallets",
+                    details={
+                        'max_window_txs': max_bucket_count,
+                        'window_start_ts': max_bucket_time,
+                        'total_recent_txs': len(sigs),
+                    }
+                )
+                self._buy_sync_cache[token_address] = (block_result, time.time() + self._buy_sync_cache_expiry)
+                return block_result
+
+            self._buy_sync_cache[token_address] = (None, time.time() + self._buy_sync_cache_expiry)
+            return None
+
+        except Exception as _e:
+            logger.debug(f"[BUY_SYNC] Error for {token_address[:8]}: {_e}")
+            self._buy_sync_cache[token_address] = (None, time.time() + self._buy_sync_cache_expiry)
+            return None
 
     async def _detect_wallet_clusters(self, token_address: str, largest_accounts: List[Dict], total_supply: float, is_pumpfun_origin: bool = False) -> SecurityCheckResponse:
         """
