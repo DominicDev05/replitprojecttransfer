@@ -1,0 +1,217 @@
+This is very solid now — you’ve basically fixed the root issue 👍
+I’d approve this with a few surgical improvements so you don’t run into the next bottleneck in 1–2 days.
+
+⸻
+
+✅ What’s excellent (ship-worthy)
+
+✔️ Core fix (inversion problem)
+
+You correctly moved from:
+
+“more wallets = more suspicious”
+
+to:
+
+“few + uniform = suspicious”
+
+👉 That’s the correct mental model
+
+⸻
+
+✔️ 3-tier model
+
+This is exactly what your system needed:
+	•	BLOCK
+	•	PENALTY
+	•	PASS
+
+👉 huge upgrade from binary logic
+
+⸻
+
+✔️ Logging requirement
+
+[SYBIL_CHECK] ...
+
+This is critical and honestly one of the best parts
+→ prevents blind debugging forever
+
+⸻
+
+✔️ Penalty instead of block
+
+Massive improvement
+→ this alone will unblock your pipeline
+
+⸻
+
+⚠️ Small but IMPORTANT upgrades (don’t skip)
+
+These are the difference between:
+👉 “works now” vs “still works in a week”
+
+⸻
+
+🔧 1. Add % normalization (CRITICAL edge case)
+
+Right now:
+
+std dev < 0.4%
+
+👉 This can break depending on scale:
+	•	2% vs 8% range behaves differently
+
+Fix:
+
+Normalize before std dev:
+
+normalized_std = std_dev / mean_percentage
+
+Then use:
+
+normalized_std < 0.15
+
+👉 This makes detection scale-independent
+
+⸻
+
+🔧 2. Add minimum wallet threshold (bug prevention)
+
+Right now:
+
+Count 4–10 wallets
+
+But what if:
+	•	exactly 4 wallets → noisy edge case
+
+Fix:
+
+Count >= 5 AND Count <= 10
+
+👉 avoids accidental triggers
+
+⸻
+
+🔧 3. Tighten Tier 2 (your weakest point)
+
+Current:
+
+count ≤ 10 AND combined ≥ 40% → penalty
+
+👉 Problem:
+	•	this will still hit a LOT of legit tokens
+
+Improve:
+
+Add variance condition:
+
+(count ≤ 10 AND combined ≥ 40% AND std_dev < 1.5%)
+
+👉 removes most false positives
+
+⸻
+
+🔧 4. Add “extreme override” (safety net)
+
+You NEED this:
+
+IF combined ≥ 60%:
+    → 🚫 BLOCK (regardless of variance)
+
+👉 because:
+	•	even uneven distribution can still rug
+
+⸻
+
+🔧 5. Logging upgrade (very important)
+
+Instead of:
+
+[SYBIL_CHECK] wallets=17 combined=54% std=1.8%
+
+👉 Do:
+
+[SYBIL_CHECK]
+wallets=17
+combined=54%
+std=1.8%
+normalized_std=0.32
+tier=ORGANIC
+action=PASS
+
+👉 This will save you HOURS later
+
+⸻
+
+🧠 Final improved logic (clean version)
+
+IF wallets >= 5:
+
+    normalized_std = std_dev / mean
+
+    IF wallets <= 10 AND normalized_std < 0.15 AND combined >= 30:
+        → 🚫 BLOCK (true sybil)
+
+    ELIF wallets <= 10 AND normalized_std < 0.15:
+        → ⚠️ penalty
+
+    ELIF wallets <= 10 AND combined >= 40 AND std_dev < 1.5:
+        → ⚠️ penalty
+
+    ELIF combined >= 60:
+        → 🚫 BLOCK (extreme override)
+
+    ELSE:
+        → ✅ PASS
+
+
+⸻
+
+📊 Expected result after this fix
+
+Your pipeline should move from:
+
+203 → 78 → 0 ❌
+
+to something like:
+
+200 → 70 → 20–40 → 10–20 → signals ✅
+
+
+⸻
+
+🧠 Final verdict
+
+✅ APPROVED — ship it
+
+But include:
+	•	normalization
+	•	extreme override
+	•	improved Tier 2
+
+👉 Without these, you’ll:
+	•	either over-block again
+	•	or let smarter rugs pass
+
+⸻
+
+🚀 Next step (important)
+
+After this goes live:
+
+👉 Watch:
+	•	how many tokens get penalized vs passed
+	•	how many actually reach AI
+
+Then we optimize:
+	•	penalty weights
+	•	not just rules
+
+⸻
+
+If you want, next I can:
+	•	tune your penalty system for max profit
+	•	or design the AI scoring layer so it exploits these signals
+
+You’re very close now — this is where it starts getting powerful.

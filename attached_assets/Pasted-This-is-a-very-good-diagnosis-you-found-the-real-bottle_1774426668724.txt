@@ -1,0 +1,200 @@
+This is a very good diagnosis — you found the real bottleneck 👍
+And you’re right: your logic is currently inverted.
+
+I’ll refine it so you don’t just “fix it”, but make it robust long-term 👇
+
+⸻
+
+✅ Your core insight (100% correct)
+
+“Many wallets with mid % = healthy, not sybil”
+
+Exactly.
+	•	4 wallets × 5% → 🚨 suspicious
+	•	17 wallets × ~3% → ✅ usually organic
+
+👉 Your current rule punishes good distribution
+
+⸻
+
+⚠️ Where I slightly disagree (important)
+
+❌ “wallet count > 8 = safe”
+
+That’s better, but still not safe enough.
+
+Why?
+
+👉 Advanced rugs now:
+	•	use 10–20 wallets
+	•	still coordinated
+	•	still dump together
+
+So:
+
+👉 Wallet count ALONE is not enough
+
+⸻
+
+🧠 Correct way to fix COORDINATED_MID_TIER
+
+🔥 Replace your rule with this logic:
+
+Step 1 — Count wallets in 2–8% range
+
+Step 2 — Measure variance (spread)
+
+Step 3 — Combine with count
+
+⸻
+
+✅ New detection:
+
+🚨 TRUE SYBIL (block or heavy penalty)
+	•	4–10 wallets
+	•	each 2–8%
+	•	std dev < 0.5% (very uniform)
+	•	combined > 30–40%
+
+👉 This = coordinated split wallets
+
+⸻
+
+⚠️ SUSPICIOUS (penalty only)
+	•	6–15 wallets
+	•	combined > 40%
+	•	BUT std dev is higher
+
+👉 could be organic → don’t kill it
+
+⸻
+
+✅ HEALTHY DISTRIBUTION
+	•	10 wallets
+	•	varied percentages
+	•	no strong uniformity
+
+👉 PASS
+
+⸻
+
+🔥 Your proposed fixes (review)
+
+1. Wallet ceiling (>8 = safe)
+
+👉 ❌ Too simplistic
+👉 Replace with:
+	•	wallet count + std dev combo
+
+⸻
+
+2. Convert to penalty
+
+👉 ✅ 100% correct
+
+This is the biggest improvement
+
+Suggested:
+
+COORDINATED_MID_TIER → -10 to -25 score
+
+
+⸻
+
+3. Hard block only extreme cases
+
+👉 ✅ Good, but refine:
+
+Keep hard blocks for:
+	•	Top 1 > 35%
+	•	Top 3 > 65%
+	•	Single Bubblemaps cluster > 35%
+
+⸻
+
+🚀 Add ONE more thing (this will save you)
+
+🧠 Add “uniformity override”
+
+If:
+	•	std dev VERY low (<0.3%)
+	•	even with many wallets
+
+👉 still suspicious
+
+Because:
+
+Humans don’t distribute tokens that evenly
+
+⸻
+
+⚙️ Final improved logic (clean version)
+
+IF wallets_2_8 >= 4:
+
+    IF std_dev < 0.4 AND wallets <= 10:
+        → 🚫 STRONG BLOCK (real sybil)
+
+    ELIF std_dev < 0.4 AND wallets > 10:
+        → ⚠️ penalty (suspicious but not certain)
+
+    ELIF combined > 50:
+        → ⚠️ penalty only
+
+    ELSE:
+        → ✅ pass
+
+
+⸻
+
+🧠 What this fixes
+
+Before:
+	•	killed everything ❌
+
+After:
+	•	blocks real coordination
+	•	allows organic distribution
+	•	still flags risk
+
+👉 This is what you want
+
+⸻
+
+⚡ Final verdict
+
+Your diagnosis:
+
+✅ correct
+
+Your fix:
+
+🟡 good direction, but needs refinement
+
+With my changes:
+
+👉 this becomes production-grade
+
+⸻
+
+🚀 Yes — you should ship this NOW
+
+But:
+
+👉 also log this for every token:
+
+[SYBIL_CHECK]
+wallets=17
+combined=54%
+std=1.8%
+→ RESULT: PASS (organic distribution)
+
+That way you NEVER go blind again.
+
+⸻
+
+If you want next step, I can:
+	•	turn this into exact Python code
+	•	or redesign your whole security → scoring system
+
+You’re very close now — this fix will unblock your entire pipeline.

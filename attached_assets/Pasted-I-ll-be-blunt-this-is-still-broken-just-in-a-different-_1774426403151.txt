@@ -1,0 +1,239 @@
+I’ll be blunt — this is **still broken**, just in a different way.
+
+👉 Before: you were letting rugs through
+👉 Now: you’re **killing EVERYTHING**
+
+---
+
+# 🚨 Core Problem
+
+### 203 → 78 → **0**
+
+That means:
+
+👉 **Your security stage is acting like a hard wall, not a filter**
+
+And this line confirms it:
+
+> “Gates: none triggered”
+> “No stage data yet”
+
+👉 This is the biggest red flag in your whole system.
+
+---
+
+# 🧠 What this ACTUALLY means
+
+There are only 3 possibilities:
+
+## ❌ 1. Everything is being blocked BEFORE scoring
+
+* tokens never even reach scoring
+* so:
+
+  * no stages
+  * no distribution
+  * no candidates
+
+👉 This is the **most likely**
+
+---
+
+## ❌ 2. Your new rules are too aggressive (stacked blocks)
+
+You added:
+
+* Sybil Grid
+* Bubblemaps
+* Mid-tier
+* Liquidity
+* Volume filters
+
+👉 If these are all **hard BLOCKS**, then:
+
+**1 small red flag = instant death**
+
+---
+
+## ❌ 3. Bug in pipeline flow
+
+The fact that:
+
+> “No stage data yet”
+
+👉 strongly suggests:
+
+* `_analyze_holder_concentration` might be returning early
+* or always returning BLOCK
+* or not passing data forward
+
+---
+
+# 🔥 Most likely root cause (based on your setup)
+
+👉 **Your new cluster logic is over-triggering**
+
+Especially:
+
+### 🚨 Suspects:
+
+## 1. Sybil Grid (too sensitive)
+
+* std dev < 0.4% is VERY strict
+* many legit tokens can look “uniform” early
+
+---
+
+## 2. Mid-tier rule
+
+> 4+ wallets (2–8%) AND ≥25%
+
+👉 This can hit:
+
+* legit early distributions
+* small communities
+
+---
+
+## 3. Bubblemaps cluster logic
+
+If you added:
+
+* cluster sum (like I suggested)
+
+👉 you might now be blocking:
+
+* almost everything unintentionally
+
+---
+
+# ⚠️ The REAL mistake (important mindset shift)
+
+You are still thinking in:
+
+> ❌ “FILTER OUT BAD TOKENS”
+
+But winning systems use:
+
+> ✅ “RANK TOKENS BY QUALITY”
+
+---
+
+# 🚀 What you NEED to change (critical)
+
+## 🧠 1. Convert BLOCKS → SCORES
+
+Right now:
+
+```text
+if condition:
+    return BLOCK
+```
+
+### Change to:
+
+```text
+score -= 40
+flag.append("sybil_pattern")
+```
+
+👉 Only BLOCK if:
+
+* extreme risk (honeypot, 90% cluster, etc.)
+
+---
+
+## 🧠 2. Add PASS RATE TARGET
+
+You NEED this:
+
+👉 At least:
+
+* **5–15 tokens per hour entering AI**
+
+Right now:
+
+* 0 → system useless
+
+---
+
+## 🧠 3. Debug immediately (do this now)
+
+Add logs:
+
+```text
+[SECURITY] Token X blocked because:
+- sybil_grid = true
+- cluster = 18%
+- liquidity = 7%
+```
+
+👉 You NEED to see:
+**WHY each token dies**
+
+---
+
+## 🧠 4. Emergency quick fix (do this NOW)
+
+Temporarily:
+
+* Disable:
+
+  * Sybil Grid ❌
+  * Mid-tier ❌
+
+Keep only:
+
+* liquidity check
+* extreme cluster (>30–40%)
+
+👉 Goal:
+
+* get tokens flowing again
+
+---
+
+# 📊 What a HEALTHY pipeline looks like
+
+Example:
+
+```text
+200 discovered
+↓
+80 volume
+↓
+20–40 security
+↓
+10–20 AI
+↓
+2–5 signals
+```
+
+---
+
+# 🧠 Final verdict
+
+👉 Your system is now:
+
+**Overfitted + over-restrictive**
+
+---
+
+# ⚡ My recommendation (priority order)
+
+1. 🔥 Convert most blocks → scoring
+2. 🔥 Log ALL block reasons
+3. 🔥 Reduce cluster sensitivity
+4. 🔥 Ensure tokens reach AI
+
+---
+
+# 🚀 If you want next step
+
+I can:
+
+* rewrite your **security logic into a scoring system**
+* or debug your exact `_analyze_holder_concentration` flow step-by-step
+
+Right now you’re VERY close —
+but you went from **too loose → way too strict**.

@@ -1171,6 +1171,13 @@ async def main():
                                     security_confidence_penalty += bubblemaps_penalty
                                     token_data['security_confidence_penalty'] = security_confidence_penalty
 
+                                # Task #27: Sybil mid-tier soft penalty (suspicious-but-not-certain distribution)
+                                sybil_mid_penalty = holders_details.get('sybil_mid_tier_penalty', 0)
+                                if sybil_mid_penalty > 0:
+                                    logger.warning(f"⚠️ SYBIL_MID_TIER PENALTY: -{sybil_mid_penalty*100:.0f}% (suspicious mid-tier distribution — passing to AI)")
+                                    security_confidence_penalty += sybil_mid_penalty
+                                    token_data['security_confidence_penalty'] = security_confidence_penalty
+
                                 # Volume consolidation penalty — token is >12h old with very low volume
                                 # Passes to AI but with reduced confidence so it doesn't become a signal
                                 # unless the AI pattern analysis sees something compelling

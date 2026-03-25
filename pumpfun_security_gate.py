@@ -1703,24 +1703,95 @@ class HolderConcentrationAnalyzer:
                         }
                     )
 
-            # Sub-check B: Mid-tier combined concentration
+            # Sub-check B: Mid-tier combined concentration (4-tier normalized-variance model)
+            # Task #27: replaced flat "4+ wallets, combined ≥ 25% → BLOCK" which was
+            # firing on every organic token (17 wallets × 3% = 51% combined = false block).
+            # Now uses normalized_std = stdev / mean (scale-independent) + wallet count.
             mid_holders = [p for p in normed if 0.02 <= p <= 0.08]
-            if len(mid_holders) >= 4:
-                combined = sum(mid_holders)
-                if combined >= 0.25:
-                    logger.warning(
-                        f"🚨 [COORDINATED_MID_TIER] {len(mid_holders)} wallets "
-                        f"each 2–8%, combined={combined:.1%}"
-                    )
-                    return SecurityCheckResponse(
+            count = len(mid_holders)
+            if count >= 5:  # Minimum 5 to avoid noisy edge cases
+                combined  = sum(mid_holders)
+                mean_p    = _stats.mean(mid_holders)
+                stdev_p   = _stats.stdev(mid_holders) if count >= 2 else 0.0
+                norm_std  = (stdev_p / mean_p) if mean_p > 0 else 999.0
+
+                # Determine tier
+                tier = action = ""
+                penalty_result = None
+                block_result   = None
+
+                if count <= 10 and norm_std < 0.15 and combined >= 0.30:
+                    # Tier 1 — TRUE SYBIL: few wallets, factory-identical amounts, large stake
+                    tier   = "TRUE_SYBIL"
+                    action = "BLOCK"
+                    block_result = SecurityCheckResponse(
                         result=CheckResult.BLOCK,
-                        reason=f"COORDINATED_MID_TIER: {len(mid_holders)} wallets each holding "
-                               f"2–8% combined {combined:.1%} — likely coordinated insider group",
+                        reason=(
+                            f"COORDINATED_MID_TIER: {count} wallets each holding 2–8% "
+                            f"combined {combined:.1%} (norm_std={norm_std:.2f}) — "
+                            f"factory-distributed sybil split"
+                        ),
                         details={
-                            'mid_wallet_count': len(mid_holders),
+                            'mid_wallet_count': count,
                             'combined_pct': round(combined, 4),
+                            'norm_std': round(norm_std, 4),
+                            'stdev_pct': round(stdev_p, 6),
                         }
                     )
+
+                elif count <= 10 and norm_std < 0.15:
+                    # Tier 2a — SUSPICIOUS (uniform but lower combined): penalty, pass to AI
+                    tier   = "SUSPICIOUS_UNIFORM"
+                    action = "PENALTY"
+                    penalty_result = SecurityCheckResponse(
+                        result=CheckResult.PASS,
+                        reason=f"COORDINATED_MID_TIER_SOFT: {count} wallets uniform (norm_std={norm_std:.2f}), combined {combined:.1%}",
+                        details={'sybil_mid_tier_penalty': 0.15, 'mid_wallet_count': count, 'combined_pct': round(combined, 4)}
+                    )
+
+                elif count <= 10 and combined >= 0.40 and stdev_p < 0.015:
+                    # Tier 2b — SUSPICIOUS (concentrated, low raw spread): penalty, pass to AI
+                    tier   = "SUSPICIOUS_CONCENTRATED"
+                    action = "PENALTY"
+                    penalty_result = SecurityCheckResponse(
+                        result=CheckResult.PASS,
+                        reason=f"COORDINATED_MID_TIER_SOFT: {count} wallets concentrated {combined:.1%} (stdev={stdev_p*100:.2f}%)",
+                        details={'sybil_mid_tier_penalty': 0.15, 'mid_wallet_count': count, 'combined_pct': round(combined, 4)}
+                    )
+
+                elif combined >= 0.60:
+                    # Tier 3 — EXTREME OVERRIDE: top holders control 60%+ regardless of variance
+                    tier   = "EXTREME_CONCENTRATION"
+                    action = "BLOCK"
+                    block_result = SecurityCheckResponse(
+                        result=CheckResult.BLOCK,
+                        reason=(
+                            f"COORDINATED_MID_TIER_EXTREME: {count} mid-tier wallets combined "
+                            f"{combined:.1%} — extreme concentration regardless of distribution"
+                        ),
+                        details={
+                            'mid_wallet_count': count,
+                            'combined_pct': round(combined, 4),
+                            'norm_std': round(norm_std, 4),
+                        }
+                    )
+
+                else:
+                    # Tier 4 — ORGANIC: many wallets or high variance = normal distribution
+                    tier   = "ORGANIC"
+                    action = "PASS"
+
+                logger.info(
+                    f"[SYBIL_CHECK] wallets={count} combined={combined:.1%} "
+                    f"std={stdev_p*100:.2f}% norm_std={norm_std:.3f} "
+                    f"tier={tier} action={action}"
+                )
+
+                if block_result:
+                    logger.warning(f"🚨 [COORDINATED_MID_TIER] {block_result.reason}")
+                    return block_result
+                if penalty_result:
+                    return penalty_result
 
             return None
         except Exception as _e:
