@@ -1,0 +1,189 @@
+We’ve reviewed the full pattern system. The architecture is strong, but there are critical structural flaws causing invalid tokens to reach Stage 4.
+
+Implement the following changes in priority order:
+
+---
+
+1. SINGLE SOURCE OF TRUTH FOR PATTERN DECISION (CRITICAL)
+
+Remove the dual-system conflict between:
+
+* _raw_pattern_decision (detector)
+* pipeline_signal_type (Stage 2)
+
+New rule:
+
+* The output of detect_bullish_pattern() becomes the PRIMARY gate
+* Stage 2 scoring must NOT override a DEFER from the pattern detector
+
+Implementation:
+
+if _raw_pattern_decision == 'DEFER':
+block immediately → STAGE2_NO_BULLISH_PATTERN
+
+Remove the ability for _compute_structure_pattern_score() or pressure_score to promote a token that failed pattern detection.
+
+---
+
+2. REMOVE OR RESTRICT STAGE2_MOMENTUM_OVERRIDE
+
+Current logic:
+vol ≥ 1.8 AND pressure ≥ 60 → bypass pattern
+
+This is the main source of false positives.
+
+Replace with:
+
+Momentum override ONLY allowed if:
+
+* pattern_stage == 'forming'
+* AND pattern_confidence ≥ 50
+
+Otherwise:
+→ block
+
+This ensures momentum can only accelerate valid structures, not replace them.
+
+---
+
+3. FORCE PATTERN RE-COMPUTATION ON EVERY RE-ENTRY (CRITICAL BUG FIX)
+
+Current issue:
+_cached *s2_pattern_score persists across defer loops*
+
+Fix:
+
+On ANY re-entry (regardless of resume stage):
+
+* Re-run detect_bullish_pattern()
+* Re-run _compute_structure_pattern_score()
+* Reset:
+  _s2_pattern_score
+  pipeline_signal_type
+
+Do NOT allow reuse of cached Stage 2 outputs.
+
+This removes stale pattern states and fixes COMIC/JOE type failures.
+
+---
+
+4. HARD BULLISH PATTERN GATE BEFORE STAGE 4
+
+Add explicit gate:
+
+if confirmed_pattern is None
+AND pattern_stage NOT IN ('forming','confirmed','breaking'):
+block → NO_CONFIRMED_BULLISH_PATTERN_STAGE4
+
+Additionally require:
+
+pattern_confidence ≥ 60
+OR
+(pattern_stage == 'forming' AND pressure_score ≥ 65)
+
+No token should reach Stage 4 without structural validation.
+
+---
+
+5. INCREASE PATTERN WEIGHT IN SCORING
+
+Current:
+pattern_weight = 3–5 → too weak
+
+Update:
+
+pattern_weight scale → 10–25
+
+Example:
+
+* ascending_triangle → 25
+* bull_flag → 25
+* staircase → 20
+* flat_base → 18
+* weaker patterns → 10–15
+
+Ensure pattern_score dominates pressure_score, not the other way around.
+
+---
+
+6. STRENGTHEN ASCENDING TRIANGLE & BULL FLAG DETECTION
+
+Current fallback logic (pivot-based) is insufficient.
+
+Improve:
+
+Ascending triangle:
+
+* Require ≥ 3 touches of resistance within 3–5% band
+* Require ≥ 3 higher lows
+* Minimum pattern span ≥ 12 candles
+
+Bull flag:
+
+* Allow shorter consolidation (3–8 candles)
+* Replace strict 2/3 rule with:
+  consolidation_range ≤ 50% of flagpole
+* Ensure volume contraction during flag
+
+---
+
+7. ADD PATTERN INVALIDATION ON STAGE 4 RE-CHECK
+
+On every Stage 4 loop:
+
+Re-check:
+
+* pattern still valid?
+* pressure maintained?
+* volume not collapsing?
+
+If any fail:
+
+→ send back to Stage 2
+
+---
+
+8. REMOVE FALSE POSITIVE EARLY_BUY PATH
+
+Current:
+pressure_score ≥ 70 → BUY without pattern
+
+This must not trigger entry classification.
+
+Change:
+
+EARLY_BUY → only valid if:
+
+* pattern_stage == 'forming'
+
+Otherwise:
+→ downgrade to WATCH
+
+---
+
+9. LOGGING IMPROVEMENT (DEBUG VISIBILITY)
+
+Log BOTH:
+
+* _raw_pattern_decision
+* pipeline_signal_type
+
+AND explicitly flag mismatches:
+
+if they disagree:
+log → PATTERN_PIPELINE_CONFLICT
+
+This helps monitor system integrity.
+
+---
+
+Goal:
+
+After these changes:
+
+* No token without real bullish structure reaches Stage 4
+* No stale pattern state persists across defer loops
+* Momentum enhances patterns instead of replacing them
+* Pattern detection becomes the primary decision driver
+
+This is required to ensure the pipeline produces valid early entries instead of false positives.

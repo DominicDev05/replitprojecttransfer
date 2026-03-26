@@ -22,19 +22,21 @@ from typing import Any, Dict, List, Optional, Tuple
 logger = logging.getLogger(__name__)
 
 # Pattern weights (higher = more reliable on Pump.fun)
+# Scale: 10-25 (upgraded from 3-5 — pattern now dominates pressure in scoring)
 PATTERN_WEIGHTS = {
-    'ascending_triangle':       5,
-    'bull_flag':                5,
-    'staircase':                4,
-    'flat_base':                4,
-    'falling_wedge':            4,
-    'liquidity_sweep_reversal': 4,
-    'double_bottom':            3,
-    'symmetrical_triangle':     3,
+    'ascending_triangle':       25,
+    'bull_flag':                25,
+    'staircase':                20,
+    'flat_base':                18,
+    'falling_wedge':            15,
+    'liquidity_sweep_reversal': 15,
+    'double_bottom':            12,
+    'symmetrical_triangle':     10,
 }
 
-# Minimum candles needed for reliable detection
-MIN_CANDLES = 8
+# Minimum candles required for reliable structure detection (raised from 8)
+MIN_CANDLES = 20
+PREFERRED_CANDLES = 30
 
 
 def _extract_ohlcv(candles: List[Dict]) -> Tuple[List, List, List, List, List]:
@@ -85,6 +87,83 @@ def _time_compression_factor(n_candles_forming: int) -> float:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
+# Universal pre-validation gate
+# ─────────────────────────────────────────────────────────────────────────────
+
+def _universal_validate(
+    highs: List[float], lows: List[float], closes: List[float],
+    volumes: List[float], chart_data: Optional[Dict], pattern_type: str
+) -> Tuple[bool, str]:
+    """
+    Universal gate that runs BEFORE every individual pattern detector.
+
+    Checks (in order):
+      1. Data sufficiency  — >= MIN_CANDLES valid candles
+      2. Noise filter      — avg wick/body ratio <= 1.5 (messy structure rejected)
+      3. Trend context     — ascending_triangle / bull_flag blocked in confirmed downtrend
+                             (uses PRICE trend_direction, NOT volume trend)
+      4. Compression       — ascending_triangle / symmetrical_triangle must show
+                             narrowing range (last-half < 60% of first-half)
+
+    Returns (passed: bool, reason_if_failed: str).
+    """
+    n = len(closes)
+
+    # 1. Data sufficiency
+    if n < MIN_CANDLES:
+        return False, f"insufficient data ({n} < {MIN_CANDLES} candles)"
+
+    # 2. Noise filter: proxy wick/body ratio over recent candles
+    # Body proxy = |close - midpoint| * 2  (no open price available)
+    wick_ratios: List[float] = []
+    for i in range(max(0, n - 15), n):
+        candle_range = highs[i] - lows[i]
+        if candle_range > 0:
+            midpoint = (highs[i] + lows[i]) / 2.0
+            body_proxy = abs(closes[i] - midpoint) * 2.0
+            if body_proxy > 0:
+                wick_ratios.append((candle_range - body_proxy) / body_proxy)
+    if wick_ratios:
+        avg_wick_ratio = sum(wick_ratios) / len(wick_ratios)
+        if avg_wick_ratio > 1.5:
+            return False, f"noisy structure (avg wick/body {avg_wick_ratio:.1f} > 1.5)"
+
+    # 3. Trend context — only enforce for bullish directional patterns
+    if pattern_type in ('ascending_triangle', 'bull_flag'):
+        trend_direction: Optional[str] = None
+        breakout_confirmed: bool = False
+        if chart_data:
+            trend_direction = chart_data.get('trend_direction')
+            breakout_confirmed = bool(
+                chart_data.get('breakout_confirmed') or
+                chart_data.get('breakout_detected')
+            )
+        if not trend_direction and n >= 10:
+            # Infer price trend: compare first-half mean vs second-half mean
+            mid = n // 2
+            first_mean = sum(closes[:mid]) / mid
+            second_mean = sum(closes[mid:]) / (n - mid)
+            if first_mean > 0 and second_mean < first_mean * 0.92:
+                trend_direction = 'down'
+        if trend_direction == 'down' and not breakout_confirmed:
+            return False, f"{pattern_type}: price trend is down — invalid context for bullish pattern"
+
+    # 4. Compression check for converging patterns
+    if pattern_type in ('ascending_triangle', 'symmetrical_triangle'):
+        mid = n // 2
+        if mid >= 3 and (n - mid) >= 3:
+            first_range = max(closes[:mid]) - min(closes[:mid])
+            last_range = max(closes[mid:]) - min(closes[mid:])
+            if first_range > 0 and last_range >= first_range * 0.60:
+                return False, (
+                    f"{pattern_type}: not compressing enough "
+                    f"(ratio {last_range/first_range:.2f} >= 0.60)"
+                )
+
+    return True, ""
+
+
+# ─────────────────────────────────────────────────────────────────────────────
 # Individual pattern detectors
 # ─────────────────────────────────────────────────────────────────────────────
 
@@ -93,8 +172,23 @@ def _detect_ascending_triangle(highs, lows, closes, volumes,
     """
     Flat resistance ceiling + higher lows building up.
     Buyers getting more aggressive → breakout usually explosive.
+
+    Requirements (upgraded):
+      - Universal pre-validation must pass (noise, trend, compression)
+      - >= 3 resistance touches within 3% band
+      - >= 3 consecutive higher lows (4 swing lows needed)
+      - Pattern span >= 12 candles (first to last resistance touch)
+      - candles_since_last_touch <= 10 (pattern must be fresh)
+      - Confidence derived from structure, NOT a fixed 65 base
     """
-    # First try to use existing chart_analyzer result
+    # Universal pre-validation (must pass before anything else)
+    _ok, _reason = _universal_validate(highs, lows, closes, volumes,
+                                        existing_chart_data, 'ascending_triangle')
+    if not _ok:
+        logger.debug(f"   [PatternDetector] ascending_triangle: pre-validate failed — {_reason}")
+        return None
+
+    # ── Chart-data path (from ChartAnalyzer) ──────────────────────────────
     if existing_chart_data:
         acc_zone = existing_chart_data.get('accumulation_zone', {}) or {}
         diag = existing_chart_data.get('diagonal_analysis', {}) or {}
@@ -103,7 +197,6 @@ def _detect_ascending_triangle(highs, lows, closes, volumes,
 
         if trend in ('ascending_triangle', 'accumulation') or (asc_sup and acc_zone.get('is_accumulating')):
             confidence = int((acc_zone.get('confidence', 0.5) or 0.5) * 100)
-            # Check for breakout: price vs top of range
             resistance_level = existing_chart_data.get('resistance_level', 0)
             current_price = closes[-1] if closes else 0
             stage = 'forming'
@@ -116,28 +209,58 @@ def _detect_ascending_triangle(highs, lows, closes, volumes,
             return {'name': 'ascending_triangle', 'confidence': confidence,
                     'stage': stage, 'volume_confirmed': vol_up}
 
-    # Fallback: manual detection
-    if len(highs) < MIN_CANDLES:
-        return None
+    # ── Manual fallback detection (upgraded) ──────────────────────────────
     swing_highs, swing_lows = _swing_points(highs, lows)
-    if len(swing_highs) < 2 or len(swing_lows) < 2:
+
+    # Need enough swing points to form a real triangle
+    if len(swing_highs) < 3 or len(swing_lows) < 4:
         return None
 
-    # Check flat resistance (top within 5%)
-    top_vals = [v for _, v in swing_highs[-3:]]
-    top_range = (max(top_vals) - min(top_vals)) / max(top_vals) if top_vals and max(top_vals) > 0 else 1
-    if top_range > 0.05:
-        return None  # Resistance not flat enough
-
-    # Check higher lows
-    low_vals = [v for _, v in swing_lows[-3:]]
-    if len(low_vals) < 2 or low_vals[-1] <= low_vals[-2]:
+    # Find resistance level: dominant high from last 6 swing highs
+    top_pairs = swing_highs[-6:]
+    resistance = max(v for _, v in top_pairs)
+    if resistance <= 0:
         return None
 
-    stage = 'confirmed' if len(swing_lows) >= 3 else 'forming'
-    vol_up = _volume_trend(volumes) > 0
-    confidence = 65 + (10 if vol_up else 0) + (10 if len(swing_lows) >= 3 else 0)
-    return {'name': 'ascending_triangle', 'confidence': min(90, confidence),
+    # Require >= 3 touches within 3% band (tightened from 5%)
+    touches = [(idx, v) for idx, v in top_pairs
+               if abs(v - resistance) / resistance <= 0.03]
+    if len(touches) < 3:
+        return None
+
+    # Pattern span: distance from first to last touch must be >= 12 candles
+    first_touch_idx = touches[0][0]
+    last_touch_idx = touches[-1][0]
+    if (last_touch_idx - first_touch_idx) < 12:
+        return None
+
+    # Pattern expiry: last touch must be recent (not stale)
+    candles_since_last_touch = len(highs) - 1 - last_touch_idx
+    if candles_since_last_touch > 10:
+        return None
+
+    # Higher lows: need >= 3 consecutive higher lows (requires 4 swing lows)
+    low_pairs = swing_lows[-5:]
+    lv = [v for _, v in low_pairs]
+    hl_count = sum(1 for i in range(1, len(lv)) if lv[i] > lv[i - 1])
+    if hl_count < 3:
+        return None
+
+    # Confidence from structure quality (no fixed base — earned from structure)
+    touch_pts = min(24, len(touches) * 8)    # 3×8=24 cap
+    hl_pts    = min(21, hl_count * 7)         # 3×7=21 cap
+    comp_pts  = 15                             # compression already validated above
+    vol_up    = _volume_trend(volumes) > 0
+    vol_pts   = 10 if vol_up else 0
+    confidence = touch_pts + hl_pts + comp_pts + vol_pts  # max 70
+
+    # Stage
+    stage = 'confirmed' if (hl_count >= 3 and len(touches) >= 3) else 'forming'
+    if closes and closes[-1] > resistance * 1.01:
+        stage = 'breaking'
+        confidence = min(95, confidence + 10)
+
+    return {'name': 'ascending_triangle', 'confidence': min(95, confidence),
             'stage': stage, 'volume_confirmed': vol_up}
 
 
@@ -145,8 +268,23 @@ def _detect_bull_flag(highs, lows, closes, volumes,
                       existing_chart_data: Dict = None) -> Optional[Dict]:
     """
     Strong flagpole pump + tight channel consolidation = pause before continuation.
+
+    Requirements (upgraded):
+      - Universal pre-validation must pass (noise, trend context)
+      - Flagpole >= 20%
+      - Consolidation span: 5–25 candles (raised minimum from 3 to 5)
+      - Consolidation range <= 50% of flagpole (tightened from 60%)
+      - Volume contraction during flag phase (not just overall vol trend)
+      - Confidence derived from structure, NOT a fixed 70 base
     """
-    # Use existing chart_analyzer continuation pattern if available
+    # Universal pre-validation (must pass before anything else)
+    _ok, _reason = _universal_validate(highs, lows, closes, volumes,
+                                        existing_chart_data, 'bull_flag')
+    if not _ok:
+        logger.debug(f"   [PatternDetector] bull_flag: pre-validate failed — {_reason}")
+        return None
+
+    # ── Chart-data path (from ChartAnalyzer) ──────────────────────────────
     if existing_chart_data:
         cont = existing_chart_data.get('continuation_pattern', {}) or {}
         if cont.get('pattern_type') in ('flag', 'pennant') and cont.get('is_bullish'):
@@ -160,12 +298,12 @@ def _detect_bull_flag(highs, lows, closes, volumes,
             return {'name': 'bull_flag', 'confidence': confidence,
                     'stage': stage, 'volume_confirmed': vol_up}
 
-    # Fallback manual detection
-    if len(closes) < 15:
-        return None
+    # ── Manual fallback detection (upgraded) ──────────────────────────────
+    # MIN_CANDLES already checked by universal_validate
+    n = len(closes)
 
     # Find flagpole: big move in first third
-    third = max(3, len(closes) // 3)
+    third = max(3, n // 3)
     flagpole_low = min(closes[:third])
     flagpole_high = max(closes[:third])
     if flagpole_low <= 0:
@@ -174,22 +312,53 @@ def _detect_bull_flag(highs, lows, closes, volumes,
     if flagpole_pct < 20:
         return None  # Weak flagpole
 
-    # Consolidation: last 2/3 candles should be tighter range
+    # Consolidation window: remaining candles after flagpole
     consol = closes[third:]
+    consol_vols = volumes[third:] if len(volumes) > third else []
     if not consol:
         return None
-    consol_range = (max(consol) - min(consol)) / max(consol) * 100
-    if consol_range > flagpole_pct * 0.6:
+
+    # Minimum consolidation span: 5 candles (raised from 3 — avoids noise)
+    if len(consol) < 5:
+        return None
+
+    # Maximum consolidation span: 25 candles
+    if len(consol) > 25:
+        consol = consol[-25:]
+        consol_vols = consol_vols[-25:] if consol_vols else []
+
+    # Consolidation range must be <= 50% of flagpole (tightened from 60%)
+    consol_high = max(consol)
+    consol_range = (consol_high - min(consol)) / consol_high * 100 if consol_high > 0 else 100
+    if consol_range > flagpole_pct * 0.50:
         return None  # Not tight enough to be a flag
 
-    # Flag: consolidation slanting slightly down or sideways
+    # Flag: consolidation must slope slightly down or sideways (not rallying)
     flag_slope = (consol[-1] - consol[0]) / (consol[0] or 1) * 100
     if flag_slope > 10:
         return None  # Consolidation going up too much — not a flag
 
-    stage = 'breaking' if closes[-1] > max(consol[:-1]) * 1.01 else 'forming'
+    # Volume contraction during flag (separate from overall vol trend)
+    vol_contracting = False
+    if len(consol_vols) >= 4:
+        mid_v = len(consol_vols) // 2
+        early_flag_vol = sum(consol_vols[:mid_v]) / max(1, mid_v)
+        late_flag_vol  = sum(consol_vols[mid_v:]) / max(1, len(consol_vols) - mid_v)
+        vol_contracting = late_flag_vol < early_flag_vol * 0.90
+
+    # Overall volume trend (for volume_confirmed field)
     vol_up = _volume_trend(volumes) > 0
-    confidence = 70 + (10 if vol_up else 0) + (5 if stage == 'breaking' else 0)
+
+    stage = 'breaking' if (consol_high > 0 and closes[-1] > consol_high * 1.01) else 'forming'
+
+    # Confidence derived from structure quality (no fixed 70 base)
+    flagpole_pts  = min(20, int(flagpole_pct * 0.4))    # stronger pole = higher pts, cap 20
+    tightness_pts = max(0, int((0.50 - consol_range / flagpole_pct) * 80)) if flagpole_pct > 0 else 0
+    tightness_pts = min(20, tightness_pts)
+    vol_pts       = 15 if vol_contracting else 0
+    break_pts     = 10 if stage == 'breaking' else 0
+    confidence    = flagpole_pts + tightness_pts + vol_pts + break_pts  # max ~65 base
+
     return {'name': 'bull_flag', 'confidence': min(90, confidence),
             'stage': stage, 'volume_confirmed': vol_up}
 
@@ -630,7 +799,8 @@ def detect_bullish_pattern(
           'best_pattern': str or None,       # name of highest-confidence valid pattern
           'pattern_stage': str,              # 'forming' | 'confirmed' | 'breaking'
           'pattern_confidence': int,         # 0-100
-          'pattern_weight': int,             # 1-5
+          'pattern_weight': int,             # 10-25 (upgraded scale)
+          'quality_tier': str,              # 'A+' | 'A' | 'B' | 'NONE'
           'volume_confirmed': bool,
           'pressure_score': int,             # 0-100
           'pressure_breakdown': dict,
@@ -645,6 +815,7 @@ def detect_bullish_pattern(
         'pattern_stage': 'none',
         'pattern_confidence': 0,
         'pattern_weight': 0,
+        'quality_tier': 'NONE',
         'volume_confirmed': False,
         'pressure_score': 0,
         'pressure_breakdown': {},
@@ -696,10 +867,17 @@ def detect_bullish_pattern(
                     # Apply time compression factor
                     tcf = _time_compression_factor(len(candle_data))
                     p['confidence'] = int(p['confidence'] * tcf)
+                    # Hard confidence threshold: reject weak patterns before they leak into pipeline
+                    if p['confidence'] < 60:
+                        logger.debug(
+                            f"   [PatternDetector] {p.get('name','?')}: "
+                            f"confidence {p['confidence']} < 60 threshold — rejected"
+                        )
+                        continue
                     # Validate (fake pattern filter + trap detection)
                     valid_pattern, invalid_reason = _validate_pattern(p, highs, lows, closes, volumes)
                     if valid_pattern:
-                        p['weight'] = PATTERN_WEIGHTS.get(p['name'], 3)
+                        p['weight'] = PATTERN_WEIGHTS.get(p['name'], 10)
                         detected.append(p)
                     else:
                         logger.debug(f"   [PatternDetector] Invalidated: {invalid_reason}")
@@ -737,7 +915,7 @@ def detect_bullish_pattern(
             result['entry_decision'] = 'BUY'
 
         elif best and best['confidence'] > 60:
-            # Tier 1b: Confirmed pattern but volume not confirmed or confidence 60-75 → BUY with note
+            # Tier 1b: Confirmed pattern, confidence 60-75 → BUY
             result['best_pattern'] = best['name']
             result['pattern_stage'] = best['stage']
             result['pattern_confidence'] = best['confidence']
@@ -745,14 +923,16 @@ def detect_bullish_pattern(
             result['volume_confirmed'] = best['volume_confirmed']
             result['entry_decision'] = 'BUY'
 
-        elif pressure_score >= 70:
-            # Tier 2: High pressure score without confirmed pattern → EARLY BUY
+        elif (pressure_score >= 70
+              and best_forming
+              and best_forming['confidence'] >= 60):
+            # Tier 2: EARLY_BUY — requires a real forming pattern (conf >= 60)
+            # Pressure alone is NOT enough to trigger EARLY_BUY
             result['entry_decision'] = 'EARLY_BUY'
-            if best_forming:
-                result['best_pattern'] = best_forming['name']
-                result['pattern_stage'] = 'forming'
-                result['pattern_confidence'] = best_forming['confidence']
-                result['pattern_weight'] = best_forming['weight']
+            result['best_pattern'] = best_forming['name']
+            result['pattern_stage'] = 'forming'
+            result['pattern_confidence'] = best_forming['confidence']
+            result['pattern_weight'] = best_forming['weight']
 
         elif best_forming and (best_forming['confidence'] + pressure_score) > 60:
             # Tier 3: Forming pattern + decent pressure → DEDE watchlist
@@ -766,6 +946,17 @@ def detect_bullish_pattern(
             # Tier 4: No pattern → DEFER
             result['entry_decision'] = 'DEFER'
 
+        # ── Pattern quality tier (A+ / A / B based on confidence) ──
+        _conf = result['pattern_confidence']
+        if _conf >= 80:
+            result['quality_tier'] = 'A+'
+        elif _conf >= 70:
+            result['quality_tier'] = 'A'
+        elif _conf >= 60:
+            result['quality_tier'] = 'B'
+        else:
+            result['quality_tier'] = 'NONE'
+
         # ── Build actionable defer reason ──
         result['defer_reason'] = _build_defer_message(result, pressure_breakdown, forming)
 
@@ -773,7 +964,8 @@ def detect_bullish_pattern(
         logger.info(
             f"   🔍 [PatternDetector] {token_name}: decision={result['entry_decision']}, "
             f"best={result['best_pattern']}, stage={result['pattern_stage']}, "
-            f"conf={result['pattern_confidence']}, pressure={pressure_score}"
+            f"conf={result['pattern_confidence']}, quality={result['quality_tier']}, "
+            f"pressure={pressure_score}"
         )
 
     except Exception as e:

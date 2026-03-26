@@ -442,19 +442,19 @@ class EntryGates:
             except Exception:
                 pass  # Keep existing pattern data if detector fails
 
-            # Clear previous pipeline outputs — but preserve Stage 2 state when
-            # resuming from Stage 3 or 4 (Stage 3/4 need _s2_pattern_score,
-            # pipeline_signal_type, and _s2_skip_stage4 from the prior Stage 2 run).
-            _always_clear = ('entry_score', 'signal_tier', 'entry_type',
-                             's3_contextual_penalty', 'defer_recheck', 'defer_reason')
-            _stage2_fields = ('_s2_pattern_score', 'pipeline_signal_type',
-                              '_s2_skip_stage4', '_s2_force_entry_type')
+            # Clear previous pipeline outputs.
+            # Stage 2 fields are ALWAYS cleared on every re-entry regardless of
+            # resume_stage — stale _s2_pattern_score / pipeline_signal_type across
+            # defer loops was the root cause of COMIC/JOE reaching Stage 4 with
+            # stale pattern data.  Stage 2 now runs on every pass.
+            _always_clear = (
+                'entry_score', 'signal_tier', 'entry_type',
+                's3_contextual_penalty', 'defer_recheck', 'defer_reason',
+                '_s2_pattern_score', 'pipeline_signal_type',
+                '_s2_skip_stage4', '_s2_force_entry_type',
+            )
             for _k in _always_clear:
                 token_data.pop(_k, None)
-            if _pipeline_resume_stage <= 2:
-                # Resuming from Stage 2: also clear Stage 2 outputs so they are recomputed
-                for _k in _stage2_fields:
-                    token_data.pop(_k, None)
 
             # Run the pipeline from the resume stage
             try:
@@ -5178,12 +5178,50 @@ class EntryGates:
         force_entry_type = None
         skip_stage4      = False
 
-        # ── Stage 2 (skipped when resuming from Stage 3 or 4) ─────────────────
-        if resume_from_stage <= 2:
+        # ── Stage 2 (now ALWAYS runs — stale cache cleared on every re-entry) ────
+        # Removing the resume_from_stage <= 2 guard fixes the root cause of tokens
+        # like COMIC/JOE reaching Stage 4 with stale _s2_pattern_score from a
+        # prior run.  The caller (defer-loop processing) now clears all Stage 2
+        # fields before calling this function, so we always start fresh.
+        if True:  # Stage 2 always runs
             signal_type      = 'NONE'
             pattern_score    = 0
             force_entry_type = None
             skip_stage4      = False
+            # Reset Stage 4 zombie counter: returning to Stage 2 = full re-evaluation
+            token_data['stage4_reentries_count'] = 0
+
+            # ── Single source of truth: _raw_pattern_decision is PRIMARY gate ──
+            # If the pattern detector says DEFER, block immediately.
+            # No amount of volume, pressure, or score can promote a DEFER token.
+            _raw_pattern_decision = str(token_data.get('_raw_pattern_decision', 'DEFER'))
+            if _raw_pattern_decision == 'DEFER':
+                _token_nm = token_data.get('name', '?')
+                if METRICS_DB_AVAILABLE and metrics_db:
+                    try:
+                        metrics_db.add_rejection_reason('STAGE2_NO_BULLISH_PATTERN')
+                    except Exception:
+                        pass
+                logger.info(
+                    f"   ⛔ STAGE2_NO_BULLISH_PATTERN [{_token_nm}]: "
+                    f"detector says DEFER — blocking entry regardless of vol/pressure"
+                )
+                _log_eval_outcome(
+                    token_data, 'NO_PATTERN', 'STAGE2_NO_BULLISH_PATTERN',
+                    f"Pattern detector returned DEFER. conf={pattern_confidence} pressure={pressure_score}"
+                )
+                return {
+                    'passed': False,
+                    'defer_reason': (
+                        f"STAGE2_NO_BULLISH_PATTERN: No confirmed bullish structure detected. "
+                        f"Pressure={pressure_score}/100, conf={pattern_confidence}. "
+                        f"Wait for ascending triangle, bull flag, or equivalent confirmed pattern."
+                    ),
+                    'defer_resume_stage': 2,
+                    'entry_score': 0,
+                    'signal_tier': 'DEFER',
+                    'entry_type': 'NONE',
+                }
 
             # ── Stage 2 structure presence check (Task #16) ─────────────────
             # Computed once; used by BOTH momentum and structure paths to decide
@@ -5270,10 +5308,21 @@ class EntryGates:
                 # ── Stage 2 structure guard + momentum override (Task #16) ──────
                 # _s2_has_structure was computed before the momentum/structure split above.
                 # Guard fires when there is NO structure AND the momentum fast-track did not
-                # already confirm a breakout. High-momentum tokens (vol≥1.8 + pressure≥60)
-                # get a bypass (momentum override) so legitimate breakouts aren't killed.
+                # already confirm a breakout.
+                #
+                # MOMENTUM OVERRIDE RESTRICTED: vol≥1.8 + pressure≥60 alone is no longer
+                # sufficient. Override is ONLY allowed when a forming pattern exists with
+                # confidence >= 50 — momentum can accelerate a real structure but cannot
+                # replace one.
                 if not _s2_has_structure and not _breakout_confirmed:
-                    _momentum_override = (vol_ratio >= 1.8 and pressure_score >= 60)
+                    _pat_stage_raw     = str(token_data.get('pattern_stage', '') or '')
+                    _pat_conf_raw      = int(token_data.get('pattern_confidence', 0) or 0)
+                    _momentum_override = (
+                        vol_ratio >= 1.8
+                        and pressure_score >= 60
+                        and _pat_stage_raw == 'forming'
+                        and _pat_conf_raw >= 50
+                    )
                     if _momentum_override:
                         if METRICS_DB_AVAILABLE and metrics_db:
                             try:
@@ -5325,10 +5374,17 @@ class EntryGates:
             else:
                 # ── Structure path: apply structure guard (Task #16) ─────────
                 # Same logic as momentum path but no breakout_confirmed override.
-                # Tokens with no confirmed pattern, no support, and no trendline
-                # must show high momentum (vol≥1.8 + pressure≥60) to continue.
+                # MOMENTUM OVERRIDE RESTRICTED: same rule as momentum path —
+                # requires a forming pattern with confidence >= 50.
                 if not _s2_has_structure:
-                    _str_momentum_override = (vol_ratio >= 1.8 and pressure_score >= 60)
+                    _pat_stage_raw         = str(token_data.get('pattern_stage', '') or '')
+                    _pat_conf_raw          = int(token_data.get('pattern_confidence', 0) or 0)
+                    _str_momentum_override = (
+                        vol_ratio >= 1.8
+                        and pressure_score >= 60
+                        and _pat_stage_raw == 'forming'
+                        and _pat_conf_raw >= 50
+                    )
                     if _str_momentum_override:
                         if METRICS_DB_AVAILABLE and metrics_db:
                             try:
@@ -5397,23 +5453,29 @@ class EntryGates:
                     'signal_tier': 'DEFER',
                     'entry_type': 'NONE',
                 }
-            # Persist Stage 2 outputs so Stage 3/4 re-checks can reuse them
+            # Persist Stage 2 outputs (for diagnostic logging only — never read back as cache)
             token_data['_s2_pattern_score']    = pattern_score
             token_data['pipeline_signal_type'] = signal_type
             token_data['_s2_skip_stage4']      = skip_stage4
             token_data['_s2_force_entry_type'] = force_entry_type
-        else:
-            # Resuming from Stage 3 or 4 — restore Stage 2 decisions
-            pattern_score    = int(token_data.get('_s2_pattern_score', pattern_score) or pattern_score)
-            signal_type      = str(token_data.get('pipeline_signal_type', signal_type))
-            skip_stage4      = bool(token_data.get('_s2_skip_stage4', False))
-            force_entry_type = token_data.get('_s2_force_entry_type')
+
+            # ── PATTERN_PIPELINE_CONFLICT monitor ───────────────────────────
+            # Sanity check: if detector says DEFER but pipeline computed a non-NONE
+            # signal_type, that is a logic error (should never happen after the
+            # STAGE2_NO_BULLISH_PATTERN gate above — logs as a regression canary).
+            _rpd = str(token_data.get('_raw_pattern_decision', 'DEFER'))
+            if _rpd == 'DEFER' and signal_type != 'NONE':
+                logger.warning(
+                    f"   ⚠️ PATTERN_PIPELINE_CONFLICT [{token_data.get('name', '?')}]: "
+                    f"detector=DEFER but pipeline signal_type={signal_type} — "
+                    f"gate logic error, investigate immediately"
+                )
 
         # ── Pressure contribution (0-25 pts) ──────────────────────────────────
         pressure_contribution = min(25, int(pressure_score * 0.28))
 
-        # Task #17: Stage 2 pass counter — only when Stage 2 actually ran
-        if resume_from_stage <= 2 and METRICS_DB_AVAILABLE and metrics_db:
+        # Task #17: Stage 2 pass counter (now Stage 2 always runs)
+        if METRICS_DB_AVAILABLE and metrics_db:
             try:
                 metrics_db.log_stage_passed(2)
             except Exception:
@@ -5561,6 +5623,75 @@ class EntryGates:
                 metrics_db.log_pipeline_score(total_score)
             except Exception:
                 pass
+
+        # ── Hard pattern gate before Stage 4 scoring ───────────────────────────
+        # No token should reach Stage 4 without confirmed or forming bullish structure.
+        # This catches any token that slipped past Stage 2 (e.g., via BREAKOUT fast-track)
+        # but now has no pattern backing it up at scoring time.
+        _s4_pattern_stage = str(token_data.get('pattern_stage', 'none') or 'none')
+        _s4_pattern_conf  = int(token_data.get('pattern_confidence', 0) or 0)
+        _s4_confirmed_pat = token_data.get('confirmed_pattern')
+        _s4_valid_stages  = ('forming', 'confirmed', 'breaking')
+        _s4_needs_gate    = (
+            _s4_confirmed_pat is None and _s4_pattern_stage not in _s4_valid_stages
+        )
+        _s4_conf_fail = (
+            _s4_pattern_conf < 60
+            and not (_s4_pattern_stage == 'forming' and pressure_score >= 65)
+        )
+        if _s4_needs_gate or _s4_conf_fail:
+            _gate_reason = (
+                "no confirmed pattern + invalid stage"
+                if _s4_needs_gate else
+                f"pattern_confidence {_s4_pattern_conf} < 60 with pressure {pressure_score}/100"
+            )
+            if METRICS_DB_AVAILABLE and metrics_db:
+                try:
+                    metrics_db.add_rejection_reason('NO_CONFIRMED_BULLISH_PATTERN_STAGE4')
+                except Exception:
+                    pass
+            _log_eval_outcome(
+                token_data, 'NO_PATTERN', 'NO_CONFIRMED_BULLISH_PATTERN_STAGE4',
+                _gate_reason
+            )
+            return {
+                'passed': False,
+                'defer_reason': (
+                    f"NO_CONFIRMED_BULLISH_PATTERN_STAGE4: {_gate_reason}. "
+                    f"Returning to Stage 2 for full pattern re-evaluation."
+                ),
+                'defer_resume_stage': 2,
+                'entry_score': total_score,
+                'signal_tier': 'DEFER',
+                'entry_type': 'NONE',
+            }
+
+        # ── Stage 4 zombie cap — evict tokens stuck in Stage 4 too long ────────
+        _s4_reentries = int(token_data.get('stage4_reentries_count', 0) or 0)
+        if _s4_reentries > 2:
+            if METRICS_DB_AVAILABLE and metrics_db:
+                try:
+                    metrics_db.add_rejection_reason('STAGE4_ZOMBIE_EVICT')
+                except Exception:
+                    pass
+            logger.info(
+                f"   🧟 STAGE4_ZOMBIE_EVICT [{token_data.get('name', '?')}]: "
+                f"stage4_reentries={_s4_reentries} > 2 — evicting to Stage 2"
+            )
+            token_data['stage4_reentries_count'] = 0  # Reset counter
+            return {
+                'passed': False,
+                'defer_reason': (
+                    f"STAGE4_ZOMBIE_EVICT: Token looped Stage 4 {_s4_reentries} times without entry. "
+                    f"Full re-evaluation from Stage 2."
+                ),
+                'defer_resume_stage': 2,
+                'entry_score': total_score,
+                'signal_tier': 'DEFER',
+                'entry_type': 'NONE',
+            }
+        # Increment Stage 4 re-entry counter for next loop
+        token_data['stage4_reentries_count'] = _s4_reentries + 1
 
         # ── Minimum floors ─────────────────────────────────────────────────────
         if volume_score < 10:
