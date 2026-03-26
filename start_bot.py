@@ -574,9 +574,9 @@ async def main():
                     ready_deferred.append(token_copy)
                     _eval_path = "Stage 1 re-check" if _is_stage1 else "DEDE evaluation"
                     logger.info(f"⏰ DEFER READY: {defer_info['token_data'].get('name', 'Unknown')} - now ready for {_eval_path}")
-                elif current_time - defer_info['discovered_at'] > 600:  # 10 min max defer
+                elif current_time - defer_info['discovered_at'] > 10800:  # 3-hour pipeline lifetime
                     expired_deferred.append(addr)
-                    logger.info(f"⌛ DEFER EXPIRED: {defer_info['token_data'].get('name', 'Unknown')} - exceeded 10min defer window")
+                    logger.info(f"⌛ DEFER EXPIRED: {defer_info['token_data'].get('name', 'Unknown')} - exceeded 3-hour pipeline lifetime")
                 elif defer_info.get('defer_type') in ('BEARISH_TL', 'EMERGING_BEARISH_TL', 'PRE_AI_TIMING'):
                     # 🔥 Feb 6, 2026: FAST RE-ENTRY ON TRENDLINE FLIP
                     # Deferred tokens that were blocked by bearish trendline can re-enter
@@ -1413,10 +1413,12 @@ async def main():
                             # reclassification signal — defer exactly 3 minutes for re-check.
                             # resume_stage=1 means it re-enters the full pipeline from Stage 1.
                             if token_data.get('stage1_bad_phase', False):
+                                _s1_existing = deferred_tokens.get(token_address, {})
+                                _s1_first_seen = _s1_existing.get('discovered_at', current_time)
                                 deferred_tokens[token_address] = {
                                     'token_data':        token_data.copy(),
                                     'defer_until':       current_time + 180,
-                                    'discovered_at':     current_time,
+                                    'discovered_at':     _s1_first_seen,
                                     'defer_type':        'STAGE1_BAD_PHASE',
                                     'defer_resume_stage': 1,
                                     'dede_snapshot':     {
@@ -1443,23 +1445,42 @@ async def main():
                             # Deferred tokens get added to the recheck queue instead of being permanently blocked
                             if token_data.get('defer_recheck', False):
                                 # Mar 2026: Stage-aware defer timing
-                                # Stage 2 (pattern/breakout) = 3 min, Stage 3 (red flags) = 1 min,
-                                # Stage 4 (entry type / floor) = 30 sec, default = 3 min
-                                _resume_stage = int(token_data.get('defer_resume_stage', 2) or 2)
-                                if _resume_stage == 4:
-                                    defer_seconds = 30
-                                elif _resume_stage == 3:
-                                    defer_seconds = 60
+                                # Restart logic:
+                                #   Stage 1/2/3 defers → always restart from Stage 1 (fresh re-evaluation)
+                                #   Stage 4 defers     → restart from Stage 4 (fast re-check), BUT after
+                                #                        20 minutes of Stage 4 retries fall back to Stage 1.
+                                _orig_resume_stage = int(token_data.get('defer_resume_stage', 2) or 2)
+                                _existing_defer    = deferred_tokens.get(token_address, {})
+                                # Preserve the original time this token first entered the pipeline queue
+                                _pipeline_first_seen = _existing_defer.get('discovered_at', current_time)
+
+                                if _orig_resume_stage == 4:
+                                    # Stage 4: quick 30-second re-checks, with a 20-minute hard cap
+                                    _stage4_first_defer = _existing_defer.get('stage4_first_defer_at', current_time)
+                                    if current_time - _stage4_first_defer > 1200:  # 20 minutes elapsed
+                                        # Fall back to Stage 1 — the entry window clearly isn't forming
+                                        logger.info(
+                                            f"   ⏰ STAGE4 TIMER: {token_name} — 20-min limit reached, "
+                                            f"resetting to Stage 1"
+                                        )
+                                        _resume_stage = 1
+                                        defer_seconds = 180
+                                        _stage4_first_defer = None  # Clear timer for next Stage 4 cycle
+                                    else:
+                                        _resume_stage = 4
+                                        defer_seconds = 30
                                 else:
-                                    defer_seconds = 180  # Stage 2 or default: 3 minutes
+                                    # Stage 1/2/3: always go back to Stage 1
+                                    _resume_stage = 1
+                                    defer_seconds = 180
+                                    _stage4_first_defer = None
 
                                 token_age_minutes = token_data.get('token_age_minutes', 0) or 0
                                 # Calculate when token will be 3+ minutes old (for age-zone deferrals)
                                 time_until_ready = max(0, (3 - token_age_minutes) * 60)
-                                # Pipeline re-checks (Stage 2/3/4) skip the age-zone buffer —
-                                # they are pattern/structure re-evaluations, not first-time age gates.
-                                # Only AGE_ZONE deferrals (resume_stage=0) respect the age buffer.
-                                _is_pipeline_resume = _resume_stage >= 2
+                                # Pipeline re-checks (Stage 4) skip the age-zone buffer;
+                                # Stage 1 restarts respect it if this is a brand-new token.
+                                _is_pipeline_resume = _resume_stage == 4
                                 if _is_pipeline_resume:
                                     defer_until = current_time + defer_seconds
                                 else:
@@ -1503,7 +1524,8 @@ async def main():
                                 deferred_tokens[token_address] = {
                                     'token_data': token_data.copy(),
                                     'defer_until': defer_until,
-                                    'discovered_at': current_time,
+                                    'discovered_at': _pipeline_first_seen,  # preserved from first pipeline entry
+                                    'stage4_first_defer_at': _stage4_first_defer,  # 20-min Stage 4 cap timer
                                     'defer_type': _defer_type_str,
                                     'defer_resume_stage': _resume_stage,
                                     'dede_snapshot': defer_snapshot  # DEDE evaluation data
