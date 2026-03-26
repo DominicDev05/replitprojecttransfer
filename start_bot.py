@@ -1449,10 +1449,10 @@ async def main():
                                 if _orig_resume_stage == 4:
                                     # Stage 4: quick 30-second re-checks, with a 20-minute hard cap
                                     _stage4_first_defer = _existing_defer.get('stage4_first_defer_at', current_time)
-                                    if current_time - _stage4_first_defer > 1200:  # 20 minutes elapsed
+                                    if current_time - _stage4_first_defer > 600:  # Task #29: 10-min cap (was 20 min)
                                         # Fall back to Stage 1 — the entry window clearly isn't forming
                                         logger.info(
-                                            f"   ⏰ STAGE4 TIMER: {token_name} — 20-min limit reached, "
+                                            f"   ⏰ STAGE4 TIMER: {token_name} — 10-min limit reached, "
                                             f"resetting to Stage 1"
                                         )
                                         _resume_stage = 1

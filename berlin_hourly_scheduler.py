@@ -213,9 +213,10 @@ class BerlinHourlyScheduler:
             f"→ Entered Pipeline:  {pipeline_in}\n"
             f"→ AI Analyzed:       {ai_analyzed}\n\n"
             f"Signals Sent:        {total_signals}\n"
-            f"• Strong:            {strong_cnt}\n"
-            f"• Standard:          {buy_cnt}\n"
-            f"• Speculative:       {spec_cnt}\n"
+            f"  (Pipeline score breakdown — not all were sent):\n"
+            f"  • Strong scored:   {strong_cnt}\n"
+            f"  • Standard scored: {buy_cnt}\n"
+            f"  • Speculative:     {spec_cnt}\n"
             f"{_overfilter_alert}"
         )
         
@@ -282,7 +283,11 @@ class BerlinHourlyScheduler:
                           + rejected_reasons.get('PND_HISTORY', 0))
         s3_near_res_defers = rejected_reasons.get('STAGE3_NEAR_RES', 0)
         s3_young_down_defers = rejected_reasons.get('STAGE3_YOUNG_DOWN', 0)
-        s4_defers    = rejected_reasons.get('STAGE4_ENTRY_TIMING', 0)
+        s4_defers         = rejected_reasons.get('STAGE4_ENTRY_TIMING', 0)
+        s4_floor_vol      = rejected_reasons.get('STAGE_FLOOR_VOL', 0)
+        s4_floor_pressure = rejected_reasons.get('STAGE_FLOOR_PRESSURE', 0)
+        s4_no_pattern     = rejected_reasons.get('NO_CONFIRMED_BULLISH_PATTERN_STAGE4', 0)
+        s4_zombie         = rejected_reasons.get('STAGE4_ZOMBIE_EVICT', 0)
 
         # Pass counters — how many tokens cleared each gate
         s1_passed = max(0, pipeline_in - s1_defers)   # entered Stage 1 minus blocked at Stage 1
@@ -290,16 +295,20 @@ class BerlinHourlyScheduler:
         s3_passed = stats.get('stage3_passed', 0)      # tracked in DB by entry_gates
         s4_passed = ai_analyzed                         # cleared all gates → AI analysis
 
-        # Stage 3 true total = gap between entering (s2_passed) and passing (s3_passed)
-        # This captures ALL Stage 3 gates, not just STAGE3_REAL_FLAG
-        s3_total_blocked = max(0, s2_passed - s3_passed) if s2_passed > 0 else s3_defers
-
-        # "Other" Stage 3 gates = total minus the ones we've named explicitly
+        # Stage 3 true total = gap between entering (s2_passed) and passing (s3_passed).
+        # Task #28: when s2_passed=0 (DB counter unavailable), fall back to sum of all named
+        # Stage 3 reasons rather than just STAGE3_REAL_FLAG — avoids the "1 vs 21" mismatch.
         _s3_named = (s3_fk_defers + s3_dt_defers + s3_holder_defers
                      + s3_wyckoff_defers + s3_struct_defers
                      + s3_pump_defers + s3_near_res_defers + s3_young_down_defers
                      + s3_defers)  # STAGE3_REAL_FLAG
-        s3_other_defers = max(0, s3_total_blocked - _s3_named)
+        s3_total_blocked = max(0, s2_passed - s3_passed) if s2_passed > 0 else _s3_named
+        s3_other_defers  = max(0, s3_total_blocked - _s3_named)
+
+        # Task #28: Stage 4 total = gap formula (captures floor gates + timing + zombie eviction)
+        s4_total_blocked = max(0, s3_passed - ai_analyzed)
+        _s4_named = s4_defers + s4_floor_vol + s4_floor_pressure + s4_no_pattern + s4_zombie
+        s4_other_blocked = max(0, s4_total_blocked - _s4_named)
 
         def _pass_arrow(passed: int, dest: str) -> str:
             if passed > 0:
@@ -335,8 +344,18 @@ class BerlinHourlyScheduler:
                 defer_text += "  breakdown:\n" + "\n".join(bk_lines) + "\n"
         defer_text += _pass_arrow(s3_passed, "Stage 4")
 
-        # Stage 4
-        defer_text += f"\nStage 4 (Entry Timing):          {s4_defers} blocked\n"
+        # Stage 4 — use gap formula to catch ALL floor gates (not just entry timing)
+        defer_text += f"\nStage 4 (All Gates):             {s4_total_blocked} blocked\n"
+        if s4_total_blocked > 0:
+            s4_lines = []
+            if s4_defers:       s4_lines.append(f"    Entry Timing:    {s4_defers}")
+            if s4_floor_vol:    s4_lines.append(f"    Low Volume:      {s4_floor_vol}")
+            if s4_floor_pressure: s4_lines.append(f"    Low Pressure:    {s4_floor_pressure}")
+            if s4_no_pattern:   s4_lines.append(f"    No Pattern:      {s4_no_pattern}")
+            if s4_zombie:       s4_lines.append(f"    Zombie Evict:    {s4_zombie}")
+            if s4_other_blocked: s4_lines.append(f"    Other gates:     {s4_other_blocked}")
+            if s4_lines:
+                defer_text += "  breakdown:\n" + "\n".join(s4_lines) + "\n"
         defer_text += _pass_arrow(s4_passed, "AI analysis")
         
         # Auto-detect bottleneck (use true totals for each stage)
@@ -344,7 +363,7 @@ class BerlinHourlyScheduler:
             'Stage 1 (Bad Phase)': s1_defers,
             'Stage 2 (No Pattern / Pressure)': s2_defers,
             'Stage 3 (All Gates)': s3_total_blocked,
-            'Stage 4 (Entry Timing)': s4_defers,
+            'Stage 4 (All Gates)': s4_total_blocked,
         }
         bottleneck_stage, bottleneck_count = max(stage_defer_map.items(), key=lambda x: x[1])
         bottleneck_line = ""
@@ -513,11 +532,18 @@ class BerlinHourlyScheduler:
                     score  = c.get('score', 0)
                     stage  = c.get('token_stage', '?').replace('_', ' ').title()
                     path   = c.get('pipeline_path', '?')
-                    status = c.get('status', '?')
-                    dreq   = c.get('defer_reason', '')[:50]
+                    status_raw = c.get('status', '?')
+                    dreq       = c.get('defer_reason', '')[:50]
+                    # Task #28: "Signal" in the pipeline means the token SCORED as a signal
+                    # candidate — Telegram delivery depends on dedup + bypass guards.
+                    # Rename to avoid confusion with "actually sent".
+                    if status_raw == 'Signal':
+                        status_display = 'Scored as signal (check log for send)'
+                    else:
+                        status_display = status_raw
                     top_candidates_text += f"{i}. {sym}\n"
                     top_candidates_text += f"   Score: {score} | Stage: {stage} | Path: {path}\n"
-                    top_candidates_text += f"   Status: {status}"
+                    top_candidates_text += f"   Status: {status_display}"
                     if dreq:
                         top_candidates_text += f" ({dreq})"
                     top_candidates_text += "\n\n"

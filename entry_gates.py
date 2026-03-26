@@ -730,17 +730,18 @@ class EntryGates:
                 token_data['defer_reason'] = _holder_defer_reason
                 logger.warning(f"   ⏳ DEFER (Concentrated Holder): {token_name} — top wallet {_top_holder:.0%} >= 25%")
                 _holder_triggered = True
-            elif _top5 > 0.30:
-                # 🔥 Mar 2026: Catches coordinated multi-wallet clusters (CULTURE-style 3-cluster rugs)
-                # Each wallet may be < 15% individually but the group holds > 30% combined
+            elif _top5 > 0.45:
+                # 🔥 Task #29 (Mar 2026): Threshold raised 30%→45% — early memecoins are concentrated
+                # by nature; 30% was blocking runners. 45% still catches coordinated rugs while
+                # allowing legitimate early-distribution tokens through.
                 _holder_defer_reason = (
                     f"CONCENTRATED_TOP5: top 5 wallets hold {_top5:.0%} of supply combined "
-                    f"(threshold 30%) — coordinated cluster rug risk"
+                    f"(threshold 45%) — coordinated cluster rug risk"
                 )
                 rejection_reasons.append(_holder_defer_reason)
                 token_data['defer_recheck'] = True
                 token_data['defer_reason'] = _holder_defer_reason
-                logger.warning(f"   ⏳ DEFER (Top5 Concentration): {token_name} — top5={_top5:.0%} > 30%")
+                logger.warning(f"   ⏳ DEFER (Top5 Concentration): {token_name} — top5={_top5:.0%} > 45%")
                 _holder_triggered = True
             elif _cluster_risk in ('high', 'critical'):
                 # 🔥 Mar 2026: Helius wallet cluster detection flagged coordinated wallets
@@ -5695,6 +5696,11 @@ class EntryGates:
 
         # ── Minimum floors ─────────────────────────────────────────────────────
         if volume_score < 10:
+            if METRICS_DB_AVAILABLE and metrics_db:
+                try:
+                    metrics_db.add_rejection_reason('STAGE_FLOOR_VOL')
+                except Exception:
+                    pass
             _log_eval_outcome(
                 token_data, 'LOW_SCORE', 'STAGE_FLOOR_VOL',
                 f"vol_ratio {vol_ratio:.1f}x below 1.0x minimum"
@@ -5711,6 +5717,11 @@ class EntryGates:
                 'entry_type': 'NONE',
             }
         if pressure_score < 40 and signal_type != 'STRONG':
+            if METRICS_DB_AVAILABLE and metrics_db:
+                try:
+                    metrics_db.add_rejection_reason('STAGE_FLOOR_PRESSURE')
+                except Exception:
+                    pass
             _log_eval_outcome(
                 token_data, 'LOW_SCORE', 'STAGE_FLOOR_PRESSURE',
                 f"Pressure {pressure_score}/100 below 40 minimum, signal_type={signal_type}"
