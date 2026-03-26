@@ -1432,6 +1432,11 @@ async def main():
                                     f"   ⏳ STAGE1 DEFER: {token_name} queued for 3-min recheck "
                                     f"({token_data.get('stage1_defer_reason', '')})"
                                 )
+                                rejection_tracker.log_rejection(
+                                    token_data,
+                                    "STAGE1_BAD_PHASE",
+                                    token_data.get('stage1_defer_reason', 'Bad phase - blow-off/distribution/dump')
+                                )
                                 continue
 
                             # 🔥 Jan 11, 2026: Check for DEFER instead of hard block
@@ -1508,6 +1513,11 @@ async def main():
                                     f"stage={_resume_stage} recheck in {int(defer_until - current_time)}s"
                                 )
                                 logger.info(f"   📋 Defer queue size: {len(deferred_tokens)}")
+                                rejection_tracker.log_rejection(
+                                    token_data,
+                                    _defer_type_str,
+                                    _defer_reason_str or f'Pipeline defer stage {_resume_stage}'
+                                )
                                 
                                 # Don't add to 24h memory - allow recheck
                                 # Don't add to processed_tokens - allow immediate requeue if discovered again
@@ -1892,7 +1902,7 @@ async def main():
                                 # Handle signal types
                                 if signal_type_decision == "REJECT":
                                     logger.warning(f"❌ SUPER AI REJECTED: {token_name} - {ai_reasoning}")
-                                    rejection_tracker.log_rejection(token_data, "SUPER_AI_REJECT", ai_reasoning)
+                                    rejection_tracker.log_rejection(token_data, "SUPER_AI_REJECT", f"Score:{final_confidence:.0f}% | {ai_reasoning}")
                                     
                                     # 🚫 AI REJECTION LEARNING: Log to database for mistake review
                                     from ai_rejection_logger import log_ai_rejection

@@ -633,6 +633,35 @@ class BerlinHourlyScheduler:
                             logger.info(f"✅ Evaluation timeline sent ({len(chunks)} part(s))")
                         except Exception as _tl_err:
                             logger.warning(f"⚠️ Timeline follow-up failed: {_tl_err}")
+
+                    # ── Stage defer detail follow-up ───────────────────────────────────────
+                    # Per-token breakdown: Stage 1-4 defers + AI rejections, alphabetical.
+                    try:
+                        _since_ts = (hour_slot - timedelta(hours=1)).timestamp()
+                        defer_detail_text = self._build_stage_defer_detail(_since_ts)
+                        if defer_detail_text:
+                            CHUNK = 4000
+                            dd_chunks = []
+                            dd_remaining = defer_detail_text
+                            while dd_remaining:
+                                if len(dd_remaining) <= CHUNK:
+                                    dd_chunks.append(dd_remaining)
+                                    break
+                                cut = dd_remaining[:CHUNK].rfind('\n')
+                                if cut == -1:
+                                    cut = CHUNK
+                                dd_chunks.append(dd_remaining[:cut])
+                                dd_remaining = dd_remaining[cut:].lstrip('\n')
+                            for i, chunk in enumerate(dd_chunks, 1):
+                                prefix = f"(part {i}/{len(dd_chunks)})\n" if len(dd_chunks) > 1 else ""
+                                requests.post(url, json={
+                                    'chat_id': self.admin_channel,
+                                    'text': prefix + chunk,
+                                    'disable_web_page_preview': True
+                                }, timeout=10)
+                            logger.info(f"✅ Stage defer detail sent ({len(dd_chunks)} part(s))")
+                    except Exception as _dd_err:
+                        logger.warning(f"⚠️ Stage defer detail follow-up failed: {_dd_err}")
                 else:
                     logger.error(f"❌ Telegram API error: {response.status_code}")
                     logger.error(f"❌ Response: {response.text}")
@@ -665,6 +694,92 @@ class BerlinHourlyScheduler:
             logger.error(f"   Token present: {bool(self.telegram_token)}")
             logger.error(f"   Channel ID: {self.admin_channel}")
     
+    # ===== STAGE DEFER DETAIL ======================================================
+
+    def _build_stage_defer_detail(self, since_ts: float) -> str:
+        """
+        Read today's rejection JSON, filter to the last reporting window, and build
+        a per-token breakdown table for each stage bucket (Stage 1-4 + AI scored).
+        Returns a formatted string ready for Telegram, or '' if nothing to show.
+        """
+        import os
+        from datetime import date as _date, datetime as _dt
+
+        # ── Stage bucket config: (stage code, display header) ─────────────────
+        STAGE_BUCKETS = [
+            ("STAGE1_BAD_PHASE",    "📊 Stage 1 — Bad Phase (blow-off/distribution)"),
+            ("STAGE2_NO_PATTERN",   "🔎 Stage 2 — No Pattern / Low Pressure"),
+            ("STAGE3_REAL_FLAG",    "🚩 Stage 3 — Real Red Flags"),
+            ("STAGE4_ENTRY_TIMING", "⏱️ Stage 4 — Entry Timing"),
+            ("PIPELINE_STAGE2",     "🔎 Stage 2 — Pipeline (no explicit code)"),
+            ("PIPELINE_STAGE3",     "🚩 Stage 3 — Pipeline (no explicit code)"),
+            ("PIPELINE_STAGE4",     "⏱️ Stage 4 — Pipeline (no explicit code)"),
+            ("SUPER_AI_REJECT",     "🤖 AI Scored Under Threshold"),
+        ]
+        BUCKET_KEYS = {b[0] for b in STAGE_BUCKETS}
+
+        rejection_file = os.path.join(
+            "rejection_data",
+            f"rejections_{_date.today().isoformat()}.json"
+        )
+        if not os.path.exists(rejection_file):
+            return ""
+
+        # ── Read and filter records for this hour window ───────────────────────
+        records_by_stage: dict = {k: [] for k, _ in STAGE_BUCKETS}
+        since_dt = _dt.utcfromtimestamp(since_ts)
+
+        try:
+            with open(rejection_file, "r") as fh:
+                for raw_line in fh:
+                    raw_line = raw_line.strip()
+                    if not raw_line:
+                        continue
+                    try:
+                        rec = json.loads(raw_line)
+                    except json.JSONDecodeError:
+                        continue
+                    stage = rec.get("rejection_stage", "")
+                    if stage not in BUCKET_KEYS:
+                        continue
+                    ts_str = rec.get("timestamp", "")
+                    try:
+                        rec_dt = _dt.fromisoformat(ts_str)
+                    except (ValueError, TypeError):
+                        continue
+                    if rec_dt < since_dt:
+                        continue
+                    records_by_stage[stage].append({
+                        "name":    rec.get("token_name", "Unknown"),
+                        "address": rec.get("token_address", ""),
+                        "time":    rec_dt.strftime("%H:%M"),
+                        "reason":  rec.get("rejection_reason", "")[:120],
+                    })
+        except Exception as err:
+            logger.warning(f"⚠️ Stage defer detail read error: {err}")
+            return ""
+
+        # ── Build formatted output ─────────────────────────────────────────────
+        total = sum(len(v) for v in records_by_stage.values())
+        if total == 0:
+            return ""
+
+        lines = ["📋 STAGE DEFER DETAIL — this hour\n"]
+        for stage_key, header in STAGE_BUCKETS:
+            recs = records_by_stage.get(stage_key, [])
+            if not recs:
+                continue
+            # Sort alphabetically by token name
+            recs.sort(key=lambda r: r["name"].lower())
+            lines.append(f"\n{header} ({len(recs)})")
+            lines.append("─" * 40)
+            for r in recs:
+                reason_short = r["reason"][:100] if r["reason"] else "—"
+                lines.append(f"[{r['time']}] {r['name']}")
+                lines.append(f"  CA: {r['address']}")
+                lines.append(f"  {reason_short}")
+        return "\n".join(lines)
+
     # ===== DATABASE LOGGING METHODS =====
     # All metrics now persisted in PostgreSQL for durability
     
