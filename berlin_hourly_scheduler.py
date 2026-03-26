@@ -267,30 +267,48 @@ class BerlinHourlyScheduler:
         
         # ── Section 4: STAGE DEFER ANALYSIS ───────────────────────────────────
         rejected_reasons = stats.get('rejected_reasons', {})
-        s1_defers = rejected_reasons.get('STAGE1_BAD_PHASE', 0)
-        s2_defers = rejected_reasons.get('STAGE2_NO_PATTERN', 0)
-        s3_defers = rejected_reasons.get('STAGE3_REAL_FLAG', 0)
+        s1_defers    = rejected_reasons.get('STAGE1_BAD_PHASE', 0)
+        s2_defers    = rejected_reasons.get('STAGE2_NO_PATTERN', 0)
+        s3_defers    = rejected_reasons.get('STAGE3_REAL_FLAG', 0)
         s3_fk_defers = rejected_reasons.get('STAGE3_FK', 0)
         s3_dt_defers = rejected_reasons.get('STAGE3_DT', 0)
-        s4_defers = rejected_reasons.get('STAGE4_ENTRY_TIMING', 0)
-        
-        defer_text = (
-            f"🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)\n\n"
-            f"Stage 1 (Bad Phase):               {s1_defers}\n"
-            f"Stage 2 (No Pattern / Pressure):   {s2_defers}"
-        )
-        if s2_defers > 5:
-            defer_text += " ⚠️"
-        defer_text += f"\nStage 3 (Real Red Flags):          {s3_defers}"
+        s4_defers    = rejected_reasons.get('STAGE4_ENTRY_TIMING', 0)
+
+        # Pass counters — how many tokens cleared each gate
+        s1_passed = max(0, pipeline_in - s1_defers)   # entered Stage 1 minus blocked at Stage 1
+        s2_passed = stats.get('stage2_passed', 0)      # tracked in DB by entry_gates
+        s3_passed = stats.get('stage3_passed', 0)      # tracked in DB by entry_gates
+        s4_passed = ai_analyzed                         # cleared all gates → AI analysis
+
+        def _pass_arrow(passed: int, dest: str) -> str:
+            if passed > 0:
+                return f"  → {passed} passed to {dest}\n"
+            return f"  → 0 passed to {dest} ⛔\n"
+
+        defer_text = f"🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)\n\n"
+
+        # Stage 1
+        defer_text += f"Stage 1 (Bad Phase):             {s1_defers} blocked\n"
+        defer_text += _pass_arrow(s1_passed, "Stage 2")
+
+        # Stage 2
+        s2_warn = " ⚠️" if s2_defers > 5 else ""
+        defer_text += f"\nStage 2 (No Pattern / Pressure): {s2_defers} blocked{s2_warn}\n"
+        defer_text += _pass_arrow(s2_passed, "Stage 3")
+
+        # Stage 3
+        defer_text += f"\nStage 3 (Real Red Flags):        {s3_defers} blocked\n"
         if s3_fk_defers > 0 or s3_dt_defers > 0:
             defer_text += (
-                f"\nStage 3 breakdown:"
-                f"\n   Falling Knife: {s3_fk_defers}"
-                f"\n   Dead Token:    {s3_dt_defers}"
+                f"  breakdown:\n"
+                f"    Falling Knife: {s3_fk_defers}\n"
+                f"    Dead Token:    {s3_dt_defers}\n"
             )
-        defer_text += (
-            f"\nStage 4 (Entry Timing):            {s4_defers}\n"
-        )
+        defer_text += _pass_arrow(s3_passed, "Stage 4")
+
+        # Stage 4
+        defer_text += f"\nStage 4 (Entry Timing):          {s4_defers} blocked\n"
+        defer_text += _pass_arrow(s4_passed, "AI analysis")
         
         # Auto-detect bottleneck
         stage_defer_map = {
