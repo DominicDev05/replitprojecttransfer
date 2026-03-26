@@ -1185,6 +1185,13 @@ async def main():
                                     security_confidence_penalty += fresh_wallet_penalty
                                     token_data['security_confidence_penalty'] = security_confidence_penalty
 
+                                # Task #24: Shared-funder soft penalty (2 holders funded by same wallet, big combined %)
+                                shared_funder_penalty = holders_details.get('shared_funder_penalty', 0)
+                                if shared_funder_penalty > 0:
+                                    logger.warning(f"⚠️ SHARED_FUNDER PENALTY: -{shared_funder_penalty*100:.0f}% (2 top holders funded by same wallet — possible multi-wallet disguise)")
+                                    security_confidence_penalty += shared_funder_penalty
+                                    token_data['security_confidence_penalty'] = security_confidence_penalty
+
                                 # Volume consolidation penalty — token is >12h old with very low volume
                                 # Passes to AI but with reduced confidence so it doesn't become a signal
                                 # unless the AI pattern analysis sees something compelling

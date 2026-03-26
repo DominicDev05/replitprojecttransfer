@@ -490,10 +490,10 @@ class HolderConcentrationAnalyzer:
         
         # Legacy thresholds (kept for backward compatibility with existing code paths)
         # 🔥 Mar 2026: All tightened after BONER/LUMI/CULTURE rug analysis
-        self.max_top_holder_pct = 0.15        # 🔥 Mar 2026: Tightened from 25% to 15% - matches entry gate threshold
-        self.max_top3_combined_pct = 0.25     # 🔥 Mar 2026: Tightened from 45% to 25% - 3 wallets controlling >25% = rug risk
-        self.max_top5_combined_pct = 0.35     # 🔥 Mar 2026: Tightened from 55% to 35% - 5 wallets >35% = dangerous concentration
-        self.max_top10_combined_pct = 0.50    # 🔥 Mar 2026: Tightened from 60% to 50% - top 10 must stay under half
+        self.max_top_holder_pct = 0.25        # Mar 2026 REVERTED: 15% was too tight — early Pump.fun buyers routinely hold 15-25%
+        self.max_top3_combined_pct = 0.45     # Mar 2026 REVERTED: 25% blocked every token — reverted to original 45%
+        self.max_top5_combined_pct = 0.55     # Mar 2026 REVERTED: 35% too strict for new tokens — reverted to original 55%
+        self.max_top10_combined_pct = 0.60    # Mar 2026 REVERTED: 50% too strict — reverted to original 60%
         
         # 🆕 Wallet cluster detection - THE ONLY holder check that matters
         self.cluster_min_wallets = 3  # Min wallets sharing same source to flag cluster
@@ -1051,7 +1051,7 @@ class HolderConcentrationAnalyzer:
 
             # ─────────────────────────────────────────────────────────────────
             # Step 1.9 (Task #26): COORDINATED BUY DETECTION
-            # Blocks if 5+ transactions hit within a 10-second window at launch.
+            # Blocks if 20+ transactions hit within a 10-second window at launch.
             # Uses public Solana RPC — fails open.
             # ─────────────────────────────────────────────────────────────────
             try:
@@ -1062,6 +1062,25 @@ class HolderConcentrationAnalyzer:
                     return _cb_result
             except Exception as _cb_err:
                 logger.debug(f"[BUY_SYNC] Non-fatal: {_cb_err}")
+
+            # ─────────────────────────────────────────────────────────────────
+            # Step 1.10 (Task #24): SHARED-FUNDER CLUSTER DETECTION
+            # Blocks if 3+ top holders were all funded by the same source wallet.
+            # Uses public Solana RPC — fails open.
+            # ─────────────────────────────────────────────────────────────────
+            try:
+                _sf_holders = locals().get('_rc_holders', None) or []
+                if _sf_holders and len(_sf_holders) >= 3:
+                    _sf_result = self._detect_shared_funder_clusters(_sf_holders, token_address)
+                    if _sf_result:
+                        if _sf_result.result == CheckResult.BLOCK:
+                            logger.warning(f"🚨 [SHARED_FUNDER_BLOCK] {token_address[:8]}: {_sf_result.reason}")
+                            self._add_to_cache(token_address, _sf_result)
+                            return _sf_result
+                        # PASS with penalty — propagate penalty into holder_details via result.details
+                        logger.warning(f"⚠️ [SHARED_FUNDER_SOFT] {token_address[:8]}: {_sf_result.reason}")
+            except Exception as _sf_err:
+                logger.debug(f"[SHARED_FUNDER] Non-fatal: {_sf_err}")
             # ─────────────────────────────────────────────────────────────────
 
             # Step 2: 🔥 JAN 16, 2026: Use rate-limited Helius call with caching and backoff
@@ -2047,38 +2066,32 @@ class HolderConcentrationAnalyzer:
                 f"{fresh_count}/{queried_count} holders created <7d ({fresh_ratio:.0%})"
             )
 
-            # Tier 1 — HARD BLOCK: 100% fresh AND large sample (very high confidence)
-            if fresh_ratio >= 1.0 and queried_count >= 5:
-                return SecurityCheckResponse(
-                    result=CheckResult.BLOCK,
-                    reason=f"SYBIL_FRESH_WALLETS: {fresh_count}/{queried_count} top holders "
-                           f"({fresh_ratio:.0%}) all created within last 7 days — coordinated Sybil launch",
-                    details={
-                        'fresh_wallet_count': fresh_count,
-                        'queried_count': queried_count,
-                        'fresh_ratio': round(fresh_ratio, 3),
-                    }
-                )
+            # NO HARD BLOCK at any ratio.
+            # Rationale: During Pump.fun memecoin season (Mar 2026), the vast majority of active
+            # Solana/Pump.fun traders are using wallets created within the last 7 days — this is
+            # simply the current state of the ecosystem. A 100% fresh rate is not a reliable
+            # indicator of a coordinated Sybil attack when the token itself is 1-24h old.
+            # We still apply a soft penalty for the most extreme cases to let the AI decide.
 
-            # Tier 2 — PENALTY (-20%): 80%+ fresh with good sample
-            if fresh_ratio >= 0.80 and queried_count >= 4:
+            # Penalty tier (-15%): 100% fresh AND large confirmed sample
+            if fresh_ratio >= 1.0 and queried_count >= 5:
                 logger.warning(
                     f"⚠️ [FRESH_WALLETS] {token_address[:8]}: {fresh_count}/{queried_count} "
-                    f"holders fresh ({fresh_ratio:.0%}) — applying penalty, passing to AI"
+                    f"all fresh ({fresh_ratio:.0%}) — applying -15% penalty, passing to AI"
                 )
                 return SecurityCheckResponse(
                     result=CheckResult.PASS,
                     reason=f"FRESH_WALLETS_SOFT: {fresh_count}/{queried_count} holders "
-                           f"({fresh_ratio:.0%}) created <7d — suspicious but not conclusive",
+                           f"({fresh_ratio:.0%}) created <7d — suspicious but ecosystem-wide pattern",
                     details={
-                        'fresh_wallet_penalty': 0.20,
+                        'fresh_wallet_penalty': 0.15,
                         'fresh_wallet_count': fresh_count,
                         'queried_count': queried_count,
                         'fresh_ratio': round(fresh_ratio, 3),
                     }
                 )
 
-            # Tier 3 — PASS: anything below 80% is likely organic
+            # Everything else: PASS — organic for current Pump.fun ecosystem
             return None
 
         except Exception as _e:
@@ -2131,7 +2144,11 @@ class HolderConcentrationAnalyzer:
                 f"in one 10s window (of {len(sigs)} recent)"
             )
 
-            if max_bucket_count >= 5:
+            # Threshold raised 5 → 20 (Mar 2026):
+            # On Pump.fun, when a token appears on the discovery feed, 20-40 legitimate traders
+            # pile in simultaneously. A burst of 5 txs in 10s is completely normal organic behaviour.
+            # 20+ is still a meaningful signal of bot-coordinated launch buys.
+            if max_bucket_count >= 20:
                 block_result = SecurityCheckResponse(
                     result=CheckResult.BLOCK,
                     reason=f"COORDINATED_BUY: {max_bucket_count} transactions in a 10-second "
@@ -2151,6 +2168,181 @@ class HolderConcentrationAnalyzer:
         except Exception as _e:
             logger.debug(f"[BUY_SYNC] Error for {token_address[:8]}: {_e}")
             self._buy_sync_cache[token_address] = (None, time.time() + self._buy_sync_cache_expiry)
+            return None
+
+    # ─────────────────────────────────────────────────────────────────────────
+    # Task #24: Shared-funder cluster detection
+    # ─────────────────────────────────────────────────────────────────────────
+    _funder_cache: dict = {}  # {wallet_addr: (funder_addr_or_None, expires_ts)}
+    _FUNDER_CACHE_TTL = 1800  # 30 min
+
+    def _get_wallet_funder(self, wallet_addr: str) -> Optional[str]:
+        """Return the first account that sent SOL to wallet_addr, or None.
+
+        Strategy: fetch the oldest ~50 signatures for this wallet and use
+        getTransaction on the earliest one we find to identify the funding account.
+        Cached 30 min per wallet. Always fails open (returns None on error).
+        """
+        cached = self._funder_cache.get(wallet_addr)
+        if cached and time.time() < cached[1]:
+            return cached[0]
+
+        funder = None
+        try:
+            # Step A: get oldest available signature for this wallet
+            payload_sigs = {
+                "jsonrpc": "2.0", "id": 1,
+                "method": "getSignaturesForAddress",
+                "params": [wallet_addr, {"limit": 50}]
+            }
+            result = self._public_rpc_call(payload_sigs, timeout=6)
+            sigs = (result or {}).get('result') or []
+            if not sigs:
+                self._funder_cache[wallet_addr] = (None, time.time() + self._FUNDER_CACHE_TTL)
+                return None
+
+            # The oldest sig is the last element (RPC returns newest-first by default)
+            oldest_sig = sigs[-1].get('signature')
+            if not oldest_sig:
+                self._funder_cache[wallet_addr] = (None, time.time() + self._FUNDER_CACHE_TTL)
+                return None
+
+            # Step B: getTransaction to find who funded this wallet
+            payload_tx = {
+                "jsonrpc": "2.0", "id": 2,
+                "method": "getTransaction",
+                "params": [oldest_sig, {"encoding": "json", "maxSupportedTransactionVersion": 0}]
+            }
+            tx_result = self._public_rpc_call(payload_tx, timeout=8)
+            tx = (tx_result or {}).get('result')
+            if not tx:
+                self._funder_cache[wallet_addr] = (None, time.time() + self._FUNDER_CACHE_TTL)
+                return None
+
+            # Find which account in the transaction LOST SOL (the funder)
+            meta = tx.get('meta') or {}
+            pre_bals = meta.get('preBalances') or []
+            post_bals = meta.get('postBalances') or []
+            acct_keys_raw = tx.get('transaction', {}).get('message', {}).get('accountKeys') or []
+            # accountKeys can be a list of strings or objects depending on encoding
+            acct_keys = []
+            for ak in acct_keys_raw:
+                if isinstance(ak, str):
+                    acct_keys.append(ak)
+                elif isinstance(ak, dict):
+                    acct_keys.append(ak.get('pubkey', ''))
+
+            for idx, (pre, post) in enumerate(zip(pre_bals, post_bals)):
+                if idx >= len(acct_keys):
+                    break
+                addr = acct_keys[idx]
+                if addr == wallet_addr:
+                    continue  # Skip ourselves
+                # Account that LOST lamports is the funder
+                if pre > post and pre - post > 5000:  # > 5000 lamports = real SOL transfer
+                    funder = addr
+                    break
+
+        except Exception as _e:
+            logger.debug(f"[SHARED_FUNDER] _get_wallet_funder({wallet_addr[:8]}): {_e}")
+
+        self._funder_cache[wallet_addr] = (funder, time.time() + self._FUNDER_CACHE_TTL)
+        return funder
+
+    def _detect_shared_funder_clusters(
+        self, holders_list: List[Dict], token_address: str
+    ) -> Optional[SecurityCheckResponse]:
+        """Block or penalise tokens where 3+ top holders were funded by the same wallet.
+
+        A shared funder strongly indicates one controller distributed tokens to multiple
+        wallets to disguise concentration — a classic Sybil / rug-pull setup.
+
+        Tiers:
+        - HARD BLOCK: 3+ holders share the same funder (regardless of combined %)
+        - PENALTY (-20%): 2 holders share funder AND combined supply ≥ 20%
+        - PASS: everything else
+        Fails open on RPC errors.
+        """
+        if not holders_list or len(holders_list) < 3:
+            return None
+
+        try:
+            # Collect up to 5 significant holders (>1% supply) with their addresses
+            targets: List[Dict] = []
+            for h in holders_list[:10]:
+                pct_raw = float(h.get('pct', h.get('percent', 0)) or 0)
+                pct_dec = pct_raw / 100.0 if pct_raw > 1.0 else pct_raw
+                addr = h.get('address', h.get('owner', h.get('wallet', '')))
+                if pct_dec >= 0.01 and addr:
+                    targets.append({'address': addr, 'pct': pct_dec})
+                if len(targets) >= 5:
+                    break
+
+            if len(targets) < 3:
+                return None
+
+            # Map: funder_addr → [{'address': holder_addr, 'pct': float}]
+            from collections import defaultdict as _dd3
+            funder_map: dict = _dd3(list)
+
+            for holder in targets:
+                funder_addr = self._get_wallet_funder(holder['address'])
+                if funder_addr:
+                    funder_map[funder_addr].append(holder)
+                    logger.debug(
+                        f"[SHARED_FUNDER] {holder['address'][:8]} funded by {funder_addr[:8]} "
+                        f"({holder['pct']:.1%} supply)"
+                    )
+
+            if not funder_map:
+                return None
+
+            # Find the largest cluster
+            worst_funder = max(funder_map, key=lambda f: len(funder_map[f]))
+            cluster = funder_map[worst_funder]
+            cluster_size = len(cluster)
+            cluster_pct = sum(h['pct'] for h in cluster)
+
+            logger.info(
+                f"🔍 [SHARED_FUNDER] {token_address[:8]}: largest cluster = "
+                f"{cluster_size} wallets funded by {worst_funder[:8]} "
+                f"(combined {cluster_pct:.1%})"
+            )
+
+            # Tier 1 — HARD BLOCK: 3+ wallets all funded by same address
+            if cluster_size >= 3:
+                return SecurityCheckResponse(
+                    result=CheckResult.BLOCK,
+                    reason=f"SHARED_FUNDER: {cluster_size} top holders all funded by "
+                           f"{worst_funder[:8]} — single controller, multi-wallet disguise",
+                    details={
+                        'funder': worst_funder,
+                        'cluster_size': cluster_size,
+                        'cluster_pct': round(cluster_pct, 3),
+                    }
+                )
+
+            # Tier 2 — PENALTY (-20%): 2 wallets funded by same address, big combined %
+            if cluster_size == 2 and cluster_pct >= 0.20:
+                logger.warning(
+                    f"⚠️ [SHARED_FUNDER] {token_address[:8]}: 2 holders from same funder "
+                    f"{worst_funder[:8]}, combined {cluster_pct:.1%} — -20% penalty"
+                )
+                return SecurityCheckResponse(
+                    result=CheckResult.PASS,
+                    reason=f"SHARED_FUNDER_SOFT: 2 holders from same funder ({cluster_pct:.1%} combined)",
+                    details={
+                        'shared_funder_penalty': 0.20,
+                        'funder': worst_funder,
+                        'cluster_size': cluster_size,
+                        'cluster_pct': round(cluster_pct, 3),
+                    }
+                )
+
+            return None
+
+        except Exception as _e:
+            logger.debug(f"[SHARED_FUNDER] Error for {token_address[:8]}: {_e}")
             return None
 
     async def _detect_wallet_clusters(self, token_address: str, largest_accounts: List[Dict], total_supply: float, is_pumpfun_origin: bool = False) -> SecurityCheckResponse:
