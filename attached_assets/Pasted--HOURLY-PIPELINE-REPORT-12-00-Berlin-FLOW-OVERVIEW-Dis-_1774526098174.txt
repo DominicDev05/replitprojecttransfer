@@ -1,0 +1,125 @@
+📊 HOURLY PIPELINE REPORT
+⏰ 12:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          298
+After Volume:        123
+After Security:      26
+→ Entered Pipeline:  16
+→ AI Analyzed:       0
+
+Signals Sent:        0
+• Strong:            0
+• Standard:          2
+• Speculative:       0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Accumulation: 7
+   Pre Breakout Pressure: 6
+   Breakout: 2
+   Shakeout: 1
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   2 tokens
+Structure Path:  8 tokens
+Both Path:       6 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     2
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+
+Stage 1 (Bad Phase):             0 blocked
+  → 16 passed to Stage 2
+
+Stage 2 (No Pattern / Pressure): 2 blocked
+  → 0 passed to Stage 3 ⛔
+
+Stage 3 (All Gates):             1 blocked
+  breakdown:
+    Dead Token:      4
+    Real Flag:       1
+    Holder Conc.:    16
+  → 1 passed to Stage 4
+
+Stage 4 (Entry Timing):          0 blocked
+  → 0 passed to AI analysis ⛔
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  2
+40–59:  5
+20–39:  0
+0–19:   1
+
+Avg: 47 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    2
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: DT(4 ✅) HOLDER(16 ✅)
+
+  FK/DT sub-reasons: N/A — no WINNER_MISSED blocks this hour
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+1. COMIC
+   Score: 62 | Stage: Pre Breakout Pressure | Path: BOTH
+   Status: Signal
+
+2. JOE
+   Score: 59 | Stage: Breakout | Path: MOMENTUM
+   Status: Deferred (SPECULATIVE_SAFETY_LOCK: Score 59 speculative but )
+
+
+⚠️ PIPELINE BOTTLENECK: Stage 2 (No Pattern / Pressure)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+🎯 Defer accuracy (24h, 62 resolved): ✅ 53% correct | ❌ 37% false positive | ❓ 10% unclear ⚠️
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY (24h)
+
+  Accumulation: 75% correct (12/16)
+  Breakout: 0% correct (0/5) ⚠️
+  Pre Breakout Pressure: 64% correct (9/14)
+  Shakeout: 48% correct (12/25) ⚠️
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+298 → 123 → 26 → 16 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 0/16 (0%) | Stage 3: 0/0 (0%) | Signal: 0/1 (0%)
+⏱️ NEXT REPORT: 13:00
