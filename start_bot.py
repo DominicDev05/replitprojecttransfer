@@ -1738,6 +1738,24 @@ async def main():
                             logger.error(f"❌ Pre-AI Timing Gate error for {token_name}: {timing_error}")
                             logger.info(f"   Continuing to AI (fail-open)")
 
+                        # ─────────────────────────────────────────────────────────────────────
+                        # DECISION CONTRACT — Stage 2 ↔ Super AI Authority Hierarchy (Task #32)
+                        #
+                        # Pattern Gate = STRUCTURE AUTHORITY (mandatory shape + formation quality)
+                        # Super AI     = CONTEXT FILTER     (narrative, momentum, risk calibration)
+                        #
+                        # Authority truth table (8 states):
+                        #  1. Pattern=DEFER, defer_recheck=True   → AI never called  → Deferred ✅
+                        #  2. Pattern=DEFER, hard_block           → AI never called  → REJECT   ✅
+                        #  3. Pattern=BUY,   gates pass,  AI=BUY  → BUY              ✅
+                        #  4. Pattern=BUY,   gates pass,  AI=REJECT→ REJECT (AI veto — AI_REJECTION log)
+                        #  5. Pattern=BUY,   gates pass,  AI=LEARN → LEARNING        ✅
+                        #  6. Pattern=BUY,   soft block,  AI=BUY  → REJECT (gate overrides — AI_OVERRIDE_BLOCKED log)
+                        #  7. Pattern=DEFER, soft block,  AI=BUY  → REJECT (gate overrides — CRITICAL AI_OVERRIDE_BLOCKED log)
+                        #  8. Pattern=BUY,   soft block,  AI=REJECT→ REJECT (AI also rejects — AI_REJECTION log)
+                        #
+                        # Key rule: entry_gate_failed=True ALWAYS overrides AI — even if AI says BUY.
+                        # ─────────────────────────────────────────────────────────────────────
                         # 🚀 SUPER AI ENGINE: Unified intelligence system with dual signal types
                         try:
                             # Prepare comprehensive token data for super AI
@@ -1823,11 +1841,36 @@ async def main():
                             # from SuperAI (e.g. LEARNING, NEW_STATE) that might re-emerge later.
                             if token_data.get('entry_gate_failed', False):
                                 gate_reasons = token_data.get('entry_gate_reasons', [])
-                                logger.warning(f"🚫 GATE REJECT: {token_name} ({signal_type_decision}) → REJECT (entry gates failed)")
+                                _raw_pd = token_data.get('_raw_pattern_decision', 'UNKNOWN')
+                                logger.warning(
+                                    f"🚫 GATE REJECT: {token_name} (AI={signal_type_decision}) → REJECT "
+                                    f"(entry gates failed | pattern={_raw_pd})"
+                                )
                                 logger.warning(f"   Gate failures: {', '.join(gate_reasons)}")
+                                # Task #32: Emit AI_OVERRIDE_BLOCKED when AI returned BUY but gate blocks
+                                if signal_type_decision in ('BUY', 'LEARNING'):
+                                    if _raw_pd == 'DEFER':
+                                        logger.critical(
+                                            f"🚨 CRITICAL: AI_OVERRIDE_BLOCKED [{token_name}] — "
+                                            f"AI returned {signal_type_decision} but pattern=DEFER and gates failed. "
+                                            f"Pattern gate holds authority. Enforcing REJECT."
+                                        )
+                                    else:
+                                        logger.warning(
+                                            f"⚠️ AI_OVERRIDE_BLOCKED [{token_name}] — "
+                                            f"AI returned {signal_type_decision} but entry gates failed "
+                                            f"(pattern={_raw_pd}). Enforcing REJECT."
+                                        )
                                 signal_type_decision = "REJECT"
                                 signal_category = "ENTRY_GATE_REJECT"
                                 final_confidence = 0.0
+                            elif not token_data.get('entry_gate_failed', False) and signal_type_decision == 'REJECT':
+                                # Task #32: Gates PASSED but AI vetoed — log as AI_REJECTION for auditability
+                                _raw_pd = token_data.get('_raw_pattern_decision', 'UNKNOWN')
+                                logger.info(
+                                    f"🤖 AI_REJECTION [{token_name}] — gates passed (pattern={_raw_pd}) "
+                                    f"but AI returned REJECT. Reasoning: {ai_reasoning[:120]}"
+                                )
                             
                             # 🔥 FIX (Dec 2, 2025): Add AI learning fields to token_data BEFORE database save
                             # Previous fix was in wrong location - fields must be set BEFORE _record_signal_to_database

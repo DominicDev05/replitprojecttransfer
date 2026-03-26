@@ -75,15 +75,25 @@ def _volume_trend(volumes: List[float], lookback: int = 5) -> float:
 
 
 def _time_compression_factor(n_candles_forming: int) -> float:
-    """Score 0–1 based on how quickly pattern formed (faster = better on Pump.fun)."""
+    """Score 0–1 based on the pattern formation SPAN (end_idx - start_idx), NOT total dataset size.
+
+    New curve (Task #33):
+      ≤5  → 0.6   ultra-short — likely noise, penalised
+      ≤10 → 0.75
+      ≤20 → 0.9
+      ≤40 → 1.0   ideal structure window — rewarded
+      >40 → 0.85  long but still valid, slight penalty
+    """
     if n_candles_forming <= 5:
+        return 0.6
+    elif n_candles_forming <= 10:
+        return 0.75
+    elif n_candles_forming <= 20:
+        return 0.9
+    elif n_candles_forming <= 40:
         return 1.0
-    elif n_candles_forming <= 15:
-        return 0.8
-    elif n_candles_forming <= 30:
-        return 0.5
     else:
-        return 0.2
+        return 0.85
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -207,7 +217,8 @@ def _detect_ascending_triangle(highs, lows, closes, volumes,
                 stage = 'confirmed'
             vol_up = _volume_trend(volumes) > 0
             return {'name': 'ascending_triangle', 'confidence': confidence,
-                    'stage': stage, 'volume_confirmed': vol_up}
+                    'stage': stage, 'volume_confirmed': vol_up,
+                    'start_idx': 0, 'end_idx': len(closes) - 1}
 
     # ── Manual fallback detection (upgraded) ──────────────────────────────
     swing_highs, swing_lows = _swing_points(highs, lows)
@@ -261,7 +272,8 @@ def _detect_ascending_triangle(highs, lows, closes, volumes,
         confidence = min(95, confidence + 10)
 
     return {'name': 'ascending_triangle', 'confidence': min(95, confidence),
-            'stage': stage, 'volume_confirmed': vol_up}
+            'stage': stage, 'volume_confirmed': vol_up,
+            'start_idx': first_touch_idx, 'end_idx': last_touch_idx}
 
 
 def _detect_bull_flag(highs, lows, closes, volumes,
@@ -296,7 +308,8 @@ def _detect_bull_flag(highs, lows, closes, volumes,
             stage = 'breaking' if cont.get('breakout_detected') else 'confirmed'
             vol_up = _volume_trend(volumes) > 0
             return {'name': 'bull_flag', 'confidence': confidence,
-                    'stage': stage, 'volume_confirmed': vol_up}
+                    'stage': stage, 'volume_confirmed': vol_up,
+                    'start_idx': 0, 'end_idx': len(closes) - 1}
 
     # ── Manual fallback detection (upgraded) ──────────────────────────────
     # MIN_CANDLES already checked by universal_validate
@@ -360,13 +373,20 @@ def _detect_bull_flag(highs, lows, closes, volumes,
     confidence    = flagpole_pts + tightness_pts + vol_pts + break_pts  # max ~65 base
 
     return {'name': 'bull_flag', 'confidence': min(90, confidence),
-            'stage': stage, 'volume_confirmed': vol_up}
+            'stage': stage, 'volume_confirmed': vol_up,
+            'start_idx': 0, 'end_idx': len(closes) - 1}
 
 
 def _detect_staircase(highs, lows, closes, volumes) -> Optional[Dict]:
     """
     Consistent sequence of higher highs AND higher lows — healthy uptrend structure.
-    Not just higher lows; requires both HH and HL confirmed.
+
+    Requirements (Task #33 upgrade):
+      - MIN_CANDLES (already checked upstream)
+      - ALL of the last 5 swing highs must be rising AND all of last 5 swing lows must be rising
+      - Minimum 3 confirmed steps (n_steps < 3 → None)
+      - Anti-chop filter: pattern range must be > 8% to confirm a real move
+      - Confidence earned from structure: n_steps × 12 + vol_pts (no fixed base)
     """
     if len(closes) < MIN_CANDLES:
         return None
@@ -374,21 +394,43 @@ def _detect_staircase(highs, lows, closes, volumes) -> Optional[Dict]:
     if len(swing_highs) < 2 or len(swing_lows) < 2:
         return None
 
-    # Check last 3 swing highs and lows are all rising
-    hh_vals = [v for _, v in swing_highs[-3:]]
-    hl_vals = [v for _, v in swing_lows[-3:]]
+    # Take up to 5 most recent swing pairs for count and span
+    hh_pairs = swing_highs[-5:]
+    hl_pairs = swing_lows[-5:]
+    hh_indices = [idx for idx, _ in hh_pairs]
+    hl_indices = [idx for idx, _ in hl_pairs]
+    hh_vals = [v for _, v in hh_pairs]
+    hl_vals = [v for _, v in hl_pairs]
+
+    # All swing highs must be rising AND all swing lows must be rising
     hh_ok = all(hh_vals[i] < hh_vals[i + 1] for i in range(len(hh_vals) - 1))
     hl_ok = all(hl_vals[i] < hl_vals[i + 1] for i in range(len(hl_vals) - 1))
-
     if not (hh_ok and hl_ok):
         return None
 
-    vol_up = _volume_trend(volumes) > 0
+    # n_steps = number of confirmed HH+HL pairs
     n_steps = min(len(hh_vals), len(hl_vals))
-    confidence = 60 + (n_steps * 8) + (10 if vol_up else 0)
+    if n_steps < 3:
+        return None
+
+    # Anti-chop filter: overall range of the pattern window must be > 8%
+    start_idx = min(min(hh_indices), min(hl_indices))
+    end_idx   = max(max(hh_indices), max(hl_indices))
+    pattern_highs = highs[start_idx:end_idx + 1]
+    pattern_lows  = lows[start_idx:end_idx + 1]
+    if pattern_lows and min(pattern_lows) > 0:
+        range_pct = (max(pattern_highs) - min(pattern_lows)) / min(pattern_lows)
+        if range_pct < 0.08:
+            return None  # Micro-chop — not a real staircase
+
+    vol_up = _volume_trend(volumes) > 0
+    vol_pts = 10 if vol_up else 0
+    # Confidence fully earned from step count (no fixed base — Task #33)
+    confidence = (n_steps * 12) + vol_pts
     stage = 'confirmed' if n_steps >= 3 else 'forming'
     return {'name': 'staircase', 'confidence': min(90, confidence),
-            'stage': stage, 'volume_confirmed': vol_up}
+            'stage': stage, 'volume_confirmed': vol_up,
+            'start_idx': start_idx, 'end_idx': end_idx}
 
 
 def _detect_flat_base(highs, lows, closes, volumes) -> Optional[Dict]:
@@ -448,8 +490,10 @@ def _detect_flat_base(highs, lows, closes, volumes) -> Optional[Dict]:
     confidence = 65 + (10 if vol_declining else 0) + (10 if range_pct < 4 else 0)
     # Stage: if volume is declining and range is very tight, breakout likely
     stage = 'confirmed' if (vol_declining and range_pct < 5) else 'forming'
+    _start = max(0, len(closes) - 23)
     return {'name': 'flat_base', 'confidence': min(90, confidence),
-            'stage': stage, 'volume_confirmed': True}  # Vol confirmation different here
+            'stage': stage, 'volume_confirmed': True,
+            'start_idx': _start, 'end_idx': len(closes) - 1}
 
 
 def _detect_falling_wedge(highs, lows, closes, volumes) -> Optional[Dict]:
@@ -463,8 +507,12 @@ def _detect_falling_wedge(highs, lows, closes, volumes) -> Optional[Dict]:
     if len(swing_highs) < 2 or len(swing_lows) < 2:
         return None
 
-    h_vals = [v for _, v in swing_highs[-3:]]
-    l_vals = [v for _, v in swing_lows[-3:]]
+    h_pairs = swing_highs[-3:]
+    l_pairs = swing_lows[-3:]
+    h_indices = [idx for idx, _ in h_pairs]
+    l_indices = [idx for idx, _ in l_pairs]
+    h_vals = [v for _, v in h_pairs]
+    l_vals = [v for _, v in l_pairs]
 
     # Both highs and lows must be declining
     h_declining = all(h_vals[i] > h_vals[i + 1] for i in range(len(h_vals) - 1))
@@ -485,45 +533,63 @@ def _detect_falling_wedge(highs, lows, closes, volumes) -> Optional[Dict]:
     stage = 'breaking' if (last_swing_high > 0 and current > last_swing_high) else 'forming'
     vol_up = _volume_trend(volumes) > 0
     confidence = 65 + (15 if stage == 'breaking' else 0) + (10 if vol_up else 0)
+    _si = min((min(h_indices) if h_indices else 0), (min(l_indices) if l_indices else 0))
+    _ei = max((max(h_indices) if h_indices else len(closes)-1), (max(l_indices) if l_indices else len(closes)-1))
     return {'name': 'falling_wedge', 'confidence': min(90, confidence),
-            'stage': stage, 'volume_confirmed': vol_up}
+            'stage': stage, 'volume_confirmed': vol_up,
+            'start_idx': _si, 'end_idx': _ei}
 
 
 def _detect_double_bottom(highs, lows, closes, volumes) -> Optional[Dict]:
     """
     Price hits same support level twice, second bounce stronger.
     Strong support confirmed.
+
+    Requirements (Task #33 upgrade):
+      - Universal pre-validation must pass (noise + trend context)
+      - Minimum 20 candles (raised from 12)
+      - Two lows within 3% of each other (tightened from 5%)
+      - Neckline (peak between bottoms) must be ≥ 5% above first bottom
+      - Current price must show ≥ 2% bounce from second bottom
     """
-    if len(closes) < 12:
+    if len(closes) < 20:  # raised from 12
         return None
+
+    # Apply universal validation (noise + trend check)
+    _ok, _reason = _universal_validate(highs, lows, closes, volumes, None, 'double_bottom')
+    if not _ok:
+        logger.debug(f"   [PatternDetector] double_bottom: pre-validate failed — {_reason}")
+        return None
+
     swing_highs, swing_lows = _swing_points(highs, lows, lookback=2)
     if len(swing_lows) < 2:
         return None
 
-    # Find two lows within 5% of each other
-    recent_lows = swing_lows[-4:]  # Check last 4 swing lows for a double bottom
+    # Find two lows within 3% of each other (tightened from 5%)
+    recent_lows = swing_lows[-4:]
     found = False
     bottom1_val, bottom2_val = 0.0, 0.0
+    found_idx1, found_idx2 = 0, len(closes) - 1
     for i in range(len(recent_lows) - 1):
         idx1, v1 = recent_lows[i]
         idx2, v2 = recent_lows[i + 1]
         if v1 <= 0 or v2 <= 0:
             continue
-        # Two lows within 5% of each other
-        if abs(v1 - v2) / v1 <= 0.05 and idx2 - idx1 >= 3:
-            # There must be a swing high between them (the "valley")
+        # Two lows within 3% of each other (tightened — Task #33)
+        if abs(v1 - v2) / v1 <= 0.03 and idx2 - idx1 >= 5:
+            # Neckline: swing high between the two bottoms must be ≥ 5% above first bottom
             mid_highs = [v for idx, v in swing_highs if idx1 < idx < idx2]
-            if mid_highs and max(mid_highs) > v1 * 1.03:
+            if mid_highs and (max(mid_highs) - v1) / v1 >= 0.05:
                 found = True
                 bottom1_val, bottom2_val = v1, v2
+                found_idx1, found_idx2 = idx1, idx2
                 break
 
     if not found:
         return None
 
     # Second bottom should ideally be slightly higher (stronger support)
-    second_stronger = bottom2_val >= bottom1_val * 0.98  # within 2% or higher
-    # Current price should be bouncing from the second bottom
+    second_stronger = bottom2_val >= bottom1_val * 0.98
     current = closes[-1]
     bounce_pct = (current - bottom2_val) / bottom2_val * 100 if bottom2_val > 0 else 0
     if bounce_pct < 2:
@@ -533,7 +599,8 @@ def _detect_double_bottom(highs, lows, closes, volumes) -> Optional[Dict]:
     stage = 'breaking' if bounce_pct > 10 else ('confirmed' if second_stronger else 'forming')
     confidence = 60 + (10 if second_stronger else 0) + (10 if vol_up else 0) + min(10, int(bounce_pct))
     return {'name': 'double_bottom', 'confidence': min(90, confidence),
-            'stage': stage, 'volume_confirmed': vol_up}
+            'stage': stage, 'volume_confirmed': vol_up,
+            'start_idx': found_idx1, 'end_idx': found_idx2}
 
 
 def _detect_symmetrical_triangle(highs, lows, closes, volumes) -> Optional[Dict]:
@@ -547,8 +614,12 @@ def _detect_symmetrical_triangle(highs, lows, closes, volumes) -> Optional[Dict]
     if len(swing_highs) < 2 or len(swing_lows) < 2:
         return None
 
-    h_vals = [v for _, v in swing_highs[-3:]]
-    l_vals = [v for _, v in swing_lows[-3:]]
+    h_pairs = swing_highs[-3:]
+    l_pairs = swing_lows[-3:]
+    h_indices = [idx for idx, _ in h_pairs]
+    l_indices = [idx for idx, _ in l_pairs]
+    h_vals = [v for _, v in h_pairs]
+    l_vals = [v for _, v in l_pairs]
 
     # Lower highs AND higher lows
     h_declining = all(h_vals[i] > h_vals[i + 1] for i in range(len(h_vals) - 1))
@@ -566,44 +637,61 @@ def _detect_symmetrical_triangle(highs, lows, closes, volumes) -> Optional[Dict]
     vol_up = _volume_trend(volumes) > 0
     stage = 'confirmed' if len(h_vals) >= 3 and len(l_vals) >= 3 else 'forming'
     confidence = 55 + (10 if vol_up else 0) + (10 if stage == 'confirmed' else 0)
+    _si = min((min(h_indices) if h_indices else 0), (min(l_indices) if l_indices else 0))
+    _ei = max((max(h_indices) if h_indices else len(closes)-1), (max(l_indices) if l_indices else len(closes)-1))
     return {'name': 'symmetrical_triangle', 'confidence': min(85, confidence),
-            'stage': stage, 'volume_confirmed': vol_up}
+            'stage': stage, 'volume_confirmed': vol_up,
+            'start_idx': _si, 'end_idx': _ei}
 
 
-def _detect_liquidity_sweep_reversal(highs, lows, closes, volumes) -> Optional[Dict]:
+def _detect_liquidity_sweep_reversal(opens, highs, lows, closes, volumes) -> Optional[Dict]:
     """
     Wick below support + immediate recovery + volume spike = smart money buying the dip.
     This is where bots typically fail — it looks like a breakdown but it's a reversal.
+
+    Requirements (Task #33 upgrade):
+      - Universal pre-validation must pass
+      - Minimum 10 candles (raised from 5)
+      - Lower wick = min(open, close) - low  [wick bug fixed — walrus operator removed]
+      - Lower wick must be ≥ 40% of total candle range
+      - Close must be in top 50% of candle range (strong reclaim required)
+      - Recovery ≥ 3% from sweep low
     """
-    if len(closes) < 5:
+    if len(closes) < 10:  # raised from 5
+        return None
+
+    # Apply universal validation (noise filter + trend context)
+    _ok, _reason = _universal_validate(highs, lows, closes, volumes, None, 'liquidity_sweep_reversal')
+    if not _ok:
+        logger.debug(f"   [PatternDetector] liquidity_sweep_reversal: pre-validate failed — {_reason}")
         return None
 
     # Look at recent candles for a wick-sweep pattern
     for i in range(max(1, len(closes) - 5), len(closes)):
         c = closes[i]
-        o = lows[i - 1] if i > 0 else c   # prior candle low as rough support
         l_now = lows[i]
         h_now = highs[i]
+        o = opens[i] if opens and i < len(opens) else c  # use actual open (Task #33 wick fix)
 
         if c <= 0 or o <= 0:
             continue
 
-        # Wick below prior low then recovered: low is significantly below open AND close is near high
         candle_range = h_now - l_now
         if candle_range <= 0:
             continue
 
-        # Lower wick must be at least 40% of total candle range
-        lower_wick = min(closes[i], (opens := c)) - l_now  # rough
-        # More precisely: wick = min(open, close) - low
-        candle_open = highs[i - 1] if i > 0 else c  # fallback
-        lower_wick_pct = (min(c, candle_open) - l_now) / candle_range
+        # Lower wick: min(open, close) - low  [bug fixed — was using walrus operator (opens := c)]
+        lower_wick_pct = (min(o, c) - l_now) / candle_range
         if lower_wick_pct < 0.40:
             continue
 
         # Recovery: close significantly above the wick low
-        recovery_pct = (c - l_now) / l_now * 100
+        recovery_pct = (c - l_now) / l_now * 100 if l_now > 0 else 0
         if recovery_pct < 3:
+            continue
+
+        # Close must be in top 50% of candle (strong reclaim — Task #33)
+        if c < (l_now + candle_range * 0.5):
             continue
 
         # Volume spike at this candle
@@ -612,14 +700,11 @@ def _detect_liquidity_sweep_reversal(highs, lows, closes, volumes) -> Optional[D
         else:
             vol_up = _volume_trend(volumes) > 0
 
-        # Check close is in top 50% of candle (bullish reversal body)
-        if c < (l_now + candle_range * 0.5):
-            continue
-
         stage = 'confirmed' if recovery_pct > 8 else 'forming'
         confidence = 65 + (15 if recovery_pct > 10 else 5) + (10 if vol_up else 0)
         return {'name': 'liquidity_sweep_reversal', 'confidence': min(90, confidence),
-                'stage': stage, 'volume_confirmed': vol_up}
+                'stage': stage, 'volume_confirmed': vol_up,
+                'start_idx': max(0, i - 3), 'end_idx': i}
 
     return None
 
@@ -848,13 +933,14 @@ def detect_bullish_pattern(
         result['pressure_breakdown'] = pressure_breakdown
 
         # Run all 8 pattern detectors
+        # NOTE: _detect_liquidity_sweep_reversal now takes `opens` as first arg (Task #33 wick fix)
         detectors = [
             lambda: _detect_ascending_triangle(highs, lows, closes, volumes, chart_data),
             lambda: _detect_bull_flag(highs, lows, closes, volumes, chart_data),
             lambda: _detect_staircase(highs, lows, closes, volumes),
             lambda: _detect_flat_base(highs, lows, closes, volumes),
             lambda: _detect_falling_wedge(highs, lows, closes, volumes),
-            lambda: _detect_liquidity_sweep_reversal(highs, lows, closes, volumes),
+            lambda: _detect_liquidity_sweep_reversal(opens, highs, lows, closes, volumes),
             lambda: _detect_double_bottom(highs, lows, closes, volumes),
             lambda: _detect_symmetrical_triangle(highs, lows, closes, volumes),
         ]
@@ -864,9 +950,28 @@ def detect_bullish_pattern(
             try:
                 p = detector()
                 if p:
-                    # Apply time compression factor
-                    tcf = _time_compression_factor(len(candle_data))
-                    p['confidence'] = int(p['confidence'] * tcf)
+                    # Task #33: patterns MUST define start_idx and end_idx.
+                    # If absent, reject outright — no fallback span is allowed.
+                    if 'start_idx' not in p or 'end_idx' not in p:
+                        logger.debug(
+                            f"   [PatternDetector] {p.get('name','?')}: "
+                            "missing start_idx/end_idx — rejected (no fallback span)"
+                        )
+                        continue
+
+                    # Apply time compression factor using PATTERN SPAN (not total dataset length)
+                    pattern_span = max(1, p['end_idx'] - p['start_idx'])
+                    raw_conf = p['confidence']
+                    tcf = _time_compression_factor(pattern_span)
+                    p['confidence'] = int(raw_conf * tcf)
+
+                    # Span + TCF audit log
+                    logger.debug(
+                        f"   [PatternDetector] {p.get('name','?')}: "
+                        f"PATTERN_SPAN={pattern_span} candles | TCF={tcf:.2f} | "
+                        f"conf: {raw_conf} → {p['confidence']}"
+                    )
+
                     # Hard confidence threshold: reject weak patterns before they leak into pipeline
                     if p['confidence'] < 60:
                         logger.debug(
@@ -915,13 +1020,18 @@ def detect_bullish_pattern(
             result['entry_decision'] = 'BUY'
 
         elif best and best['confidence'] > 60:
-            # Tier 1b: Confirmed pattern, confidence 60-75 → BUY
+            # Tier 1b: Confirmed pattern, confidence 60-75
+            # Task #33: volume_confirmed is now required for BUY; no volume → WATCH
             result['best_pattern'] = best['name']
             result['pattern_stage'] = best['stage']
             result['pattern_confidence'] = best['confidence']
             result['pattern_weight'] = best['weight']
             result['volume_confirmed'] = best['volume_confirmed']
-            result['entry_decision'] = 'BUY'
+            if best.get('volume_confirmed', False):
+                result['entry_decision'] = 'BUY'
+            else:
+                # Structurally valid pattern but volume not confirmed — recheck eligible, not a buy
+                result['entry_decision'] = 'WATCH'
 
         elif (pressure_score >= 70
               and best_forming
