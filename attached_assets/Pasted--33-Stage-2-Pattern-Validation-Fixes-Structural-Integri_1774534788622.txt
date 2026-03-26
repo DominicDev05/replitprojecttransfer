@@ -1,0 +1,152 @@
+#33 — Stage 2 Pattern Validation Fixes (Structural Integrity Upgrade)
+What & Why
+
+Stage 2 is currently mathematically broken and structurally inconsistent:
+
+🚨 Time Compression Factor (TCF) uses full dataset length → destroys all valid patterns
+⚠️ Weak patterns (double bottom, liquidity sweep) bypass core validation
+⚠️ Volume not enforced in Tier 1b → low-quality breakouts pass
+⚠️ Staircase confidence inflated via fixed base (60)
+
+👉 Result:
+
+Valid patterns are rejected
+Weak/noisy patterns can slip through
+Pipeline precision is unreliable
+Done Looks Like
+TCF uses pattern formation window, not dataset size
+All patterns pass through _universal_validate()
+Volume required for ALL BUY-eligible tiers (≥60 confidence)
+Pattern confidence is fully earned, no fixed base inflation
+Stage 2 becomes a strict, deterministic structure filter
+Tasks
+1. 🚨 Fix Time Compression Factor (CRITICAL)
+
+Problem:
+
+tcf = _time_compression_factor(len(candle_data))
+
+Fix:
+
+pattern_span = pattern['end_idx'] - pattern['start_idx']
+tcf = _time_compression_factor(pattern_span)
+
+Fallback (if indices unavailable):
+
+pattern_span = len(relevant_window)  # e.g. last 20–30 candles used for detection
+
+Requirement:
+
+Every pattern must define:
+pattern['start_idx']
+pattern['end_idx']
+
+Do NOT use:
+
+len(candle_data)
+API-returned dataset size
+2. Enforce Universal Validation for ALL Patterns
+
+Apply _universal_validate() to:
+
+double_bottom
+liquidity_sweep_reversal
+
+Before returning pattern:
+
+if not _universal_validate(pattern, candle_data):
+    return None
+
+Goal:
+
+Wick/body noise filter applies globally
+Compression + structure consistency enforced
+3. Enforce Volume Requirement for Tier 1b
+
+Problem:
+
+Tier 1b (60–75 confidence) allows BUY without volume
+
+Fix:
+
+if confidence >= 60:
+    if not volume_confirmed:
+        return None
+
+Impact:
+
+Removes weak breakouts
+Aligns all BUY signals with volume support
+4. Remove Staircase Fixed Base (60)
+
+Problem:
+
+confidence = 60 + (n_steps * 8) + vol_pts
+
+Fix:
+
+confidence = (n_steps * 12) + vol_pts
+
+Optional enhancement:
+
+if n_steps < 3:
+    return None
+
+Goal:
+
+Confidence must be earned from structure
+Prevent 2-step fake trends scoring 80+
+5. Strengthen Weak Pattern Minimums
+Double Bottom
+MIN_CANDLES = 20  # was 12
+
+Add:
+
+# Require stronger pivot separation
+if abs(low1 - low2) / low1 > 0.03:
+    return None
+Liquidity Sweep Reversal
+MIN_CANDLES = 10  # was 5
+
+AND must pass:
+
+_universal_validate()
+6. 🛠 Fix Wick Calculation Bug (Liquidity Sweep)
+
+Current (bugged):
+
+lower_wick = min(closes[i], (opens := c)) - l_now
+
+Fix:
+
+lower_wick = min(opens[i], closes[i]) - lows[i]
+Optional (Recommended)
+7. Normalize Confidence Scale (0–100)
+
+Ensure all patterns:
+
+confidence = min(100, confidence)
+8. Add Pattern Span Logging
+logger.info(f"PATTERN_SPAN: {pattern_span} candles")
+logger.info(f"TCF_APPLIED: {tcf}")
+Out of Scope
+Stage 3 AI logic
+Entry gates logic (except volume enforcement above)
+Exit / TP logic
+Signal sending
+Expected Impact
+Before:
+- 456 discovered
+- ~0–2 pass Stage 2
+- Survivors inconsistent / low quality
+
+After:
+- 456 discovered
+- ~15–40 pass Stage 2
+- High structural validity
+- Clean input for AI filtering
+Final Principle
+Stage 2 = STRICT STRUCTURE TRUTH
+
+If pattern is not objectively valid →
+it must NEVER reach AI

@@ -1,0 +1,98 @@
+💡 The real fix order (THIS is key)
+
+Do NOT touch AI authority anymore.
+
+Fix Stage 2 in this exact order:
+
+🚨 Fix Time Compression Factor (CRITICAL)
+Use pattern window, NOT full dataset
+Otherwise your entire system is mathematically broken
+Fix weak pattern entries
+Double Bottom → too loose
+Liquidity Sweep → too short (5 candles is nothing)
+Fix volume gap
+Tier 1b MUST require volume
+Remove fake confidence
+Staircase base 60 = dangerous
+🤖 Bot Language (for architect)
+🚨 CRITICAL SYSTEM FAILURE
+TIME_COMPRESSION_FACTOR IS INVALID
+
+Current behavior:
+tcf = f(len(candle_data))
+
+This uses FULL DATASET SIZE (50–200 candles)
+instead of PATTERN FORMATION WINDOW
+
+Result:
+20–30 candles → factor = 0.5 → max_conf ≈ 47 → REJECT
+50+ candles   → factor = 0.2 → max_conf ≈ 19 → REJECT
+
+SYSTEM EFFECT:
+- Valid patterns are mathematically impossible to pass
+- Only edge cases / bugs survive
+- Stage 2 is effectively NON-FUNCTIONAL
+✅ REQUIRED FIX
+REPLACE:
+
+tcf = f(len(candle_data))
+
+WITH:
+
+pattern_span = pattern['end_idx'] - pattern['start_idx']
+tcf = f(pattern_span)
+
+OR (fallback):
+tcf = f(pattern_specific_window)
+🔒 AUTHORITY MODEL (FINAL CONFIRMATION)
+DO NOT CHANGE:
+
+Pattern Engine = STRUCTURE AUTHORITY (hard gate)
+AI Engine      = CONTEXT FILTER (veto only)
+
+AI MUST NOT:
+- Override invalid pattern
+- Upgrade DEFER → BUY
+
+AI MUST:
+- Reject valid patterns if risk detected
+⚠️ SECONDARY FAILURES
+1. DOUBLE_BOTTOM TOO WEAK
+   - min candles = 12
+   - no universal validation
+   → allows noise patterns
+
+2. LIQUIDITY_SWEEP TOO SHORT
+   - min candles = 5
+   → pure noise risk
+
+3. TIER 1b VOLUME GAP
+   - conf 60–75 does NOT require volume
+   → allows weak breakouts
+
+4. STAIRCASE BASE BUG
+   - confidence starts at 60 (not earned)
+   → inflates weak structures
+🎯 EXPECTED IMPACT AFTER FIX
+Before:
+- 456 discovered
+- ~0–2 pass Stage 2 (broken filter)
+- survivors = unreliable
+
+After TCF fix:
+- 456 discovered
+- ~15–40 pass Stage 2 (real patterns only)
+- higher structural quality
+- AI can properly filter
+
+Net effect:
+LOWER noise
+HIGHER precision
+MORE consistent signals
+🧠 FINAL INSIGHT
+The system is not failing because AI is weak or strong.
+
+The system is failing because:
+STRUCTURE VALIDATION IS MATHEMATICALLY BROKEN
+
+Fix Stage 2 → everything else starts working
