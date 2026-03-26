@@ -272,6 +272,16 @@ class BerlinHourlyScheduler:
         s3_defers    = rejected_reasons.get('STAGE3_REAL_FLAG', 0)
         s3_fk_defers = rejected_reasons.get('STAGE3_FK', 0)
         s3_dt_defers = rejected_reasons.get('STAGE3_DT', 0)
+        s3_holder_defers = rejected_reasons.get('STAGE3_HOLDER', 0)
+        s3_wyckoff_defers = (rejected_reasons.get('STAGE3_WYCKOFF', 0)
+                             + rejected_reasons.get('WYCKOFF', 0))
+        s3_struct_defers = (rejected_reasons.get('STRUCTURE', 0)
+                            + rejected_reasons.get('STRUCTURE_TYPE', 0))
+        s3_pump_defers = (rejected_reasons.get('STAGE3_VERT_PUMP', 0)
+                          + rejected_reasons.get('STAGE3_PAST_PUMP', 0)
+                          + rejected_reasons.get('PND_HISTORY', 0))
+        s3_near_res_defers = rejected_reasons.get('STAGE3_NEAR_RES', 0)
+        s3_young_down_defers = rejected_reasons.get('STAGE3_YOUNG_DOWN', 0)
         s4_defers    = rejected_reasons.get('STAGE4_ENTRY_TIMING', 0)
 
         # Pass counters — how many tokens cleared each gate
@@ -279,6 +289,17 @@ class BerlinHourlyScheduler:
         s2_passed = stats.get('stage2_passed', 0)      # tracked in DB by entry_gates
         s3_passed = stats.get('stage3_passed', 0)      # tracked in DB by entry_gates
         s4_passed = ai_analyzed                         # cleared all gates → AI analysis
+
+        # Stage 3 true total = gap between entering (s2_passed) and passing (s3_passed)
+        # This captures ALL Stage 3 gates, not just STAGE3_REAL_FLAG
+        s3_total_blocked = max(0, s2_passed - s3_passed) if s2_passed > 0 else s3_defers
+
+        # "Other" Stage 3 gates = total minus the ones we've named explicitly
+        _s3_named = (s3_fk_defers + s3_dt_defers + s3_holder_defers
+                     + s3_wyckoff_defers + s3_struct_defers
+                     + s3_pump_defers + s3_near_res_defers + s3_young_down_defers
+                     + s3_defers)  # STAGE3_REAL_FLAG
+        s3_other_defers = max(0, s3_total_blocked - _s3_named)
 
         def _pass_arrow(passed: int, dest: str) -> str:
             if passed > 0:
@@ -296,25 +317,33 @@ class BerlinHourlyScheduler:
         defer_text += f"\nStage 2 (No Pattern / Pressure): {s2_defers} blocked{s2_warn}\n"
         defer_text += _pass_arrow(s2_passed, "Stage 3")
 
-        # Stage 3
-        defer_text += f"\nStage 3 (Real Red Flags):        {s3_defers} blocked\n"
-        if s3_fk_defers > 0 or s3_dt_defers > 0:
-            defer_text += (
-                f"  breakdown:\n"
-                f"    Falling Knife: {s3_fk_defers}\n"
-                f"    Dead Token:    {s3_dt_defers}\n"
-            )
+        # Stage 3 — all gates total, with sub-breakdown
+        defer_text += f"\nStage 3 (All Gates):             {s3_total_blocked} blocked\n"
+        if s3_total_blocked > 0:
+            bk_lines = []
+            if s3_fk_defers:    bk_lines.append(f"    Falling Knife:   {s3_fk_defers}")
+            if s3_dt_defers:    bk_lines.append(f"    Dead Token:      {s3_dt_defers}")
+            if s3_defers:       bk_lines.append(f"    Real Flag:       {s3_defers}")
+            if s3_holder_defers: bk_lines.append(f"    Holder Conc.:    {s3_holder_defers}")
+            if s3_wyckoff_defers: bk_lines.append(f"    Wyckoff:         {s3_wyckoff_defers}")
+            if s3_struct_defers: bk_lines.append(f"    Structure:       {s3_struct_defers}")
+            if s3_pump_defers:  bk_lines.append(f"    Pump History:    {s3_pump_defers}")
+            if s3_near_res_defers: bk_lines.append(f"    Near Resistance: {s3_near_res_defers}")
+            if s3_young_down_defers: bk_lines.append(f"    Young Downtrend: {s3_young_down_defers}")
+            if s3_other_defers: bk_lines.append(f"    Other gates:     {s3_other_defers}")
+            if bk_lines:
+                defer_text += "  breakdown:\n" + "\n".join(bk_lines) + "\n"
         defer_text += _pass_arrow(s3_passed, "Stage 4")
 
         # Stage 4
         defer_text += f"\nStage 4 (Entry Timing):          {s4_defers} blocked\n"
         defer_text += _pass_arrow(s4_passed, "AI analysis")
         
-        # Auto-detect bottleneck
+        # Auto-detect bottleneck (use true totals for each stage)
         stage_defer_map = {
             'Stage 1 (Bad Phase)': s1_defers,
             'Stage 2 (No Pattern / Pressure)': s2_defers,
-            'Stage 3 (Real Red Flags)': s3_defers,
+            'Stage 3 (All Gates)': s3_total_blocked,
             'Stage 4 (Entry Timing)': s4_defers,
         }
         bottleneck_stage, bottleneck_count = max(stage_defer_map.items(), key=lambda x: x[1])
