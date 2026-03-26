@@ -1487,7 +1487,7 @@ async def main():
                                     _defer_reason_str.startswith('STAGE')
                                     or _defer_reason_str.startswith('SPECULATIVE')
                                     or _defer_reason_str.startswith('STAGE_FLOOR')
-                                    or _resume_stage >= 3  # Stage 3/4 re-checks always pipeline
+                                    or _orig_resume_stage >= 3  # Stage 3/4 re-checks always pipeline
                                 )
                                 if _is_pipeline_defer:
                                     # Extract the explicit stage code (the text before the first ':')
@@ -1498,7 +1498,10 @@ async def main():
                                         'STAGE3_REAL_FLAG', 'STAGE4_ENTRY_TIMING',
                                         'STAGE_PIPELINE_ERROR',
                                     }
-                                    _defer_type_str = _raw_code if _raw_code in _explicit_codes else f'PIPELINE_STAGE{_resume_stage}'
+                                    # Use _orig_resume_stage (the gate that blocked, not restart stage)
+                                    # so Stage 3 tokens blocked by STRUCTURE/WYCKOFF/etc. still appear
+                                    # under PIPELINE_STAGE3 in reports, even though they restart from Stage 1
+                                    _defer_type_str = _raw_code if _raw_code in _explicit_codes else f'PIPELINE_STAGE{_orig_resume_stage}'
                                 else:
                                     _defer_type_str = 'AGE_ZONE'
 

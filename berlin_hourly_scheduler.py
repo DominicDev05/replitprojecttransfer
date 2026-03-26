@@ -758,9 +758,9 @@ class BerlinHourlyScheduler:
             ("STAGE2_NO_PATTERN",   "🔎 Stage 2 — No Pattern / Low Pressure"),
             ("STAGE3_REAL_FLAG",    "🚩 Stage 3 — Real Red Flags"),
             ("STAGE4_ENTRY_TIMING", "⏱️ Stage 4 — Entry Timing"),
-            ("PIPELINE_STAGE2",     "🔎 Stage 2 — Pipeline (no explicit code)"),
-            ("PIPELINE_STAGE3",     "🚩 Stage 3 — Pipeline (no explicit code)"),
-            ("PIPELINE_STAGE4",     "⏱️ Stage 4 — Pipeline (no explicit code)"),
+            ("PIPELINE_STAGE2",     "🔎 Stage 2 — Other Gates (Pressure/Volume/etc.)"),
+            ("PIPELINE_STAGE3",     "🚩 Stage 3 — Other Gates (Structure/Wyckoff/Holder/etc.)"),
+            ("PIPELINE_STAGE4",     "⏱️ Stage 4 — Other Timing Gates"),
             ("SUPER_AI_REJECT",     "🤖 AI Scored Under Threshold"),
         ]
         BUCKET_KEYS = {b[0] for b in STAGE_BUCKETS}
