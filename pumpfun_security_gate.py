@@ -983,8 +983,29 @@ class HolderConcentrationAnalyzer:
                     logger.debug(f"ℹ️ RugCheck holder fallback skipped: {_rc_err}")
 
             # ─────────────────────────────────────────────────────────────────
+            # ─────────────────────────────────────────────────────────────────
+            # Per-token security check tracker — gives the unified [SECURITY BLOCK]
+            # log that shows every check result at the point a block fires.
+            # Format: _chk[key] = 'BLOCK: reason' | 'penalty: X%' | 'pass'
+            # ─────────────────────────────────────────────────────────────────
+            _chk: dict = {
+                'holder_gate': 'pending',
+                'sybil_grid': 'pending',
+                'bubblemaps_cluster': 'pending',
+                'fresh_wallet': 'pending',
+                'coordinated_buy': 'pending',
+                'shared_funder': 'pending',
+            }
+
+            def _log_security_summary(blocking_key: str, token_addr: str) -> None:
+                """Emit a unified [SECURITY BLOCK] line showing every check result."""
+                lines = [f"🔍 [SECURITY BLOCK] {token_addr[:8]}"]
+                for k, v in _chk.items():
+                    marker = "🚫" if k == blocking_key else ("⚠️" if "penalty" in str(v) else "✅")
+                    lines.append(f"   {marker} {k}: {v}")
+                logger.warning("\n".join(lines))
+
             # Step 1.6 (Task #26): SYBIL GRID CHECK (zero extra API calls)
-            # Runs on whatever holder list we have from RugCheck or DexScreener.
             # ─────────────────────────────────────────────────────────────────
             try:
                 _sg_holders = locals().get('_rc_holders', None) or (
@@ -995,16 +1016,18 @@ class HolderConcentrationAnalyzer:
                 if _sg_holders:
                     _sg_result = self._detect_sybil_grid(_sg_holders)
                     if _sg_result and _sg_result.result == CheckResult.BLOCK:
-                        logger.warning(f"🚨 [SYBIL_GRID_BLOCK] {token_address[:8]}: {_sg_result.reason}")
+                        _chk['sybil_grid'] = f"BLOCK: {_sg_result.reason}"
+                        _log_security_summary('sybil_grid', token_address)
                         self._add_to_cache(token_address, _sg_result)
                         return _sg_result
+                    _chk['sybil_grid'] = 'pass'
+                else:
+                    _chk['sybil_grid'] = 'no_data'
             except Exception as _sg_err:
+                _chk['sybil_grid'] = 'error'
                 logger.debug(f"[SYBIL_GRID] Non-fatal: {_sg_err}")
 
-            # ─────────────────────────────────────────────────────────────────
             # Step 1.7 (Task #26): BUBBLEMAPS CLUSTER CHECK
-            # Queries the public Bubblemaps API. Block if top-3 clusters ≥ 25%.
-            # On API failure, applies a -20% confidence penalty (fail-open).
             # ─────────────────────────────────────────────────────────────────
             bubblemaps_confidence_penalty = 0.0
             try:
@@ -1018,55 +1041,65 @@ class HolderConcentrationAnalyzer:
                 _bm_result = self._check_bubblemaps_clusters(token_address, _token_age)
                 if _bm_result:
                     if _bm_result.result == CheckResult.BLOCK:
-                        logger.warning(f"🚨 [BUBBLEMAPS_BLOCK] {token_address[:8]}: {_bm_result.reason}")
+                        _chk['bubblemaps_cluster'] = f"BLOCK: {_bm_result.reason}"
+                        _log_security_summary('bubblemaps_cluster', token_address)
                         self._add_to_cache(token_address, _bm_result)
                         return _bm_result
-                    # Penalty marker from Bubblemaps unavailability
                     bubblemaps_confidence_penalty = float(
                         _bm_result.details.get('bubblemaps_penalty', 0.0) if _bm_result.details else 0.0
                     )
                     if bubblemaps_confidence_penalty > 0:
-                        logger.debug(
-                            f"⚠️ [BUBBLEMAPS] Applying {bubblemaps_confidence_penalty:.0%} "
-                            f"confidence penalty for {token_address[:8]} (API unavailable)"
-                        )
+                        _chk['bubblemaps_cluster'] = f"penalty: {bubblemaps_confidence_penalty:.0%} (API unavailable)"
+                        logger.debug(f"⚠️ [BUBBLEMAPS] {bubblemaps_confidence_penalty:.0%} penalty for {token_address[:8]}")
+                    else:
+                        _chk['bubblemaps_cluster'] = 'pass'
+                else:
+                    _chk['bubblemaps_cluster'] = 'pass'
             except Exception as _bm_err:
+                _chk['bubblemaps_cluster'] = 'error'
                 logger.debug(f"[BUBBLEMAPS] Non-fatal: {_bm_err}")
 
-            # ─────────────────────────────────────────────────────────────────
             # Step 1.8 (Task #26): FRESH WALLET CLUSTER CHECK
-            # Blocks if >50% of top holders have wallets created <24h ago.
-            # Uses public Solana RPC — fails open.
             # ─────────────────────────────────────────────────────────────────
             try:
                 _fw_holders = locals().get('_rc_holders', None) or []
                 if _fw_holders:
                     _fw_result = self._detect_fresh_wallet_cluster(_fw_holders, token_address)
                     if _fw_result and _fw_result.result == CheckResult.BLOCK:
-                        logger.warning(f"🚨 [FRESH_WALLET_BLOCK] {token_address[:8]}: {_fw_result.reason}")
+                        _chk['fresh_wallet'] = f"BLOCK: {_fw_result.reason}"
+                        _log_security_summary('fresh_wallet', token_address)
                         self._add_to_cache(token_address, _fw_result)
                         return _fw_result
+                    if _fw_result and _fw_result.details and _fw_result.details.get('fresh_wallet_penalty'):
+                        _ratio = _fw_result.details.get('fresh_ratio', 0)
+                        _chk['fresh_wallet'] = f"penalty: {_fw_result.details['fresh_wallet_penalty']:.0%} ({_ratio:.0%} fresh)"
+                    else:
+                        _chk['fresh_wallet'] = 'pass'
+                else:
+                    _chk['fresh_wallet'] = 'no_data'
             except Exception as _fw_err:
+                _chk['fresh_wallet'] = 'error'
                 logger.debug(f"[FRESH_WALLETS] Non-fatal: {_fw_err}")
 
-            # ─────────────────────────────────────────────────────────────────
             # Step 1.9 (Task #26): COORDINATED BUY DETECTION
-            # Blocks if 20+ transactions hit within a 10-second window at launch.
-            # Uses public Solana RPC — fails open.
             # ─────────────────────────────────────────────────────────────────
             try:
                 _cb_result = self._detect_coordinated_buys(token_address)
                 if _cb_result and _cb_result.result == CheckResult.BLOCK:
-                    logger.warning(f"🚨 [COORDINATED_BUY_BLOCK] {token_address[:8]}: {_cb_result.reason}")
+                    _chk['coordinated_buy'] = f"BLOCK: {_cb_result.reason}"
+                    _log_security_summary('coordinated_buy', token_address)
                     self._add_to_cache(token_address, _cb_result)
                     return _cb_result
+                if _cb_result and _cb_result.details:
+                    _max_txs = _cb_result.details.get('max_window_txs', '?')
+                    _chk['coordinated_buy'] = f"pass ({_max_txs} max txs/10s)"
+                else:
+                    _chk['coordinated_buy'] = 'pass'
             except Exception as _cb_err:
+                _chk['coordinated_buy'] = 'error'
                 logger.debug(f"[BUY_SYNC] Non-fatal: {_cb_err}")
 
-            # ─────────────────────────────────────────────────────────────────
             # Step 1.10 (Task #24): SHARED-FUNDER CLUSTER DETECTION
-            # Blocks if 3+ top holders were all funded by the same source wallet.
-            # Uses public Solana RPC — fails open.
             # ─────────────────────────────────────────────────────────────────
             try:
                 _sf_holders = locals().get('_rc_holders', None) or []
@@ -1074,12 +1107,22 @@ class HolderConcentrationAnalyzer:
                     _sf_result = self._detect_shared_funder_clusters(_sf_holders, token_address)
                     if _sf_result:
                         if _sf_result.result == CheckResult.BLOCK:
-                            logger.warning(f"🚨 [SHARED_FUNDER_BLOCK] {token_address[:8]}: {_sf_result.reason}")
+                            _chk['shared_funder'] = f"BLOCK: {_sf_result.reason}"
+                            _log_security_summary('shared_funder', token_address)
                             self._add_to_cache(token_address, _sf_result)
                             return _sf_result
-                        # PASS with penalty — propagate penalty into holder_details via result.details
+                        if _sf_result.details and _sf_result.details.get('shared_funder_penalty'):
+                            _sf_pct = _sf_result.details.get('cluster_pct', 0)
+                            _chk['shared_funder'] = f"penalty: {_sf_result.details['shared_funder_penalty']:.0%} (2 holders {_sf_pct:.0%} combined same funder)"
+                        else:
+                            _chk['shared_funder'] = 'pass'
                         logger.warning(f"⚠️ [SHARED_FUNDER_SOFT] {token_address[:8]}: {_sf_result.reason}")
+                    else:
+                        _chk['shared_funder'] = 'pass'
+                else:
+                    _chk['shared_funder'] = 'no_data'
             except Exception as _sf_err:
+                _chk['shared_funder'] = 'error'
                 logger.debug(f"[SHARED_FUNDER] Non-fatal: {_sf_err}")
             # ─────────────────────────────────────────────────────────────────
 
@@ -1243,6 +1286,12 @@ class HolderConcentrationAnalyzer:
         if block_reason:
             logger.error(f"🚨 [HOLDER_GATE | BLOCK] Too few wallets control too much supply - insider rug risk")
             logger.error(f"🚨 [HOLDER_GATE | BLOCK] Breakdown: Top1={top_holder_pct:.1%}, Top3={top3_combined:.1%}, Top5={top5_combined:.1%}, Top10={top10_combined:.1%} (LP excluded: {lp_excluded_pct:.1%})")
+            # Update tracker and emit unified summary log
+            try:
+                _chk['holder_gate'] = f"BLOCK: {block_reason} (top1={top_holder_pct:.1%} top5={top5_combined:.1%})"
+                _log_security_summary('holder_gate', token_address)
+            except Exception:
+                pass
             return SecurityCheckResponse(
                 result=CheckResult.BLOCK,
                 reason=block_reason,
@@ -2309,8 +2358,9 @@ class HolderConcentrationAnalyzer:
                 f"(combined {cluster_pct:.1%})"
             )
 
-            # Tier 1 — HARD BLOCK: 3+ wallets all funded by same address
-            if cluster_size >= 3:
+            # Tier 1 — HARD BLOCK: 4+ wallets all funded by same address (very high confidence)
+            # (Per user spec: 3 wallets → large penalty, 4+ → block)
+            if cluster_size >= 4:
                 return SecurityCheckResponse(
                     result=CheckResult.BLOCK,
                     reason=f"SHARED_FUNDER: {cluster_size} top holders all funded by "
@@ -2322,7 +2372,25 @@ class HolderConcentrationAnalyzer:
                     }
                 )
 
-            # Tier 2 — PENALTY (-20%): 2 wallets funded by same address, big combined %
+            # Tier 2 — LARGE PENALTY (-40%): exactly 3 wallets from same funder
+            # Enough to kill all but the highest-confidence signals; AI can still override
+            if cluster_size == 3:
+                logger.warning(
+                    f"⚠️ [SHARED_FUNDER] {token_address[:8]}: 3 holders from same funder "
+                    f"{worst_funder[:8]}, combined {cluster_pct:.1%} — -40% penalty"
+                )
+                return SecurityCheckResponse(
+                    result=CheckResult.PASS,
+                    reason=f"SHARED_FUNDER_SOFT: 3 holders from same funder ({cluster_pct:.1%} combined) — suspicious",
+                    details={
+                        'shared_funder_penalty': 0.40,
+                        'funder': worst_funder,
+                        'cluster_size': cluster_size,
+                        'cluster_pct': round(cluster_pct, 3),
+                    }
+                )
+
+            # Tier 3 — SMALL PENALTY (-20%): 2 wallets funded by same address, big combined %
             if cluster_size == 2 and cluster_pct >= 0.20:
                 logger.warning(
                     f"⚠️ [SHARED_FUNDER] {token_address[:8]}: 2 holders from same funder "
