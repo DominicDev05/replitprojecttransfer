@@ -556,7 +556,7 @@ class BerlinHourlyScheduler:
         evaluation_timeline_text = ""
         try:
             from defer_audit_system import defer_audit_logger as _dal21
-            evaluation_timeline_text = _dal21.get_hourly_evaluation_timeline()
+            evaluation_timeline_text = _dal21.get_hourly_evaluation_timeline(hour_slot=hour_slot)
         except Exception:
             evaluation_timeline_text = ""
 
@@ -685,7 +685,11 @@ class BerlinHourlyScheduler:
                     # Per-token breakdown: Stage 1-4 defers + AI rejections, alphabetical.
                     try:
                         _since_ts = (hour_slot - timedelta(hours=1)).timestamp()
-                        defer_detail_text = self._build_stage_defer_detail(_since_ts)
+                        _hour_label = (
+                            f"{(hour_slot - timedelta(hours=1)).strftime('%H:%M')} → "
+                            f"{hour_slot.strftime('%H:%M')} Berlin"
+                        )
+                        defer_detail_text = self._build_stage_defer_detail(_since_ts, hour_label=_hour_label)
                         if defer_detail_text:
                             CHUNK = 4000
                             dd_chunks = []
@@ -743,11 +747,12 @@ class BerlinHourlyScheduler:
     
     # ===== STAGE DEFER DETAIL ======================================================
 
-    def _build_stage_defer_detail(self, since_ts: float) -> str:
+    def _build_stage_defer_detail(self, since_ts: float, hour_label: str = "") -> str:
         """
         Read today's rejection JSON, filter to the last reporting window, and build
         a per-token breakdown table for each stage bucket (Stage 1-4 + AI scored).
         Returns a formatted string ready for Telegram, or '' if nothing to show.
+        hour_label: e.g. "09:00 → 10:00 Berlin" — shown in the header.
         """
         import os
         from datetime import date as _date, datetime as _dt
@@ -822,7 +827,8 @@ class BerlinHourlyScheduler:
                 return f"MC: ${mc/1_000_000:.1f}M"
             return f"MC: ${mc/1_000:.0f}K"
 
-        lines = ["📋 STAGE DEFER DETAIL — this hour\n"]
+        title_suffix = f" — {hour_label}" if hour_label else " — this hour"
+        lines = [f"📋 STAGE DEFER DETAIL{title_suffix}\n"]
         for stage_key, header in STAGE_BUCKETS:
             recs = records_by_stage.get(stage_key, [])
             if not recs:

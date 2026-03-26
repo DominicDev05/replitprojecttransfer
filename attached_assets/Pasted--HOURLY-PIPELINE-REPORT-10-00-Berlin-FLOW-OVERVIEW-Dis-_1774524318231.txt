@@ -1,0 +1,537 @@
+📊 HOURLY PIPELINE REPORT
+⏰ 10:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          178
+After Volume:        69
+After Security:      9
+→ Entered Pipeline:  8
+→ AI Analyzed:       0
+
+Signals Sent:        0
+• Strong:            0
+• Standard:          0
+• Speculative:       0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Accumulation: 6
+   Shakeout: 2
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   0 tokens
+Structure Path:  8 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+
+Stage 1 (Bad Phase):             0 blocked
+  → 8 passed to Stage 2
+
+Stage 2 (No Pattern / Pressure): 0 blocked
+  → 0 passed to Stage 3 ⛔
+
+Stage 3 (All Gates):             0 blocked
+  → 0 passed to Stage 4 ⛔
+
+Stage 4 (Entry Timing):          0 blocked
+  → 0 passed to AI analysis ⛔
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  0
+40–59:  0
+20–39:  0
+0–19:   0
+
+Avg: 0 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: CONT(2 ✅) VERT_PUMP(1 ✅) PAST_PUMP(2 ✅) HOLDER(1 ✅)
+
+  FK/DT sub-reasons: N/A — no WINNER_MISSED blocks this hour
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+   No candidates tracked yet
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+🎯 Defer accuracy (24h, 61 resolved): ✅ 54% correct | ❌ 36% false positive | ❓ 10% unclear ⚠️
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY (24h)
+
+  Accumulation: 75% correct (12/16)
+  Breakout: 0% correct (0/5) ⚠️
+  Pre Breakout Pressure: 64% correct (9/14)
+  Shakeout: 46% correct (11/24) ⚠️
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+178 → 69 → 9 → 8 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 0/8 (0%) | Stage 3: 0/0 (0%) | Signal: 0/0 (0%)
+⏱️ NEXT REPORT: 11:00
+📋 EVALUATED TOKENS (08:00 → 09:00) — 7 tokens
+
+
+08:11 → Noelia Castillo | Hard block | $133k
+CA: DsGF8pLjj5J16N373nnPzAkSHgXLmGcUJimgtPjxpump
+[LIFETIME_PND_DETECTED] LIFETIME_PND_DETECTED: Token had +988% pump then -85% dump at idx 2 - BLOCKED (repeat P&D)
+
+08:14 → Noelia Castillo | Hard block | $152k
+CA: DsGF8pLjj5J16N373nnPzAkSHgXLmGcUJimgtPjxpump
+[LIFETIME_PND_DETECTED] LIFETIME_PND_DETECTED: Token had +988% pump then -85% dump at idx 2 - BLOCKED (repeat P&D)
+
+08:18 → Noelia Castillo | Hard block | $173k
+CA: DsGF8pLjj5J16N373nnPzAkSHgXLmGcUJimgtPjxpump
+[LIFETIME_PND_DETECTED] LIFETIME_PND_DETECTED: Token had +988% pump then -85% dump at idx 2 - BLOCKED (repeat P&D)
+
+08:21 → Noelia Castillo | Hard block | $170k
+CA: DsGF8pLjj5J16N373nnPzAkSHgXLmGcUJimgtPjxpump
+[LIFETIME_PND_DETECTED] LIFETIME_PND_DETECTED: Token had +988% pump then -85% dump at idx 2 - BLOCKED (repeat P&D)
+
+08:24 → Noelia Castillo | Hard block | $160k
+CA: DsGF8pLjj5J16N373nnPzAkSHgXLmGcUJimgtPjxpump
+[LIFETIME_PND_DETECTED] LIFETIME_PND_DETECTED: Token had +988% pump then -85% dump at idx 2 - BLOCKED (repeat P&D)
+
+08:37 → Noelia Castillo | Hard block | $172k
+CA: DsGF8pLjj5J16N373nnPzAkSHgXLmGcUJimgtPjxpump
+[LIFETIME_PND_DETECTED] LIFETIME_PND_DETECTED: Token had +988% pump then -85% dump at idx 2 - BLOCKED (repeat P&D)
+
+08:37 → horse sitting on bal | Hard block | $86k
+CA: 58piN8dJJBcjHj28LZzTGJTygAX6DoF22sfY1R7Apump
+[NO_STRUCTURE] NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+📊 HOURLY PIPELINE REPORT
+⏰ 11:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          216
+After Volume:        77
+After Security:      48
+→ Entered Pipeline:  22
+→ AI Analyzed:       0
+
+Signals Sent:        0
+• Strong:            0
+• Standard:          0
+• Speculative:       0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Accumulation: 12
+   Pre Breakout Pressure: 6
+   Shakeout: 4
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   0 tokens
+Structure Path:  16 tokens
+Both Path:       6 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+
+Stage 1 (Bad Phase):             0 blocked
+  → 22 passed to Stage 2
+
+Stage 2 (No Pattern / Pressure): 17 blocked ⚠️
+  → 2 passed to Stage 3
+
+Stage 3 (All Gates):             0 blocked
+  → 7 passed to Stage 4
+
+Stage 4 (Entry Timing):          0 blocked
+  → 0 passed to AI analysis ⛔
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  0
+40–59:  1
+20–39:  5
+0–19:   3
+
+Avg: 27 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: FK(3 ✅) DT(21 ✅) HOLDER(22 ✅)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+   No candidates tracked yet
+
+⚠️ PIPELINE BOTTLENECK: Stage 2 (No Pattern / Pressure)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+216 → 77 → 48 → 22 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 2/22 (9%) | Stage 3: 7/2 (350%) | Signal: 0/7 (0%)
+⏱️ NEXT REPORT: 12:00
+📋 EVALUATED TOKENS (09:00 → 10:00) — 13 tokens
+
+
+09:00 → Noelia Castillo | HOLDER defer | $186k
+CA: DsGF8pLjj5J16N373nnPzAkSHgXLmGcUJimgtPjxpump
+[STAGE3_HOLDER] CONCENTRATED_TOP5: top 5 wallets hold 41% of supply combined (threshold 30%) — coordinated cluster rug risk
+
+09:06 → Noelia Castillo | HOLDER defer | $203k
+CA: DsGF8pLjj5J16N373nnPzAkSHgXLmGcUJimgtPjxpump
+[STAGE3_HOLDER] CONCENTRATED_TOP5: top 5 wallets hold 41% of supply combined (threshold 30%) — coordinated cluster rug risk
+
+09:10 → Noelia Castillo | HOLDER defer | $207k
+CA: DsGF8pLjj5J16N373nnPzAkSHgXLmGcUJimgtPjxpump
+[STAGE3_HOLDER] CONCENTRATED_TOP5: top 5 wallets hold 41% of supply combined (threshold 30%) — coordinated cluster rug risk
+
+09:13 → Noelia Castillo | HOLDER defer | $210k
+CA: DsGF8pLjj5J16N373nnPzAkSHgXLmGcUJimgtPjxpump
+[STAGE3_HOLDER] CONCENTRATED_TOP5: top 5 wallets hold 40% of supply combined (threshold 30%) — coordinated cluster rug risk
+
+09:14 → Comicification | HOLDER defer | $178k
+CA: HJKhTWvvpbrgYdMRftDbrswGf1igw2xAqtBGzjSApump
+[STAGE3_HOLDER] CONCENTRATED_TOP5: top 5 wallets hold 41% of supply combined (threshold 30%) — coordinated cluster rug risk
+
+09:14 → Joe rippa | HOLDER defer | $102k
+CA: 9bQuwHkRDte1bX3285GZTYsmh5F9o8vP9eDMcxsCpump
+[STAGE3_HOLDER] CONCENTRATED_TOP5: top 5 wallets hold 43% of supply combined (threshold 30%) — coordinated cluster rug risk
+
+09:18 → Comicification | HOLDER defer | $186k
+CA: HJKhTWvvpbrgYdMRftDbrswGf1igw2xAqtBGzjSApump
+[STAGE3_HOLDER] CONCENTRATED_TOP5: top 5 wallets hold 41% of supply combined (threshold 30%) — coordinated cluster rug risk
+
+09:18 → Joe rippa | HOLDER defer | $114k
+CA: 9bQuwHkRDte1bX3285GZTYsmh5F9o8vP9eDMcxsCpump
+[STAGE3_HOLDER] CONCENTRATED_TOP5: top 5 wallets hold 43% of supply combined (threshold 30%) — coordinated cluster rug risk
+
+09:22 → Joe rippa | HOLDER defer | $116k
+CA: 9bQuwHkRDte1bX3285GZTYsmh5F9o8vP9eDMcxsCpump
+[STAGE3_HOLDER] CONCENTRATED_TOP5: top 5 wallets hold 43% of supply combined (threshold 30%) — coordinated cluster rug risk
+
+09:29 → Comicification | HOLDER defer | $180k
+CA: HJKhTWvvpbrgYdMRftDbrswGf1igw2xAqtBGzjSApump
+[STAGE3_HOLDER] CONCENTRATED_TOP5: top 5 wallets hold 42% of supply combined (threshold 30%) — coordinated cluster rug risk
+
+09:29 → Joe rippa | HOLDER defer | $124k
+CA: 9bQuwHkRDte1bX3285GZTYsmh5F9o8vP9eDMcxsCpump
+[STAGE3_HOLDER] CONCENTRATED_TOP5: top 5 wallets hold 43% of supply combined (threshold 30%) — coordinated cluster rug risk
+
+09:33 → Kirkski | HOLDER defer | $384k
+CA: GFik7LH45rqwGjSp73zsnX4DPtx3G1opUqPEEuBApump
+[STAGE3_HOLDER] CONCENTRATED_TOP5: top 5 wallets hold 37% of supply combined (threshold 30%) — coordinated cluster rug risk
+
+09:40 → Comicification | HOLDER defer | $206k
+CA: HJKhTWvvpbrgYdMRftDbrswGf1igw2xAqtBGzjSApump
+[STAGE3_HOLDER] CONCENTRATED_TOP5: top 5 wallets hold 42% of supply combined (threshold 30%) — coordinated cluster rug risk
+📋 STAGE DEFER DETAIL — this hour
+
+
+🔎 Stage 2 — No Pattern / Low Pressure (2 tokens, 17 total events)
+────────────────────────────────────────
+[09:54] Comicification (×2 re-deferred) | MC: $206K
+  CA: HJKhTWvvpbrgYdMRftDbrswGf1igw2xAqtBGzjSApump
+  STAGE2_NO_PATTERN: Pressure 35/100 insufficient, no confirmed bullish pattern. Wait for ascending tr
+[09:57] Noelia Castillo (×15 re-deferred) | MC: $186K
+  CA: DsGF8pLjj5J16N373nnPzAkSHgXLmGcUJimgtPjxpump
+  STAGE2_NO_PATTERN: Pressure 30/100 insufficient, no confirmed bullish pattern. Wait for ascending tr
+
+🚩 Stage 3 — Real Red Flags (4 tokens, 5 total events)
+────────────────────────────────────────
+[09:40] Comicification (×2 re-deferred) | MC: $206K
+  CA: HJKhTWvvpbrgYdMRftDbrswGf1igw2xAqtBGzjSApump
+  STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +0.0% gain ever (need ≥+30%) - token never pumped
+[09:18] Joe rippa | MC: $102K
+  CA: 9bQuwHkRDte1bX3285GZTYsmh5F9o8vP9eDMcxsCpump
+  STAGE3_REAL_FLAG: FALLING_KNIFE_DEFER: 4 lower-lows, falling -12.3% (stage=shakeout, threshold=-8.0%
+[09:33] Kirkski | MC: $384K
+  CA: GFik7LH45rqwGjSp73zsnX4DPtx3G1opUqPEEuBApump
+  STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +4.9% gain ever (need ≥+30%) - token never pumped
+[09:00] Noelia Castillo | MC: $186K
+  CA: DsGF8pLjj5J16N373nnPzAkSHgXLmGcUJimgtPjxpump
+  STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +4.1% gain ever (need ≥+30%) - token never pumped
+
+🔎 Stage 2 — Other Gates (Pressure/Volume/etc.) (2 tokens, 3 total events)
+────────────────────────────────────────
+[09:47] Comicification (×2 re-deferred) | MC: $206K
+  CA: HJKhTWvvpbrgYdMRftDbrswGf1igw2xAqtBGzjSApump
+  STAGE_SCORE_LOW: Entry score 44/100 below 50pt minimum (stage=20 pattern=12 vol=18 pressure=14 penal
+[09:03] Noelia Castillo | MC: $186K
+  CA: DsGF8pLjj5J16N373nnPzAkSHgXLmGcUJimgtPjxpump
+  STAGE_SCORE_LOW: Entry score 12/100 below 50pt minimum (stage=10 pattern=0 vol=10 pressure=12 penalt
+
+🚩 Stage 3 — Other Gates (Structure/Wyckoff/Holder/etc.) (1 tokens, 2 total events)
+────────────────────────────────────────
+[09:18] Joe rippa (×2 re-deferred) | MC: $114K
+  CA: 9bQuwHkRDte1bX3285GZTYsmh5F9o8vP9eDMcxsCpump
+  FALLING_KNIFE_DEFER: 4 lower-lows, falling -12.3% (stage=shakeout, threshold=-8.0%, HLs=4) - waiting
+
+⏱️ Stage 4 — Other Timing Gates (2 tokens, 4 total events)
+────────────────────────────────────────
+[09:57] Comicification | MC: $206K
+  CA: HJKhTWvvpbrgYdMRftDbrswGf1igw2xAqtBGzjSApump
+  STAGE_FLOOR_VOL: Volume ratio 0.3x below 1.0x minimum. Wait for volume expansion.
+[09:43] Kirkski (×3 re-deferred) | MC: $384K
+  CA: GFik7LH45rqwGjSp73zsnX4DPtx3G1opUqPEEuBApump
+  STAGE_FLOOR_VOL: Volume ratio 0.6x below 1.0x minimum. Wait for volume expansion.
+📊 HOURLY PIPELINE REPORT
+⏰ 12:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          298
+After Volume:        123
+After Security:      26
+→ Entered Pipeline:  16
+→ AI Analyzed:       0
+
+Signals Sent:        0
+• Strong:            0
+• Standard:          2
+• Speculative:       0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Accumulation: 7
+   Pre Breakout Pressure: 6
+   Breakout: 2
+   Shakeout: 1
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   2 tokens
+Structure Path:  8 tokens
+Both Path:       6 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     2
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+
+Stage 1 (Bad Phase):             0 blocked
+  → 16 passed to Stage 2
+
+Stage 2 (No Pattern / Pressure): 2 blocked
+  → 0 passed to Stage 3 ⛔
+
+Stage 3 (All Gates):             1 blocked
+  breakdown:
+    Dead Token:      4
+    Real Flag:       1
+    Holder Conc.:    16
+  → 1 passed to Stage 4
+
+Stage 4 (Entry Timing):          0 blocked
+  → 0 passed to AI analysis ⛔
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  2
+40–59:  5
+20–39:  0
+0–19:   1
+
+Avg: 47 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    2
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: DT(4 ✅) HOLDER(16 ✅)
+
+  FK/DT sub-reasons: N/A — no WINNER_MISSED blocks this hour
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+1. COMIC
+   Score: 62 | Stage: Pre Breakout Pressure | Path: BOTH
+   Status: Signal
+
+2. JOE
+   Score: 59 | Stage: Breakout | Path: MOMENTUM
+   Status: Deferred (SPECULATIVE_SAFETY_LOCK: Score 59 speculative but )
+
+
+⚠️ PIPELINE BOTTLENECK: Stage 2 (No Pattern / Pressure)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+🎯 Defer accuracy (24h, 62 resolved): ✅ 53% correct | ❌ 37% false positive | ❓ 10% unclear ⚠️
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY (24h)
+
+  Accumulation: 75% correct (12/16)
+  Breakout: 0% correct (0/5) ⚠️
+  Pre Breakout Pressure: 64% correct (9/14)
+  Shakeout: 48% correct (12/25) ⚠️
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+298 → 123 → 26 → 16 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 0/16 (0%) | Stage 3: 0/0 (0%) | Signal: 0/1 (0%)
+⏱️ NEXT REPORT: 13:00
+📋 EVALUATED TOKENS (10:00 → 11:00) — 8 tokens
+
+
+10:17 → Joe rippa | HOLDER defer | $106k
+CA: 9bQuwHkRDte1bX3285GZTYsmh5F9o8vP9eDMcxsCpump
+[STAGE3_HOLDER] CONCENTRATED_TOP5: top 5 wallets hold 44% of supply combined (threshold 30%) — coordinated cluster rug risk
+
+10:37 → 7 Paws | HOLDER defer | $196k
+CA: GrRymawZ2GHyvWAn9eWE8NDoYLDySN67cYVkxfvepump
+[STAGE3_HOLDER] CONCENTRATED_TOP5: top 5 wallets hold 45% of supply combined (threshold 30%) — coordinated cluster rug risk
+
+10:44 → Noelia Castillo | HOLDER defer | $220k
+CA: DsGF8pLjj5J16N373nnPzAkSHgXLmGcUJimgtPjxpump
+[STAGE3_HOLDER] CONCENTRATED_TOP5: top 5 wallets hold 39% of supply combined (threshold 30%) — coordinated cluster rug risk
+
+10:44 → 7 Paws | HOLDER defer | $210k
+CA: GrRymawZ2GHyvWAn9eWE8NDoYLDySN67cYVkxfvepump
+[STAGE3_HOLDER] CONCENTRATED_TOP5: top 5 wallets hold 43% of supply combined (threshold 30%) — coordinated cluster rug risk
+
+10:47 → 7 Paws | HOLDER defer | $203k
+CA: GrRymawZ2GHyvWAn9eWE8NDoYLDySN67cYVkxfvepump
+[STAGE3_HOLDER] CONCENTRATED_TOP5: top 5 wallets hold 43% of supply combined (threshold 30%) — coordinated cluster rug risk
+
+10:57 → 7 Paws | HOLDER defer | $198k
+CA: GrRymawZ2GHyvWAn9eWE8NDoYLDySN67cYVkxfvepump
+[STAGE3_HOLDER] CONCENTRATED_TOP5: top 5 wallets hold 41% of supply combined (threshold 30%) — coordinated cluster rug risk
+
+10:00 → Noelia Castillo | Stage 2 no-pattern | $186k
+CA: DsGF8pLjj5J16N373nnPzAkSHgXLmGcUJimgtPjxpump
+[STAGE2_NO_PATTERN] Pressure 30/100 insufficient, no confirmed bullish pattern
+
+10:00 → Comicification | Low score | $206k
+CA: HJKhTWvvpbrgYdMRftDbrswGf1igw2xAqtBGzjSApump
+[STAGE_FLOOR_VOL] vol_ratio 0.3x below 1.0x minimum
+📋 STAGE DEFER DETAIL — this hour
+
+
+🔎 Stage 2 — No Pattern / Low Pressure (2)
+────────────────────────────────────────
+[10:27] Joe rippa | MC: $106K
+  CA: 9bQuwHkRDte1bX3285GZTYsmh5F9o8vP9eDMcxsCpump
+  STAGE2_NO_PATTERN: Pressure 59/100 insufficient, no confirmed bullish pattern. Wait for ascending tr
+[10:00] Noelia Castillo | MC: $186K
+  CA: DsGF8pLjj5J16N373nnPzAkSHgXLmGcUJimgtPjxpump
+  STAGE2_NO_PATTERN: Pressure 30/100 insufficient, no confirmed bullish pattern. Wait for ascending tr
+
+🚩 Stage 3 — Real Red Flags (1)
+────────────────────────────────────────
+[10:17] Joe rippa | MC: $106K
+  CA: 9bQuwHkRDte1bX3285GZTYsmh5F9o8vP9eDMcxsCpump
+  STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +0.0% gain ever (need ≥+30%) - token never pumped
+
+🔎 Stage 2 — Other Gates (Pressure/Volume/etc.) (1)
+────────────────────────────────────────
+[10:24] Joe rippa | MC: $106K
+  CA: 9bQuwHkRDte1bX3285GZTYsmh5F9o8vP9eDMcxsCpump
+  SPECULATIVE_SAFETY_LOCK: Score 59 speculative but signal_type=NONE (need SPECULATIVE).
+
+⏱️ Stage 4 — Other Timing Gates (2 tokens, 5 total events)
+────────────────────────────────────────
+[10:17] Comicification (×4 re-deferred) | MC: $206K
+  CA: HJKhTWvvpbrgYdMRftDbrswGf1igw2xAqtBGzjSApump
+  STAGE_FLOOR_PRESSURE: Pressure 28/100 below 40 minimum with no STRONG pattern. Wait for accumulation
+[10:21] Joe rippa | MC: $106K
+  CA: 9bQuwHkRDte1bX3285GZTYsmh5F9o8vP9eDMcxsCpump
+  STAGE_FLOOR_VOL: Volume ratio 0.8x below 1.0x minimum. Wait for volume expansion.

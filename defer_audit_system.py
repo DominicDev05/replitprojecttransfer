@@ -1815,22 +1815,37 @@ class DeferAuditLogger:
             except Exception:
                 pass
 
-    def get_hourly_evaluation_timeline(self) -> str:
+    def get_hourly_evaluation_timeline(self, hour_slot=None) -> str:
         """
         Task #21: Return a formatted evaluation timeline for the past hour.
         Groups: HARD_BLOCK first, then defers (HOLDER/FK/DT/S4/NO_PATTERN), then LOW_SCORE.
         Truncates at 30 tokens with "... and N more".
         Returns empty string on error or if no records.
+
+        hour_slot: datetime (Berlin-aware) representing the report hour.
+                   When provided, the window is [hour_slot-1h, hour_slot) and the
+                   header shows Berlin times so it matches the main report header.
+                   When omitted, falls back to the last 60 minutes of UTC time.
         """
         try:
             from models import PipelineOutcomeLog
             from app import db, app as _app
 
-            now    = datetime.utcnow()
-            cutoff = now - timedelta(hours=1)
-            # Hour window label: e.g. "14:00 → 15:00"
-            start_h = f"{cutoff.hour:02d}:00"
-            end_h   = f"{now.hour:02d}:00"
+            if hour_slot is not None:
+                # Use the exact window the report covers, expressed in UTC for DB query
+                window_end   = hour_slot.astimezone(__import__('datetime').timezone.utc).replace(tzinfo=None)
+                window_start = window_end - timedelta(hours=1)
+                # Label in Berlin time so it matches the "⏰ HH:00 Berlin" header
+                start_h = (hour_slot - timedelta(hours=1)).strftime('%H:%M')
+                end_h   = hour_slot.strftime('%H:%M')
+                now    = window_end
+                cutoff = window_start
+            else:
+                now    = datetime.utcnow()
+                cutoff = now - timedelta(hours=1)
+                # Hour window label: e.g. "14:00 → 15:00"
+                start_h = f"{cutoff.hour:02d}:00"
+                end_h   = f"{now.hour:02d}:00"
 
             with _app.app_context():
                 records = (
@@ -1866,7 +1881,7 @@ class DeferAuditLogger:
             sorted_records = sorted(records, key=_sort_key)
             total          = len(sorted_records)
 
-            header = f"📋 EVALUATED TOKENS ({start_h} → {end_h}) — {total} tokens\n"
+            header = f"📋 EVALUATED TOKENS ({start_h} → {end_h} Berlin) — {total} tokens\n"
 
             # Return ALL entries with full CA so the user can copy-paste for analysis.
             # Caller is responsible for splitting into multiple Telegram messages if needed.
