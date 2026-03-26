@@ -243,16 +243,8 @@ async def _run_defer_audit_loop(audit_logger) -> None:
         except Exception:
             pass
 
-        try:
-            now_berlin   = datetime.now(BERLIN)
-            today_key    = now_berlin.strftime('%Y-%m-%d')
-            is_report_hr = (now_berlin.hour == 8 and now_berlin.minute < 30)
-            if is_report_hr and last_daily_report_date != today_key:
-                last_daily_report_date = today_key
-                await audit_logger.send_defer_accuracy_report()
-                # Trade audit section is embedded in send_defer_accuracy_report() as Section 2
-        except Exception:
-            pass
+        # DEFER ACCURACY daily report disabled (user preference — no longer needed)
+        # await audit_logger.send_defer_accuracy_report()
 
 
 async def main():

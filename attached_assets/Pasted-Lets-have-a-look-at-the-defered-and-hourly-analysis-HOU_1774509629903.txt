@@ -1,0 +1,56 @@
+Lets have a look at the defered and hourly analysis: 
+
+📊 HOURLY PIPELINE REPORT⏰ 05:00 Berlin━━━━━━━━━━━━━━━━━━━━━━━━━━━━🚦 FLOW OVERVIEWDiscovered: 283After Volume: 119After Security: 36→ Entered Pipeline: 28→ AI Analyzed: 0Signals Sent: 0• Strong: 0• Standard: 0• Speculative: 0━━━━━━━━━━━━━━━━━━━━━━━━━━━━🧠 STAGE DISTRIBUTION (KEY INSIGHT)Shakeout: 10Pre Breakout Pressure: 8Accumulation: 7Bad Stages:• Distribution: 3━━━━━━━━━━━━━━━━━━━━━━━━━━━━⚡ PATH SPLITMomentum Path: 0 tokensStructure Path: 17 tokensBoth Path: 8 tokensSignals:• Momentum: 0• Structure: 0━━━━━━━━━━━━━━━━━━━━━━━━━━━━🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)Stage 1 (Bad Phase): 3Stage 2 (No Pattern / Pressure): 6 ⚠️Stage 3 (Real Red Flags): 4Stage 3 breakdown:Falling Knife: 3Dead Token: 5Stage 4 (Entry Timing): 0━━━━━━━━━━━━━━━━━━━━━━━━━━━━📊 SCORE DISTRIBUTION (all scored tokens)80+: 060–79: 040–59: 020–39: 10–19: 0Avg: 34 | Signal threshold: 50━━━━━━━━━━━━━━━━━━━━━━━━━━━━🎯 ENTRY TYPE BREAKDOWNSupport Entries: 0Breakout Entries: 0Trend Entries: 0━━━━━━━━━━━━━━━━━━━━━━━━━━━━⚠️ GATE ACCURACYGates: FK(3 ✅) DT(5 ✅) PAST_PUMP(4 ✅) HOLDER(13 ✅)FK/DT sub-reasons: N/A — no WINNER_MISSED blocks this hour━━━━━━━━━━━━━━━━━━━━━━━━━━━━👀 WATCHLIST HEALTHTracked: 1High priority: 0Watching (MEDIUM): 0Low priority: 1Re-check triggered: 0━━━━━━━━━━━━━━━━━━━━━━━━━━━━🏆 TOP 3 CANDIDATESNo candidates tracked yet⚠️ PIPELINE BOTTLENECK: Stage 2 (No Pattern / Pressure)━━━━━━━━━━━━━━━━━━━━━━━━━━━━📊 Monitoring: 0 positions | TP: 0 | Sell: 0━━━━━━━━━━━━━━━━━━━━━━━━━━━━📈 SIGNAL OUTCOMES (4h tracker, last hour)Win Rate: N/A — no signals resolved in last hour━━━━━━━━━━━━━━━━━━━━━━━━━━━━🗂️ LIFECYCLE STAGE ACCURACY (24h)N/A — fewer than 5 resolved records━━━━━━━━━━━━━━━━━━━━━━━━━━━━📊 PIPELINE PRESSURE283 → 119 → 36 → 28 → 0 (Disc→Vol→Sec→Pipe→Signal)Stage 2: 0/28 (0%) | Stage 3: 0/0 (0%) | Signal: 0/1 (0%)⏱️ NEXT REPORT: 06:00
+
+Question: Why do we have 36 tokens passing security, but only 28 entering the pipeline? It should be 36 tokens right? Why did we lose 8 tokens? You might tell me its because some token got rejected at a stage and then reentered, yeah but no, since we made sure they restart stage 1 not security! This is confusing, try to find out why we lost tokens?
+
+Okay this makes sense: 28 tokens in the piepleine, 28 different token stages captured! 
+STAGE DISTRIBUTION (KEY INSIGHT) Shakeout: 15 Accumulation: 9 Breakout: 2 Pre Breakout Pressure: 1 Bad Stages: • Distribution: 1
+	Good work here! 
+I don’t understand this part of the report: 
+
+PATH SPLIT Momentum Path: 2 tokens Structure Path: 24 tokens Both Path: 1 tokens Signals: • Momentum: 0 • Structure: 0
+What does momentum or structure path mean?
+
+This is nice to see: 
+STAGE DEFER ANALYSIS (MOST IMPORTANT) Stage 1 (Bad Phase): 1 Stage 2 (No Pattern / Pressure): 11 Stage 3 (Real Red Flags): 8 Stage 3 breakdown: Falling Knife: 2 Dead Token: 20 Stage 4 (Entry Timing): 0
+
+It says we lost one token at token phase, that was correct! It was the one being in distribution! 
+11 token from 27 left tokens, had no bullish pattern! That’s fine too, it leaves us with 16 tokens!
+8 of those 16 token has real red flags. Okay good that we spotete it. Here iy my question tho! How does this breakdown make any sense? 
+Falling Knife: 2 Dead Token: 20  Why 22 tokens now? I was thinking we had just 8 with red flags? I am think 8 unique tokens and they got rejected like 22 times?
+
+Next questions, we should have still had 8 tokens left! Why did they not enter Stage 4 (Entry Timing): 0? Or does this mean? All 8 tokens got rejected none have passed?
+
+Now I will be looking at the each deferred token in detail! 
+Stage 1 defer: 
+CA: GKPceWw6S5QqXaS8WxY24GoStCwhp4zg8XPrtUhpump Distribution: prior_pump=110%, at 70% of ATH, vol declining -9%
+So yes this token was bad, but actually for a much worse reason. It’s a scam, the bubblemap clearly shows it. All wallets are connected to one.  
+Phase 2 tokens: 
+Oh, bad news I just noticed there is only one token, same for stage 3. Its always this GME token! My questions why only one token, when we had so many more deferes at that stage? 
+
+(part 1/2)  STAGE DEFER DETAIL — this hour  Stage 1 — Bad Phase (blow-off/distribution) (1) ──────────────────────────────────────── [04:01] Getting Money Everyday CA: GKPceWw6S5QqXaS8WxY24GoStCwhp4zg8XPrtUhpump Distribution: prior_pump=110%, at 70% of ATH, vol declining -9%  Stage 2 — No Pattern / Low Pressure (11) ──────────────────────────────────────── [04:01] Getting Money Everyday CA: GKPceWw6S5QqXaS8WxY24GoStCwhp4zg8XPrtUhpump STAGE2_NO_PATTERN: Pressure 35/100 insufficient, no confirmed bullish pattern. Wait for ascending tr [04:20] Getting Money Everyday CA: GKPceWw6S5QqXaS8WxY24GoStCwhp4zg8XPrtUhpump STAGE2_NO_PATTERN: Pressure 33/100 insufficient, no confirmed bullish pattern. Wait for ascending tr [04:23] Getting Money Everyday CA: GKPceWw6S5QqXaS8WxY24GoStCwhp4zg8XPrtUhpump STAGE2_NO_PATTERN: Pressure 33/100 insufficient, no confirmed bullish pattern. Wait for ascending tr [04:27] Getting Money Everyday CA: GKPceWw6S5QqXaS8WxY24GoStCwhp4zg8XPrtUhpump STAGE2_NO_PATTERN: Pressure 48/100 insufficient, no confirmed bullish pattern. Wait for ascending tr [04:30] Getting Money Everyday CA: GKPceWw6S5QqXaS8WxY24GoStCwhp4zg8XPrtUhpump STAGE2_NO_PATTERN: Pressure 48/100 insufficient, no confirmed bullish pattern. Wait for ascending tr [04:34] Getting Money Everyday CA: GKPceWw6S5QqXaS8WxY24GoStCwhp4zg8XPrtUhpump STAGE2_NO_PATTERN: Pressure 44/100 insufficient, no confirmed bullish pattern. Wait for ascending tr [04:38] Getting Money Everyday CA: GKPceWw6S5QqXaS8WxY24GoStCwhp4zg8XPrtUhpump STAGE2_NO_PATTERN: Pressure 44/100 insufficient, no confirmed bullish pattern. Wait for ascending tr [04:41] Getting Money Everyday CA: GKPceWw6S5QqXaS8WxY24GoStCwhp4zg8XPrtUhpump STAGE2_NO_PATTERN: Pressure 35/100 insufficient, no confirmed bullish pattern. Wait for ascending tr [04:45] Getting Money Everyday CA: GKPceWw6S5QqXaS8WxY24GoStCwhp4zg8XPrtUhpump STAGE2_NO_PATTERN: Pressure 35/100 insufficient, no confirmed bullish pattern. Wait for ascending tr [04:48] Getting Money Everyday CA: GKPceWw6S5QqXaS8WxY24GoStCwhp4zg8XPrtUhpump STAGE2_NO_PATTERN: Pressure 40/100 insufficient, no confirmed bullish pattern. Wait for ascending tr [04:52] Getting Money Everyday CA: GKPceWw6S5QqXaS8WxY24GoStCwhp4zg8XPrtUhpump STAGE2_NO_PATTERN: Pressure 40/100 insufficient, no confirmed bullish pattern. Wait for ascending tr  Stage 3 — Real Red Flags (6) ──────────────────────────────────────── [04:12] Getting Money Everyday CA: GKPceWw6S5QqXaS8WxY24GoStCwhp4zg8XPrtUhpump STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +19.2% gain ever (need ≥+30%) - token never pumped [04:16] Getting Money Everyday CA: GKPceWw6S5QqXaS8WxY24GoStCwhp4zg8XPrtUhpump STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +19.2% gain ever (need ≥+30%) - token never pumped [04:20] Getting Money Everyday CA: GKPceWw6S5QqXaS8WxY24GoStCwhp4zg8XPrtUhpump STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +2.5% gain ever (need ≥+30%) - token never pumped [04:23] Getting Money Everyday CA: GKPceWw6S5QqXaS8WxY24GoStCwhp4zg8XPrtUhpump STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +2.5% gain ever (need ≥+30%) - token never pumped [04:27] Getting Money Everyday CA: GKPceWw6S5QqXaS8WxY24GoStCwhp4zg8XPrtUhpump STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +0.0% gain ever (need ≥+30%) - token never pumped [04:30] Getting Money Everyday CA: GKPceWw6S5QqXaS8WxY24GoStCwhp4zg8XPrtUhpump STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +0.0% gain ever (need ≥+30%) - token never pumped  Stage 4 — Pipeline (no explicit code) (4)
+
+
+You can see its always the same, sadly this analysis wont help us much futher, since we cant actually see the other tokens that got rejected. Why did this happened? Why was only this oen token tracked? 
+
+In stage 4 we had again also only one token: 
+[04:05] Comicification CA: HJKhTWvvpbrgYdMRftDbrswGf1igw2xAqtBGzjSApump STAGE_FLOOR_VOL: Volume ratio 0.6x below 1.0x minimum. Wait for volume expansion. [04:09] Comicification CA: HJKhTWvvpbrgYdMRftDbrswGf1igw2xAqtBGzjSApump STAGE_FLOOR_VOL: Volume ratio 0.6x below 1.0x minimum. Wait for volume expansion. [04:13] Comicification
+(part 2/2) CA: HJKhTWvvpbrgYdMRftDbrswGf1igw2xAqtBGzjSApump STAGE_FLOOR_VOL: Volume ratio 0.9x below 1.0x minimum. Wait for volume expansion. [04:16] Comicification CA: HJKhTWvvpbrgYdMRftDbrswGf1igw2xAqtBGzjSApump STAGE_FLOOR_VOL: Volume ratio 0.9x below 1.0x minimum. Wait for volume expansion.
+
+This token got rejcted and that’s correct, what happened to the other  tokens tho? This is confusing! 
+
+So tasks: Answer my questions, investigate why only two tokens were saved for the defer analysis, also marketcap was missing when deferred, that’s important and must be added! 
+
+Next these defer analysis, every 24 hours can be deleted, we don’t need that anymore also the top 5 tardes, just deactivate that’s stuff! 
+DEFER ACCURACY REPORT (24h) Resolved: 36  Correct Block: 19 (53%)  Winner Missed: 11 (31%)  Unclear: 6 (17%) ━━ By Defer Type ━━ Falling Knife: 4 |  Correct 4 (100%) |  Missed 0 (0%) Dead Token: 5 |  Correct 0 (0%) |  Missed 4 (80%)  ━━ Root Causes (missed winners) ━━ STAGE3_TOO_STRICT: 11 STAGE3_HOLDER: 7 STAGE3_DT: 4 DT_VOLUME_SPIKE: 4 DT_RECOVERING: 3 STAGE1_MISCLASSIFICATION: 1  Top 5 false positives below...
+ WINNER MISSED: Kirkski Deferred as: HOLDER — CONCENTRATED_TOP5: top 5 wallets hold 39% of supply combined (threshold 30%) — c Truth: NEUTRAL | ASCENDING_TRIANGLE | NEUTRAL Sim max ROI: +159% | Quality: 64/100 Root: STAGE3_HOLDER, STAGE3_TOO_STRICT https://dexscreener.com/solana/GFik7LH45rqwGjSp73zsnX4DPtx3G1opUqPEEuBApump
+ WINNER MISSED: Kirkski Deferred as: DT — STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +0.0% gain ever (need ≥+30%) - t Truth: NEUTRAL | ASCENDING_TRIANGLE | NEUTRAL Sim max ROI: +159% | Quality: 64/100 Root: STAGE3_DT, STAGE3_TOO_STRICT, DT_RECOVERING, DT_VOLUME_SPIKE https://dexscreener.com/solana/GFik7LH45rqwGjSp73zsnX4DPtx3G1opUqPEEuBApump
+ WINNER MISSED: Kirkski Deferred as: HOLDER — CONCENTRATED_TOP5: top 5 wallets hold 39% of supply combined (threshold 30%) — c Truth: NEUTRAL | ASCENDING_TRIANGLE | NEUTRAL Sim max ROI: +159% | Quality: 64/100 Root: STAGE3_HOLDER, STAGE3_TOO_STRICT https://dexscreener.com/solana/GFik7LH45rqwGjSp73zsnX4DPtx3G1opUqPEEuBApump
+ WINNER MISSED: Kirkski Deferred as: DT — STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +0.0% gain ever (need ≥+30%) - t Truth: NEUTRAL | ASCENDING_TRIANGLE | NEUTRAL Sim max ROI: +159% | Quality: 64/100 Root: STAGE3_DT, STAGE3_TOO_STRICT, DT_RECOVERING, DT_VOLUME_SPIKE https://dexscreener.com/solana/GFik7LH45rqwGjSp73zsnX4DPtx3G1opUqPEEuBApump
+ WINNER MISSED: Kirkski Deferred as: HOLDER — CONCENTRATED_TOP5: top 5 wallets hold 39% of supply combined (threshold 30%) — c Truth: NEUTRAL | ASCENDING_TRIANGLE | NEUTRAL Sim max ROI: +158% | Quality: 47/100 Root: STAGE3_HOLDER, STAGE3_TOO_STRICT https://dexscreener.com/solana/GFik7LH45rqwGjSp73zsnX4DPtx3G1opUqPEEuBApump
+ TRADE AUDIT (7d) No resolved trades yet. Outcomes link after positions close.
+
+
+
+

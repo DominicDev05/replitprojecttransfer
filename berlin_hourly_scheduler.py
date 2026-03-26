@@ -749,11 +749,14 @@ class BerlinHourlyScheduler:
                         continue
                     if rec_dt < since_dt:
                         continue
+                    mc_raw = rec.get("market_cap", 0) or 0
                     records_by_stage[stage].append({
-                        "name":    rec.get("token_name", "Unknown"),
-                        "address": rec.get("token_address", ""),
-                        "time":    rec_dt.strftime("%H:%M"),
-                        "reason":  rec.get("rejection_reason", "")[:120],
+                        "name":       rec.get("token_name", "Unknown"),
+                        "address":    rec.get("token_address", ""),
+                        "time":       rec_dt.strftime("%H:%M"),
+                        "reason":     rec.get("rejection_reason", "")[:120],
+                        "market_cap": float(mc_raw),
+                        "sort_ts":    rec_dt,
                     })
         except Exception as err:
             logger.warning(f"⚠️ Stage defer detail read error: {err}")
@@ -764,18 +767,51 @@ class BerlinHourlyScheduler:
         if total == 0:
             return ""
 
+        def _fmt_mc(mc: float) -> str:
+            """Format market cap as $XK / $XM"""
+            if mc <= 0:
+                return "MC: —"
+            if mc >= 1_000_000:
+                return f"MC: ${mc/1_000_000:.1f}M"
+            return f"MC: ${mc/1_000:.0f}K"
+
         lines = ["📋 STAGE DEFER DETAIL — this hour\n"]
         for stage_key, header in STAGE_BUCKETS:
             recs = records_by_stage.get(stage_key, [])
             if not recs:
                 continue
-            # Sort alphabetically by token name
-            recs.sort(key=lambda r: r["name"].lower())
-            lines.append(f"\n{header} ({len(recs)})")
-            lines.append("─" * 40)
+
+            # ── Deduplicate by token address ──────────────────────────────────
+            # Group all events for the same CA; keep the most recent reason/time
+            # but show total re-defer count so repeated loops are clear.
+            seen: dict = {}  # address → {name, time, reason, market_cap, count, sort_ts}
             for r in recs:
+                addr = r["address"]
+                if addr not in seen:
+                    seen[addr] = {**r, "count": 1}
+                else:
+                    seen[addr]["count"] += 1
+                    # Keep the most recent occurrence
+                    if r["sort_ts"] > seen[addr]["sort_ts"]:
+                        seen[addr]["time"]   = r["time"]
+                        seen[addr]["reason"] = r["reason"]
+                        if r["market_cap"] > 0:
+                            seen[addr]["market_cap"] = r["market_cap"]
+
+            unique_recs = sorted(seen.values(), key=lambda r: r["name"].lower())
+            total_events = len(recs)
+            unique_count  = len(unique_recs)
+            header_suffix = (
+                f"({unique_count} tokens, {total_events} total events)"
+                if total_events != unique_count
+                else f"({unique_count})"
+            )
+            lines.append(f"\n{header} {header_suffix}")
+            lines.append("─" * 40)
+            for r in unique_recs:
+                re_tag = f" (×{r['count']} re-deferred)" if r["count"] > 1 else ""
                 reason_short = r["reason"][:100] if r["reason"] else "—"
-                lines.append(f"[{r['time']}] {r['name']}")
+                lines.append(f"[{r['time']}] {r['name']}{re_tag} | {_fmt_mc(r['market_cap'])}")
                 lines.append(f"  CA: {r['address']}")
                 lines.append(f"  {reason_short}")
         return "\n".join(lines)
