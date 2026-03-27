@@ -1869,13 +1869,13 @@ class DeferAuditLogger:
             def _stage_for(r) -> int:
                 sb = (r.stage_blocked or '').upper()
                 ot = (r.outcome_type  or '').upper()
-                if sb.startswith('STAGE1') or ot == 'STAGE1_BAD_PHASE':
+                if sb.startswith('STAGE1') or ot.startswith('STAGE1') or ot == 'STAGE1_BAD_PHASE':
                     return 1
-                if sb.startswith('STAGE2') or ot in ('NO_PATTERN', 'STAGE2_NO_PATTERN'):
+                if sb.startswith('STAGE2') or ot.startswith('STAGE2') or ot in ('NO_PATTERN',):
                     return 2
-                if sb.startswith('STAGE3') or ot in ('HARD_BLOCK', 'HOLDER', 'FK', 'DT'):
+                if sb.startswith('STAGE3') or ot.startswith('STAGE3') or ot in ('HARD_BLOCK', 'HOLDER', 'FK', 'DT'):
                     return 3
-                if sb.startswith('STAGE4') or ot in ('S4', 'LOW_SCORE'):
+                if sb.startswith('STAGE4') or ot.startswith('STAGE4') or ot in ('S4', 'LOW_SCORE'):
                     return 4
                 return 3  # unknown → Stage 3 (conservative)
 
