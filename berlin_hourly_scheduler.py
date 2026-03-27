@@ -297,8 +297,9 @@ class BerlinHourlyScheduler:
 
         # ── Stage 2 fallback: in-memory counter covers only STAGE2_NO_PATTERN;
         # STAGE2_NO_BULLISH_PATTERN and STAGE2_NO_STRUCTURE use different keys.
-        # When the merged counter is 0 use PipelineOutcomeLog (outcome_type='NO_PATTERN')
-        # which captures ALL three Stage-2 block paths without double-counting.
+        # When the merged counter is 0 use PipelineOutcomeLog filtered by
+        # stage_blocked LIKE 'STAGE2%' — captures all three Stage-2 block paths
+        # without touching Stage-4 no-pattern rows that also use outcome_type NO_PATTERN.
         if s2_defers == 0:
             try:
                 from models import PipelineOutcomeLog as _POL2
@@ -310,7 +311,7 @@ class BerlinHourlyScheduler:
                     s2_defers = _db2.session.query(_POL2).filter(
                         _POL2.evaluated_at >= _s2_start,
                         _POL2.evaluated_at <  _s2_end,
-                        _POL2.outcome_type  == 'NO_PATTERN',
+                        _POL2.stage_blocked.like('STAGE2%'),
                     ).count()
             except Exception:
                 pass

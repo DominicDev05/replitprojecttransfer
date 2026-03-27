@@ -1846,7 +1846,10 @@ class DeferAuditLogger:
             with _app.app_context():
                 records = (
                     db.session.query(PipelineOutcomeLog)
-                    .filter(PipelineOutcomeLog.evaluated_at >= cutoff)
+                    .filter(
+                        PipelineOutcomeLog.evaluated_at >= cutoff,
+                        PipelineOutcomeLog.evaluated_at <  window_end,
+                    )
                     .order_by(PipelineOutcomeLog.evaluated_at.asc())
                     .all()
                 )
@@ -1903,13 +1906,13 @@ class DeferAuditLogger:
                 lines.append(f"\n{stage_label} ({len(bucket)} tokens):")
                 lines.append("─" * 40)
                 for r in bucket:
-                    name   = (r.token_name or '?')[:25]
+                    name   = r.token_name or '?'
                     mcap_s = _fmt_mc(r.market_cap_usd or 0)
                     ts     = r.evaluated_at.strftime('%H:%M')
                     ca     = r.token_address or ''
-                    reason = (r.defer_reason or '—')[:180]
-                    lines.append(f"{name} | {mcap_s} | {ts} | {ca}")
-                    lines.append(f"  ↳ {reason}")
+                    reason = r.defer_reason or '—'
+                    # Single line per token: Name | MCap | Time | CA | Reason
+                    lines.append(f"{name} | {mcap_s} | {ts} | {ca} | {reason}")
 
             return "\n".join(lines)
 
