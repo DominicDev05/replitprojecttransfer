@@ -1,0 +1,124 @@
+📊 HOURLY PIPELINE REPORT
+⏰ 07:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          312
+After Volume:        166
+After Security:      66
+→ Entered Pipeline:  20
+→ AI Analyzed:       0
+
+Signals Sent:        0
+  (Pipeline score breakdown — not all were sent):
+  • Strong scored:   0
+  • Standard scored: 0
+  • Speculative:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Shakeout: 12
+   Accumulation: 5
+   Breakout: 1
+
+Bad Stages:
+• Distribution: 2
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   1 tokens
+Structure Path:  17 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+
+Stage 1 (Bad Phase):             2 blocked
+  → 18 passed to Stage 2
+
+Stage 2 (No Pattern / Pressure): 0 blocked
+  → 0 passed to Stage 3 ⛔
+
+Stage 3 (All Gates):             43 blocked
+  breakdown:
+    Falling Knife:   4
+    Dead Token:      7
+    Real Flag:       6
+    Holder Conc.:    2
+    Wyckoff:         4
+    Structure:       4
+    Pump History:    16
+  → 0 passed to Stage 4 ⛔
+
+Stage 4 (All Gates):             0 blocked
+  → 0 passed to AI analysis ⛔
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  0
+40–59:  0
+20–39:  0
+0–19:   0
+
+Avg: 0 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: FK(4 ✅) DT(7 ✅) WYCKOFF(4 ✅) VERT_PUMP(5 ✅) HOLDER(2 ✅)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👀 WATCHLIST HEALTH
+
+Tracked:              9
+High priority:        0
+Watching (MEDIUM):    0
+Low priority:         9
+Re-check triggered:   0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+   No candidates tracked yet
+
+⚠️ PIPELINE BOTTLENECK: Stage 3 (All Gates)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+312 → 166 → 66 → 20 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 0/20 (0%) | Stage 3: 0/0 (0%) | Signal: 0/0 (0%)
+⏱️ NEXT REPORT: 08:00

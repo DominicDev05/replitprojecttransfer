@@ -1,0 +1,70 @@
+📋 EVALUATED TOKENS (06:00 → 07:00 Berlin) — 17 tokens
+
+
+05:02 → Deadwhale | Hard block | $199k
+CA: 91E4cACQcnWDf7wYmwwM81HjLvCe6FR6vDT518ospump
+[NO_STRUCTURE] NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+
+05:02 → Mythos | Hard block | $154k
+CA: Csdoc8vo3ryZ9tSiXxWYsZRTKCMmywG5pR8SC47Hab6B
+[PND_VERTICAL_DUMPS] PND_VERTICAL_DUMPS: 5 vertical dumps detected (threshold: 2) - manipulated token
+
+05:02 → Mythos | Hard block | $120k
+CA: Csdoc8vo3ryZ9tSiXxWYsZRTKCMmywG5pR8SC47Hab6B
+[PND_VERTICAL_DUMPS] PND_VERTICAL_DUMPS: 5 vertical dumps detected (threshold: 2) - manipulated token
+
+05:02 → Deadwhale | Hard block | $240k
+CA: 91E4cACQcnWDf7wYmwwM81HjLvCe6FR6vDT518ospump
+[NO_STRUCTURE] NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+
+05:13 → Mythos | Hard block | $149k
+CA: Csdoc8vo3ryZ9tSiXxWYsZRTKCMmywG5pR8SC47Hab6B
+[PND_VERTICAL_DUMPS] PND_VERTICAL_DUMPS: 6 vertical dumps detected (threshold: 2) - manipulated token
+
+05:13 → Mythos | Hard block | $144k
+CA: Csdoc8vo3ryZ9tSiXxWYsZRTKCMmywG5pR8SC47Hab6B
+[PND_VERTICAL_DUMPS] PND_VERTICAL_DUMPS: 6 vertical dumps detected (threshold: 2) - manipulated token
+
+05:16 → Mythos | Hard block | $139k
+CA: Csdoc8vo3ryZ9tSiXxWYsZRTKCMmywG5pR8SC47Hab6B
+[PND_VERTICAL_DUMPS] PND_VERTICAL_DUMPS: 6 vertical dumps detected (threshold: 2) - manipulated token
+
+05:16 → Mythos | Hard block | $142k
+CA: Csdoc8vo3ryZ9tSiXxWYsZRTKCMmywG5pR8SC47Hab6B
+[PND_VERTICAL_DUMPS] PND_VERTICAL_DUMPS: 6 vertical dumps detected (threshold: 2) - manipulated token
+
+05:58 → Million Dollar Botpa | Hard block | $91k
+CA: 3vJG9yriFZqaTDrfJEpB4W24wjppdYWM6fiZrxj7pump
+[PND_VERTICAL_DUMPS] PND_VERTICAL_DUMPS: 11 vertical dumps detected (threshold: 2) - manipulated token
+
+05:09 → Mythos | HOLDER defer | $129k
+CA: Csdoc8vo3ryZ9tSiXxWYsZRTKCMmywG5pR8SC47Hab6B
+[STAGE3_HOLDER] CONCENTRATED_TOP5: top 5 wallets hold 45% of supply combined (threshold 45%) — coordinated cluster rug risk
+
+05:06 → Mythos | FK defer | $122k
+CA: Csdoc8vo3ryZ9tSiXxWYsZRTKCMmywG5pR8SC47Hab6B
+[STAGE3_FK] FALLING_KNIFE_DEFER: 5 lower-lows, falling -15.6% (stage=shakeout, threshold=-8.0%, HLs=3) - waiting for bullish structure
+
+05:06 → Mythos | FK defer | $114k
+CA: Csdoc8vo3ryZ9tSiXxWYsZRTKCMmywG5pR8SC47Hab6B
+[STAGE3_FK] FALLING_KNIFE_DEFER: 5 lower-lows, falling -15.6% (stage=shakeout, threshold=-8.0%, HLs=3) - waiting for bullish structure
+
+05:05 → Deadwhale | DT defer | $215k
+CA: 91E4cACQcnWDf7wYmwwM81HjLvCe6FR6vDT518ospump
+[STAGE3_DT] STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +0.0% gain ever (need ≥+30%) - token never pumped
+
+05:02 → KangarooWifPants | Stage 2 no-pattern | $80k
+CA: CMHnDJSb9Q3rGd629Bw7uwVFjrXUkB2d7NcBU8G3pump
+[STAGE2_NO_BULLISH_PATTERN] Pattern detector returned DEFER. conf=0 pressure=25
+
+05:44 → Deadwhale | Low score | $266k
+CA: 91E4cACQcnWDf7wYmwwM81HjLvCe6FR6vDT518ospump
+[ENTRY_GATES_REJECT] DESCENDING_RESISTANCE: -3.5% to descending resistance line
+
+05:47 → Deadwhale | Low score | $256k
+CA: 91E4cACQcnWDf7wYmwwM81HjLvCe6FR6vDT518ospump
+[ENTRY_GATES_REJECT] RESISTANCE_PROXIMITY: 2.6% to resistance (< 3% hard buffer, vol=1.0x, btl=True, liq=$42,195, confirmed_break=False) — too close, wait for breakout
+
+05:50 → Deadwhale | Low score | $259k
+CA: 91E4cACQcnWDf7wYmwwM81HjLvCe6FR6vDT518ospump
+[ENTRY_GATES_REJECT] LOW_VOLUME: $3,251 5min vol (1.3% of MC) - need $5,000 or 3.0%; RESISTANCE_PROXIMITY: 2.6% to resistance (< 3% hard buffer, vol=1.0x, btl=True, liq=$42,195, confirmed_break=False) — too close, wait fo
