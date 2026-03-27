@@ -754,23 +754,40 @@ class HourlyMetricsDB:
         🔥 FIX (Dec 3, 2025): Now uses retry wrapper for SSL connection failures
         """
         def _do_check_and_set():
+            import datetime as _dt_mod
+            # Normalise report_slot to UTC-naive so the comparison is reliable.
+            # PostgreSQL stores naive datetimes (UTC); the incoming value is a
+            # tz-aware Berlin datetime.  Python never considers aware == naive,
+            # so WITHOUT this conversion every process would think the slot is
+            # unclaimed and send a duplicate all-zeros report.
+            if hasattr(report_slot, 'tzinfo') and report_slot.tzinfo is not None:
+                _utc_slot = report_slot.astimezone(_dt_mod.timezone.utc).replace(tzinfo=None)
+            else:
+                _utc_slot = report_slot
+
             # Lock the row for this entire transaction
             stats = db.session.query(HourlyStatistics).with_for_update().first()
             if stats:
                 last_slot = stats.last_report_slot
-                
+
                 # Check if report was already sent for this hour slot
-                if last_slot and last_slot == report_slot:
-                    logger.warning(f"⚠️ [DB LOCK] Report already sent for slot {report_slot}")
+                # Compare UTC-naive on both sides so the equality is reliable
+                _last_utc = last_slot
+                if _last_utc is not None and hasattr(_last_utc, 'tzinfo') and _last_utc.tzinfo is not None:
+                    _last_utc = _last_utc.astimezone(_dt_mod.timezone.utc).replace(tzinfo=None)
+
+                if _last_utc and _last_utc == _utc_slot:
+                    logger.warning(f"⚠️ [DB LOCK] Report already sent for slot {_utc_slot} (UTC)")
                     return False  # Don't send - already sent
-                
-                # Update the slot atomically (still holding the lock)
+
+                # Update the slot atomically (still holding the lock).
+                # Always write UTC-naive so future comparisons stay consistent.
                 stats.last_report_time = datetime.utcnow()
-                stats.last_report_slot = report_slot
+                stats.last_report_slot = _utc_slot
                 stats.updated_at = datetime.utcnow()
-                logger.info(f"✅ [DB LOCK] Atomically reserved slot {report_slot} for report")
+                logger.info(f"✅ [DB LOCK] Atomically reserved slot {_utc_slot} (UTC) for report")
                 return True  # Send the report
-            
+
             # No stats row - something is wrong
             logger.error("❌ No hourly_statistics row found during check_and_set")
             return False

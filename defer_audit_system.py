@@ -1817,35 +1817,31 @@ class DeferAuditLogger:
 
     def get_hourly_evaluation_timeline(self, hour_slot=None) -> str:
         """
-        Task #21: Return a formatted evaluation timeline for the past hour.
-        Groups: HARD_BLOCK first, then defers (HOLDER/FK/DT/S4/NO_PATTERN), then LOW_SCORE.
-        Truncates at 30 tokens with "... and N more".
-        Returns empty string on error or if no records.
+        Task #21 / Task #34: Return a formatted evaluation timeline for the past hour.
 
-        hour_slot: datetime (Berlin-aware) representing the report hour.
-                   When provided, the window is [hour_slot-1h, hour_slot) and the
-                   header shows Berlin times so it matches the main report header.
-                   When omitted, falls back to the last 60 minutes of UTC time.
+        Format: four stage sections (Stage 1-4), tokens alphabetical within each section.
+        Each row: Token Name | $MCap | HH:MM | Full CA | Defer Reason
+        Empty sections are omitted.
+
+        hour_slot: timezone-aware Berlin datetime for the report hour.
+                   Window = [hour_slot-1h, hour_slot), header shows Berlin times.
+                   Omit to fall back to the last 60 minutes of UTC time.
         """
         try:
             from models import PipelineOutcomeLog
             from app import db, app as _app
 
             if hour_slot is not None:
-                # Use the exact window the report covers, expressed in UTC for DB query
                 window_end   = hour_slot.astimezone(__import__('datetime').timezone.utc).replace(tzinfo=None)
                 window_start = window_end - timedelta(hours=1)
-                # Label in Berlin time so it matches the "⏰ HH:00 Berlin" header
                 start_h = (hour_slot - timedelta(hours=1)).strftime('%H:%M')
                 end_h   = hour_slot.strftime('%H:%M')
-                now    = window_end
-                cutoff = window_start
+                cutoff  = window_start
             else:
-                now    = datetime.utcnow()
-                cutoff = now - timedelta(hours=1)
-                # Hour window label: e.g. "14:00 → 15:00"
-                start_h = f"{cutoff.hour:02d}:00"
-                end_h   = f"{now.hour:02d}:00"
+                window_end   = datetime.utcnow()
+                cutoff       = window_end - timedelta(hours=1)
+                start_h      = f"{cutoff.hour:02d}:00"
+                end_h        = f"{window_end.hour:02d}:00"
 
             with _app.app_context():
                 records = (
@@ -1858,59 +1854,64 @@ class DeferAuditLogger:
             if not records:
                 return ""
 
-            # Group order: HARD_BLOCK → defer types → LOW_SCORE
-            _GROUP_ORDER = ['HARD_BLOCK', 'HOLDER', 'FK', 'DT', 'S4',
-                            'NO_PATTERN', 'LOW_SCORE']
-            _DISPLAY = {
-                'HARD_BLOCK':  'Hard block',
-                'HOLDER':      'HOLDER defer',
-                'FK':          'FK defer',
-                'DT':          'DT defer',
-                'S4':          'Stage 4 timing',
-                'NO_PATTERN':  'Stage 2 no-pattern',
-                'LOW_SCORE':   'Low score',
-            }
+            # ── Stage bucket assignment ────────────────────────────────────────
+            # Uses stage_blocked (more specific) first, then falls back to outcome_type.
+            STAGE_SECTIONS = [
+                (1, "Stage 1 (Bad Phase)"),
+                (2, "Stage 2 (No Pattern)"),
+                (3, "Stage 3 (Security / Structure)"),
+                (4, "Stage 4 (Timing / Score)"),
+            ]
 
-            def _sort_key(r):
-                ot = r.outcome_type or ''
-                try:
-                    return (_GROUP_ORDER.index(ot), r.evaluated_at)
-                except ValueError:
-                    return (len(_GROUP_ORDER), r.evaluated_at)
+            def _stage_for(r) -> int:
+                sb = (r.stage_blocked or '').upper()
+                ot = (r.outcome_type  or '').upper()
+                if sb.startswith('STAGE1') or ot == 'STAGE1_BAD_PHASE':
+                    return 1
+                if sb.startswith('STAGE2') or ot in ('NO_PATTERN', 'STAGE2_NO_PATTERN'):
+                    return 2
+                if sb.startswith('STAGE3') or ot in ('HARD_BLOCK', 'HOLDER', 'FK', 'DT'):
+                    return 3
+                if sb.startswith('STAGE4') or ot in ('S4', 'LOW_SCORE'):
+                    return 4
+                return 3  # unknown → Stage 3 (conservative)
 
-            sorted_records = sorted(records, key=_sort_key)
-            total          = len(sorted_records)
+            def _fmt_mc(v) -> str:
+                if not v or v <= 0:
+                    return "?"
+                if v >= 1_000_000:
+                    return f"${v/1_000_000:.1f}M"
+                if v >= 1_000:
+                    return f"${v/1_000:.0f}k"
+                return f"${v:.0f}"
 
-            header = f"📋 EVALUATED TOKENS ({start_h} → {end_h} Berlin) — {total} tokens\n"
+            # Group by stage
+            buckets: dict = {1: [], 2: [], 3: [], 4: []}
+            for r in records:
+                buckets[_stage_for(r)].append(r)
 
-            # Return ALL entries with full CA so the user can copy-paste for analysis.
-            # Caller is responsible for splitting into multiple Telegram messages if needed.
-            entry_lines = []
-            for r in sorted_records:
-                ts      = r.evaluated_at.strftime('%H:%M')
-                ca      = r.token_address or ''
-                mcap_v  = r.market_cap_usd or 0
-                if mcap_v >= 1_000_000:
-                    mcap_s = f"${mcap_v/1_000_000:.1f}M"
-                elif mcap_v >= 1_000:
-                    mcap_s = f"${mcap_v/1000:.0f}k"
-                elif mcap_v > 0:
-                    mcap_s = f"${mcap_v:.0f}"
-                else:
-                    mcap_s = "?"
-                label  = _DISPLAY.get(r.outcome_type or '', r.outcome_type or '?')
-                reason = (r.defer_reason or '')[:200]
-                name   = (r.token_name or '?')[:20]
-                stage  = (r.stage_blocked or '')[:30]
-                entry  = (
-                    f"{ts} → {name} | {label} | {mcap_s}\n"
-                    f"CA: {ca}\n"
-                    f"[{stage}] {reason}"
-                )
-                entry_lines.append(entry)
+            total = len(records)
+            header = f"📋 EVALUATED TOKENS ({start_h} → {end_h} Berlin) — {total} tokens"
 
-            result_parts = [header] + entry_lines
-            return "\n\n".join(result_parts)
+            lines = [header]
+            for stage_num, stage_label in STAGE_SECTIONS:
+                bucket = buckets[stage_num]
+                if not bucket:
+                    continue
+                # Sort alphabetically by token name (case-insensitive)
+                bucket.sort(key=lambda r: (r.token_name or '').lower())
+                lines.append(f"\n{stage_label} ({len(bucket)} tokens):")
+                lines.append("─" * 40)
+                for r in bucket:
+                    name   = (r.token_name or '?')[:25]
+                    mcap_s = _fmt_mc(r.market_cap_usd or 0)
+                    ts     = r.evaluated_at.strftime('%H:%M')
+                    ca     = r.token_address or ''
+                    reason = (r.defer_reason or '—')[:180]
+                    lines.append(f"{name} | {mcap_s} | {ts} | {ca}")
+                    lines.append(f"  ↳ {reason}")
+
+            return "\n".join(lines)
 
         except Exception as _e:
             logger.debug("[DeferAudit] get_hourly_evaluation_timeline error: %s", _e)

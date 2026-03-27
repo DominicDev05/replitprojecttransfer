@@ -295,6 +295,26 @@ class BerlinHourlyScheduler:
         s3_passed = stats.get('stage3_passed', 0)      # tracked in DB by entry_gates
         s4_passed = ai_analyzed                         # cleared all gates → AI analysis
 
+        # ── Stage 2 fallback: in-memory counter covers only STAGE2_NO_PATTERN;
+        # STAGE2_NO_BULLISH_PATTERN and STAGE2_NO_STRUCTURE use different keys.
+        # When the merged counter is 0 use PipelineOutcomeLog (outcome_type='NO_PATTERN')
+        # which captures ALL three Stage-2 block paths without double-counting.
+        if s2_defers == 0:
+            try:
+                from models import PipelineOutcomeLog as _POL2
+                from app import db as _db2, app as _app2
+                import datetime as _dt_s2
+                _s2_end   = hour_slot.astimezone(_dt_s2.timezone.utc).replace(tzinfo=None)
+                _s2_start = _s2_end - timedelta(hours=1)
+                with _app2.app_context():
+                    s2_defers = _db2.session.query(_POL2).filter(
+                        _POL2.evaluated_at >= _s2_start,
+                        _POL2.evaluated_at <  _s2_end,
+                        _POL2.outcome_type  == 'NO_PATTERN',
+                    ).count()
+            except Exception:
+                pass
+
         # Stage 3 true total = gap between entering (s2_passed) and passing (s3_passed).
         # Task #28: when s2_passed=0 (DB counter unavailable), fall back to sum of all named
         # Stage 3 reasons rather than just STAGE3_REAL_FLAG — avoids the "1 vs 21" mismatch.
