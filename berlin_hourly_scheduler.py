@@ -295,11 +295,11 @@ class BerlinHourlyScheduler:
         s3_passed = stats.get('stage3_passed', 0)      # tracked in DB by entry_gates
         s4_passed = ai_analyzed                         # cleared all gates → AI analysis
 
-        # ── Stage 2 fallback: in-memory counter covers only STAGE2_NO_PATTERN;
-        # STAGE2_NO_BULLISH_PATTERN and STAGE2_NO_STRUCTURE use different keys.
-        # When the merged counter is 0 use PipelineOutcomeLog filtered by
-        # stage_blocked LIKE 'STAGE2%' — captures all three Stage-2 block paths
-        # without touching Stage-4 no-pattern rows that also use outcome_type NO_PATTERN.
+        # ── Stage 2 fallbacks ─────────────────────────────────────────────────
+        # in-memory counter covers only STAGE2_NO_PATTERN; STAGE2_NO_BULLISH_PATTERN
+        # and STAGE2_NO_STRUCTURE use different keys.  When the merged counter is 0,
+        # query PipelineOutcomeLog by stage_blocked prefix — captures all three paths
+        # without touching Stage-4 no-pattern rows that share the NO_PATTERN outcome.
         if s2_defers == 0:
             try:
                 from models import PipelineOutcomeLog as _POL2
@@ -315,6 +315,13 @@ class BerlinHourlyScheduler:
                     ).count()
             except Exception:
                 pass
+
+        # s2_passed: when the DB counter is 0 (bot restart mid-hour, or stats reset
+        # by duplicate-send), derive it from s1_passed − s2_defers.  This is the same
+        # arithmetic the user naturally expects: tokens that entered Stage 2 minus those
+        # blocked = tokens that passed through to Stage 3.
+        if s2_passed == 0 and s1_passed > 0:
+            s2_passed = max(0, s1_passed - s2_defers)
 
         # Stage 3 true total = gap between entering (s2_passed) and passing (s3_passed).
         # Task #28: when s2_passed=0 (DB counter unavailable), fall back to sum of all named
