@@ -700,19 +700,42 @@ class BerlinHourlyScheduler:
         if self.telegram_token and self.admin_channel:
             try:
                 url = f"https://api.telegram.org/bot{self.telegram_token}/sendMessage"
-                payload = {
-                    'chat_id': self.admin_channel,
-                    'text': report,
-                    'disable_web_page_preview': True
-                }
                 logger.info(f"📤 Sending report to ADMIN channel {self.admin_channel}...")
                 logger.info(f"📝 Report length: {len(report)} characters")
+
+                # Safety chunking — Telegram rejects messages > 4096 chars.
+                # The main report is typically ~2-3k chars but can grow with
+                # many watchlist / candidate entries.  Split at newlines so
+                # the structure stays readable.
+                _REPORT_CHUNK = 4000
+                _report_chunks = []
+                _rr = report
+                while _rr:
+                    if len(_rr) <= _REPORT_CHUNK:
+                        _report_chunks.append(_rr)
+                        break
+                    _cut = _rr[:_REPORT_CHUNK].rfind('\n')
+                    if _cut == -1:
+                        _cut = _REPORT_CHUNK
+                    _report_chunks.append(_rr[:_cut])
+                    _rr = _rr[_cut:].lstrip('\n')
+
+                response = None
+                for _ci, _chunk in enumerate(_report_chunks):
+                    _prefix = f"(part {_ci+1}/{len(_report_chunks)})\n" if len(_report_chunks) > 1 else ""
+                    payload = {
+                        'chat_id': self.admin_channel,
+                        'text': _prefix + _chunk,
+                        'disable_web_page_preview': True
+                    }
+                    response = requests.post(url, json=payload, timeout=10)
+                    if response.status_code != 200:
+                        logger.error(f"❌ Telegram chunk {_ci+1} failed: {response.status_code}")
+                        break
                 
-                response = requests.post(url, json=payload, timeout=10)
+                logger.info(f"📡 Telegram response status: {response.status_code if response else 'no response'}")
                 
-                logger.info(f"📡 Telegram response status: {response.status_code}")
-                
-                if response.status_code == 200:
+                if response and response.status_code == 200:
                     logger.info(f"✅ REPORT SENT SUCCESSFULLY to ADMIN channel at {hour_slot.strftime('%H:%M')} Berlin time")
                     logger.info(f"✅ Message delivered to channel {self.admin_channel}")
                     
@@ -793,17 +816,19 @@ class BerlinHourlyScheduler:
                     except Exception as _dd_err:
                         logger.warning(f"⚠️ Stage defer detail follow-up failed: {_dd_err}")
                 else:
-                    logger.error(f"❌ Telegram API error: {response.status_code}")
-                    logger.error(f"❌ Response: {response.text}")
+                    _fail_status = response.status_code if response else 'no response'
+                    _fail_body   = response.text if response else ''
+                    logger.error(f"❌ Telegram API error: {_fail_status}")
+                    logger.error(f"❌ Response: {_fail_body}")
                     
                     # Log failed send to audit table
                     metrics_db.log_telegram_send(
                         message_type='HOURLY_REPORT',
                         channel_id=self.admin_channel,
                         message_text=report,
-                        status_code=response.status_code,
+                        status_code=_fail_status if isinstance(_fail_status, int) else None,
                         success=False,
-                        error_message=response.text[:500],
+                        error_message=_fail_body[:500],
                         report_hour_slot=hour_slot
                     )
             except Exception as e:
@@ -885,7 +910,7 @@ class BerlinHourlyScheduler:
                         "name":       rec.get("token_name", "Unknown"),
                         "address":    rec.get("token_address", ""),
                         "time":       rec_dt.strftime("%H:%M"),
-                        "reason":     rec.get("rejection_reason", "")[:120],
+                        "reason":     rec.get("rejection_reason", "")[:150],
                         "market_cap": float(mc_raw),
                         "sort_ts":    rec_dt,
                     })
@@ -942,7 +967,7 @@ class BerlinHourlyScheduler:
             lines.append("─" * 40)
             for r in unique_recs:
                 re_tag = f" (×{r['count']} re-deferred)" if r["count"] > 1 else ""
-                reason_short = r["reason"][:100] if r["reason"] else "—"
+                reason_short = r["reason"][:130] if r["reason"] else "—"
                 lines.append(f"[{r['time']}] {r['name']}{re_tag} | {_fmt_mc(r['market_cap'])}")
                 lines.append(f"  CA: {r['address']}")
                 lines.append(f"  {reason_short}")

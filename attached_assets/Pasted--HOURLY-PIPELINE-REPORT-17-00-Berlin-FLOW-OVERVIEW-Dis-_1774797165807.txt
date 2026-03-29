@@ -1,0 +1,172 @@
+📊 HOURLY PIPELINE REPORT
+⏰ 17:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          190
+After Volume:        119
+After Security:      24
+→ Entered Pipeline:  16
+→ AI Analyzed:       0
+
+Signals Sent:        0
+  (Pipeline score breakdown — not all were sent):
+  • Strong scored:   0
+  • Standard scored: 0
+  • Speculative:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Shakeout: 10
+   Accumulation: 3
+   Breakout: 1
+
+Bad Stages:
+• Distribution: 2
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   1 tokens
+Structure Path:  13 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+
+Stage 1 (Bad Phase):             2 blocked
+  → 14 passed to Stage 2
+
+Stage 2 (No Pattern / Pressure): 0 blocked
+  → 14 passed to Stage 3
+
+Stage 3 (All Gates):             3 blocked
+  breakdown:
+    Falling Knife:   1
+    Dead Token:      7
+    Real Flag:       4
+    Holder Conc.:    7
+    Wyckoff:         1
+    Structure:       2
+    Pump History:    9
+  → 11 passed to Stage 4
+
+Stage 4 (All Gates):             11 blocked
+  breakdown:
+    Other gates:     11
+  → 0 passed to AI analysis ⛔
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  0
+40–59:  0
+20–39:  0
+0–19:   0
+
+Avg: 0 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: FK(1 ✅) DT(7 ✅) WYCKOFF(1 ✅) HOLDER(7 ✅)
+
+  FK/DT sub-reasons: N/A — no WINNER_MISSED blocks this hour
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👀 WATCHLIST HEALTH
+
+Tracked:              1
+High priority:        0
+Watching (MEDIUM):    0
+Low priority:         1
+Re-check triggered:   0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+   No candidates tracked yet
+
+⚠️ PIPELINE BOTTLENECK: Stage 4 (All Gates)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+🎯 Defer accuracy (24h, 57 resolved): ✅ 53% correct | ❌ 33% false positive | ❓ 14% unclear ⚠️
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY (24h)
+
+  Accumulation: 67% correct (12/18)
+  Breakout: 0% correct (0/2) ⚠️
+  Pre Breakout Pressure: 0% correct (0/2) ⚠️
+  Shakeout: 50% correct (16/32)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+190 → 119 → 24 → 16 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 0/16 (0%) | Stage 3: 0/0 (0%) | Signal: 0/0 (0%)
+⏱️ NEXT REPORT: 18:00
+📋 EVALUATED TOKENS (16:00 → 17:00 Berlin) — 3 tokens
+
+Stage 3 (Security / Structure) (3 tokens):
+────────────────────────────────────────
+Emfriends | $93k | 14:27 | GDDZSBZXsafmdc1nBfmK8oEBQcqL4Akb5FhXwv28pump | CONCENTRATED_TOP5: top 5 wallets hold 46% of supply combined (threshold 45%) — coordinated cluster rug risk
+PumpPerps | $320k | 14:15 | 4sgCNP7ykejUaSvaGDhkq7JYqrLKB6M1Gq2X1rxSpump | STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +3.4% gain ever (need ≥+30%) - token never pumped
+Sid Sijbrandij | $193k | 14:16 | 9TsUQ4a2r2r77foX84MTPYTkuUrBg6N7ME8GbgR2pump | RESISTANCE_PROXIMITY: 1.1% to resistance (< 3% hard buffer, vol=1.0x, btl=True, liq=$34,117, confirmed_break=False) — too close, wait for breakout
+📋 STAGE DEFER DETAIL — 16:00 → 17:00 Berlin
+
+
+🚩 Stage 3 — Real Red Flags (2)
+────────────────────────────────────────
+[14:48] Emfriends | MC: $93K
+  CA: GDDZSBZXsafmdc1nBfmK8oEBQcqL4Akb5FhXwv28pump
+  STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +0.0% gain ever (need ≥+30%) - token never pumped
+[14:15] PumpPerps | MC: $320K
+  CA: 4sgCNP7ykejUaSvaGDhkq7JYqrLKB6M1Gq2X1rxSpump
+  STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +3.4% gain ever (need ≥+30%) - token never pumped
+
+🔎 Stage 2 — Other Gates (Pressure/Volume/etc.) (3 tokens, 8 total events)
+────────────────────────────────────────
+[14:58] Emfriends (×3 re-deferred) | MC: $93K
+  CA: GDDZSBZXsafmdc1nBfmK8oEBQcqL4Akb5FhXwv28pump
+  STAGE2_NO_BULLISH_PATTERN: No confirmed bullish structure detected. Pressure=45/100, conf=0. Wait fo
+[14:30] PumpPerps (×4 re-deferred) | MC: $320K
+  CA: 4sgCNP7ykejUaSvaGDhkq7JYqrLKB6M1Gq2X1rxSpump
+  STAGE2_NO_BULLISH_PATTERN: No confirmed bullish structure detected. Pressure=28/100, conf=0. Wait fo
+[14:27] Sid Sijbrandij | MC: $142K
+  CA: 9TsUQ4a2r2r77foX84MTPYTkuUrBg6N7ME8GbgR2pump
+  STAGE2_NO_BULLISH_PATTERN: No confirmed bullish structure detected. Pressure=50/100, conf=0. Wait fo
+
+🚩 Stage 3 — Other Gates (Structure/Wyckoff/Holder/etc.) (1)
+────────────────────────────────────────
+[14:24] Sid Sijbrandij | MC: $142K
+  CA: 9TsUQ4a2r2r77foX84MTPYTkuUrBg6N7ME8GbgR2pump
+  FALLING_KNIFE_DEFER: 7 lower-lows, falling -19.3% (stage=breakout, threshold=-5.0%, HLs=1) - waiting

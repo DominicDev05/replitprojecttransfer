@@ -1612,11 +1612,29 @@ class EntryGates:
                 combined_reason = '[SOFT FAIL] ' + '; '.join(rejection_reasons)
             
             try:
+                # Map the actual block type to a rejection_stage value that the
+                # stage-defer-detail builder recognises (STAGE1_BAD_PHASE,
+                # STAGE2_NO_PATTERN, PIPELINE_STAGE3, etc.).  Without this mapping,
+                # LIVE_REGIME and other Stage 1/2 hard blocks all fell under the
+                # generic 'ENTRY_GATES' label and were invisible in the defer detail.
+                _first_hb = (hard_block_reasons[0] if hard_block_reasons else '').upper()
+                _first_rj = (rejection_reasons[0] if rejection_reasons else '').upper()
+                _any_reason = _first_hb or _first_rj
+                if ('LIVE_REGIME' in _any_reason or 'BAD_PHASE' in _any_reason
+                        or 'STAGE1' in _any_reason or 'BLOW_OFF' in _any_reason
+                        or 'DISTRIBUTION' in _any_reason):
+                    _rej_stage = 'STAGE1_BAD_PHASE'
+                elif ('NO_PATTERN' in _any_reason or 'NO_BULLISH' in _any_reason
+                        or 'STAGE2' in _any_reason or 'LOW_PRESSURE' in _any_reason):
+                    _rej_stage = 'STAGE2_NO_PATTERN'
+                else:
+                    _rej_stage = 'PIPELINE_STAGE3'
+
                 logger.info(f"📝 [REJECTION] Attempting to log: {token_name} | {combined_reason[:60]}...")
                 result = log_rejection_to_db(
                     token_address=token_address,
                     token_ticker=token_name,
-                    rejection_stage='ENTRY_GATES',
+                    rejection_stage=_rej_stage,
                     rejection_reason=combined_reason,
                     market_cap=market_cap
                 )
