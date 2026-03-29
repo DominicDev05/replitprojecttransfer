@@ -396,15 +396,17 @@ class HourlyMetricsDB:
         """
         Task #17: Increment stage2_passed or stage3_passed counter.
         stage_num must be 2 or 3.
+        Uses with_for_update() to prevent race conditions under concurrent evaluations.
         """
         def _do_log_stage():
-            stats = db.session.query(HourlyStatistics).first()
+            stats = db.session.query(HourlyStatistics).with_for_update().first()
             if not stats:
                 return
             if stage_num == 2:
                 stats.stage2_passed = (stats.stage2_passed or 0) + 1
             elif stage_num == 3:
                 stats.stage3_passed = (stats.stage3_passed or 0) + 1
+            stats.updated_at = datetime.utcnow()
         try:
             self._execute_with_retry(_do_log_stage, f"log_stage_passed_{stage_num}")
         except Exception as e:

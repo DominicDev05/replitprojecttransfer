@@ -57,17 +57,44 @@ except ImportError:
     defer_audit_logger = None
 
 
+# Module-level dedup: prevents the same (CA, UTC-hour) from being logged twice
+# even when the pipeline re-discovers a token with a brand-new token_data dict.
+# Key format: "{contract_address}:{YYYYMMDDHH}"
+_outcome_logged_global: dict = {}
+
+
 def _log_eval_outcome(token_data: dict, outcome_type: str,
                       stage_blocked: str, reason: str = '') -> None:
     """
     Task #21: Log the FIRST non-buy pipeline outcome for a token this evaluation hour.
-    Deduplication: skips if token_data['_outcome_logged_hour'] matches the current UTC hour.
+
+    Two-layer deduplication:
+    1. Per-dict check (token_data['_outcome_logged_hour']) — fast path for watchlist tokens
+       that keep the same dict across evaluations.
+    2. Module-level dict keyed by (CA, UTC-hour) — catches fresh pipeline discoveries
+       that create a new token_data dict each scan cycle (e.g. "pump can" logged 13 times).
+
     outcome_type: HOLDER / FK / DT / S4 / NO_PATTERN / HARD_BLOCK / LOW_SCORE
     """
     from datetime import datetime as _dt
     _current_hour = _dt.utcnow().strftime('%Y%m%d%H')
+
+    # Layer 1: fast in-dict check
     if token_data.get('_outcome_logged_hour') == _current_hour:
         return
+
+    # Layer 2: module-level CA+hour check (guards against fresh dicts)
+    _ca = (token_data.get('address') or
+           token_data.get('token_address') or
+           token_data.get('contract_address') or '')
+    if _ca:
+        _global_key = f"{_ca}:{_current_hour}"
+        if _global_key in _outcome_logged_global:
+            # Sync the dict so layer-1 catches subsequent calls without a dict lookup
+            token_data['_outcome_logged_hour'] = _current_hour
+            return
+        _outcome_logged_global[_global_key] = True
+
     if DEFER_AUDIT_AVAILABLE and defer_audit_logger:
         try:
             defer_audit_logger.log_pipeline_outcome(
@@ -643,8 +670,15 @@ class EntryGates:
                 if METRICS_DB_AVAILABLE and metrics_db:
                     try:
                         metrics_db.add_rejection_reason('LIVE_REGIME')
+                        metrics_db.add_rejection_reason('STAGE1_BAD_PHASE')
                     except Exception:
                         pass
+                # Log as Stage 1 in evaluated tokens — LIVE_REGIME is a Stage 1 block
+                # (current price regime is bad). Setting _outcome_logged_hour here means
+                # the generic hard-block catch-all at the end of gate evaluation won't
+                # overwrite this with a Stage 3 label.
+                _log_eval_outcome(token_data, 'STAGE1_BAD_PHASE', 'STAGE1_LIVE_REGIME',
+                                  (regime_reason or '')[:200])
             else:
                 logger.info(f"   ✅ Live Regime [{token_name}]: {regime}")
         
@@ -663,7 +697,7 @@ class EntryGates:
             logger.warning(f"   🛑 HARD BLOCK (Lifetime P&D): {token_name} - {lifetime_pnd_reason} - No signal will be sent")
             if METRICS_DB_AVAILABLE and metrics_db:
                 try:
-                    metrics_db.add_rejection_reason('PND_LIFETIME')
+                    metrics_db.add_rejection_reason('PND_HISTORY')
                 except Exception:
                     pass
         else:
@@ -1593,18 +1627,29 @@ class EntryGates:
             except Exception as e:
                 logger.error(f"❌ [REJECTION] Exception: {token_name} - {e}")
 
-        # Task #21: Log hard block outcomes to pipeline_outcome_log
+        # Task #21: Log hard block outcomes to pipeline_outcome_log.
+        # Ensure stage_blocked always starts with a STAGE prefix so it is correctly
+        # bucketed in the evaluated-tokens report and counted by the s3_passed fallback
+        # query (stage_blocked LIKE 'STAGE3%').  STAGE1/STAGE2/STAGE4 prefixes are kept
+        # as-is; anything else is treated as a Stage 3 security/structure block.
         if is_hard_block and hard_block_reasons:
-            _hb_stage = hard_block_reasons[0].split(':')[0][:40]
+            _hb_raw = hard_block_reasons[0].split(':')[0][:36]
+            _hb_upper = _hb_raw.upper()
+            if _hb_upper.startswith(('STAGE1', 'STAGE2', 'STAGE4')):
+                _hb_stage = _hb_raw
+            else:
+                _hb_stage = ('STAGE3_' + _hb_raw)[:40]
             _hb_reason = '; '.join(hard_block_reasons)[:200]
             _log_eval_outcome(token_data, 'HARD_BLOCK', _hb_stage, _hb_reason)
 
         # Task #21: Catch-all — log any non-buy outcome that was not yet recorded
         # (soft rejects and defers not hooked above). Preserves hourly dedup.
+        # Uses STAGE3_REJECT so these appear in Stage 3 of evaluated tokens and
+        # are counted by the s3_passed fallback (STAGE3% query).
         from datetime import datetime as _dt2
         _cur_h = _dt2.utcnow().strftime('%Y%m%d%H')
         if not passed and token_data.get('_outcome_logged_hour') != _cur_h:
-            _fallback_stage = 'ENTRY_GATES_REJECT'
+            _fallback_stage = 'STAGE3_REJECT'
             _fallback_reason = (
                 '; '.join(rejection_reasons) or
                 '; '.join(hard_block_reasons) or

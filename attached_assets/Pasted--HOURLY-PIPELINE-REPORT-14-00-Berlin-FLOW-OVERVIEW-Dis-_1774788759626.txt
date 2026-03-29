@@ -1,0 +1,120 @@
+📊 HOURLY PIPELINE REPORT
+⏰ 14:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          169
+After Volume:        88
+After Security:      23
+→ Entered Pipeline:  23
+→ AI Analyzed:       0
+
+Signals Sent:        0
+  (Pipeline score breakdown — not all were sent):
+  • Strong scored:   0
+  • Standard scored: 0
+  • Speculative:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Accumulation: 9
+   Pre Breakout Pressure: 6
+   Shakeout: 5
+
+Bad Stages:
+• Distribution: 3
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   0 tokens
+Structure Path:  14 tokens
+Both Path:       6 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+
+Stage 1 (Bad Phase):             3 blocked
+  → 20 passed to Stage 2
+
+Stage 2 (No Pattern / Pressure): 0 blocked
+  → 20 passed to Stage 3
+
+Stage 3 (All Gates):             20 blocked
+  breakdown:
+    Pump History:    2
+    Other gates:     18
+  → 0 passed to Stage 4 ⛔
+
+Stage 4 (All Gates):             0 blocked
+  → 0 passed to AI analysis ⛔
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  0
+40–59:  0
+20–39:  0
+0–19:   0
+
+Avg: 0 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: PAST_PUMP(2 ✅)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👀 WATCHLIST HEALTH
+
+Tracked:              10
+High priority:        0
+Watching (MEDIUM):    0
+Low priority:         10
+Re-check triggered:   0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+   No candidates tracked yet
+
+⚠️ PIPELINE BOTTLENECK: Stage 3 (All Gates)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+169 → 88 → 23 → 23 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 0/23 (0%) | Stage 3: 0/0 (0%) | Signal: 0/0 (0%)
+⏱️ NEXT REPORT: 15:00

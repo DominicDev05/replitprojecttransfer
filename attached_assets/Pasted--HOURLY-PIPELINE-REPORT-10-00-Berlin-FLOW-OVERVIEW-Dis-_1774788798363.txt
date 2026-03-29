@@ -1,0 +1,505 @@
+📊 HOURLY PIPELINE REPORT
+⏰ 10:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          233
+After Volume:        94
+After Security:      10
+→ Entered Pipeline:  6
+→ AI Analyzed:       0
+
+Signals Sent:        0
+  (Pipeline score breakdown — not all were sent):
+  • Strong scored:   0
+  • Standard scored: 0
+  • Speculative:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Shakeout: 3
+   Accumulation: 2
+   Pre Breakout Pressure: 1
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   0 tokens
+Structure Path:  5 tokens
+Both Path:       1 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+
+Stage 1 (Bad Phase):             0 blocked
+  → 6 passed to Stage 2
+
+Stage 2 (No Pattern / Pressure): 1 blocked
+  → 5 passed to Stage 3
+
+Stage 3 (All Gates):             5 blocked
+  breakdown:
+    Other gates:     5
+  → 0 passed to Stage 4 ⛔
+
+Stage 4 (All Gates):             0 blocked
+  → 0 passed to AI analysis ⛔
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  0
+40–59:  0
+20–39:  0
+0–19:   0
+
+Avg: 0 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: none triggered
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👀 WATCHLIST HEALTH
+
+Tracked:              13
+High priority:        0
+Watching (MEDIUM):    1
+Low priority:         12
+Re-check triggered:   0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+   No candidates tracked yet
+
+⚠️ PIPELINE BOTTLENECK: Stage 3 (All Gates)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+233 → 94 → 10 → 6 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 0/6 (0%) | Stage 3: 0/0 (0%) | Signal: 0/0 (0%)
+⏱️ NEXT REPORT: 11:00
+📋 EVALUATED TOKENS (09:00 → 10:00 Berlin) — 6 tokens
+
+Stage 2 (No Pattern) (1 tokens):
+────────────────────────────────────────
+バーベキュ | $154k | 07:02 | oxpefKckMtXqpCG7dWSTKEGiHSovtJizmu6z5Lhpump | Pressure 40/100 insufficient, no confirmed bullish pattern
+
+Stage 3 (Security / Structure) (2 tokens):
+────────────────────────────────────────
+バーベキュ | $181k | 07:02 | oxpefKckMtXqpCG7dWSTKEGiHSovtJizmu6z5Lhpump | LIFETIME_PND_DETECTED: Token had +299% pump then -79% dump at idx 5 - BLOCKED (repeat P&D)
+バーベキュ | $196k | 07:12 | oxpefKckMtXqpCG7dWSTKEGiHSovtJizmu6z5Lhpump | LIFETIME_PND_DETECTED: Token had +299% pump then -79% dump at idx 5 - BLOCKED (repeat P&D)
+
+Stage 4 (Timing / Score) (3 tokens):
+────────────────────────────────────────
+BA NANA | $118k | 07:28 | 7iunYwDWdbSRQehho26GXGP7tjFbArMrHQqdkBgmpump | RESISTANCE_AUTHORITY: 7.9% to validated-touch resistance (threshold=18%) — wait for breakout+retest
+BA NANA | $89k | 07:31 | 7iunYwDWdbSRQehho26GXGP7tjFbArMrHQqdkBgmpump | RESISTANCE_AUTHORITY: 7.9% to validated-touch resistance (threshold=18%) — wait for breakout+retest
+BA NANA | $115k | 07:40 | 7iunYwDWdbSRQehho26GXGP7tjFbArMrHQqdkBgmpump | BROKEN_BULLISH_STRUCTURE: bullish TL peaked at 0.00014660, closed below break-level 0.00012901 for 12 consecutive candles with no reclaim in 10-candle window (19% below peak) — uptrend broken.; RESIST
+📊 HOURLY PIPELINE REPORT
+⏰ 11:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          171
+After Volume:        58
+After Security:      4
+→ Entered Pipeline:  4
+→ AI Analyzed:       0
+
+Signals Sent:        0
+  (Pipeline score breakdown — not all were sent):
+  • Strong scored:   0
+  • Standard scored: 0
+  • Speculative:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Shakeout: 4
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   0 tokens
+Structure Path:  4 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+
+Stage 1 (Bad Phase):             0 blocked
+  → 4 passed to Stage 2
+
+Stage 2 (No Pattern / Pressure): 0 blocked
+  → 4 passed to Stage 3
+
+Stage 3 (All Gates):             4 blocked
+  breakdown:
+    Dead Token:      4
+    Structure:       2
+  → 0 passed to Stage 4 ⛔
+
+Stage 4 (All Gates):             0 blocked
+  → 0 passed to AI analysis ⛔
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  0
+40–59:  0
+20–39:  0
+0–19:   0
+
+Avg: 0 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: DT(4 ✅)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👀 WATCHLIST HEALTH
+
+Tracked:              13
+High priority:        0
+Watching (MEDIUM):    0
+Low priority:         13
+Re-check triggered:   0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+   No candidates tracked yet
+
+⚠️ PIPELINE BOTTLENECK: Stage 3 (All Gates)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+171 → 58 → 4 → 4 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 0/4 (0%) | Stage 3: 0/0 (0%) | Signal: 0/0 (0%)
+⏱️ NEXT REPORT: 12:00
+📋 EVALUATED TOKENS (10:00 → 11:00 Berlin) — 2 tokens
+
+Stage 3 (Security / Structure) (2 tokens):
+────────────────────────────────────────
+バーベキュ | $176k | 08:43 | oxpefKckMtXqpCG7dWSTKEGiHSovtJizmu6z5Lhpump | LIFETIME_PND_DETECTED: Token had +299% pump then -79% dump at idx 5 - BLOCKED (repeat P&D); NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+バーベキュ | $189k | 08:50 | oxpefKckMtXqpCG7dWSTKEGiHSovtJizmu6z5Lhpump | LIFETIME_PND_DETECTED: Token had +299% pump then -79% dump at idx 5 - BLOCKED (repeat P&D)
+📊 HOURLY PIPELINE REPORT
+⏰ 12:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          172
+After Volume:        74
+After Security:      9
+→ Entered Pipeline:  3
+→ AI Analyzed:       0
+
+Signals Sent:        0
+  (Pipeline score breakdown — not all were sent):
+  • Strong scored:   0
+  • Standard scored: 1
+  • Speculative:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Shakeout: 3
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   0 tokens
+Structure Path:  3 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     1
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+
+Stage 1 (Bad Phase):             0 blocked
+  → 3 passed to Stage 2
+
+Stage 2 (No Pattern / Pressure): 0 blocked
+  → 1 passed to Stage 3
+
+Stage 3 (All Gates):             0 blocked
+  → 1 passed to Stage 4
+
+Stage 4 (All Gates):             1 blocked
+  breakdown:
+    Other gates:     1
+  → 0 passed to AI analysis ⛔
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  1
+40–59:  0
+20–39:  0
+0–19:   0
+
+Avg: 68 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    1
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: DT(4 ✅)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👀 WATCHLIST HEALTH
+
+Tracked:              11
+High priority:        0
+Watching (MEDIUM):    0
+Low priority:         11
+Re-check triggered:   0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+1. BBQ
+   Score: 68 | Stage: Pre Breakout Pressure | Path: BOTH
+   Status: Scored as signal (check log for send)
+
+
+⚠️ PIPELINE BOTTLENECK: Stage 4 (All Gates)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+172 → 74 → 9 → 3 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 1/3 (33%) | Stage 3: 1/1 (100%) | Signal: 0/1 (0%)
+⏱️ NEXT REPORT: 13:00
+📋 EVALUATED TOKENS (11:00 → 12:00 Berlin) — 1 tokens
+
+Stage 3 (Security / Structure) (1 tokens):
+────────────────────────────────────────
+バーベキュ | $177k | 09:15 | oxpefKckMtXqpCG7dWSTKEGiHSovtJizmu6z5Lhpump | LIFETIME_PND_DETECTED: Token had +299% pump then -79% dump at idx 5 - BLOCKED (repeat P&D); NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+📊 HOURLY PIPELINE REPORT
+⏰ 13:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          182
+After Volume:        66
+After Security:      12
+→ Entered Pipeline:  12
+→ AI Analyzed:       0
+
+Signals Sent:        0
+  (Pipeline score breakdown — not all were sent):
+  • Strong scored:   0
+  • Standard scored: 0
+  • Speculative:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Accumulation: 6
+   Shakeout: 4
+   Trend Continuation: 2
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   0 tokens
+Structure Path:  12 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+
+Stage 1 (Bad Phase):             0 blocked
+  → 12 passed to Stage 2
+
+Stage 2 (No Pattern / Pressure): 0 blocked
+  → 12 passed to Stage 3
+
+Stage 3 (All Gates):             12 blocked
+  breakdown:
+    Dead Token:      5
+    Holder Conc.:    5
+    Structure:       7
+    Pump History:    2
+  → 0 passed to Stage 4 ⛔
+
+Stage 4 (All Gates):             0 blocked
+  → 0 passed to AI analysis ⛔
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  0
+40–59:  0
+20–39:  0
+0–19:   0
+
+Avg: 0 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: DT(5 ✅) VERT_PUMP(2 ✅) HOLDER(5 ✅)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👀 WATCHLIST HEALTH
+
+Tracked:              9
+High priority:        0
+Watching (MEDIUM):    1
+Low priority:         8
+Re-check triggered:   0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+   No candidates tracked yet
+
+⚠️ PIPELINE BOTTLENECK: Stage 3 (All Gates)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+182 → 66 → 12 → 12 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 0/12 (0%) | Stage 3: 0/0 (0%) | Signal: 0/0 (0%)
+⏱️ NEXT REPORT: 14:00
+📋 EVALUATED TOKENS (12:00 → 13:00 Berlin) — 7 tokens
+
+Stage 3 (Security / Structure) (5 tokens):
+────────────────────────────────────────
+fredgazim | $84k | 10:24 | F1L4Ni8FZjwvs7DWP9eP1UX74EaPnXHi7GfDRGMLpump | NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+fredgazim | $82k | 10:27 | F1L4Ni8FZjwvs7DWP9eP1UX74EaPnXHi7GfDRGMLpump | NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+fredgazim | $82k | 10:34 | F1L4Ni8FZjwvs7DWP9eP1UX74EaPnXHi7GfDRGMLpump | CONCENTRATED_TOP5: top 5 wallets hold 45% of supply combined (threshold 45%) — coordinated cluster rug risk
+fredgazim | $83k | 10:37 | F1L4Ni8FZjwvs7DWP9eP1UX74EaPnXHi7GfDRGMLpump | CONCENTRATED_TOP5: top 5 wallets hold 45% of supply combined (threshold 45%) — coordinated cluster rug risk
+バーベキュ | $201k | 10:51 | oxpefKckMtXqpCG7dWSTKEGiHSovtJizmu6z5Lhpump | LIFETIME_PND_DETECTED: Token had +299% pump then -79% dump at idx 5 - BLOCKED (repeat P&D)
+
+Stage 4 (Timing / Score) (2 tokens):
+────────────────────────────────────────
+PumpPerps | $384k | 10:31 | 4sgCNP7ykejUaSvaGDhkq7JYqrLKB6M1Gq2X1rxSpump | RESISTANCE_PROXIMITY: 2.4% to resistance (< 3% hard buffer, vol=1.0x, btl=False, liq=$51,487, confirmed_break=False) — too close, wait for breakout
+PumpPerps | $389k | 10:41 | 4sgCNP7ykejUaSvaGDhkq7JYqrLKB6M1Gq2X1rxSpump | BEARISH_TREND_STRUCTURE: weighted trend_score=-10 over last 20 candles (HH=6, HL=4 vs LH=7, LL=8) — net-bearish structure. Await HH+HL reversal before entry.; RESISTANCE_AUTHORITY: 12.0% to validated-

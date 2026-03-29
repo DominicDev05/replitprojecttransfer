@@ -268,7 +268,8 @@ class BerlinHourlyScheduler:
         
         # ── Section 4: STAGE DEFER ANALYSIS ───────────────────────────────────
         rejected_reasons = stats.get('rejected_reasons', {})
-        s1_defers    = rejected_reasons.get('STAGE1_BAD_PHASE', 0)
+        s1_defers    = (rejected_reasons.get('STAGE1_BAD_PHASE', 0)
+                        + rejected_reasons.get('LIVE_REGIME', 0))
         s2_defers    = rejected_reasons.get('STAGE2_NO_PATTERN', 0)
         s3_defers    = rejected_reasons.get('STAGE3_REAL_FLAG', 0)
         s3_fk_defers = rejected_reasons.get('STAGE3_FK', 0)
@@ -322,6 +323,30 @@ class BerlinHourlyScheduler:
         # blocked = tokens that passed through to Stage 3.
         if s2_passed == 0 and s1_passed > 0:
             s2_passed = max(0, s1_passed - s2_defers)
+
+        # ── s3_passed fallback ────────────────────────────────────────────────
+        # Same problem as s2_passed: stage3_passed DB counter can be 0 when the
+        # deployed DB is missing the column (db.create_all doesn't ADD columns to
+        # existing tables) or after a mid-hour restart.  When 0, derive it by
+        # querying PipelineOutcomeLog for all STAGE3% blocks in the hour window
+        # and computing: s3_passed = s2_passed − stage3_blocked_from_log.
+        # This gives correct Stage 3 pass counts so Stage 4 is also accurate.
+        if s3_passed == 0 and s2_passed > 0:
+            try:
+                from models import PipelineOutcomeLog as _POL3
+                from app import db as _db3, app as _app3
+                import datetime as _dt_s3
+                _s3_end   = hour_slot.astimezone(_dt_s3.timezone.utc).replace(tzinfo=None)
+                _s3_start = _s3_end - timedelta(hours=1)
+                with _app3.app_context():
+                    _s3_blocked_db = _db3.session.query(_POL3).filter(
+                        _POL3.evaluated_at >= _s3_start,
+                        _POL3.evaluated_at <  _s3_end,
+                        _POL3.stage_blocked.like('STAGE3%'),
+                    ).count()
+                s3_passed = max(0, s2_passed - _s3_blocked_db)
+            except Exception:
+                pass
 
         # Stage 3 true total = gap between entering (s2_passed) and passing (s3_passed).
         # Task #28: when s2_passed=0 (DB counter unavailable), fall back to sum of all named

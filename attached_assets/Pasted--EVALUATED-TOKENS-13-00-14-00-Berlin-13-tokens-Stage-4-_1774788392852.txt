@@ -1,0 +1,17 @@
+📋 EVALUATED TOKENS (13:00 → 14:00 Berlin) — 13 tokens
+
+Stage 4 (Timing / Score) (13 tokens):
+────────────────────────────────────────
+pump can | $126k | 11:07 | EnCiGGWCViV4jTaAVRFPBAr3fhVe4SGLj31Agnhfpump | BROKEN_BULLISH_STRUCTURE: bullish TL peaked at 0.00014430, closed below break-level 0.00012699 for 12 consecutive candles with no reclaim in 10-candle window (16% below peak) — uptrend broken.; RESIST
+pump can | $106k | 11:07 | EnCiGGWCViV4jTaAVRFPBAr3fhVe4SGLj31Agnhfpump | BROKEN_BULLISH_STRUCTURE: bullish TL peaked at 0.00014430, closed below break-level 0.00012699 for 12 consecutive candles with no reclaim in 10-candle window (16% below peak) — uptrend broken.; RESIST
+pump can | $132k | 11:10 | EnCiGGWCViV4jTaAVRFPBAr3fhVe4SGLj31Agnhfpump | BROKEN_BULLISH_STRUCTURE: bullish TL peaked at 0.00014430, closed below break-level 0.00012699 for 12 consecutive candles with no reclaim in 10-candle window (16% below peak) — uptrend broken.; RESIST
+pump can | $132k | 11:14 | EnCiGGWCViV4jTaAVRFPBAr3fhVe4SGLj31Agnhfpump | RESISTANCE_PROXIMITY: 0.5% to resistance (< 3% hard buffer, vol=1.0x, btl=True, liq=$28,924, confirmed_break=False) — too close, wait for breakout
+pump can | $130k | 11:17 | EnCiGGWCViV4jTaAVRFPBAr3fhVe4SGLj31Agnhfpump | RESISTANCE_PROXIMITY: 0.5% to resistance (< 3% hard buffer, vol=1.0x, btl=True, liq=$28,924, confirmed_break=False) — too close, wait for breakout
+pump can | $128k | 11:21 | EnCiGGWCViV4jTaAVRFPBAr3fhVe4SGLj31Agnhfpump | RESISTANCE_PROXIMITY: 2.8% to resistance (< 3% hard buffer, vol=1.0x, btl=True, liq=$26,804, confirmed_break=False) — too close, wait for breakout
+pump can | $123k | 11:24 | EnCiGGWCViV4jTaAVRFPBAr3fhVe4SGLj31Agnhfpump | RESISTANCE_PROXIMITY: 2.8% to resistance (< 3% hard buffer, vol=1.0x, btl=True, liq=$26,804, confirmed_break=False) — too close, wait for breakout
+pump can | $164k | 11:27 | EnCiGGWCViV4jTaAVRFPBAr3fhVe4SGLj31Agnhfpump | BROKEN_BULLISH_STRUCTURE: bullish TL peaked at 0.00015750, closed below break-level 0.00013860 for 10 consecutive candles with no reclaim in 10-candle window (-4% below peak) — uptrend broken.; RESIST
+pump can | $134k | 11:34 | EnCiGGWCViV4jTaAVRFPBAr3fhVe4SGLj31Agnhfpump | RESISTANCE_AUTHORITY: 5.7% to validated-touch resistance (threshold=18%) — wait for breakout+retest
+pump can | $126k | 11:37 | EnCiGGWCViV4jTaAVRFPBAr3fhVe4SGLj31Agnhfpump | RESISTANCE_AUTHORITY: 5.7% to validated-touch resistance (threshold=18%) — wait for breakout+retest
+pump can | $128k | 11:40 | EnCiGGWCViV4jTaAVRFPBAr3fhVe4SGLj31Agnhfpump | BROKEN_BULLISH_STRUCTURE: bullish TL peaked at 0.00017535, closed below break-level 0.00015431 for 10 consecutive candles with no reclaim in 10-candle window (29% below peak) — uptrend broken.; RESIST
+pump can | $129k | 11:43 | EnCiGGWCViV4jTaAVRFPBAr3fhVe4SGLj31Agnhfpump | BROKEN_BULLISH_STRUCTURE: bullish TL peaked at 0.00017535, closed below break-level 0.00015431 for 10 consecutive candles with no reclaim in 10-candle window (29% below peak) — uptrend broken.; RESIST
+pump can | $137k | 11:47 | EnCiGGWCViV4jTaAVRFPBAr3fhVe4SGLj31Agnhfpump | BEARISH_TREND_STRUCTURE: weighted trend_score=-10 over last 20 candles (HH=5, HL=6 vs LH=8, LL=8) — net-bearish structure. Await HH+HL reversal before entry.; RESISTANCE_PROXIMITY: 2.9% to resistance
