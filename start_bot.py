@@ -563,6 +563,18 @@ async def main():
                     if _defer_type:
                         token_copy['_defer_type'] = _defer_type
                     _is_stage1 = _resume_stage == 1
+                    # Stage-4 visibility fix: token_data.copy() preserves _outcome_logged_hour
+                    # from the prior Stage-3 evaluation. If the re-evaluation happens within the
+                    # same UTC hour, _log_eval_outcome silently skips Stage-4 log entries
+                    # (dedup guard fires). Clear both the per-dict flag and the module-level
+                    # global so Stage-4 outcomes appear in the evaluated-tokens timeline.
+                    token_copy.pop('_outcome_logged_hour', None)
+                    token_copy.pop('_outcome_logged', None)
+                    try:
+                        from entry_gates import clear_outcome_log_for_token as _clear_outcome
+                        _clear_outcome(token_copy.get('address') or token_copy.get('token_address') or '')
+                    except Exception:
+                        pass
                     ready_deferred.append(token_copy)
                     _eval_path = "Stage 1 re-check" if _is_stage1 else "DEDE evaluation"
                     logger.info(f"⏰ DEFER READY: {defer_info['token_data'].get('name', 'Unknown')} - now ready for {_eval_path}")
@@ -582,6 +594,14 @@ async def main():
                             token_copy['_defer_discovered_at'] = defer_info['discovered_at']
                             token_copy['_dede_snapshot'] = defer_info.get('dede_snapshot', {})
                             token_copy['trendline_flip_reentry'] = True
+                            # Same Stage-4 visibility fix as the timer-expiry path above
+                            token_copy.pop('_outcome_logged_hour', None)
+                            token_copy.pop('_outcome_logged', None)
+                            try:
+                                from entry_gates import clear_outcome_log_for_token as _clear_outcome
+                                _clear_outcome(token_copy.get('address') or token_copy.get('token_address') or '')
+                            except Exception:
+                                pass
                             ready_deferred.append(token_copy)
                             token_name_tl = defer_info['token_data'].get('name', 'Unknown')
                             logger.info(f"🔄 TRENDLINE FLIP RE-ENTRY: {token_name_tl} - price above projected bearish resistance → fast re-entry")

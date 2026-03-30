@@ -63,6 +63,20 @@ except ImportError:
 _outcome_logged_global: dict = {}
 
 
+def clear_outcome_log_for_token(token_address: str) -> None:
+    """Remove a token's dedup entry so it can be re-logged after a defer/re-evaluation.
+
+    Called by start_bot.py when pulling a token from the defer queue for re-evaluation.
+    Without this, a Stage-3-blocked token that is deferred and comes back in the same
+    UTC hour is silently skipped by Layer-2 of _log_eval_outcome, so Stage-4 blocks
+    never appear in the evaluated-tokens timeline.
+    """
+    from datetime import datetime as _dt
+    _current_hour = _dt.utcnow().strftime('%Y%m%d%H')
+    _key = f"{token_address}:{_current_hour}"
+    _outcome_logged_global.pop(_key, None)
+
+
 def _log_eval_outcome(token_data: dict, outcome_type: str,
                       stage_blocked: str, reason: str = '') -> None:
     """
