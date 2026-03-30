@@ -1064,7 +1064,9 @@ class HolderConcentrationAnalyzer:
             try:
                 _fw_holders = locals().get('_rc_holders', None) or []
                 if _fw_holders:
-                    _fw_result = self._detect_fresh_wallet_cluster(_fw_holders, token_address)
+                    _fw_result = await asyncio.get_event_loop().run_in_executor(
+                        None, self._detect_fresh_wallet_cluster, _fw_holders, token_address
+                    )
                     if _fw_result and _fw_result.result == CheckResult.BLOCK:
                         _chk['fresh_wallet'] = f"BLOCK: {_fw_result.reason}"
                         _log_security_summary('fresh_wallet', token_address)
@@ -1104,7 +1106,9 @@ class HolderConcentrationAnalyzer:
             try:
                 _sf_holders = locals().get('_rc_holders', None) or []
                 if _sf_holders and len(_sf_holders) >= 3:
-                    _sf_result = self._detect_shared_funder_clusters(_sf_holders, token_address)
+                    _sf_result = await asyncio.get_event_loop().run_in_executor(
+                        None, self._detect_shared_funder_clusters, _sf_holders, token_address
+                    )
                     if _sf_result:
                         if _sf_result.result == CheckResult.BLOCK:
                             _chk['shared_funder'] = f"BLOCK: {_sf_result.reason}"
@@ -1335,7 +1339,9 @@ class HolderConcentrationAnalyzer:
                     if acc.get('address')
                 ]
             if _sf_holders:
-                _sf_result = self._detect_shared_funder_clusters(_sf_holders, token_address)
+                _sf_result = await asyncio.get_event_loop().run_in_executor(
+                    None, self._detect_shared_funder_clusters, _sf_holders, token_address
+                )
                 if _sf_result and _sf_result.result == CheckResult.BLOCK:
                     logger.warning(f"🚨 [SHARED_FUNDER_BLOCK] {token_address[:8]}: {_sf_result.reason}")
                     self._add_to_cache(token_address, _sf_result)
@@ -2244,7 +2250,7 @@ class HolderConcentrationAnalyzer:
                 "method": "getSignaturesForAddress",
                 "params": [wallet_addr, {"limit": 50}]
             }
-            result = self._public_rpc_call(payload_sigs, timeout=6)
+            result = self._public_rpc_call(payload_sigs, timeout=3)
             sigs = (result or {}).get('result') or []
             if not sigs:
                 self._funder_cache[wallet_addr] = (None, time.time() + self._FUNDER_CACHE_TTL)
@@ -2262,7 +2268,7 @@ class HolderConcentrationAnalyzer:
                 "method": "getTransaction",
                 "params": [oldest_sig, {"encoding": "json", "maxSupportedTransactionVersion": 0}]
             }
-            tx_result = self._public_rpc_call(payload_tx, timeout=8)
+            tx_result = self._public_rpc_call(payload_tx, timeout=4)
             tx = (tx_result or {}).get('result')
             if not tx:
                 self._funder_cache[wallet_addr] = (None, time.time() + self._FUNDER_CACHE_TTL)
@@ -2316,7 +2322,8 @@ class HolderConcentrationAnalyzer:
             return None
 
         try:
-            # Collect up to 5 significant holders (>1% supply) with their addresses
+            # Collect up to 3 significant holders (>1% supply) with their addresses
+            # Capped at 3 to keep total RPC budget ≤ 6 calls (3 holders × 2 calls each)
             targets: List[Dict] = []
             for h in holders_list[:10]:
                 pct_raw = float(h.get('pct', h.get('percent', 0)) or 0)
@@ -2324,7 +2331,7 @@ class HolderConcentrationAnalyzer:
                 addr = h.get('address', h.get('owner', h.get('wallet', '')))
                 if pct_dec >= 0.01 and addr:
                     targets.append({'address': addr, 'pct': pct_dec})
-                if len(targets) >= 5:
+                if len(targets) >= 3:
                     break
 
             if len(targets) < 3:
@@ -2334,7 +2341,11 @@ class HolderConcentrationAnalyzer:
             from collections import defaultdict as _dd3
             funder_map: dict = _dd3(list)
 
+            _budget_start = time.time()
             for holder in targets:
+                if time.time() - _budget_start > 15.0:
+                    logger.debug(f"[SHARED_FUNDER] Budget exceeded for {token_address[:8]}, stopping early")
+                    break
                 funder_addr = self._get_wallet_funder(holder['address'])
                 if funder_addr:
                     funder_map[funder_addr].append(holder)
