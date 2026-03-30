@@ -45,7 +45,8 @@ class WatchlistManager:
         self._pending_full_analysis: set = set()
         self._scan_cycle_count: int = 0
 
-    def add_token(self, address: str, name: str, token_data: dict, add_reason: str = '') -> bool:
+    def add_token(self, address: str, name: str, token_data: dict, add_reason: str = '',
+                  initial_tier: str = 'MEDIUM') -> bool:
         if address in self._tokens:
             return False
 
@@ -79,6 +80,9 @@ class WatchlistManager:
             add_reason=add_reason,
             last_scan_time=0,
         )
+        # Allow callers to request a specific starting tier (e.g. HIGH for resistance-breakout watches).
+        if initial_tier in ('HIGH', 'MEDIUM', 'LOW'):
+            state.scan_tier = initial_tier
         self._tokens[address] = state
         logger.info(f"📋 WATCHLIST ADD: {name} ({address[:8]}...) | reason={add_reason} | "
                     f"tl_touches={tl_touches} | total={len(self._tokens)}")

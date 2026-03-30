@@ -1535,7 +1535,33 @@ async def main():
                                     _defer_type_str,
                                     _defer_reason_str or f'Pipeline defer stage {_resume_stage}'
                                 )
-                                
+
+                                # RESISTANCE_AUTHORITY / RESISTANCE_PROXIMITY defers:
+                                # also add to watchlist at HIGH tier (60-second scans).
+                                # The 3-minute defer queue alone is too slow — the breakout
+                                # window is often shorter than 3 minutes, causing the bot to
+                                # miss the entry and find the token already overextended on
+                                # the next re-check.  Watchlist triggers a full re-evaluation
+                                # the moment a volume surge + price move is detected.
+                                # Belt-and-suspenders: the defer queue entry is kept as-is.
+                                if (_defer_reason_str.startswith('RESISTANCE_AUTHORITY')
+                                        or _defer_reason_str.startswith('RESISTANCE_PROXIMITY')):
+                                    try:
+                                        _wl_added = watchlist_manager.add_token(
+                                            address=token_address,
+                                            name=token_name,
+                                            token_data=token_data,
+                                            add_reason='RESISTANCE_BREAKOUT_WATCH',
+                                            initial_tier='HIGH',
+                                        )
+                                        if _wl_added:
+                                            logger.info(
+                                                f"   🔭 WATCHLIST: {token_name} — "
+                                                f"watching for resistance breakout+retest (HIGH tier, 60s scans)"
+                                            )
+                                    except Exception:
+                                        pass
+
                                 # Don't add to 24h memory - allow recheck
                                 # Don't add to processed_tokens - allow immediate requeue if discovered again
                                 continue  # Skip to next token for now
