@@ -1063,6 +1063,7 @@ class TokenMonitor:
             if price_vs_support < SUPPORT_BREAK_THRESHOLD:
                 # 🔥 Feb 23, 2026: Check bullish trendline - if intact, this is a retest not a break
                 btl_intact = False
+                _btl_tol_label = ''
                 try:
                     chart_result = getattr(self.state, '_latest_chart_result', None)
                     if chart_result:
@@ -1076,18 +1077,32 @@ class TokenMonitor:
                                 # Standard tolerance 0.94 (6% below); expand to 0.90 (10%) in high
                                 # volatility because price can spike through the trendline projection
                                 # momentarily during a volatile support re-test without invalidating it.
+                                # GUARD: the wider 0.90 tolerance only applies when a confirmed
+                                # higher-low structure exists — prevents holding dead coins through
+                                # a real breakdown.  Confirmation sources (either is sufficient):
+                                #   • 3+ trendline touches  (each touch is a distinct higher low)
+                                #   • state.support_was_above flag (prior resistance became support)
                                 _vol = (chart_result.get('volatility') or
                                         chart_result.get('indicators', {}).get('volatility') or
                                         getattr(self.state, 'volatility', None))
-                                _tl_tolerance = 0.90 if str(_vol).upper() in ('HIGH', 'VERY_HIGH') else 0.94
+                                _has_hl_struct = (tl_touches >= 3 or
+                                                  getattr(self.state, 'support_was_above', False))
+                                _high_vol = str(_vol).upper() in ('HIGH', 'VERY_HIGH')
+                                if _high_vol and _has_hl_struct:
+                                    _tl_tolerance = 0.90
+                                    _tl_tol_label = f"high-vol+HHL (vol={_vol}, touches={tl_touches})"
+                                else:
+                                    _tl_tolerance = 0.94
+                                    _tl_tol_label = f"standard (vol={_vol}, touches={tl_touches})"
                                 if current_price > tl_value * _tl_tolerance:
                                     btl_intact = True
+                                    _btl_tol_label = _tl_tol_label
                 except Exception:
                     pass
                 
                 if btl_intact:
                     percent_below = (1 - price_vs_support) * 100
-                    logger.info(f"📐 [SUPPORT BREAK BLOCKED] {self.state.symbol}: {percent_below:.1f}% below {support_type} support BUT bullish trendline intact - treating as retest")
+                    logger.info(f"📐 [SUPPORT BREAK BLOCKED] {self.state.symbol}: {percent_below:.1f}% below {support_type} support BUT bullish trendline intact{f' [{_btl_tol_label}]' if _btl_tol_label else ''} - treating as retest")
                     if hasattr(self.state, 'support_break_timestamp'):
                         delattr(self.state, 'support_break_timestamp')
                     return

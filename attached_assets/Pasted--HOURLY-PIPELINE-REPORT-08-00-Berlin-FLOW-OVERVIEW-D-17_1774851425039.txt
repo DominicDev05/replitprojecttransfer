@@ -1,0 +1,139 @@
+
+📊 HOURLY PIPELINE REPORT
+⏰ 08:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          136
+After Volume:        67
+After Security:      12
+→ Entered Pipeline:  12
+→ AI Analyzed:       0
+
+Signals Sent:        0
+  (Pipeline score breakdown — not all were sent):
+  • Strong scored:   0
+  • Standard scored: 0
+  • Speculative:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Shakeout: 5
+   Accumulation: 3
+   Breakout: 2
+   Trend Continuation: 2
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   2 tokens
+Structure Path:  10 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+
+Stage 1 (Bad Phase):             0 blocked
+  → 12 passed to Stage 2
+
+Stage 2 (No Pattern / Pressure): 0 blocked
+  → 12 passed to Stage 3
+
+Stage 3 (All Gates):             4 blocked
+  breakdown:
+    Dead Token:      3
+    Structure:       3
+    Pump History:    2
+  → 8 passed to Stage 4
+
+Stage 4 (All Gates):             8 blocked
+  breakdown:
+    Other gates:     8
+  → 0 passed to AI analysis ⛔
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  0
+40–59:  0
+20–39:  0
+0–19:   0
+
+Avg: 0 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: DT(3 ✅) CONT(6 ✅)
+
+  FK/DT sub-reasons: N/A — no WINNER_MISSED blocks this hour
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👀 WATCHLIST HEALTH
+
+Tracked:              10
+High priority:        0
+Watching (MEDIUM):    0
+Low priority:         10
+Re-check triggered:   1
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+   No candidates tracked yet
+
+⚠️ PIPELINE BOTTLENECK: Stage 4 (All Gates)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+🎯 Defer accuracy (24h, 112 resolved): ✅ 46% correct | ❌ 42% false positive | ❓ 12% unclear ⚠️
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY (24h)
+
+  Accumulation: 55% correct (18/33)
+  Breakout: 0% correct (0/1) ⚠️
+  Pre Breakout Pressure: 79% correct (11/14)
+  Shakeout: 73% correct (46/63)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+136 → 67 → 12 → 12 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 0/12 (0%) | Stage 3: 0/0 (0%) | Signal: 0/0 (0%)
+⏱️ NEXT REPORT: 09:00
+📋 EVALUATED TOKENS (07:00 → 08:00 Berlin) — 4 tokens
+
+Stage 3 (Security / Structure) (4 tokens):
+────────────────────────────────────────
+Downlon Mwusk | $91k | 05:52 | 4CfSBfz5rycGctjnkJwNN5TZ1U5cuDdSPzepRjJLpump | RESISTANCE_AUTHORITY: 11.4% to validated-touch resistance (threshold=18%) — wait for breakout+retest
+kekfish | $97k | 05:38 | CQoDowkbpc7Tv9dHQQMAKjy59K9bs9Ny6L5R3J17pump | DESCENDING_RESISTANCE: -58.7% to descending resistance line
+SOLMAN | $81k | 05:03 | 6yLrmSmyjDQov3gjegrGJ61tUUY2gaQdWG6vugdZpump | LIFETIME_PND_DETECTED: Token had +287% pump then -89% dump at idx 2 - BLOCKED (repeat P&D)
+The Gaza Kid | $334k | 05:56 | 6ut5htmmVmGazdKbZrT3ykfqgckrSxgGSyiSEPypump | RANGE_CHOP_ZONE: 7 highs within 3% of 0.00033821, 3 lows within 3% of 0.00029421, trend_score=2 — horizontal chop. Await confirmed breakout above 0.00033821.; RESISTANCE_PROXIMITY: 0.3% to resistance
