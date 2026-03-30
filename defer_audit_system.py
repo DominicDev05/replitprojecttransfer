@@ -1784,7 +1784,7 @@ class DeferAuditLogger:
         """
         try:
             from models import PipelineOutcomeLog
-            from app import db, app as _app
+            from app import db
 
             name    = (token_data.get('name') or token_data.get('token_name') or 'UNKNOWN')[:200]
             address = (token_data.get('token_address') or token_data.get('address') or 'UNKNOWN')[:64]
@@ -1794,21 +1794,20 @@ class DeferAuditLogger:
             except (TypeError, ValueError):
                 mcap = None
 
-            with _app.app_context():
-                record = PipelineOutcomeLog(
-                    evaluated_at=datetime.utcnow(),
-                    token_name=name,
-                    token_address=address,
-                    market_cap_usd=mcap,
-                    stage_blocked=stage_blocked[:40],
-                    outcome_type=outcome_type[:20],
-                    defer_reason=(reason or '')[:200],
-                )
-                db.session.add(record)
-                db.session.commit()
+            record = PipelineOutcomeLog(
+                evaluated_at=datetime.utcnow(),
+                token_name=name,
+                token_address=address,
+                market_cap_usd=mcap,
+                stage_blocked=stage_blocked[:40],
+                outcome_type=outcome_type[:20],
+                defer_reason=(reason or '')[:200],
+            )
+            db.session.add(record)
+            db.session.commit()
 
         except Exception as _e:
-            logger.debug("[DeferAudit] log_pipeline_outcome non-fatal: %s", _e)
+            logger.warning("[DeferAudit] log_pipeline_outcome failed: %s", _e)
             try:
                 from app import db as _db2
                 _db2.session.rollback()
@@ -1829,7 +1828,7 @@ class DeferAuditLogger:
         """
         try:
             from models import PipelineOutcomeLog
-            from app import db, app as _app
+            from app import db
 
             if hour_slot is not None:
                 window_end   = hour_slot.astimezone(__import__('datetime').timezone.utc).replace(tzinfo=None)
@@ -1843,16 +1842,15 @@ class DeferAuditLogger:
                 start_h      = f"{cutoff.hour:02d}:00"
                 end_h        = f"{window_end.hour:02d}:00"
 
-            with _app.app_context():
-                records = (
-                    db.session.query(PipelineOutcomeLog)
-                    .filter(
-                        PipelineOutcomeLog.evaluated_at >= cutoff,
-                        PipelineOutcomeLog.evaluated_at <  window_end,
-                    )
-                    .order_by(PipelineOutcomeLog.evaluated_at.asc())
-                    .all()
+            records = (
+                db.session.query(PipelineOutcomeLog)
+                .filter(
+                    PipelineOutcomeLog.evaluated_at >= cutoff,
+                    PipelineOutcomeLog.evaluated_at <  window_end,
                 )
+                .order_by(PipelineOutcomeLog.evaluated_at.asc())
+                .all()
+            )
 
             if not records:
                 return ""

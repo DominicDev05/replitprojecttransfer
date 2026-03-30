@@ -5734,7 +5734,7 @@ class EntryGates:
                 except Exception:
                     pass
             _log_eval_outcome(
-                token_data, 'NO_PATTERN', 'NO_CONFIRMED_BULLISH_PATTERN_STAGE4',
+                token_data, 'S4', 'STAGE4_NO_PATTERN',
                 _gate_reason
             )
             return {
@@ -5759,6 +5759,10 @@ class EntryGates:
                     pass
             logger.info(
                 f"   🧟 STAGE4_ZOMBIE_EVICT [{token_data.get('name', '?')}]: "
+                f"stage4_reentries={_s4_reentries} > 2 — evicting to Stage 2"
+            )
+            _log_eval_outcome(
+                token_data, 'S4', 'STAGE4_ZOMBIE_EVICT',
                 f"stage4_reentries={_s4_reentries} > 2 — evicting to Stage 2"
             )
             token_data['stage4_reentries_count'] = 0  # Reset counter
