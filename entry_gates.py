@@ -618,6 +618,11 @@ class EntryGates:
                         metrics_db.add_rejection_reason('STAGE1_BAD_PHASE')
                     except Exception:
                         pass
+                # Log to PipelineOutcomeLog so this token appears in "📋 EVALUATED TOKENS"
+                # under "Stage 1 (Bad Phase)". Without this call the early return exits
+                # before the generic _log_eval_outcome calls at the bottom of evaluate_entry().
+                _log_eval_outcome(token_data, 'STAGE1_BAD_PHASE', 'STAGE1_BAD_PHASE',
+                                  _s1_reason[:200])
                 return False, rejection_reasons, False
 
             # 🔥 Stage score gate_penalty credit: good lifecycle stages reduce gate_penalty.
