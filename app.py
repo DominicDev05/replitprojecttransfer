@@ -51,7 +51,16 @@ with app.app_context():
                 print(f"⚠️ Schema sync: {columns_failed} column(s) failed to add")
         except Exception as sync_error:
             print(f"⚠️ Schema synchronization error: {sync_error}")
-            
+
+        try:
+            db.session.execute(text(
+                "ALTER TABLE pipeline_outcome_log "
+                "ALTER COLUMN defer_reason TYPE TEXT"
+            ))
+            db.session.commit()
+        except Exception:
+            db.session.rollback()
+
     except exc.ProgrammingError as e:
         # Handle duplicate index errors (common in production with existing schemas)
         if isinstance(e.orig, (pg_errors.DuplicateTable, pg_errors.DuplicateObject)):

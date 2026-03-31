@@ -1803,7 +1803,7 @@ class DeferAuditLogger:
                 market_cap_usd=mcap,
                 stage_blocked=stage_blocked[:40],
                 outcome_type=outcome_type[:20],
-                defer_reason=(reason or '')[:200],
+                defer_reason=(reason or '')[:500],
             )
             db.session.add(record)
             db.session.commit()

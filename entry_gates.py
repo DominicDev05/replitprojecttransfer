@@ -636,7 +636,7 @@ class EntryGates:
                 # under "Stage 1 (Bad Phase)". Without this call the early return exits
                 # before the generic _log_eval_outcome calls at the bottom of evaluate_entry().
                 _log_eval_outcome(token_data, 'STAGE1_BAD_PHASE', 'STAGE1_BAD_PHASE',
-                                  _s1_reason[:200])
+                                  _s1_reason[:500])
                 return False, rejection_reasons, False
 
             # 🔥 Stage score gate_penalty credit: good lifecycle stages reduce gate_penalty.
@@ -697,7 +697,7 @@ class EntryGates:
                 # the generic hard-block catch-all at the end of gate evaluation won't
                 # overwrite this with a Stage 3 label.
                 _log_eval_outcome(token_data, 'STAGE1_BAD_PHASE', 'STAGE1_LIVE_REGIME',
-                                  (regime_reason or '')[:200])
+                                  (regime_reason or '')[:500])
             else:
                 logger.info(f"   ✅ Live Regime [{token_name}]: {regime}")
         
@@ -832,7 +832,7 @@ class EntryGates:
                         )
                     except Exception:
                         pass
-                _log_eval_outcome(token_data, 'HOLDER', 'STAGE3_HOLDER', (_holder_defer_reason or '')[:200])
+                _log_eval_outcome(token_data, 'HOLDER', 'STAGE3_HOLDER', (_holder_defer_reason or '')[:500])
         except Exception as _hg_err:
             logger.debug(f"   Holder gate error for {token_name}: {_hg_err}")
 
@@ -1067,7 +1067,7 @@ class EntryGates:
                         defer_audit_logger.log_defer(token_data, candle_data, falling_knife_reason, 'FK', chart_data)
                     except Exception:
                         pass
-                _log_eval_outcome(token_data, 'FK', 'STAGE3_FK', (falling_knife_reason or '')[:200])
+                _log_eval_outcome(token_data, 'FK', 'STAGE3_FK', (falling_knife_reason or '')[:500])
             else:
                 # Shouldn't happen but handle hard block case
                 hard_block_reasons.append(falling_knife_reason)
@@ -1261,7 +1261,7 @@ class EntryGates:
                                 defer_audit_logger.log_defer(token_data, candle_data, _dt_reason, 'DT', chart_data)
                             except Exception:
                                 pass
-                        _log_eval_outcome(token_data, 'DT', 'STAGE3_DT', (_dt_reason or '')[:200])
+                        _log_eval_outcome(token_data, 'DT', 'STAGE3_DT', (_dt_reason or '')[:500])
             
             # Gate 14: Straight Line Pump Check (for EARLY/CORE zones)
             if age_zone in ["EARLY_ZONE", "CORE_ZONE"]:
@@ -1676,7 +1676,7 @@ class EntryGates:
                 _hb_stage = _hb_raw
             else:
                 _hb_stage = ('STAGE3_' + _hb_raw)[:40]
-            _hb_reason = '; '.join(hard_block_reasons)[:200]
+            _hb_reason = '; '.join(hard_block_reasons)[:500]
             _log_eval_outcome(token_data, 'HARD_BLOCK', _hb_stage, _hb_reason)
 
         # Task #21: Catch-all — log any non-buy outcome that was not yet recorded
@@ -1691,7 +1691,7 @@ class EntryGates:
                 '; '.join(rejection_reasons) or
                 '; '.join(hard_block_reasons) or
                 'rejected by entry gates'
-            )[:200]
+            )[:500]
             # Determine outcome type from context: is_defer → LOW_SCORE, hard block → HARD_BLOCK
             _fb_outcome = 'HARD_BLOCK' if is_hard_block else 'LOW_SCORE'
             _log_eval_outcome(token_data, _fb_outcome, _fallback_stage, _fallback_reason)
@@ -5975,7 +5975,7 @@ class EntryGates:
                     except Exception:
                         pass
                 if _bqf_defer:
-                    _log_eval_outcome(token_data, 'S4', 'BQF_DEFER', (_bqf_reason or '')[:200])
+                    _log_eval_outcome(token_data, 'S4', 'BQF_DEFER', (_bqf_reason or '')[:500])
                     return {
                         'passed': False,
                         'defer_reason': _bqf_reason,
@@ -5985,7 +5985,7 @@ class EntryGates:
                         'entry_type': 'NONE',
                     }
                 else:
-                    _log_eval_outcome(token_data, 'S4', 'BQF_REJECT', (_bqf_reason or '')[:200])
+                    _log_eval_outcome(token_data, 'S4', 'BQF_REJECT', (_bqf_reason or '')[:500])
                     return {
                         'passed': False,
                         'defer_reason': _bqf_reason,
