@@ -1788,7 +1788,9 @@ class DeferAuditLogger:
 
             name    = (token_data.get('name') or token_data.get('token_name') or 'UNKNOWN')[:200]
             address = (token_data.get('token_address') or token_data.get('address') or 'UNKNOWN')[:64]
-            mcap_raw = token_data.get('market_cap_usd') or token_data.get('market_cap') or 0
+            mcap_raw = (token_data.get('fdv') or
+                        token_data.get('market_cap_usd') or
+                        token_data.get('market_cap') or 0)
             try:
                 mcap = float(mcap_raw) if mcap_raw else None
             except (TypeError, ValueError):
@@ -1906,7 +1908,14 @@ class DeferAuditLogger:
                 for r in bucket:
                     name   = r.token_name or '?'
                     mcap_s = _fmt_mc(r.market_cap_usd or 0)
-                    ts     = r.evaluated_at.strftime('%H:%M')
+                    try:
+                        from zoneinfo import ZoneInfo as _ZoneInfo
+                        from datetime import timezone as _tz
+                        _utc_dt = r.evaluated_at.replace(tzinfo=_tz.utc)
+                        _berlin_dt = _utc_dt.astimezone(_ZoneInfo('Europe/Berlin'))
+                        ts = _berlin_dt.strftime('%H:%M')
+                    except Exception:
+                        ts = r.evaluated_at.strftime('%H:%M')
                     ca     = r.token_address or ''
                     reason = r.defer_reason or '—'
                     # Single line per token: Name | MCap | Time | CA | Reason

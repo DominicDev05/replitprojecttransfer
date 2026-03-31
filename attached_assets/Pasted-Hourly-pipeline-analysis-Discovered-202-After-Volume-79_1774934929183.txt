@@ -1,0 +1,38 @@
+Hourly pipeline analysis: 
+
+
+Discovered: 202 After Volume: 79 After Security: 25 → Entered Pipeline: 22 → AI Analyzed: 0
+
+Good 22 tokens are a good amount!
+
+
+Stage 1 (Bad Phase): 3 blocked → 19 passed to Stage 2 
+Stage 2 (No Pattern / Pressure): 3 blocked → 16 passed to Stage 3
+ Stage 3 (All Gates): 13 blocked breakdown: Falling Knife: 1 Dead Token: 9 Real Flag: 3 Structure: 5 Pump History: 13 → 3 passed to Stage 4 
+Stage 4 (All Gates): 3 blocked breakdown: Other gates: 3 → 0 passed to AI analysis 
+
+Okay lets break it down: 
+
+Stage 1: Blocks
+Chicky by pikimoves | $165k | 04:00 | 4hcEYuhgESkmmKqVcM1JHNXjxZAvMcxat31FRTfwpump | STAGE1_BAD_PHASE: Distribution: prior_pump=204%, at 73% of ATH, vol declining -40% Chicky by pikimoves | $165k | 04:04 | 4hcEYuhgESkmmKqVcM1JHNXjxZAvMcxat31FRTfwpump | STAGE1_BAD_PHASE: Distribution: prior_pump=135%, at 74% of ATH, vol declining -26% Chicky by pikimoves | $165k | 04:07 | 4hcEYuhgESkmmKqVcM1JHNXjxZAvMcxat31FRTfwpump | STAGE1_BAD_PHASE: Distribution: prior_pump=135%, at 74% of ATH, vol declining -26%
+
+It said 3 tokens blocked, all three were the same token. 
+
+ 
+I have attached the chart! I couldn’t find the time we defer the token! There is a few weird things going on, the hourly report was 6-7am Berlin time, the token was deferred at 4am? Next It got deferred three times all at 165k marketcap? Looks like there is an issue! 
+
+Stage 2 (No Pattern) (3 tokens): ──────────────────────────────────────── Chicky by pikimoves | $165k | 04:28 | 4hcEYuhgESkmmKqVcM1JHNXjxZAvMcxat31FRTfwpump | Pattern detector returned DEFER. conf=0 pressure=40 Nuero | $103k | 04:54 | 8BrKogqwr7Uad9Pwkxw91w31v2x5qf8yDL4x52Qhpump | Pattern detector returned DEFER. conf=0 pressure=40 Nuero | $103k | 04:58 | 8BrKogqwr7Uad9Pwkxw91w31v2x5qf8yDL4x52Qhpump | Pattern detector returned DEFER. conf=0 pressure=25
+
+Okay so in stage 2 we can actually see that pikimoves actually passed at one point! Still 165k marketcap?! That must be wrong! 
+
+The neuro token also has the bug wrong time I think and static marketcap! 
+ 
+Stage 3: 
+Stage 3 (Security / Structure) (13 tokens): ──────────────────────────────────────── Chicky by pikimoves | $178k | 04:10 | 4hcEYuhgESkmmKqVcM1JHNXjxZAvMcxat31FRTfwpump | PND_VERTICAL_DUMPS: 2 vertical dumps detected (threshold: 2) - manipulated token Chicky by pikimoves | $165k | 04:14 | 4hcEYuhgESkmmKqVcM1JHNXjxZAvMcxat31FRTfwpump | PND_VERTICAL_DUMPS: 2 vertical dumps detected (threshold: 2) - manipulated token Chicky by pikimoves | $165k | 04:18 | 4hcEYuhgESkmmKqVcM1JHNXjxZAvMcxat31FRTfwpump | PND_VERTICAL_DUMPS: 3 vertical dumps detected (threshold: 2) - manipulated token Chicky by pikimoves | $165k | 04:22 | 4hcEYuhgESkmmKqVcM1JHNXjxZAvMcxat31FRTfwpump | PND_VERTICAL_DUMPS: 3 vertical dumps detected (threshold: 2) - manipulated token Chicky by pikimoves | $174k | 04:25 | 4hcEYuhgESkmmKqVcM1JHNXjxZAvMcxat31FRTfwpump | STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +9.0% gain ever (need ≥+30%) - token never pumped Nuero | $103k | 04:51 | 8BrKogqwr7Uad9Pwkxw91w31v2x5qf8yDL4x52Qhpump | FALLING_KNIFE_DEFER: 4 lower-lows, falling -17.9% (stage=shakeout, threshold=-8.0%, HLs=2) - waiting for bullish structure Romeo and Juliet | $85k | 04:01 | J3rmWsXaSnZ2no99Npo2TKCY5mxCpyczTHUjVdgdpump | PND_VERTICAL_DUMPS: 2 vertical dumps detected (threshold: 2) - manipulated token Romeo and Juliet | $116k | 04:14 | J3rmWsXaSnZ2no99Npo2TKCY5mxCpyczTHUjVdgdpump | NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk); PND_VERTICAL_DUMPS: 2 vertical dumps detected (threshold: 2) - manipulated token Romeo and Juliet | $100k | 04:41 | J3rmWsXaSnZ2no99Npo2TKCY5mxCpyczTHUjVdgdpump | BEARISH_TREND_STRUCTURE: weighted trend_score=-12 over last 20 candles (HH=6, HL=7 vs LH=12, LL=7) — net-bearish structure. Await HH+HL reversal before entry.; RESISTANCE_AUTHORITY: 14.1% to validated Romeo and Juliet | $100k | 04:45 | J3rmWsXaSnZ2no99Npo2TKCY5mxCpyczTHUjVdgdpump | BEARISH_TREND_STRUCTURE: weighted trend_score=-12 over last 20 candles (HH=6, HL=7 vs LH=12, LL=7) — net-bearish structure. Await HH+HL reversal before entry.; RESISTANCE_AUTHORITY: 14.1% to validated simulator | $133k | 04:38 | 8hnMfF4XL717GVwzDmvqjJvULozKW6w7BhHFABjvHje4 | NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk) simulator | $133k | 04:41 | 8hnMfF4XL717GVwzDmvqjJvULozKW6w7BhHFABjvHje4 | NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk) イーロン・マスク | $86k | 04:15 | 29tqStrAt8i5mBoCUpsA5B5V5FcT7X19sahvSqjbpump | DESCENDING_RESISTANCE: -21.6% to descending resistance line
+
+
+The Romeo and Juliet token looks to be deferred and marketcap and time is working there! 
+The defer for MASUKU was done the right way! Good!  
+ 
+
+

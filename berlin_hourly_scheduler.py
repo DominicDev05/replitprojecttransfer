@@ -289,6 +289,10 @@ class BerlinHourlyScheduler:
         s4_floor_pressure = rejected_reasons.get('STAGE_FLOOR_PRESSURE', 0)
         s4_no_pattern     = rejected_reasons.get('NO_CONFIRMED_BULLISH_PATTERN_STAGE4', 0)
         s4_zombie         = rejected_reasons.get('STAGE4_ZOMBIE_EVICT', 0)
+        s4_score_low      = rejected_reasons.get('STAGE_SCORE_LOW', 0)
+        s4_speculative    = rejected_reasons.get('SPECULATIVE_SAFETY_LOCK', 0)
+        s4_bqf_defer      = rejected_reasons.get('BQF_DEFER', 0)
+        s4_bqf_reject     = rejected_reasons.get('BQF_REJECT', 0)
 
         # Pass counters — how many tokens cleared each gate
         s1_passed = max(0, pipeline_in - s1_defers)   # entered Stage 1 minus blocked at Stage 1
@@ -360,7 +364,8 @@ class BerlinHourlyScheduler:
 
         # Task #28: Stage 4 total = gap formula (captures floor gates + timing + zombie eviction)
         s4_total_blocked = max(0, s3_passed - ai_analyzed)
-        _s4_named = s4_defers + s4_floor_vol + s4_floor_pressure + s4_no_pattern + s4_zombie
+        _s4_named = (s4_defers + s4_floor_vol + s4_floor_pressure + s4_no_pattern + s4_zombie
+                     + s4_score_low + s4_speculative + s4_bqf_defer + s4_bqf_reject)
         s4_other_blocked = max(0, s4_total_blocked - _s4_named)
 
         def _pass_arrow(passed: int, dest: str) -> str:
@@ -368,7 +373,7 @@ class BerlinHourlyScheduler:
                 return f"  → {passed} passed to {dest}\n"
             return f"  → 0 passed to {dest} ⛔\n"
 
-        defer_text = f"🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)\n\n"
+        defer_text = "🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)\n(counts = evaluation events — same token re-evaluated multiple times counts each time)\n\n"
 
         # Stage 1
         defer_text += f"Stage 1 (Bad Phase):             {s1_defers} blocked\n"
@@ -401,11 +406,15 @@ class BerlinHourlyScheduler:
         defer_text += f"\nStage 4 (All Gates):             {s4_total_blocked} blocked\n"
         if s4_total_blocked > 0:
             s4_lines = []
-            if s4_defers:       s4_lines.append(f"    Entry Timing:    {s4_defers}")
-            if s4_floor_vol:    s4_lines.append(f"    Low Volume:      {s4_floor_vol}")
+            if s4_defers:        s4_lines.append(f"    Entry Timing:    {s4_defers}")
+            if s4_floor_vol:     s4_lines.append(f"    Low Volume:      {s4_floor_vol}")
             if s4_floor_pressure: s4_lines.append(f"    Low Pressure:    {s4_floor_pressure}")
-            if s4_no_pattern:   s4_lines.append(f"    No Pattern:      {s4_no_pattern}")
-            if s4_zombie:       s4_lines.append(f"    Zombie Evict:    {s4_zombie}")
+            if s4_no_pattern:    s4_lines.append(f"    No Pattern:      {s4_no_pattern}")
+            if s4_zombie:        s4_lines.append(f"    Zombie Evict:    {s4_zombie}")
+            if s4_score_low:     s4_lines.append(f"    Low Score:       {s4_score_low}")
+            if s4_speculative:   s4_lines.append(f"    Speculative Lock:{s4_speculative}")
+            if s4_bqf_defer:     s4_lines.append(f"    BQF Defer:       {s4_bqf_defer}")
+            if s4_bqf_reject:    s4_lines.append(f"    BQF Reject:      {s4_bqf_reject}")
             if s4_other_blocked: s4_lines.append(f"    Other gates:     {s4_other_blocked}")
             if s4_lines:
                 defer_text += "  breakdown:\n" + "\n".join(s4_lines) + "\n"

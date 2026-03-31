@@ -107,13 +107,13 @@ def _log_eval_outcome(token_data: dict, outcome_type: str,
             # Sync the dict so layer-1 catches subsequent calls without a dict lookup
             token_data['_outcome_logged_hour'] = _current_hour
             return
-        _outcome_logged_global[_global_key] = True
-
     if DEFER_AUDIT_AVAILABLE and defer_audit_logger:
         try:
             defer_audit_logger.log_pipeline_outcome(
                 token_data, outcome_type, stage_blocked, reason
             )
+            if _ca:
+                _outcome_logged_global[_global_key] = True
             token_data['_outcome_logged_hour'] = _current_hour
             token_data['_outcome_logged'] = True  # keep for backwards compat
         except Exception:
