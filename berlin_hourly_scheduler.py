@@ -914,7 +914,7 @@ class BerlinHourlyScheduler:
                         continue
                     if rec_dt < since_dt:
                         continue
-                    mc_raw = rec.get("market_cap", 0) or 0
+                    mc_raw = rec.get("market_cap", 0) or rec.get("fdv", 0) or 0
                     records_by_stage[stage].append({
                         "name":       rec.get("token_name", "Unknown"),
                         "address":    rec.get("token_address", ""),

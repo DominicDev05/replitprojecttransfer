@@ -56,7 +56,7 @@ class SimpleRejectionTracker:
             token_name = token_data.get('name', 'Unknown')[:200]
             token_symbol = token_data.get('symbol', '')[:50]
             
-            market_cap = float(token_data.get('market_cap', 0) or 0)
+            market_cap = float(token_data.get('market_cap', 0) or token_data.get('fdv', 0) or 0)
             liquidity = float(token_data.get('liquidity', 0) or 0)
             volume_24h = float(token_data.get('volume_24h', 0) or 0)
             volume_5m = float(token_data.get('volume_5m', 0) or 0)

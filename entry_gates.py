@@ -56,6 +56,7 @@ except ImportError:
     DEFER_AUDIT_AVAILABLE = False
     defer_audit_logger = None
 
+STAGE4_BYPASS = True
 
 # Module-level dedup: prevents the same (CA, UTC-hour) from being logged twice
 # even when the pipeline re-discovers a token with a brand-new token_data dict.
@@ -5706,6 +5707,40 @@ class EntryGates:
                 metrics_db.log_pipeline_score(total_score)
             except Exception:
                 pass
+
+        if STAGE4_BYPASS:
+            if total_score >= 75:
+                _bypass_tier = 'STRONG_BUY'
+            elif total_score >= 60:
+                _bypass_tier = 'BUY'
+            else:
+                _bypass_tier = 'SPECULATIVE'
+
+            _bypass_entry = 'BREAKOUT'
+            if force_entry_type:
+                _bypass_entry = force_entry_type
+
+            token_data['entry_score']          = total_score
+            token_data['signal_tier']          = _bypass_tier
+            token_data['entry_type']           = _bypass_entry
+            token_data['pipeline_signal_type'] = signal_type
+
+            logger.info(
+                f"   ⏩ STAGE4_BYPASS [{token_name}]: "
+                f"score={total_score}/100 tier={_bypass_tier} type={_bypass_entry} | "
+                f"stage={stage_score_adj:.0f} pat={pattern_score} vol={volume_score} "
+                f"pressure={pressure_contribution} penalty=-{ctx_penalty}"
+            )
+            _log_eval_outcome(
+                token_data, 'S4', 'S4_BYPASS',
+                f"score={total_score} tier={_bypass_tier} type={_bypass_entry} — Stage 4 bypassed, sent to AI"
+            )
+            return {
+                'passed': True,
+                'entry_score': total_score,
+                'signal_tier': _bypass_tier,
+                'entry_type':  _bypass_entry,
+            }
 
         # ── Hard pattern gate before Stage 4 scoring ───────────────────────────
         # No token should reach Stage 4 without confirmed or forming bullish structure.
