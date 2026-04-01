@@ -362,11 +362,22 @@ class BerlinHourlyScheduler:
         s3_total_blocked = max(0, s2_passed - s3_passed) if s2_passed > 0 else _s3_named
         s3_other_defers  = max(0, s3_total_blocked - _s3_named)
 
-        # Task #28: Stage 4 total = gap formula (captures floor gates + timing + zombie eviction)
-        s4_total_blocked = max(0, s3_passed - ai_analyzed)
-        _s4_named = (s4_defers + s4_floor_vol + s4_floor_pressure + s4_no_pattern + s4_zombie
-                     + s4_score_low + s4_speculative + s4_bqf_defer + s4_bqf_reject)
-        s4_other_blocked = max(0, s4_total_blocked - _s4_named)
+        _stage4_bypassed = False
+        try:
+            from entry_gates import STAGE4_BYPASS as _s4bp
+            _stage4_bypassed = _s4bp
+        except Exception:
+            pass
+
+        if _stage4_bypassed:
+            s4_total_blocked = 0
+            s4_other_blocked = 0
+            s4_passed = s3_passed
+        else:
+            s4_total_blocked = max(0, s3_passed - ai_analyzed)
+            _s4_named = (s4_defers + s4_floor_vol + s4_floor_pressure + s4_no_pattern + s4_zombie
+                         + s4_score_low + s4_speculative + s4_bqf_defer + s4_bqf_reject)
+            s4_other_blocked = max(0, s4_total_blocked - _s4_named)
 
         def _pass_arrow(passed: int, dest: str) -> str:
             if passed > 0:
@@ -402,23 +413,25 @@ class BerlinHourlyScheduler:
                 defer_text += "  breakdown:\n" + "\n".join(bk_lines) + "\n"
         defer_text += _pass_arrow(s3_passed, "Stage 4")
 
-        # Stage 4 — use gap formula to catch ALL floor gates (not just entry timing)
-        defer_text += f"\nStage 4 (All Gates):             {s4_total_blocked} blocked\n"
-        if s4_total_blocked > 0:
-            s4_lines = []
-            if s4_defers:        s4_lines.append(f"    Entry Timing:    {s4_defers}")
-            if s4_floor_vol:     s4_lines.append(f"    Low Volume:      {s4_floor_vol}")
-            if s4_floor_pressure: s4_lines.append(f"    Low Pressure:    {s4_floor_pressure}")
-            if s4_no_pattern:    s4_lines.append(f"    No Pattern:      {s4_no_pattern}")
-            if s4_zombie:        s4_lines.append(f"    Zombie Evict:    {s4_zombie}")
-            if s4_score_low:     s4_lines.append(f"    Low Score:       {s4_score_low}")
-            if s4_speculative:   s4_lines.append(f"    Speculative Lock:{s4_speculative}")
-            if s4_bqf_defer:     s4_lines.append(f"    BQF Defer:       {s4_bqf_defer}")
-            if s4_bqf_reject:    s4_lines.append(f"    BQF Reject:      {s4_bqf_reject}")
-            if s4_other_blocked: s4_lines.append(f"    Other gates:     {s4_other_blocked}")
-            if s4_lines:
-                defer_text += "  breakdown:\n" + "\n".join(s4_lines) + "\n"
-        defer_text += _pass_arrow(s4_passed, "AI analysis")
+        if _stage4_bypassed:
+            defer_text += f"\nStage 4: ⏩ BYPASSED — {s3_passed} sent directly to AI\n"
+        else:
+            defer_text += f"\nStage 4 (All Gates):             {s4_total_blocked} blocked\n"
+            if s4_total_blocked > 0:
+                s4_lines = []
+                if s4_defers:        s4_lines.append(f"    Entry Timing:    {s4_defers}")
+                if s4_floor_vol:     s4_lines.append(f"    Low Volume:      {s4_floor_vol}")
+                if s4_floor_pressure: s4_lines.append(f"    Low Pressure:    {s4_floor_pressure}")
+                if s4_no_pattern:    s4_lines.append(f"    No Pattern:      {s4_no_pattern}")
+                if s4_zombie:        s4_lines.append(f"    Zombie Evict:    {s4_zombie}")
+                if s4_score_low:     s4_lines.append(f"    Low Score:       {s4_score_low}")
+                if s4_speculative:   s4_lines.append(f"    Speculative Lock:{s4_speculative}")
+                if s4_bqf_defer:     s4_lines.append(f"    BQF Defer:       {s4_bqf_defer}")
+                if s4_bqf_reject:    s4_lines.append(f"    BQF Reject:      {s4_bqf_reject}")
+                if s4_other_blocked: s4_lines.append(f"    Other gates:     {s4_other_blocked}")
+                if s4_lines:
+                    defer_text += "  breakdown:\n" + "\n".join(s4_lines) + "\n"
+            defer_text += _pass_arrow(s4_passed, "AI analysis")
         
         # Auto-detect bottleneck (use true totals for each stage)
         stage_defer_map = {
@@ -792,38 +805,8 @@ class BerlinHourlyScheduler:
                         except Exception as _tl_err:
                             logger.warning(f"⚠️ Timeline follow-up failed: {_tl_err}")
 
-                    # ── Stage defer detail follow-up ───────────────────────────────────────
-                    # Per-token breakdown: Stage 1-4 defers + AI rejections, alphabetical.
-                    try:
-                        _since_ts = (hour_slot - timedelta(hours=1)).timestamp()
-                        _hour_label = (
-                            f"{(hour_slot - timedelta(hours=1)).strftime('%H:%M')} → "
-                            f"{hour_slot.strftime('%H:%M')} Berlin"
-                        )
-                        defer_detail_text = self._build_stage_defer_detail(_since_ts, hour_label=_hour_label)
-                        if defer_detail_text:
-                            CHUNK = 4000
-                            dd_chunks = []
-                            dd_remaining = defer_detail_text
-                            while dd_remaining:
-                                if len(dd_remaining) <= CHUNK:
-                                    dd_chunks.append(dd_remaining)
-                                    break
-                                cut = dd_remaining[:CHUNK].rfind('\n')
-                                if cut == -1:
-                                    cut = CHUNK
-                                dd_chunks.append(dd_remaining[:cut])
-                                dd_remaining = dd_remaining[cut:].lstrip('\n')
-                            for i, chunk in enumerate(dd_chunks, 1):
-                                prefix = f"(part {i}/{len(dd_chunks)})\n" if len(dd_chunks) > 1 else ""
-                                requests.post(url, json={
-                                    'chat_id': self.admin_channel,
-                                    'text': prefix + chunk,
-                                    'disable_web_page_preview': True
-                                }, timeout=10)
-                            logger.info(f"✅ Stage defer detail sent ({len(dd_chunks)} part(s))")
-                    except Exception as _dd_err:
-                        logger.warning(f"⚠️ Stage defer detail follow-up failed: {_dd_err}")
+                    # Stage defer detail removed — EVALUATED TOKENS (DB-based timeline)
+                    # already covers the same data with more detail per token.
                 else:
                     _fail_status = response.status_code if response else 'no response'
                     _fail_body   = response.text if response else ''

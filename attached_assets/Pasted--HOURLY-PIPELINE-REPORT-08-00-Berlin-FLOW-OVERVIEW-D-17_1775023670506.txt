@@ -1,0 +1,264 @@
+
+📊 HOURLY PIPELINE REPORT
+⏰ 08:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          205
+After Volume:        99
+After Security:      63
+→ Entered Pipeline:  30
+→ AI Analyzed:       0
+
+Signals Sent:        0
+  (Pipeline score breakdown — not all were sent):
+  • Strong scored:   0
+  • Standard scored: 0
+  • Speculative:     3
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Accumulation: 16
+   Shakeout: 5
+   Breakout: 3
+   Pre Breakout Pressure: 1
+   Blow Off Top: 1
+
+Bad Stages:
+• Distribution: 4
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   3 tokens
+Structure Path:  21 tokens
+Both Path:       1 tokens
+
+Signals:
+• Momentum:      3
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+(counts = evaluation events — same token re-evaluated multiple times counts each time)
+
+Stage 1 (Bad Phase):             7 blocked
+  → 23 passed to Stage 2
+
+Stage 2 (No Pattern / Pressure): 2 blocked
+  → 3 passed to Stage 3
+
+Stage 3 (All Gates):             0 blocked
+  → 3 passed to Stage 4
+
+Stage 4 (All Gates):             3 blocked
+  breakdown:
+    Other gates:     3
+  → 0 passed to AI analysis ⛔
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  0
+40–59:  3
+20–39:  0
+0–19:   0
+
+Avg: 51 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   3
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: FK(2 ✅) DT(22 ✅) VERT_PUMP(3 ✅) PAST_PUMP(3 ✅)
+
+  FK/DT sub-reasons: N/A — no WINNER_MISSED blocks this hour
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👀 WATCHLIST HEALTH
+
+Tracked:              3
+High priority:        0
+Watching (MEDIUM):    1
+Low priority:         2
+Re-check triggered:   0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+1. NoKings
+   Score: 57 | Stage: Breakout | Path: MOMENTUM
+   Status: Scored as signal (check log for send)
+
+2. ARTEMIS II
+   Score: 40 | Stage: Pre Breakout Pressure | Path: BOTH
+   Status: Scored as signal (check log for send)
+
+
+⚠️ PIPELINE BOTTLENECK: Stage 1 (Bad Phase)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+🎯 Defer accuracy (24h, 99 resolved): ✅ 51% correct | ❌ 40% false positive | ❓ 9% unclear ⚠️
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY (24h)
+
+  Accumulation: 76% correct (22/29)
+  Breakout: 16% correct (3/19) ⚠️
+  Pre Breakout Pressure: 100% correct (6/6)
+  Shakeout: 60% correct (24/40)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+205 → 99 → 63 → 30 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 3/30 (10%) | Stage 3: 3/3 (100%) | Signal: 0/3 (0%)
+⏱️ NEXT REPORT: 09:00
+(part 1/3)
+📋 EVALUATED TOKENS (07:00 → 08:00 Berlin) — 52 tokens
+
+Stage 1 (Bad Phase) (5 tokens):
+────────────────────────────────────────
+Claire | $81k | 07:02 | 7aRuZWm5harM57ut1esVBa3ePrjzpnhQgNFsnyaFpump | STAGE1_BAD_PHASE: Distribution: prior_pump=406%, at 79% of ATH, vol declining -42%
+Claire | $96k | 07:06 | 7aRuZWm5harM57ut1esVBa3ePrjzpnhQgNFsnyaFpump | STAGE1_BAD_PHASE: Distribution: prior_pump=406%, at 79% of ATH, vol declining -42%
+Claw Code | $113k | 07:56 | Vr8MpU1Q1LMpxPKPqHHYhGqEPEjjeCkvCbiAbfBpump | STAGE1_BAD_PHASE: Blow-off top: last-3-candle move +44%, within 5% of ATH, vol_slope=27.08
+NO KINGS | $348k | 07:18 | 9oSffRHv2y3reTkCfgzuM93ugLqC5ZaTY57xyKEfpump | LIVE_REGIME_DEAD_REBOUND: Late dead bounce trap - pumped +208%, now at 52% of ATH, 58min since peak, volume stable
+NO KINGS | $362k | 07:26 | 9oSffRHv2y3reTkCfgzuM93ugLqC5ZaTY57xyKEfpump | STAGE1_BAD_PHASE: Distribution: prior_pump=142%, at 69% of ATH, vol declining -25%
+
+Stage 2 (No Pattern) (25 tokens):
+────────────────────────────────────────
+Claude Buddy | $227k | 07:26 | 99RtLpiXfU57Xoedwnxg2D6UKjk8BsG3ES876z2kpump | Pattern detector returned DEFER. conf=0 pressure=30
+Claude Buddy | $464k | 07:29 | 99RtLpiXfU57Xoedwnxg2D6UKjk8BsG3ES876z2kpump | Pattern detector returned DEFER. conf=0 pressure=38
+Claude Buddy | $464k | 07:33 | 99RtLpiXfU57Xoedwnxg2D6UKjk8BsG3ES876z2kpump | Pattern detector returned DEFER. conf=0 pressure=38
+Claude Buddy | $464k | 07:37 | 99RtLpiXfU57Xoedwnxg2D6UKjk8BsG3ES876z2kpump | Pattern detector returned DEFER. conf=0 pressure=30
+Claude Buddy | $464k | 07:41 | 99RtLpiXfU57Xoedwnxg2D6UKjk8BsG3ES876z2kpump | Pattern detector returned DEFER. conf=0 pressure=30
+Claw Code | $82k | 07:14 | Vr8MpU1Q1LMpxPKPqHHYhGqEPEjjeCkvCbiAbfBpump | Pattern detector returned DEFER. conf=0 pressure=15
+Claw Code | $82k | 07:18 | Vr8MpU1Q1LMpxPKPqHHYhGqEPEjjeCkvCbiAbfBpump | Pattern detector returned DEFER. conf=0 pressure=25
+Claw Code | $82k | 07:22 | Vr8MpU1Q1LMpxPKPqHHYhGqEPEjjeCkvCbiAbfBpump | Pattern detector returned DEFER. conf=0 pressure=25
+Claw Code | $82k | 07:26 | Vr8MpU1Q1LMpxPKPqHHYhGqEPEjjeCkvCbiAbfBpump | Pattern detector returned DEFER. conf=0 pressure=53
+Claw Code | $82k | 07:30 | Vr8MpU1Q1LMpxPKPqHHYhGqEPEjjeCkvCbiAbfBpump | Pattern detector returned DEFER. conf=0 pressure=53
+Claw Code | $82k | 07:33 | Vr8MpU1Q1LMpxPKPqHHYhGqEPEjjeCkvCbiAbfBpump | Pattern detector returned DEFER. conf=0 pressure=43
+Claw Code | $82k | 07:37 | Vr8MpU1Q1LMpxPKPqHHYhGqEPEjjeCkvCbiAbfBpump | Pattern detector returned DEFER. conf=0 pressure=43
+Claw Code | $82k | 07:41 | Vr8MpU1Q1LMpxPKPqHHYhGqEPEjjeCkvCbiAbfBpump | Pattern detector returned DEFER. conf=0 pressure=30
+Claw Code | $82k | 07:45 | Vr8MpU1Q1LMpxPKPqHHYhGqEPEjjeCkvCbiAbfBpump | Pattern detector returned DEFER. conf=0 pressure=30
+Claw Code | $82k | 07:49 | Vr8MpU1Q1LMpxPKPqHHYhGqEPEjjeCkvCbiAbfBpump | Pattern detector returned DEFER. conf=0 pressure=33
+Claw Code | $82k | 07:53 | Vr8MpU1Q1LMpxPKPqHHYhGqEPEjjeCkvCbiAbfBpump | Pattern detector returned DEFER. conf=0 pressure=33
+NO KINGS | $348k | 07:22 | 9oSffRHv2y3reTkCfgzuM93ugLqC5ZaTY57xyKEfpump | Pattern detector returned DEFER. conf=0 pressure=30
+NO KINGS | $348k | 07:29 | 9oSffRHv2y3reTkCfgzuM93ugLqC5ZaTY57xyKEfpump | Pressure 40/100 insufficient, no confirmed bullish pattern
+NO KINGS | $348k | 07:37 | 9oSffRHv2y3reTkCfgzuM93ugLqC5ZaTY57xyKEfpump | Pattern detector returned DEFER. conf=0 pressure=40
+NO KINGS | $385k | 07:52 | 9oSffRHv2y3reTkCfgzuM93ugLqC5ZaTY57xyKEfpump | Pattern detector returned DEFER. conf=0 pressure=40
+NO KINGS | $385k | 07:56 | 9oSffRHv2y3reTkCfgzuM93ugLqC5ZaTY57xyKEfpump | Pattern detector returned DEFER. conf=0 pressure=25
+NO KINGS | $385k | 07:59 | 9oSffRHv2y3reTkCfgzuM93ugLqC5ZaTY57xyKEfpump | Pattern detector returned DEFER. conf=0 pressure=25
+To The Moon | $123k | 07:09 | 7Hge4Kcurq2418tmncLjiodNp58CNAkFPp5uWMYypump | Pattern detector returned DEFER. conf=0 pressure=25
+(part 2/3)
+To The Moon | $123k | 07:14 | 7Hge4Kcurq2418tmncLjiodNp58CNAkFPp5uWMYypump | Pattern detector returned DEFER. conf=0 pressure=30
+To The Moon | $123k | 07:18 | 7Hge4Kcurq2418tmncLjiodNp58CNAkFPp5uWMYypump | Pattern detector returned DEFER. conf=0 pressure=30
+
+Stage 3 (Security / Structure) (20 tokens):
+────────────────────────────────────────
+5 | $138k | 07:05 | 9rf2wWysnrSGjJ4oJc7CofVcnsxdADpkhpf1AywPpump | PND_VERTICAL_DUMPS: 12 vertical dumps detected (threshold: 2) - manipulated token
+5 | $138k | 07:09 | 9rf2wWysnrSGjJ4oJc7CofVcnsxdADpkhpf1AywPpump | PND_VERTICAL_DUMPS: 12 vertical dumps detected (threshold: 2) - manipulated token
+80085 | $148k | 07:01 | FMsdB9EWrfME1SZ6pQ5e8VYcUEez2qwuFZcq9NFFpump | STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +3.9% gain ever (need ≥+30%) - token never pumped
+Claire | $122k | 07:10 | 7aRuZWm5harM57ut1esVBa3ePrjzpnhQgNFsnyaFpump | RESISTANCE_AUTHORITY: 9.4% to validated-touch resistance (threshold=18%) — wait for breakout+retest
+Claude Buddy | $271k | 07:01 | 99RtLpiXfU57Xoedwnxg2D6UKjk8BsG3ES876z2kpump | LOW_VOLUME: $4,021 5min vol (1.5% of MC) - need $5,000 or 3.0%; DESCENDING_RESISTANCE: -7.1% to descending resistance line
+Claude Buddy | $332k | 07:18 | 99RtLpiXfU57Xoedwnxg2D6UKjk8BsG3ES876z2kpump | FALLING_KNIFE_DEFER: 4 lower-lows, falling -11.2% (stage=accumulation, threshold=-8.0%, HLs=2) - waiting for bullish structure
+Claude Buddy | $370k | 07:22 | 99RtLpiXfU57Xoedwnxg2D6UKjk8BsG3ES876z2kpump | NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+Claw Code | $82k | 07:02 | Vr8MpU1Q1LMpxPKPqHHYhGqEPEjjeCkvCbiAbfBpump | LIFETIME_PND_DETECTED: Token had +723% pump then -80% dump at idx 3 - BLOCKED (repeat P&D)
+Claw Code | $82k | 07:06 | Vr8MpU1Q1LMpxPKPqHHYhGqEPEjjeCkvCbiAbfBpump | LIFETIME_PND_DETECTED: Token had +723% pump then -80% dump at idx 3 - BLOCKED (repeat P&D)
+Claw Code | $82k | 07:10 | Vr8MpU1Q1LMpxPKPqHHYhGqEPEjjeCkvCbiAbfBpump | STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +20.0% gain ever (need ≥+30%) - token never pumped
+NO KINGS | $387k | 07:33 | 9oSffRHv2y3reTkCfgzuM93ugLqC5ZaTY57xyKEfpump | LIFETIME_PND_DETECTED: Token had +2083% pump then -93% dump at idx 17 - BLOCKED (repeat P&D); PND_VERTICAL_DUMPS: 8 vertical dumps detected (threshold: 2) - manipulated token
+NO KINGS | $399k | 07:41 | 9oSffRHv2y3reTkCfgzuM93ugLqC5ZaTY57xyKEfpump | STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +0.0% gain ever (need ≥+30%) - token never pumped
+Quantum Pepe | $193k | 07:37 | BgM2oNNX4CGVByKcvHYsgpfhW2ThkwpZ6MZUPsXPpump | LIFETIME_PND_DETECTED: Token had +1431% pump then -61% dump at idx 7 - BLOCKED (repeat P&D); NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+Quantum Proof Bitcoin | $142k | 07:41 | EEXB4PETQL42SbnaqemwV1kiUbhHCw6rPYFpTX7fpump | LIFETIME_PND_DETECTED: Token had +509% pump then -90% dump at idx 1 - BLOCKED (repeat P&D)
+Quantum Proof Bitcoin | $142k | 07:45 | EEXB4PETQL42SbnaqemwV1kiUbhHCw6rPYFpTX7fpump | LIFETIME_PND_DETECTED: Token had +509% pump then -90% dump at idx 1 - BLOCKED (repeat P&D)
+Quantum Proof Bitcoin | $142k | 07:49 | EEXB4PETQL42SbnaqemwV1kiUbhHCw6rPYFpTX7fpump | LIFETIME_PND_DETECTED: Token had +509% pump then -90% dump at idx 1 - BLOCKED (repeat P&D)
+Quantum Proof Bitcoin | $142k | 07:52 | EEXB4PETQL42SbnaqemwV1kiUbhHCw6rPYFpTX7fpump | LIFETIME_PND_DETECTED: Token had +509% pump then -90% dump at idx 1 - BLOCKED (repeat P&D)
+Quantum Proof Bitcoin | $142k | 07:56 | EEXB4PETQL42SbnaqemwV1kiUbhHCw6rPYFpTX7fpump | STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +0.0% gain ever (need ≥+10%) - token never pumped
+To The Moon | $123k | 07:02 | 7Hge4Kcurq2418tmncLjiodNp58CNAkFPp5uWMYypump | BEARISH_TREND_STRUCTURE: weighted trend_score=-4 over last 20 candles (HH=5, HL=5 vs LH=6, LL=6) — net-bearish structure. Await HH+HL reversal before entry.; DESCENDING_RESISTANCE: 5.6% to descending resistance line
+(part 3/3)
+To The Moon | $123k | 07:06 | 7Hge4Kcurq2418tmncLjiodNp58CNAkFPp5uWMYypump | STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +0.0% gain ever (need ≥+30%) - token never pumped
+
+Stage 4 (Timing / Score) (2 tokens):
+────────────────────────────────────────
+NO KINGS | $399k | 07:45 | 9oSffRHv2y3reTkCfgzuM93ugLqC5ZaTY57xyKEfpump | score=57 tier=SPECULATIVE type=BREAKOUT — Stage 4 bypassed, sent to AI
+To The Moon | $123k | 07:22 | 7Hge4Kcurq2418tmncLjiodNp58CNAkFPp5uWMYypump | score=40 tier=SPECULATIVE type=BREAKOUT — Stage 4 bypassed, sent to AI
+📋 STAGE DEFER DETAIL — 07:00 → 08:00 Berlin
+
+
+📊 Stage 1 — Bad Phase (blow-off/distribution) (3 tokens, 5 total events)
+────────────────────────────────────────
+[05:06] Claire (×3 re-deferred) | MC: $81K
+  CA: 7aRuZWm5harM57ut1esVBa3ePrjzpnhQgNFsnyaFpump
+  Distribution: prior_pump=406%, at 79% of ATH, vol declining -42%
+[05:56] Claw Code | MC: $113K
+  CA: Vr8MpU1Q1LMpxPKPqHHYhGqEPEjjeCkvCbiAbfBpump
+  Blow-off top: last-3-candle move +44%, within 5% of ATH, vol_slope=27.08
+[05:26] NO KINGS | MC: $362K
+  CA: 9oSffRHv2y3reTkCfgzuM93ugLqC5ZaTY57xyKEfpump
+  Distribution: prior_pump=142%, at 69% of ATH, vol declining -25%
+
+🔎 Stage 2 — No Pattern / Low Pressure (1 tokens, 2 total events)
+────────────────────────────────────────
+[05:29] NO KINGS (×2 re-deferred) | MC: $348K
+  CA: 9oSffRHv2y3reTkCfgzuM93ugLqC5ZaTY57xyKEfpump
+  STAGE2_NO_PATTERN: Pressure 40/100 insufficient, no confirmed bullish pattern. Wait for ascending triangle, bull flag, flat base, 
+
+🚩 Stage 3 — Real Red Flags (6 tokens, 9 total events)
+────────────────────────────────────────
+[05:01] 80085 | MC: $148K
+  CA: FMsdB9EWrfME1SZ6pQ5e8VYcUEez2qwuFZcq9NFFpump
+  STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +3.9% gain ever (need ≥+30%) - token never pumped
+[05:18] Claude Buddy (×2 re-deferred) | MC: $332K
+  CA: 99RtLpiXfU57Xoedwnxg2D6UKjk8BsG3ES876z2kpump
+  STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +3.9% gain ever (need ≥+30%) - token never pumped
+[05:10] Claw Code | MC: $82K
+  CA: Vr8MpU1Q1LMpxPKPqHHYhGqEPEjjeCkvCbiAbfBpump
+  STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +20.0% gain ever (need ≥+30%) - token never pumped
+[05:48] NO KINGS (×3 re-deferred) | MC: $385K
+  CA: 9oSffRHv2y3reTkCfgzuM93ugLqC5ZaTY57xyKEfpump
+  STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +6.1% gain ever (need ≥+10%) - token never pumped
+[05:56] Quantum Proof Bitcoin | MC: $142K
+  CA: EEXB4PETQL42SbnaqemwV1kiUbhHCw6rPYFpTX7fpump
+  STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +0.0% gain ever (need ≥+10%) - token never pumped
+[05:06] To The Moon | MC: $123K
+  CA: 7Hge4Kcurq2418tmncLjiodNp58CNAkFPp5uWMYypump
+  STAGE3_REAL_FLAG: Dead token — DEAD_TOKEN: Only +0.0% gain ever (need ≥+30%) - token never pumped
+
+🔎 Stage 2 — Other Gates (Pressure/Volume/etc.) (4 tokens, 28 total events)
+────────────────────────────────────────
+[05:41] Claude Buddy (×7 re-deferred) | MC: $464K
+  CA: 99RtLpiXfU57Xoedwnxg2D6UKjk8BsG3ES876z2kpump
+  STAGE2_NO_BULLISH_PATTERN: No confirmed bullish structure detected. Pressure=30/100, conf=0. Wait for ascending triangle, bull fla
+[05:56] Claw Code (×12 re-deferred) | MC: $82K
+  CA: Vr8MpU1Q1LMpxPKPqHHYhGqEPEjjeCkvCbiAbfBpump
+  STAGE2_NO_BULLISH_PATTERN: No confirmed bullish structure detected. Pressure=35/100, conf=0. Wait for ascending triangle, bull fla
+[05:59] NO KINGS (×6 re-deferred) | MC: $385K
+  CA: 9oSffRHv2y3reTkCfgzuM93ugLqC5ZaTY57xyKEfpump
+  STAGE2_NO_BULLISH_PATTERN: No confirmed bullish structure detected. Pressure=25/100, conf=0. Wait for ascending triangle, bull fla
+[05:18] To The Moon (×3 re-deferred) | MC: $123K
+  CA: 7Hge4Kcurq2418tmncLjiodNp58CNAkFPp5uWMYypump
+  STAGE2_NO_BULLISH_PATTERN: No confirmed bullish structure detected. Pressure=30/100, conf=0. Wait for ascending triangle, bull fla
