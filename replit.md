@@ -32,24 +32,26 @@ The pipeline separates three concerns: QUALITY, SAFETY, and TIMING.
 -   Live regime classifier (blocks distribution/dead rebound)
 -   Blow-off detection with higher-lows and price-holds-70% exemptions
 
-**Stage 2 — Structure/Pattern** (conf threshold lowered to 45):
+**Stage 2 — Structure/Pattern** (structure-score dominant):
 -   Structure Score (0-100): higher_lows + trendline + resistance_touches + volume_trend + consolidation
--   Pass logic: pattern_conf >= 45 OR structure_score >= 50
+-   Pass logic: structure_score >= 55 (independent pass) OR pattern_conf >= 45
 -   Pattern scoring reweighted: 30/22/15/0 (was 25/18/12/0)
--   Allows developing setups, not just textbook patterns
+-   Structure Score catches early bullish setups BEFORE pattern confirmation
 
-**Stage 3 — Entry Quality** (rewritten, no security):
--   Resistance distance check (<5% = penalty)
--   Breakout confirmation (volume < 1.5x = penalty)
--   Risk/reward check (upside < 10% or downside > 10% = penalty)
--   Entry alignment (breakout/support/trend validation)
+**Stage 3 — Entry Timing** (binary PASS/DEFER, no score influence):
+-   Near resistance (<3%) → DEFER
+-   Weak breakout (vol < 1.3x) → DEFER
+-   Bad risk/reward (upside < 8% AND downside > 12%) → DEFER
+-   PND recovery / blow-off flags → size_down (not score penalty)
+-   No penalty system — clean binary gate
 
 **Stage 4 — Final Decision** (re-enabled, STAGE4_BYPASS=False):
--   Simple rule: score >= 50 AND conf >= 45 → SEND SIGNAL
+-   Simple rule: score >= 50 → SEND SIGNAL
 -   Score tiers: STRONG_BUY (75+), BUY (60+), SPECULATIVE (50+)
--   Volume scoring reweighted: 30/22/12/5 (was 25/18/10/4)
--   Structure bonus: +10 (score>=60), +5 (score>=40)
--   No hidden filters after this point
+-   Volume scoring: 30/22/12/5
+-   Structure bonus: +15 (score>=60), +8 (score>=40)
+-   Pressure contribution: 0.30x multiplier, cap 28
+-   No penalty subtraction (Stage 3 is binary)
 
 ### Additional Features
 -   **Ignition Engine**: Identifies tokens poised to pump using an "Ignition Score."

@@ -5349,7 +5349,7 @@ class EntryGates:
           4=skip Stage2+3).
 
         Stage 2: Pattern / breakout scoring → STRONG/EARLY/SPECULATIVE tiers.
-        Stage 3: REAL flags (DEFER 1min) + contextual confidence penalties.
+        Stage 3: Binary PASS/DEFER entry timing filter (no score influence).
         Stage 4: Entry type routing (SUPPORT / BREAKOUT / TREND).
         Final:   Score-based BUY/SPECULATIVE/DEFER decision.
 
@@ -5437,10 +5437,10 @@ class EntryGates:
             _raw_pattern_decision = str(token_data.get('_raw_pattern_decision', 'DEFER'))
             if _raw_pattern_decision == 'DEFER':
                 _token_nm = token_data.get('name', '?')
-                if _s2_structure_score >= 50:
+                if _s2_structure_score >= 55:
                     logger.info(
-                        f"   ✅ STAGE2_STRUCTURE_BYPASS [{_token_nm}]: "
-                        f"pattern=DEFER but structure_score={_s2_structure_score} >= 50 — allowing developing setup"
+                        f"   ✅ STAGE2_STRUCTURE_PASS [{_token_nm}]: "
+                        f"structure_score={_s2_structure_score} >= 55 — structure independently passes Stage 2"
                     )
                 elif pattern_confidence >= 45:
                     logger.info(
@@ -5455,7 +5455,7 @@ class EntryGates:
                             pass
                     logger.info(
                         f"   ⛔ STAGE2_NO_BULLISH_PATTERN [{_token_nm}]: "
-                        f"detector=DEFER, conf={pattern_confidence}<45, structure={_s2_structure_score}<50"
+                        f"detector=DEFER, conf={pattern_confidence}<45, structure={_s2_structure_score}<55"
                     )
                     _log_eval_outcome(
                         token_data, 'NO_PATTERN', 'STAGE2_NO_BULLISH_PATTERN',
@@ -5492,7 +5492,7 @@ class EntryGates:
             _td_diag = token_data.get('diagonal_analysis') or {}
             _s2_has_structure = bool(
                 confirmed_pattern or
-                _s2_structure_score >= 50 or
+                _s2_structure_score >= 55 or
                 float((chart_data.get('support_level', 0) if chart_data else 0) or
                       (chart_data.get('support_price', 0) if chart_data else 0) or
                       token_data.get('support_level', 0) or
@@ -5681,7 +5681,7 @@ class EntryGates:
                 )
                 signal_type = self._compute_signal_type(pattern_score, pressure_score)
 
-            if pattern_score < 15 and _s2_structure_score < 50:
+            if pattern_score < 15 and _s2_structure_score < 55:
                 if METRICS_DB_AVAILABLE and metrics_db:
                     try:
                         metrics_db.add_rejection_reason('STAGE2_NO_PATTERN')
@@ -5689,12 +5689,12 @@ class EntryGates:
                         pass
                 _log_eval_outcome(
                     token_data, 'NO_PATTERN', 'STAGE2_NO_PATTERN',
-                    f"Pressure {pressure_score}/100, pattern={pattern_score}<15, structure={_s2_structure_score}<50"
+                    f"Pressure {pressure_score}/100, pattern={pattern_score}<15, structure={_s2_structure_score}<55"
                 )
                 return {
                     'passed': False,
                     'defer_reason': (
-                        f"STAGE2_NO_PATTERN: pattern_score={pattern_score}<15, structure={_s2_structure_score}<50, "
+                        f"STAGE2_NO_PATTERN: pattern_score={pattern_score}<15, structure={_s2_structure_score}<55, "
                         f"pressure={pressure_score}/100. Wait for pattern or structure."
                     ),
                     'defer_resume_stage': 2,
@@ -5720,8 +5720,8 @@ class EntryGates:
                     f"gate logic error, investigate immediately"
                 )
 
-        # ── Pressure contribution (0-25 pts) ──────────────────────────────────
-        pressure_contribution = min(25, int(pressure_score * 0.28))
+        # ── Pressure contribution (0-28 pts) ──────────────────────────────────
+        pressure_contribution = min(28, int(pressure_score * 0.30))
 
         # Task #17: Stage 2 pass counter (now Stage 2 always runs)
         if METRICS_DB_AVAILABLE and metrics_db:
@@ -5730,14 +5730,14 @@ class EntryGates:
             except Exception:
                 pass
 
-        # ── Stage 3: ENTRY QUALITY (Apr 2026 rewrite) ────────────────────────
-        # Stage 3 is ONLY about entry timing. Security checks moved to Pipeline 0.
-        # Checks: resistance distance, breakout confirmation, risk/reward, entry alignment
-        ctx_penalty = int(token_data.get('s3_contextual_penalty', 0) or 0)
+        # ── Stage 3: BINARY ENTRY TIMING FILTER (Apr 2026 v2) ──────────────
+        # Stage 3 is a pure PASS/DEFER gate. No score influence.
+        # Bad entry timing → DEFER. Good timing → PASS unchanged.
+        # PND recovery / blow-off conditions → size_down (not score penalty).
 
         if resume_from_stage <= 3:
-            ctx_penalty = 0
             _s3_name = token_data.get('name', '?')
+            _s3_defer_reason = None
 
             try:
                 _s3_closes = [float(c.get('close', 0) or 0) for c in (candle_data or []) if float(c.get('close', 0) or 0) > 0]
@@ -5753,46 +5753,78 @@ class EntryGates:
 
                 if _s3_res > 0 and _s3_current > 0:
                     _res_dist_pct = ((_s3_res - _s3_current) / _s3_current) * 100
-                    if 0 < _res_dist_pct < 5:
-                        ctx_penalty += 10
-                        logger.info(f"   ⚠️ STAGE3_NEAR_RESISTANCE [{_s3_name}]: {_res_dist_pct:.1f}% to resistance — -10pts")
+                    if 0 < _res_dist_pct < 3:
+                        _s3_defer_reason = (
+                            f"STAGE3_NEAR_RESISTANCE: price is {_res_dist_pct:.1f}% from resistance — "
+                            f"too close to ceiling, wait for breakout or pullback"
+                        )
+                        logger.info(f"   ⛔ STAGE3_NEAR_RESISTANCE [{_s3_name}]: {_res_dist_pct:.1f}% to resistance — DEFER")
 
-                _is_breakout_entry = bool(force_entry_type == 'BREAKOUT' or token_data.get('entry_type') == 'BREAKOUT')
-                if _is_breakout_entry and vol_ratio < 1.5:
-                    ctx_penalty += 12
-                    logger.info(f"   ⚠️ STAGE3_WEAK_BREAKOUT [{_s3_name}]: breakout but vol={vol_ratio:.1f}x < 1.5x — -12pts")
+                if not _s3_defer_reason:
+                    _is_breakout_entry = bool(
+                        force_entry_type == 'BREAKOUT' or
+                        token_data.get('entry_type') == 'BREAKOUT' or
+                        (pipeline_path == 'MOMENTUM') or
+                        (_s3_res > 0 and _s3_current > _s3_res)
+                    )
+                    if _is_breakout_entry and vol_ratio < 1.3:
+                        _s3_defer_reason = (
+                            f"STAGE3_WEAK_BREAKOUT: breakout entry but vol={vol_ratio:.1f}x < 1.3x — "
+                            f"insufficient volume conviction, wait for confirmation"
+                        )
+                        logger.info(f"   ⛔ STAGE3_WEAK_BREAKOUT [{_s3_name}]: vol={vol_ratio:.1f}x < 1.3x — DEFER")
 
-                if _s3_res > 0 and _s3_sup > 0 and _s3_current > 0:
+                if not _s3_defer_reason and _s3_res > 0 and _s3_sup > 0 and _s3_current > 0:
                     _upside_pct = ((_s3_res - _s3_current) / _s3_current) * 100
                     _downside_pct = ((_s3_current - _s3_sup) / _s3_current) * 100
-                    if _upside_pct < 10 or _downside_pct > 10:
-                        ctx_penalty += 8
+                    if _upside_pct < 8 and _downside_pct > 12:
+                        _s3_defer_reason = (
+                            f"STAGE3_BAD_RR: upside={_upside_pct:.1f}% downside={_downside_pct:.1f}% — "
+                            f"unfavorable risk/reward, wait for better entry"
+                        )
                         logger.info(
-                            f"   ⚠️ STAGE3_BAD_RR [{_s3_name}]: "
-                            f"upside={_upside_pct:.1f}% downside={_downside_pct:.1f}% — -8pts"
+                            f"   ⛔ STAGE3_BAD_RR [{_s3_name}]: "
+                            f"upside={_upside_pct:.1f}% downside={_downside_pct:.1f}% — DEFER"
                         )
 
-                if token_data.get('s3_near_resistance'):
-                    ctx_penalty += 5
-                if token_data.get('s3_pump_speed_high'):
-                    ctx_penalty += 6
-
             except Exception as _s3_err:
-                logger.debug(f"   Stage 3 entry quality calc error: {_s3_err}")
+                logger.debug(f"   Stage 3 entry timing calc error: {_s3_err}")
 
-            _pnd_penalty = int(token_data.get('s3_lifetime_pnd_penalty', 0) or 0)
-            if _pnd_penalty > 0:
-                ctx_penalty += _pnd_penalty
-                logger.info(f"   ⚠️ LIFETIME_PND_PENALTY [{_s3_name}]: -{_pnd_penalty}pts (recovery override)")
+            if _s3_defer_reason:
+                if METRICS_DB_AVAILABLE and metrics_db:
+                    try:
+                        metrics_db.add_rejection_reason('STAGE3_ENTRY_TIMING')
+                    except Exception:
+                        pass
+                _log_eval_outcome(
+                    token_data, 'S3', 'STAGE3_ENTRY_TIMING',
+                    _s3_defer_reason[:500]
+                )
+                return {
+                    'passed': False,
+                    'defer_reason': _s3_defer_reason,
+                    'defer_resume_stage': 3,
+                    'entry_score': 0,
+                    'signal_tier': 'DEFER',
+                    'entry_type': 'NONE',
+                }
 
-            _blowoff_penalty = int(token_data.get('blow_off_hl_penalty', 0) or 0)
-            if _blowoff_penalty > 0:
-                ctx_penalty += _blowoff_penalty
-                logger.info(f"   ⚠️ BLOW_OFF_HL_PENALTY [{_s3_name}]: -{_blowoff_penalty}pts (higher-low defer)")
+            _pnd_recovery = int(token_data.get('s3_lifetime_pnd_penalty', 0) or 0)
+            if _pnd_recovery > 0:
+                current_size = token_data.get('size_adjustment', 1.0)
+                token_data['size_adjustment'] = min(current_size, 0.5)
+                token_data['size_down_reasons'] = token_data.get('size_down_reasons', []) + ['PND_RECOVERY']
+                logger.info(f"   ⚠️ PND_RECOVERY_SIZE_DOWN [{_s3_name}]: size_adjustment=0.5x (recovery override)")
 
-            token_data['s3_contextual_penalty'] = ctx_penalty
-            if ctx_penalty > 0:
-                logger.info(f"   📊 STAGE3_ENTRY_QUALITY [{_s3_name}]: total penalty=-{ctx_penalty}pts")
+            _blowoff_flag = int(token_data.get('blow_off_hl_penalty', 0) or 0)
+            if _blowoff_flag > 0:
+                current_size = token_data.get('size_adjustment', 1.0)
+                token_data['size_adjustment'] = min(current_size, 0.5)
+                token_data['size_down_reasons'] = token_data.get('size_down_reasons', []) + ['BLOW_OFF_HL']
+                logger.info(f"   ⚠️ BLOW_OFF_SIZE_DOWN [{_s3_name}]: size_adjustment=0.5x (higher-low caution)")
+
+            token_data['s3_contextual_penalty'] = 0
+            logger.info(f"   ✅ STAGE3_PASS [{_s3_name}]: entry timing acceptable")
 
         if resume_from_stage <= 3 and METRICS_DB_AVAILABLE and metrics_db:
             try:
@@ -5804,13 +5836,14 @@ class EntryGates:
         stage_gate_penalty = min(0.5, float(token_data.get('stage_gate_penalty', 0) or 0))
         stage_score_adj    = max(0.0, stage_score - stage_gate_penalty)
 
-        # ── Structure bonus (Apr 2026) ────────────────────────────────────────
+        # ── Structure bonus (Apr 2026 v2) ─────────────────────────────────────
         _struct_score = int(token_data.get('structure_score', 0) or 0)
-        _structure_bonus = 10 if _struct_score >= 60 else (5 if _struct_score >= 40 else 0)
+        _structure_bonus = 15 if _struct_score >= 60 else (8 if _struct_score >= 40 else 0)
 
         # ── Final score (0-100) ────────────────────────────────────────────────
+        # Stage 3 is now binary (PASS/DEFER) — no penalty subtraction.
         raw_score   = stage_score_adj + pattern_score + volume_score + pressure_contribution + _structure_bonus
-        total_score = max(0, min(100, int(raw_score) - ctx_penalty))
+        total_score = max(0, min(100, int(raw_score)))
 
         token_data['score_factors'] = {
             'stage': round(stage_score_adj, 1),
@@ -5818,7 +5851,6 @@ class EntryGates:
             'volume': round(volume_score, 1),
             'pressure': round(pressure_contribution, 1),
             'structure': _structure_bonus,
-            'penalty': -ctx_penalty,
         }
 
         # Task #17: Log all-token pipeline score for distribution tracking
@@ -5849,7 +5881,7 @@ class EntryGates:
                 f"   ⏩ STAGE4_BYPASS [{token_name}]: "
                 f"score={total_score}/100 tier={_bypass_tier} type={_bypass_entry} | "
                 f"stage={stage_score_adj:.0f} pat={pattern_score} vol={volume_score} "
-                f"pressure={pressure_contribution} penalty=-{ctx_penalty}"
+                f"pressure={pressure_contribution} struct={_structure_bonus}"
             )
             _log_eval_outcome(
                 token_data, 'S4', 'S4_BYPASS',
@@ -5876,12 +5908,12 @@ class EntryGates:
             _s4_confirmed_pat or
             _s4_pattern_stage in _s4_valid_stages or
             _s4_pattern_conf >= 45 or
-            _s4_structure_sc >= 50
+            _s4_structure_sc >= 55
         )
 
         if not _s4_has_pattern_or_structure:
             _gate_reason = (
-                f"conf={_s4_pattern_conf}<45, structure={_s4_structure_sc}<50, "
+                f"conf={_s4_pattern_conf}<45, structure={_s4_structure_sc}<55, "
                 f"stage={_s4_pattern_stage}, no confirmed pattern"
             )
             if METRICS_DB_AVAILABLE and metrics_db:
@@ -5948,14 +5980,14 @@ class EntryGates:
         else:
             _log_eval_outcome(
                 token_data, 'LOW_SCORE', 'STAGE_SCORE_LOW',
-                f"score {total_score}/100 below 50 (stage={stage_score_adj:.0f} pat={pattern_score} vol={volume_score} struct_bonus={_structure_bonus} penalty=-{ctx_penalty})"
+                f"score {total_score}/100 below 50 (stage={stage_score_adj:.0f} pat={pattern_score} vol={volume_score} struct_bonus={_structure_bonus} pressure={pressure_contribution})"
             )
             return {
                 'passed': False,
                 'defer_reason': (
                     f"STAGE_SCORE_LOW: Entry score {total_score}/100 below 50pt minimum "
                     f"(stage={stage_score_adj:.0f} pattern={pattern_score} vol={volume_score} "
-                    f"struct_bonus={_structure_bonus} pressure={pressure_contribution} penalty=-{ctx_penalty})."
+                    f"struct_bonus={_structure_bonus} pressure={pressure_contribution})."
                 ),
                 'defer_resume_stage': 2,
                 'entry_score': total_score,
@@ -6058,7 +6090,7 @@ class EntryGates:
             f"score={total_score}/100 tier={signal_tier} type={entry_type} | "
             f"stage={stage_score_adj:.0f} pat={pattern_score} vol={volume_score} "
             f"struct_bonus={_structure_bonus} pressure={pressure_contribution} "
-            f"penalty=-{ctx_penalty} structure_score={_struct_score} "
+            f"structure_score={_struct_score} "
             f"(resumed_from_stage={resume_from_stage})"
         )
 
