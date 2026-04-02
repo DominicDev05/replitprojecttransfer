@@ -3321,6 +3321,12 @@ class PumpFunSecurityGate:
                 'flags': []
             }
             
+            if market_cap < 500_000 and holder_density > 25:
+                reason = f"SUSPICIOUS_HOLDER_DENSITY: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f}/1K MC > 25) — hard block"
+                logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
+                density_details['flags'].append('suspicious_holder_density_extreme')
+                return SecurityCheckResponse(result=CheckResult.BLOCK, reason="suspicious_holder_density", details=density_details)
+
             if holders > high * 3:
                 reason = f"HOLDER_DENSITY_EXTREME: {holders} holders at ${market_cap/1000:.0f}K MC (expected max {high}) — likely sybil/bot farm"
                 logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
@@ -3340,6 +3346,11 @@ class PumpFunSecurityGate:
                 return SecurityCheckResponse(result=CheckResult.BLOCK, reason="holder_distribution_concentrated", details=density_details)
             
             penalty = 0.0
+            if market_cap < 500_000 and holder_density > 15:
+                density_details['flags'].append('suspicious_holder_density')
+                penalty += 0.25
+                logger.info(f"   ⚠️ [HOLDER_DENSITY | SUSPICIOUS] {token_address[:8]}: density={holder_density:.1f}/1K MC > 15 at sub-500K MC — -25pt penalty")
+            
             if holders > high * 2:
                 density_details['flags'].append('high_holder_count')
                 penalty += 0.10

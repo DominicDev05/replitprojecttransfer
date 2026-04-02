@@ -135,8 +135,14 @@ def _universal_validate(
                 wick_ratios.append((candle_range - body_proxy) / body_proxy)
     if wick_ratios:
         avg_wick_ratio = sum(wick_ratios) / len(wick_ratios)
-        if avg_wick_ratio > 1.5:
-            return False, f"noisy structure (avg wick/body {avg_wick_ratio:.1f} > 1.5)"
+        _noise_threshold = 1.5
+        if chart_data:
+            _vol_5m = float(chart_data.get('volume_5m', 0) or chart_data.get('volume_5min', 0) or 0)
+            _mc = float(chart_data.get('market_cap', 0) or chart_data.get('marketCap', 0) or 0)
+            if _mc > 0 and _vol_5m > 0 and (_vol_5m / _mc * 100) > 3.0:
+                _noise_threshold = 2.0
+        if avg_wick_ratio > _noise_threshold:
+            return False, f"noisy structure (avg wick/body {avg_wick_ratio:.1f} > {_noise_threshold})"
 
     # 3. Trend context — only enforce for bullish directional patterns
     if pattern_type in ('ascending_triangle', 'bull_flag'):
@@ -233,10 +239,15 @@ def _detect_ascending_triangle(highs, lows, closes, volumes,
     if resistance <= 0:
         return None
 
-    # Require >= 3 touches within 3% band (tightened from 5%)
     touches = [(idx, v) for idx, v in top_pairs
                if abs(v - resistance) / resistance <= 0.03]
-    if len(touches) < 3:
+    _min_touches = 3
+    if len(swing_lows) >= 3:
+        _sl_vals = [v for _, v in swing_lows[-3:]]
+        _hl_confirm = all(_sl_vals[i] < _sl_vals[i+1] for i in range(len(_sl_vals)-1))
+        if _hl_confirm:
+            _min_touches = 2
+    if len(touches) < _min_touches:
         return None
 
     # Pattern span: distance from first to last touch must be >= 12 candles

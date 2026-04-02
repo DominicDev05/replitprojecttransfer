@@ -236,7 +236,7 @@ GATE_CONFIG = {
     'pnd_dump_threshold_pct': -50.0,  # followed by dump of -50%
     'pnd_cycle_time_hours': 3.0,  # within 3 hours
     'pnd_vertical_dump_threshold_pct': -30.0,  # or 2+ vertical dumps >-30%
-    'pnd_vertical_dump_count': 2,  # number of vertical dumps required
+    'pnd_vertical_dump_count': 3,  # Task #40: Raised from 2 to 3 (normal Pump.fun volatility caught too often)
     
     # 🔥 FALLING KNIFE GATE (Jan 28, 2026) - Expert analysis
     # Prevents buying into sustained downtrends (lower-lows)
@@ -288,7 +288,7 @@ GATE_CONFIG = {
     # Early winners often show only 20-25% before real ignition; now only truly stagnant tokens earn defer
     'enable_dead_token_filter': True,
     'dead_token_age_threshold_min': 120,  # Check tokens >120 min old (was 90)
-    'dead_token_pump_threshold_pct': 30.0,  # Must have pumped ≥30% from first range (was 20%)
+    'dead_token_pump_threshold_pct': 15.0,  # Task #40: Lowered from 30% to 15% (28% gains were being blocked)
     
     # Pump History Killer - Enhanced P&D detection
     'pump_history_killer_pump_pct': 300.0,  # ≥300% pump
@@ -524,6 +524,7 @@ class EntryGates:
                             'pipeline_path': token_data.get('pipeline_path', 'STRUCTURE'),
                             'status': 'Signal',
                             'defer_reason': '',
+                            'score_factors': token_data.get('score_factors', {}),
                         })
                     except Exception:
                         pass
@@ -544,6 +545,7 @@ class EntryGates:
                                 'pipeline_path': token_data.get('pipeline_path', 'STRUCTURE'),
                                 'status': 'Deferred',
                                 'defer_reason': _fp_reason[:80],
+                                'score_factors': token_data.get('score_factors', {}),
                             })
                     except Exception:
                         pass
@@ -1389,6 +1391,7 @@ class EntryGates:
                                 'pipeline_path': token_data.get('pipeline_path', 'STRUCTURE'),
                                 'status': 'Deferred',
                                 'defer_reason': _pipe_defer[:80],
+                                'score_factors': token_data.get('score_factors', {}),
                             }
                             _update_top_candidates(_cand_defer)
                         except Exception:
@@ -1417,6 +1420,7 @@ class EntryGates:
                             'pipeline_path': token_data.get('pipeline_path', 'STRUCTURE'),
                             'status': 'Signal',
                             'defer_reason': '',
+                            'score_factors': token_data.get('score_factors', {}),
                         }
                         _update_top_candidates(_cand_entry)
                     except Exception:
@@ -1675,6 +1679,8 @@ class EntryGates:
             _hb_upper = _hb_raw.upper()
             if _hb_upper.startswith(('STAGE1', 'STAGE2', 'STAGE4')):
                 _hb_stage = _hb_raw
+            elif 'NO_STRUCTURE' in _hb_upper or 'PURE_PUMP' in _hb_upper:
+                _hb_stage = ('STAGE2_' + _hb_raw)[:40]
             else:
                 _hb_stage = ('STAGE3_' + _hb_raw)[:40]
             _hb_reason = '; '.join(hard_block_reasons)[:500]
@@ -3536,22 +3542,28 @@ class EntryGates:
             if pump_pct >= pump_threshold and dump_pct <= dump_threshold and max_price_idx < len(prices) - 5:
                 had_pnd_cycle = True
             
-            vertical_dump_count = 0
+            vertical_dump_count = 0.0
             window_size = 10
-            for i in range(window_size, len(prices)):
+            _total_candles = len(prices)
+            _two_hours_candles = 120
+            for i in range(window_size, _total_candles):
                 window_high = max(prices[i-window_size:i])
                 window_low = prices[i]
                 if window_high > 0:
                     drop_pct = ((window_low - window_high) / window_high) * 100
                     if drop_pct <= vertical_dump_threshold:
                         _recovery_found = False
-                        _recovery_window = min(i + 3, len(prices))
+                        _recovery_window = min(i + 3, _total_candles)
                         if _recovery_window > i:
                             _post_dump_prices = prices[i:_recovery_window]
                             if _post_dump_prices and max(_post_dump_prices) > window_low * 1.15:
                                 _recovery_found = True
                         if not _recovery_found:
-                            vertical_dump_count += 1
+                            _candles_ago = _total_candles - 1 - i
+                            if _candles_ago > _two_hours_candles:
+                                vertical_dump_count += 0.5
+                            else:
+                                vertical_dump_count += 1.0
             
             # Store data for AI learning
             token_data['pnd_pump_pct'] = pump_pct
@@ -4184,10 +4196,11 @@ class EntryGates:
                     )
 
                 _has_higher_lows = False
+                _hl_count_10 = 0
                 if len(lows) >= 4:
-                    _recent_lows = lows[-4:]
-                    _hl_count = sum(1 for j in range(1, len(_recent_lows)) if _recent_lows[j] > _recent_lows[j-1] * 1.005)
-                    _has_higher_lows = _hl_count >= 2
+                    _check_lows = lows[-min(10, len(lows)):]
+                    _hl_count_10 = sum(1 for j in range(1, len(_check_lows)) if _check_lows[j] > _check_lows[j-1] * 1.005)
+                    _has_higher_lows = _hl_count_10 >= 3
 
                 _price_holds_spike = cur_d > 0 and spike_peak_3c > 0 and cur_d >= spike_peak_3c * 0.70
 
@@ -4208,10 +4221,22 @@ class EntryGates:
                     return [(False, reason, True)]
                 elif (gain_3c > 30 and lower_high and vol_pct_of_mc > 15
                         and price_off_spike and net_selling):
-                    _exempt = 'higher_lows' if _has_higher_lows else 'price_holds_70pct'
-                    logger.info(
-                        f"   ✅ [BLOW_OFF_EXEMPT] {token_name}: spike +{gain_3c:.0f}% but {_exempt} detected — not a blow-off"
-                    )
+                    if _has_higher_lows:
+                        reason = (
+                            f"BLOW_OFF_HL_DEFER: spike +{gain_3c:.0f}% but "
+                            f"{_hl_count_10} higher lows in last 10 candles — "
+                            f"3-min defer with -10pt penalty instead of block"
+                        )
+                        logger.info(
+                            f"   ⚠️ [BLOW_OFF_HL_DEFER] {token_name}: {reason}"
+                        )
+                        token_data['blow_off_hl_penalty'] = 10
+                        return [(False, reason, True)]
+                    else:
+                        _exempt = 'price_holds_70pct'
+                        logger.info(
+                            f"   ✅ [BLOW_OFF_EXEMPT] {token_name}: spike +{gain_3c:.0f}% but {_exempt} detected — not a blow-off"
+                        )
 
             # ================================================================
             # GATE E: Range / Chop Zone Detection (3% equality clusters, 15 candles)
@@ -4414,14 +4439,27 @@ class EntryGates:
             
             if found_pnd:
                 _lpnd_structure = int(token_data.get('structure_score', 0) or token_data.get('pressure_score', 0) or 0)
-                if _lpnd_structure >= 60:
+                _lpnd_pattern_conf = int(token_data.get('pattern_confidence', 0) or 0)
+                _lpnd_has_support = bool(token_data.get('support_level') or token_data.get('support_proximity'))
+                _lpnd_has_asc_tl = bool(token_data.get('ascending_trendline') or token_data.get('ascending_support'))
+                _lpnd_bullish = (
+                    _lpnd_pattern_conf >= 60
+                    or _lpnd_structure >= 60
+                    or (_lpnd_has_support and _lpnd_has_asc_tl)
+                )
+                if _lpnd_bullish:
                     logger.info(
-                        f"   ✅ [LIFETIME_PND_GATE | RECOVERY_PASS] {token_name}: "
-                        f"Past P&D (+{best_pump_pct:.0f}%/{best_dump_pct:.0f}%) but structure_score={_lpnd_structure} >= 60 — allowing"
+                        f"   ⚠️ [LIFETIME_PND_GATE | RECOVERY_PENALTY] {token_name}: "
+                        f"Past P&D (+{best_pump_pct:.0f}%/{best_dump_pct:.0f}%) but bullish structure detected "
+                        f"(pattern_conf={_lpnd_pattern_conf}, structure={_lpnd_structure}, "
+                        f"support={_lpnd_has_support}, asc_tl={_lpnd_has_asc_tl}) — downgrading to -15pt penalty"
                     )
                     result_data['recovery_allowed'] = True
+                    result_data['pnd_recovery_override'] = True
+                    token_data['pnd_recovery_override'] = True
+                    token_data['s3_lifetime_pnd_penalty'] = 15
                     return True, "", result_data
-                reason = f"LIFETIME_PND_DETECTED: Token had +{best_pump_pct:.0f}% pump then {best_dump_pct:.0f}% dump at idx {peak_idx}, structure={_lpnd_structure} < 60 - BLOCKED (repeat P&D)"
+                reason = f"LIFETIME_PND_DETECTED: Token had +{best_pump_pct:.0f}% pump then {best_dump_pct:.0f}% dump at idx {peak_idx}, structure={_lpnd_structure} < 60, pattern_conf={_lpnd_pattern_conf} - BLOCKED (repeat P&D)"
                 logger.warning(f"   🔥 [LIFETIME_PND_GATE | BLOCK] {token_name}: {reason}")
                 return False, reason, result_data
             
@@ -5742,6 +5780,16 @@ class EntryGates:
             except Exception as _s3_err:
                 logger.debug(f"   Stage 3 entry quality calc error: {_s3_err}")
 
+            _pnd_penalty = int(token_data.get('s3_lifetime_pnd_penalty', 0) or 0)
+            if _pnd_penalty > 0:
+                ctx_penalty += _pnd_penalty
+                logger.info(f"   ⚠️ LIFETIME_PND_PENALTY [{_s3_name}]: -{_pnd_penalty}pts (recovery override)")
+
+            _blowoff_penalty = int(token_data.get('blow_off_hl_penalty', 0) or 0)
+            if _blowoff_penalty > 0:
+                ctx_penalty += _blowoff_penalty
+                logger.info(f"   ⚠️ BLOW_OFF_HL_PENALTY [{_s3_name}]: -{_blowoff_penalty}pts (higher-low defer)")
+
             token_data['s3_contextual_penalty'] = ctx_penalty
             if ctx_penalty > 0:
                 logger.info(f"   📊 STAGE3_ENTRY_QUALITY [{_s3_name}]: total penalty=-{ctx_penalty}pts")
@@ -5763,6 +5811,15 @@ class EntryGates:
         # ── Final score (0-100) ────────────────────────────────────────────────
         raw_score   = stage_score_adj + pattern_score + volume_score + pressure_contribution + _structure_bonus
         total_score = max(0, min(100, int(raw_score) - ctx_penalty))
+
+        token_data['score_factors'] = {
+            'stage': round(stage_score_adj, 1),
+            'pattern': round(pattern_score, 1),
+            'volume': round(volume_score, 1),
+            'pressure': round(pressure_contribution, 1),
+            'structure': _structure_bonus,
+            'penalty': -ctx_penalty,
+        }
 
         # Task #17: Log all-token pipeline score for distribution tracking
         if METRICS_DB_AVAILABLE and metrics_db:
@@ -6139,9 +6196,8 @@ class IgnitionEngine:
         token_name = token_data.get('name', 'Unknown')
         age_threshold = self.config.get('dead_token_age_threshold_min', 90)
         
-        # 🔧 Jan 22, 2026: Use relaxed threshold in starvation mode
-        normal_pump_threshold = self.config.get('dead_token_pump_threshold_pct', 20.0)
-        relaxed_pump_threshold = 10.0  # Even lower in starvation mode
+        normal_pump_threshold = self.config.get('dead_token_pump_threshold_pct', 15.0)
+        relaxed_pump_threshold = 8.0  # Task #40: Lowered from 10% to 8% in starvation mode
         pump_threshold = self._get_relaxed_threshold('dead_token_pump', normal_pump_threshold, relaxed_pump_threshold)
         
         if token_age_minutes < age_threshold:
@@ -6181,7 +6237,7 @@ class IgnitionEngine:
                             _sorted = sorted(_positive_vols)
                             _median_vol = _sorted[len(_sorted) // 2]
                             _max_recent = max(_recent_vols)
-                            if _median_vol > 0 and _max_recent >= _median_vol * 2.0:
+                            if _median_vol > 0 and _max_recent >= _median_vol * 1.5:
                                 _dt_has_vol_spike = True
                 except Exception:
                     pass

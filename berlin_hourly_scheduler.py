@@ -602,9 +602,6 @@ class BerlinHourlyScheduler:
                     path   = c.get('pipeline_path', '?')
                     status_raw = c.get('status', '?')
                     dreq       = c.get('defer_reason', '')[:50]
-                    # Task #28: "Signal" in the pipeline means the token SCORED as a signal
-                    # candidate — Telegram delivery depends on dedup + bypass guards.
-                    # Rename to avoid confusion with "actually sent".
                     if status_raw == 'Signal':
                         status_display = 'Scored as signal (check log for send)'
                     else:
@@ -614,7 +611,13 @@ class BerlinHourlyScheduler:
                     top_candidates_text += f"   Status: {status_display}"
                     if dreq:
                         top_candidates_text += f" ({dreq})"
-                    top_candidates_text += "\n\n"
+                    top_candidates_text += "\n"
+                    _sf = c.get('score_factors', {})
+                    if _sf:
+                        _sf_sorted = sorted(_sf.items(), key=lambda x: abs(x[1]), reverse=True)[:5]
+                        _sf_parts = [f"{k}:{v:+.0f}" for k, v in _sf_sorted]
+                        top_candidates_text += f"   Factors: {' | '.join(_sf_parts)}\n"
+                    top_candidates_text += "\n"
             else:
                 top_candidates_text += "   No candidates tracked yet\n"
             # Clear file so next hour starts fresh (hourly window semantics)
@@ -623,6 +626,40 @@ class BerlinHourlyScheduler:
         except Exception:
             top_candidates_text += "   No candidates tracked yet\n"
         
+        ai_rejection_text = ""
+        try:
+            from models import AIRejection as _AIR
+            from app import db as _db_air, app as _app_air
+            import datetime as _dt_air
+            _air_end = hour_slot.astimezone(_dt_air.timezone.utc).replace(tzinfo=None)
+            _air_start = _air_end - timedelta(hours=1)
+            with _app_air.app_context():
+                _rejections = _db_air.session.query(_AIR).filter(
+                    _AIR.rejection_timestamp >= _air_start,
+                    _AIR.rejection_timestamp < _air_end,
+                ).order_by(_AIR.ai_confidence.desc()).limit(10).all()
+                if _rejections:
+                    _cat_counts = {}
+                    for r in _rejections:
+                        cat = r.rejection_category or 'UNKNOWN'
+                        _cat_counts[cat] = _cat_counts.get(cat, 0) + 1
+                    ai_rejection_text = f"🤖 AI REJECTIONS ({len(_rejections)} this hour)\n\n"
+                    _cat_parts = [f"{k}: {v}" for k, v in sorted(_cat_counts.items(), key=lambda x: x[1], reverse=True)]
+                    ai_rejection_text += f"By category: {' | '.join(_cat_parts)}\n"
+                    _top_rej = _rejections[:3]
+                    for r in _top_rej:
+                        _r_name = (r.token_symbol or r.token_name or '?')[:12]
+                        _r_conf = r.ai_confidence or 0
+                        _r_conv = r.ai_conviction or 0
+                        _r_mc = r.market_cap or 0
+                        _r_reason = (r.rejection_reason or '')[:60]
+                        ai_rejection_text += (
+                            f"  • {_r_name} conf={_r_conf:.0f} conv={_r_conv} "
+                            f"MC=${_r_mc/1000:.0f}K — {_r_reason}\n"
+                        )
+        except Exception:
+            pass
+
         # ── Defer Audit accuracy snippet (Task #13) ──────────────────────────
         defer_accuracy_snippet = ""
         try:
@@ -676,6 +713,8 @@ class BerlinHourlyScheduler:
         )
         if watchlist_text:
             report += f"\n{sep}\n{watchlist_text}"
+        if ai_rejection_text:
+            report += f"\n{sep}\n{ai_rejection_text}"
         report += (
             f"\n{sep}\n"
             f"{top_candidates_text}"
