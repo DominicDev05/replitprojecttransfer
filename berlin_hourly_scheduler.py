@@ -395,20 +395,13 @@ class BerlinHourlyScheduler:
         defer_text += f"\nStage 2 (No Pattern / Pressure): {s2_defers} blocked{s2_warn}\n"
         defer_text += _pass_arrow(s2_passed, "Stage 3")
 
-        # Stage 3 — all gates total, with sub-breakdown
-        defer_text += f"\nStage 3 (All Gates):             {s3_total_blocked} blocked\n"
+        defer_text += f"\nStage 3 (Entry Quality):         {s3_total_blocked} blocked\n"
         if s3_total_blocked > 0:
             bk_lines = []
-            if s3_fk_defers:    bk_lines.append(f"    Falling Knife:   {s3_fk_defers}")
-            if s3_dt_defers:    bk_lines.append(f"    Dead Token:      {s3_dt_defers}")
-            if s3_defers:       bk_lines.append(f"    Real Flag:       {s3_defers}")
-            if s3_holder_defers: bk_lines.append(f"    Holder Conc.:    {s3_holder_defers}")
-            if s3_wyckoff_defers: bk_lines.append(f"    Wyckoff:         {s3_wyckoff_defers}")
-            if s3_struct_defers: bk_lines.append(f"    Structure:       {s3_struct_defers}")
-            if s3_pump_defers:  bk_lines.append(f"    Pump History:    {s3_pump_defers}")
             if s3_near_res_defers: bk_lines.append(f"    Near Resistance: {s3_near_res_defers}")
-            if s3_young_down_defers: bk_lines.append(f"    Young Downtrend: {s3_young_down_defers}")
-            if s3_other_defers: bk_lines.append(f"    Other gates:     {s3_other_defers}")
+            if s3_pump_defers:  bk_lines.append(f"    Bad R/R:         {s3_pump_defers}")
+            if s3_fk_defers:    bk_lines.append(f"    Falling Knife:   {s3_fk_defers}")
+            if s3_other_defers: bk_lines.append(f"    Other:           {s3_other_defers}")
             if bk_lines:
                 defer_text += "  breakdown:\n" + "\n".join(bk_lines) + "\n"
         defer_text += _pass_arrow(s3_passed, "Stage 4")
@@ -437,7 +430,7 @@ class BerlinHourlyScheduler:
         stage_defer_map = {
             'Stage 1 (Bad Phase)': s1_defers,
             'Stage 2 (No Pattern / Pressure)': s2_defers,
-            'Stage 3 (All Gates)': s3_total_blocked,
+            'Stage 3 (Entry Quality)': s3_total_blocked,
             'Stage 4 (All Gates)': s4_total_blocked,
         }
         bottleneck_stage, bottleneck_count = max(stage_defer_map.items(), key=lambda x: x[1])

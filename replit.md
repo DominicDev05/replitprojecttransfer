@@ -15,31 +15,51 @@ NO SAFETY FILTERS FOR ACTIVE POSITIONS - Once monitoring starts, decisions are O
 
 ## System Architecture
 
-### Core Pipeline and Features
-The system employs a multi-stage pipeline for token discovery, filtering, and analysis, culminating in an AI consensus system with rejection learning. All signals are classified as BUY or REJECT, with BUY signals requiring high AI confidence, conviction, and passage through pattern and safety gates, always utilizing a LayeredExitSystem with failsafe protection.
+### Core Pipeline Architecture (Apr 2026 Restructure)
+The pipeline separates three concerns: QUALITY, SAFETY, and TIMING.
 
-Key features include:
--   **Smart Entry Gates**: Pre-SuperAI filtering based on ATH, volume, and price action. Includes Anti-Falling-Knife Architecture and specific defer gates for holder data unavailability, absence of bullish patterns, and near-resistance conditions for low-conviction entries.
+**Pipeline 0 — Security Layer** (pre-Stage-1):
+-   Holder density analysis: expected holder ranges per MC, sybil/bot detection
+-   Holder distribution check: top-10 concentration blocks (>60% block, >40% flag)
+-   LIFETIME_PND with recovery clause (structure_score >= 60 allows past P&D tokens)
+-   PND_VERTICAL_DUMPS: requires 3+ unrecovered dumps (was 2)
+-   PND_CYCLE, PUMP_HISTORY_KILLER
+-   Wallet cluster detection, mint/freeze authority checks
+-   Pump.fun origin verification, LP lock verification
+
+**Stage 1 — Momentum/Lifecycle**:
+-   Token lifecycle classification (accumulation, breakout, distribution)
+-   Live regime classifier (blocks distribution/dead rebound)
+-   Blow-off detection with higher-lows and price-holds-70% exemptions
+
+**Stage 2 — Structure/Pattern** (conf threshold lowered to 45):
+-   Structure Score (0-100): higher_lows + trendline + resistance_touches + volume_trend + consolidation
+-   Pass logic: pattern_conf >= 45 OR structure_score >= 50
+-   Pattern scoring reweighted: 30/22/15/0 (was 25/18/12/0)
+-   Allows developing setups, not just textbook patterns
+
+**Stage 3 — Entry Quality** (rewritten, no security):
+-   Resistance distance check (<5% = penalty)
+-   Breakout confirmation (volume < 1.5x = penalty)
+-   Risk/reward check (upside < 10% or downside > 10% = penalty)
+-   Entry alignment (breakout/support/trend validation)
+
+**Stage 4 — Final Decision** (re-enabled, STAGE4_BYPASS=False):
+-   Simple rule: score >= 50 AND conf >= 45 → SEND SIGNAL
+-   Score tiers: STRONG_BUY (75+), BUY (60+), SPECULATIVE (50+)
+-   Volume scoring reweighted: 30/22/12/5 (was 25/18/10/4)
+-   Structure bonus: +10 (score>=60), +5 (score>=40)
+-   No hidden filters after this point
+
+### Additional Features
 -   **Ignition Engine**: Identifies tokens poised to pump using an "Ignition Score."
--   **Age Zone System & DEDE**: Categorizes tokens by age and defers entry decisions for tokens deemed `TOO_EARLY` or `WAITING_FOR_EXPANSION`.
--   **Dead Token Filter & Pump History Killer**: Blocks unsuitable tokens based on past performance.
--   **Holder Analysis & Contextual Distribution Detection**: Identifies and blocks suspicious token allocations.
--   **AI Learning & Chart Analysis**: Utilizes ChartAnalyzer for technical indicators with 25 sub-factors for AI learning and a new `BullishPatternDetector` module for identifying various chart patterns and calculating a pressure score.
--   **Security & Risk Management**: Multi-layer security for rug protection, red flag filtering, LP lock verification, and real-time rug pull detection. This includes `ATH Spike Top Guard` and `Post-Pump Dump Gate` to prevent entries into volatile or declining assets.
+-   **AI Learning & Chart Analysis**: ChartAnalyzer with 25 sub-factors, BullishPatternDetector for chart patterns and pressure score.
 -   **Regime Guard Authority Layer**: Top-level exit authority, enforcing 100% sells for defensive exits.
--   **Structure Priority System**: Dynamically weights trendline versus support signals.
--   **Projected Structure Detector**: Detects and projects bearish trendlines to defer entries.
--   **Three-Layer Exit Architecture**: Incorporates ROI Autopilot, Anticipatory Exit, Contextual Exit, and a Defensive Exit with a Hybrid Stop-Loss System. Features `Dynamic TP Allocation` based on momentum scores, a `5-TP Ladder with tp_fires_count Guard`, and `1-Touch Trendline Memory`.
--   **Hybrid Stop-Loss System**: 3-mode context-aware system (Hard Stop, Behavior-Based Exits, Structural Exits).
--   **FAILSAFE Redesign**: Mode-aware FAILSAFE with cooldowns and adjusted thresholds.
--   **Kill-Switch Enhancements**: Expanded thresholds and enforced 100% sells, with a refined trendline check.
--   **Performance Optimization**: ATR-adaptive S/R validation, graduated conviction penalty, dominant structure scanning, softened trendline retest logic, and structure-governed TP system.
+-   **Three-Layer Exit Architecture**: ROI Autopilot, Anticipatory Exit, Contextual Exit, Defensive Exit with Hybrid Stop-Loss.
+-   **Hybrid Stop-Loss System**: 3-mode context-aware (Hard Stop, Behavior-Based, Structural Exits).
 -   **Watchlist System**: Continuous token monitoring for setups developing over time.
--   **Entry Quality & Gate Overhaul**: Includes fixes for trendline-aware range gates, per-gate rejection counters, and weighted penalty scoring. `Zero-Bullish-Signal Entry DEFER` prevents entries without directional reasons.
--   **Advanced Exit Logic**: Pullback-aware TPs, absolute runner protection, post-entry P&D reclassification, and profit-taking improvements including `Consolidation Detection` and `ZOO-Guard`.
 -   **Conviction-Based Position Sizing**: Position size scales with conviction and holder distribution.
 -   **Re-entry Cooldown**: Prevents re-entering recently closed tokens for a specified period.
--   **4-Stage Dual-Path Entry Pipeline**: A score-based confidence pipeline replacing a simple pass/fail model, categorizing entries as STRONG_BUY, BUY, or SPECULATIVE based on momentum, structure, patterns, and contextual penalties.
 
 ### UI/UX
 A Flask-based web interface manages API endpoints and signal messaging, with extensive polish for clearer user communication.

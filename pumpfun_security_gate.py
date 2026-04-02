@@ -3272,6 +3272,104 @@ class PumpFunSecurityGate:
         logger.info(f"   Thresholds: Top holder ≤40%, Top 5 ≤65%")
         logger.info(f"   🛡️ Wallet Cluster Detection: Block if 3+ wallets from same source hold >25%")
     
+    def _check_holder_density(self, token_address: str, dexscreener_data: Optional[Dict[str, Any]] = None) -> Optional[SecurityCheckResponse]:
+        """
+        Pipeline 0 — Holder Density Analysis (Apr 2026)
+        
+        Detects fake organic growth by comparing holder count against expected ranges
+        for a given market cap. Also checks top-10 holder distribution.
+        
+        Returns SecurityCheckResponse or None if data unavailable.
+        """
+        try:
+            market_cap = 0.0
+            holders = 0
+            top10_pct = 0.0
+            
+            if dexscreener_data:
+                market_cap = float(dexscreener_data.get('marketCap', 0) or dexscreener_data.get('market_cap', 0) or 0)
+                holders = int(dexscreener_data.get('holders', 0) or dexscreener_data.get('holder_count', 0) or 0)
+                top_holders = dexscreener_data.get('topHolders', [])
+                if top_holders and len(top_holders) >= 10:
+                    top10_pct = sum(float(h.get('percent', 0) or h.get('pct', 0) or 0) for h in top_holders[:10])
+                    if top10_pct > 1:
+                        pass
+                    else:
+                        top10_pct = top10_pct * 100
+            
+            if market_cap <= 0 or holders <= 0:
+                logger.debug(f"   ℹ️ Holder density: No MC/holder data for {token_address[:8]}, skipping")
+                return None
+            
+            def expected_holders(mc):
+                if mc < 150_000:
+                    return (200, 1200)
+                elif mc < 300_000:
+                    return (500, 2500)
+                else:
+                    return (1000, 5000)
+            
+            low, high = expected_holders(market_cap)
+            holder_density = holders / (market_cap / 1000) if market_cap > 0 else 0
+            
+            density_details = {
+                'holders': holders,
+                'market_cap': market_cap,
+                'holder_density': round(holder_density, 2),
+                'expected_range': (low, high),
+                'top10_pct': round(top10_pct, 1),
+                'flags': []
+            }
+            
+            if holders > high * 3:
+                reason = f"HOLDER_DENSITY_EXTREME: {holders} holders at ${market_cap/1000:.0f}K MC (expected max {high}) — likely sybil/bot farm"
+                logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
+                density_details['flags'].append('extreme_holder_count')
+                return SecurityCheckResponse(result=CheckResult.BLOCK, reason="holder_density_extreme", details=density_details)
+            
+            if market_cap < 200_000 and holders > 5000:
+                reason = f"HOLDER_DENSITY_SUSPICIOUS: {holders} holders at ${market_cap/1000:.0f}K MC (sub-200K with >5000 holders)"
+                logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
+                density_details['flags'].append('low_mc_high_holders')
+                return SecurityCheckResponse(result=CheckResult.BLOCK, reason="holder_density_low_mc", details=density_details)
+            
+            if top10_pct > 60:
+                reason = f"HOLDER_DISTRIBUTION_CONCENTRATED: Top 10 holders control {top10_pct:.1f}% (>60% threshold)"
+                logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
+                density_details['flags'].append('top10_concentrated')
+                return SecurityCheckResponse(result=CheckResult.BLOCK, reason="holder_distribution_concentrated", details=density_details)
+            
+            penalty = 0.0
+            if holders > high * 2:
+                density_details['flags'].append('high_holder_count')
+                penalty += 0.10
+                logger.info(f"   ⚠️ [HOLDER_DENSITY | FLAG] {token_address[:8]}: {holders} holders above 2x expected ({high*2})")
+            
+            if top10_pct > 40:
+                density_details['flags'].append('top10_moderately_concentrated')
+                penalty += 0.10
+                logger.info(f"   ⚠️ [HOLDER_DENSITY | FLAG] {token_address[:8]}: Top 10 hold {top10_pct:.1f}% (>40%)")
+            
+            if holders < low:
+                density_details['flags'].append('weak_adoption')
+                penalty += 0.05
+                logger.info(f"   ⚠️ [HOLDER_DENSITY | FLAG] {token_address[:8]}: {holders} holders below expected min ({low})")
+            
+            if penalty > 0:
+                return SecurityCheckResponse(
+                    result=CheckResult.UNKNOWN,
+                    reason="holder_density_flagged",
+                    details=density_details,
+                    confidence_penalty=penalty
+                )
+            
+            logger.info(f"   ✅ [HOLDER_DENSITY | PASS] {token_address[:8]}: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f})")
+            return SecurityCheckResponse(result=CheckResult.PASS, reason="holder_density_ok", details=density_details)
+            
+        except Exception as e:
+            logger.debug(f"   ℹ️ Holder density check error for {token_address[:8]}: {e}")
+            return None
+    
     async def verify_pumpfun_origin(self, token_address: str) -> Tuple[bool, Dict[str, Any]]:
         """
         🔥 NEW Dec 12, 2025: Verify token originated from Pump.fun bonding curve
@@ -3635,6 +3733,13 @@ class PumpFunSecurityGate:
             details=origin_details
         )
         all_checks.append(('origin', origin_pass_result))
+        
+        # Layer 0.5: HOLDER DENSITY CHECK (Pipeline 0 — Security Layer)
+        holder_density_result = self._check_holder_density(token_address, dexscreener_data)
+        if holder_density_result:
+            all_checks.append(('holder_density', holder_density_result))
+            if holder_density_result.result == CheckResult.BLOCK:
+                return await self._compile_rejection(token_address, all_checks, holder_density_result.reason, start_time)
         
         # Layer 1: GoPlus API check
         goplus_result = await self.goplus.check(token_address)

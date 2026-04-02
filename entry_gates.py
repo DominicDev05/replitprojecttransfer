@@ -56,7 +56,7 @@ except ImportError:
     DEFER_AUDIT_AVAILABLE = False
     defer_audit_logger = None
 
-STAGE4_BYPASS = True
+STAGE4_BYPASS = False
 
 # Module-level dedup: prevents the same (CA, UTC-hour) from being logged twice
 # even when the pipeline re-discovers a token with a brand-new token_data dict.
@@ -3462,7 +3462,7 @@ class EntryGates:
         pump_threshold = self.config.get('pnd_pump_threshold_pct', 150.0)
         dump_threshold = self.config.get('pnd_dump_threshold_pct', -50.0)
         vertical_dump_threshold = self.config.get('pnd_vertical_dump_threshold_pct', -30.0)
-        vertical_dump_count_required = self.config.get('pnd_vertical_dump_count', 2)
+        vertical_dump_count_required = self.config.get('pnd_vertical_dump_count', 3)
         # 🔥 Jan 9, 2026: Only look at P&D cycles within recent window (default 4 hours = 240 candles for 1m data)
         pnd_lookback_candles = self.config.get('pnd_lookback_candles', 240)
         
@@ -3536,16 +3536,22 @@ class EntryGates:
             if pump_pct >= pump_threshold and dump_pct <= dump_threshold and max_price_idx < len(prices) - 5:
                 had_pnd_cycle = True
             
-            # Strategy 2: Count vertical dumps (>-30% drops in short windows)
             vertical_dump_count = 0
-            window_size = 10  # 10 candles = ~10 minutes for 1m candles
+            window_size = 10
             for i in range(window_size, len(prices)):
                 window_high = max(prices[i-window_size:i])
                 window_low = prices[i]
                 if window_high > 0:
                     drop_pct = ((window_low - window_high) / window_high) * 100
                     if drop_pct <= vertical_dump_threshold:
-                        vertical_dump_count += 1
+                        _recovery_found = False
+                        _recovery_window = min(i + 3, len(prices))
+                        if _recovery_window > i:
+                            _post_dump_prices = prices[i:_recovery_window]
+                            if _post_dump_prices and max(_post_dump_prices) > window_low * 1.15:
+                                _recovery_found = True
+                        if not _recovery_found:
+                            vertical_dump_count += 1
             
             # Store data for AI learning
             token_data['pnd_pump_pct'] = pump_pct
@@ -4177,8 +4183,17 @@ class EntryGates:
                         sum(1 for h, c in zip(highs[-3:], closes[-3:]) if c < h * 0.97) >= 2
                     )
 
+                _has_higher_lows = False
+                if len(lows) >= 4:
+                    _recent_lows = lows[-4:]
+                    _hl_count = sum(1 for j in range(1, len(_recent_lows)) if _recent_lows[j] > _recent_lows[j-1] * 1.005)
+                    _has_higher_lows = _hl_count >= 2
+
+                _price_holds_spike = cur_d > 0 and spike_peak_3c > 0 and cur_d >= spike_peak_3c * 0.70
+
                 if (gain_3c > 30 and lower_high and vol_pct_of_mc > 15
-                        and price_off_spike and net_selling):
+                        and price_off_spike and net_selling
+                        and not _has_higher_lows and not _price_holds_spike):
                     net_label = 'explicit' if (buy_vol + sell_vol > 0) else 'proxy'
                     reason = (
                         f"BLOW_OFF_TOP: max 3-candle spike +{gain_3c:.0f}% "
@@ -4191,6 +4206,12 @@ class EntryGates:
                     logger.warning(f"   💥 [BLOW_OFF_TOP | DEFER] {token_name}: {reason}")
                     token_data['blow_off_top_enhanced_detected'] = True
                     return [(False, reason, True)]
+                elif (gain_3c > 30 and lower_high and vol_pct_of_mc > 15
+                        and price_off_spike and net_selling):
+                    _exempt = 'higher_lows' if _has_higher_lows else 'price_holds_70pct'
+                    logger.info(
+                        f"   ✅ [BLOW_OFF_EXEMPT] {token_name}: spike +{gain_3c:.0f}% but {_exempt} detected — not a blow-off"
+                    )
 
             # ================================================================
             # GATE E: Range / Chop Zone Detection (3% equality clusters, 15 candles)
@@ -4392,7 +4413,15 @@ class EntryGates:
             logger.info(f"   🔍 [LIFETIME_PND_CHECK] {token_name}: pump_pct={best_pump_pct:+.0f}%, dump_pct={best_dump_pct:+.0f}%, peak_time={peak_time}, pattern_found={found_pnd}")
             
             if found_pnd:
-                reason = f"LIFETIME_PND_DETECTED: Token had +{best_pump_pct:.0f}% pump then {best_dump_pct:.0f}% dump at idx {peak_idx} - BLOCKED (repeat P&D)"
+                _lpnd_structure = int(token_data.get('structure_score', 0) or token_data.get('pressure_score', 0) or 0)
+                if _lpnd_structure >= 60:
+                    logger.info(
+                        f"   ✅ [LIFETIME_PND_GATE | RECOVERY_PASS] {token_name}: "
+                        f"Past P&D (+{best_pump_pct:.0f}%/{best_dump_pct:.0f}%) but structure_score={_lpnd_structure} >= 60 — allowing"
+                    )
+                    result_data['recovery_allowed'] = True
+                    return True, "", result_data
+                reason = f"LIFETIME_PND_DETECTED: Token had +{best_pump_pct:.0f}% pump then {best_dump_pct:.0f}% dump at idx {peak_idx}, structure={_lpnd_structure} < 60 - BLOCKED (repeat P&D)"
                 logger.warning(f"   🔥 [LIFETIME_PND_GATE | BLOCK] {token_name}: {reason}")
                 return False, reason, result_data
             
@@ -4816,6 +4845,95 @@ class EntryGates:
     # STAGE 2-4: DUAL-PATH ENTRY PIPELINE (Mar 2026)
     # =========================================================================
 
+    def _compute_structure_score(
+        self,
+        token_data: Dict[str, Any],
+        chart_data: Optional[Dict[str, Any]],
+        candle_data: Optional[List[Dict[str, Any]]],
+    ) -> int:
+        """
+        Pipeline restructuring (Apr 2026): Structure Score (0-100).
+        
+        Evaluates structural quality independent of pattern detection:
+        +20 — >= 2 higher lows
+        +20 — trendline respected
+        +20 — resistance tested >= 2 times
+        +20 — increasing volume
+        +20 — tight consolidation
+        """
+        score = 0
+        
+        try:
+            _cd = candle_data or []
+            if len(_cd) < 5:
+                token_data['structure_score'] = 0
+                return 0
+            
+            closes = [float(c.get('close', 0) or 0) for c in _cd if float(c.get('close', 0) or 0) > 0]
+            highs_s = [float(c.get('high', 0) or 0) for c in _cd if float(c.get('close', 0) or 0) > 0]
+            lows_s = [float(c.get('low', 0) or 0) for c in _cd if float(c.get('close', 0) or 0) > 0]
+            vols_s = [float(c.get('volume', 0) or 0) for c in _cd]
+            
+            if len(closes) < 5:
+                token_data['structure_score'] = 0
+                return 0
+            
+            _recent_lows = lows_s[-min(15, len(lows_s)):]
+            hl_count = 0
+            for j in range(1, len(_recent_lows)):
+                if _recent_lows[j] > _recent_lows[j-1] * 1.003:
+                    hl_count += 1
+            if hl_count >= 2:
+                score += 20
+            elif hl_count >= 1:
+                score += 10
+            
+            _diag = (chart_data.get('diagonal_analysis') or {}) if chart_data else {}
+            if not _diag:
+                _diag = token_data.get('diagonal_analysis') or {}
+            if _diag.get('ascending_support') or _diag.get('trendline_respected'):
+                score += 20
+            elif float(token_data.get('trendline_score', 0) or 0) > 50:
+                score += 15
+            
+            _res = float(
+                (chart_data.get('resistance_level', 0) if chart_data else 0) or
+                token_data.get('resistance_level', 0) or 0
+            )
+            if _res > 0 and len(highs_s) >= 5:
+                _touch_count = sum(1 for h in highs_s[-15:] if abs(h - _res) / _res < 0.03)
+                if _touch_count >= 2:
+                    score += 20
+                elif _touch_count >= 1:
+                    score += 10
+            
+            _valid_vols = [v for v in vols_s[-10:] if v > 0]
+            if len(_valid_vols) >= 4:
+                _first_half = sum(_valid_vols[:len(_valid_vols)//2]) / max(1, len(_valid_vols)//2)
+                _second_half = sum(_valid_vols[len(_valid_vols)//2:]) / max(1, len(_valid_vols) - len(_valid_vols)//2)
+                if _first_half > 0 and _second_half / _first_half >= 1.2:
+                    score += 20
+                elif _first_half > 0 and _second_half / _first_half >= 1.0:
+                    score += 10
+            
+            if len(closes) >= 8:
+                _recent_c = closes[-8:]
+                _mean_c = sum(_recent_c) / len(_recent_c)
+                if _mean_c > 0:
+                    _range_pct = (max(_recent_c) - min(_recent_c)) / _mean_c * 100
+                    if _range_pct < 8:
+                        score += 20
+                    elif _range_pct < 15:
+                        score += 10
+            
+        except Exception as e:
+            logger.debug(f"   Structure score calc error: {e}")
+            score = 0
+        
+        score = min(100, max(0, score))
+        token_data['structure_score'] = score
+        return score
+    
     def _compute_structure_pattern_score(
         self,
         confirmed_pattern: Optional[str],
@@ -4825,33 +4943,34 @@ class EntryGates:
         token_stage: str,
     ) -> int:
         """
-        Stage 2 pattern score (0-25 pts) for the STRUCTURE path.
+        Stage 2 pattern score (0-30 pts) for the STRUCTURE path.
+        
+        Apr 2026 reweight: pattern=30 max, volume=30 max, structure=+10 bonus.
 
-        STRONG  (conf>60, confirmed/breaking) → 25
-        EARLY   (pressure≥60)                 → 18
-        SPECULATIVE (pressure≥45 + shakeout/accumulation stage) → 12
-        else                                  → 0
+        STRONG  (conf>=45, confirmed/breaking) → 30
+        EARLY   (pressure>=60)                 → 22
+        SPECULATIVE (pressure>=45 + accum stage) → 15
+        else                                   → 0
         """
-        if confirmed_pattern and pattern_stage in ('confirmed', 'breaking') and pattern_confidence > 60:
-            return 25
+        if confirmed_pattern and pattern_stage in ('confirmed', 'breaking') and pattern_confidence >= 45:
+            return 30
         if pressure_score >= 60:
-            return 18
+            return 22
         _accum_stages = {
             'shakeout', 'accumulation', 'pre_breakout_pressure',
             'reclassified_bounce', 'reclassified_pressure',
         }
         if pressure_score >= 45 and str(token_stage).lower() in _accum_stages:
-            return 12
-        # Per task spec: exactly 3 tiers (25/18/12); anything below → 0 → STAGE2_NO_PATTERN defer
+            return 15
         return 0
 
     def _compute_signal_type(self, pattern_score: int, pressure_score: int) -> str:
         """Map pattern_score + pressure_score to STRONG/EARLY/SPECULATIVE/NONE."""
-        if pattern_score >= 25:
+        if pattern_score >= 30:
             return 'STRONG'
-        if pattern_score >= 18 or pressure_score >= 60:
+        if pattern_score >= 22 or pressure_score >= 60:
             return 'EARLY'
-        if pattern_score >= 12:
+        if pattern_score >= 15:
             return 'SPECULATIVE'
         return 'NONE'
 
@@ -5238,13 +5357,13 @@ class EntryGates:
             vol_ratio = float(token_data.get('volume_ratio', 1.0) or 1.0)
 
         if vol_ratio >= 2.0:
-            volume_score = 25
+            volume_score = 30
         elif vol_ratio >= 1.5:
-            volume_score = 18
+            volume_score = 22
         elif vol_ratio >= 1.0:
-            volume_score = 10
+            volume_score = 12
         else:
-            volume_score = 4
+            volume_score = 5
 
         # ── Shared Stage 2 inputs (needed even when resuming from Stage 3+) ───
         confirmed_pattern  = token_data.get('confirmed_pattern')
@@ -5275,37 +5394,47 @@ class EntryGates:
             # Reset Stage 4 zombie counter: returning to Stage 2 = full re-evaluation
             token_data['stage4_reentries_count'] = 0
 
-            # ── Single source of truth: _raw_pattern_decision is PRIMARY gate ──
-            # If the pattern detector says DEFER, block immediately.
-            # No amount of volume, pressure, or score can promote a DEFER token.
+            _s2_structure_score = self._compute_structure_score(token_data, chart_data, candle_data)
+
             _raw_pattern_decision = str(token_data.get('_raw_pattern_decision', 'DEFER'))
             if _raw_pattern_decision == 'DEFER':
                 _token_nm = token_data.get('name', '?')
-                if METRICS_DB_AVAILABLE and metrics_db:
-                    try:
-                        metrics_db.add_rejection_reason('STAGE2_NO_BULLISH_PATTERN')
-                    except Exception:
-                        pass
-                logger.info(
-                    f"   ⛔ STAGE2_NO_BULLISH_PATTERN [{_token_nm}]: "
-                    f"detector says DEFER — blocking entry regardless of vol/pressure"
-                )
-                _log_eval_outcome(
-                    token_data, 'NO_PATTERN', 'STAGE2_NO_BULLISH_PATTERN',
-                    f"Pattern detector returned DEFER. conf={pattern_confidence} pressure={pressure_score}"
-                )
-                return {
-                    'passed': False,
-                    'defer_reason': (
-                        f"STAGE2_NO_BULLISH_PATTERN: No confirmed bullish structure detected. "
-                        f"Pressure={pressure_score}/100, conf={pattern_confidence}. "
-                        f"Wait for ascending triangle, bull flag, or equivalent confirmed pattern."
-                    ),
-                    'defer_resume_stage': 2,
-                    'entry_score': 0,
-                    'signal_tier': 'DEFER',
-                    'entry_type': 'NONE',
-                }
+                if _s2_structure_score >= 50:
+                    logger.info(
+                        f"   ✅ STAGE2_STRUCTURE_BYPASS [{_token_nm}]: "
+                        f"pattern=DEFER but structure_score={_s2_structure_score} >= 50 — allowing developing setup"
+                    )
+                elif pattern_confidence >= 45:
+                    logger.info(
+                        f"   ✅ STAGE2_CONF_BYPASS [{_token_nm}]: "
+                        f"pattern=DEFER but conf={pattern_confidence} >= 45 — allowing"
+                    )
+                else:
+                    if METRICS_DB_AVAILABLE and metrics_db:
+                        try:
+                            metrics_db.add_rejection_reason('STAGE2_NO_BULLISH_PATTERN')
+                        except Exception:
+                            pass
+                    logger.info(
+                        f"   ⛔ STAGE2_NO_BULLISH_PATTERN [{_token_nm}]: "
+                        f"detector=DEFER, conf={pattern_confidence}<45, structure={_s2_structure_score}<50"
+                    )
+                    _log_eval_outcome(
+                        token_data, 'NO_PATTERN', 'STAGE2_NO_BULLISH_PATTERN',
+                        f"Pattern=DEFER conf={pattern_confidence} structure={_s2_structure_score} pressure={pressure_score}"
+                    )
+                    return {
+                        'passed': False,
+                        'defer_reason': (
+                            f"STAGE2_NO_BULLISH_PATTERN: No confirmed bullish structure. "
+                            f"conf={pattern_confidence}, structure_score={_s2_structure_score}, "
+                            f"pressure={pressure_score}/100. Wait for pattern or structure to develop."
+                        ),
+                        'defer_resume_stage': 2,
+                        'entry_score': 0,
+                        'signal_tier': 'DEFER',
+                        'entry_type': 'NONE',
+                    }
 
             # ── Stage 2 structure presence check (Task #16) ─────────────────
             # Computed once; used by BOTH momentum and structure paths to decide
@@ -5325,6 +5454,7 @@ class EntryGates:
             _td_diag = token_data.get('diagonal_analysis') or {}
             _s2_has_structure = bool(
                 confirmed_pattern or
+                _s2_structure_score >= 50 or
                 float((chart_data.get('support_level', 0) if chart_data else 0) or
                       (chart_data.get('support_price', 0) if chart_data else 0) or
                       token_data.get('support_level', 0) or
@@ -5445,7 +5575,7 @@ class EntryGates:
                         }
 
                 if vol_ratio >= 1.5 and _breakout_confirmed:
-                    pattern_score    = 25
+                    pattern_score    = 30
                     signal_type      = 'STRONG'
                     force_entry_type = 'BREAKOUT'
                     skip_stage4      = True
@@ -5513,9 +5643,7 @@ class EntryGates:
                 )
                 signal_type = self._compute_signal_type(pattern_score, pressure_score)
 
-            # Stage 2 hard floor: below SPECULATIVE tier (score<12) → STAGE2_NO_PATTERN DEFER
-            # Task spec: exactly 3 tiers (25/18/12). score<12 always defers.
-            if pattern_score < 12:
+            if pattern_score < 15 and _s2_structure_score < 50:
                 if METRICS_DB_AVAILABLE and metrics_db:
                     try:
                         metrics_db.add_rejection_reason('STAGE2_NO_PATTERN')
@@ -5523,14 +5651,13 @@ class EntryGates:
                         pass
                 _log_eval_outcome(
                     token_data, 'NO_PATTERN', 'STAGE2_NO_PATTERN',
-                    f"Pressure {pressure_score}/100 insufficient, no confirmed bullish pattern"
+                    f"Pressure {pressure_score}/100, pattern={pattern_score}<15, structure={_s2_structure_score}<50"
                 )
                 return {
                     'passed': False,
                     'defer_reason': (
-                        f"STAGE2_NO_PATTERN: Pressure {pressure_score}/100 insufficient, "
-                        f"no confirmed bullish pattern. Wait for ascending triangle, bull flag, "
-                        f"flat base, or liquidity sweep reversal."
+                        f"STAGE2_NO_PATTERN: pattern_score={pattern_score}<15, structure={_s2_structure_score}<50, "
+                        f"pressure={pressure_score}/100. Wait for pattern or structure."
                     ),
                     'defer_resume_stage': 2,
                     'entry_score': 0,
@@ -5565,128 +5692,60 @@ class EntryGates:
             except Exception:
                 pass
 
-        # ── Stage 3 (skipped when resuming from Stage 4) ──────────────────────
+        # ── Stage 3: ENTRY QUALITY (Apr 2026 rewrite) ────────────────────────
+        # Stage 3 is ONLY about entry timing. Security checks moved to Pipeline 0.
+        # Checks: resistance distance, breakout confirmation, risk/reward, entry alignment
         ctx_penalty = int(token_data.get('s3_contextual_penalty', 0) or 0)
 
         if resume_from_stage <= 3:
-            # REAL flag: falling knife — re-evaluated on every Stage 3 pass (including resumes).
-            # This ensures resume-stage=3 rechecks do not skip this safety signal.
-            # 🔧 Task #20: momentum_bypass_fired tokens skip FK/DT Stage 3 gates (same as Gate 12/13).
-            _s3_momentum_bypass = bool(token_data.get('momentum_bypass_fired', False))
+            ctx_penalty = 0
+            _s3_name = token_data.get('name', '?')
+
             try:
-                if _s3_momentum_bypass:
-                    _fk_passed, _fk_reason, _fk_should_defer = True, "", False
-                else:
-                    _fk_result = self._check_falling_knife(candle_data, token_data)
-                    _fk_passed, _fk_reason, _fk_should_defer = _fk_result
-                if not _fk_passed and _fk_should_defer:
-                    if METRICS_DB_AVAILABLE and metrics_db:
-                        try:
-                            metrics_db.add_rejection_reason('STAGE3_REAL_FLAG')
-                            metrics_db.add_rejection_reason('STAGE3_FK')
-                        except Exception:
-                            pass
-                    if DEFER_AUDIT_AVAILABLE and defer_audit_logger:
-                        try:
-                            defer_audit_logger.log_defer(token_data, candle_data, _fk_reason, 'FK', chart_data)
-                        except Exception:
-                            pass
-                    _log_eval_outcome(token_data, 'FK', 'STAGE3_FK', (_fk_reason or '')[:200])
-                    return {
-                        'passed': False,
-                        'defer_reason': f"STAGE3_REAL_FLAG: {_fk_reason}",
-                        'defer_resume_stage': 3,
-                        'entry_score': 0,
-                        'signal_tier': 'DEFER',
-                        'entry_type': 'NONE',
-                    }
-            except Exception:
-                pass  # Falling knife check failure is non-fatal — proceed to dead token check
+                _s3_closes = [float(c.get('close', 0) or 0) for c in (candle_data or []) if float(c.get('close', 0) or 0) > 0]
+                _s3_current = _s3_closes[-1] if _s3_closes else 0
+                _s3_res = float(
+                    (chart_data.get('resistance_level', 0) if chart_data else 0) or
+                    token_data.get('resistance_level', 0) or 0
+                )
+                _s3_sup = float(
+                    (chart_data.get('support_level', 0) if chart_data else 0) or
+                    token_data.get('support_level', 0) or 0
+                )
 
-            # Task #16: dead token now applies tiered contextual penalty (not hard DEFER)
-            age_min = float(
-                token_data.get('age_minutes') or
-                token_data.get('token_age_minutes') or
-                (float(token_data.get('age_hours', 0) or 0) * 60) or 0
-            )
-            prior_pump_pct = float(
-                (chart_data.get('prior_pump_pct', 0) if chart_data else 0) or
-                token_data.get('prior_pump_pct', 0) or 0
-            )
-            # Task #16 fix: instead of hard DEFER (infinite 60s loop), apply a tiered
-            # contextual score penalty based on max-gain severity.
-            # 🔧 Task #20: Raised thresholds (age > 120 min, gain < 30%) and updated tiers:
-            #   SEVERE   (max_gain  0– 4%) → -20 pts
-            #   MODERATE (max_gain  5–14%) → -15 pts
-            #   MILD     (max_gain 15–29%) → -10 pts
-            # Volume spike bypass (dt_volume_spike_bypass=True): use pre-set penalty from Gate 13.
-            # Use dead_token_max_gain if explicitly set (including 0 = SEVERE tier);
-            # fall back to prior_pump_pct only when the key is truly absent.
-            # Explicit-None check avoids Python `or` treating 0 as falsy and
-            # silently overriding a legitimately-zero max_gain with prior_pump_pct.
-            _dt_raw = token_data.get('dead_token_max_gain', None)
-            _dt_max_gain = float(_dt_raw if _dt_raw is not None else prior_pump_pct)
-            if _s3_momentum_bypass:
-                # Momentum bypass active — skip DT penalty entirely
-                token_data['s3_dead_token_penalty'] = 0
-                logger.info(f"   ⚡ STAGE3_DT_SKIP [{token_data.get('name', '?')}]: momentum bypass active — DT penalty skipped")
-            elif token_data.get('dt_volume_spike_bypass'):
-                # Penalty was pre-set by Gate 13 volume spike handler — use as-is, don't overwrite
-                _dt_preset = int(token_data.get('s3_dead_token_penalty', 15) or 15)
-                logger.info(
-                    f"   ⚡ STAGE3_DT_VOL_SPIKE [{token_data.get('name', '?')}]: "
-                    f"using Gate-13 pre-set penalty -{_dt_preset}pts (revival signal)"
-                )
-            elif age_min > 120 and _dt_max_gain < 30:
-                if _dt_max_gain < 5:
-                    _dt_penalty = 20
-                    _dt_tier    = 'SEVERE'
-                elif _dt_max_gain < 15:
-                    _dt_penalty = 15
-                    _dt_tier    = 'MODERATE'
-                else:
-                    _dt_penalty = 10
-                    _dt_tier    = 'MILD'
-                if METRICS_DB_AVAILABLE and metrics_db:
-                    try:
-                        metrics_db.add_rejection_reason('STAGE3_DT')
-                    except Exception:
-                        pass
-                logger.info(
-                    f"   ⚠️  STAGE3_DT_{_dt_tier} [{token_data.get('name', '?')}]: "
-                    f"age={age_min:.0f}min max_gain={_dt_max_gain:.0f}% "
-                    f"→ contextual penalty -{_dt_penalty}pts (continues to scoring)"
-                )
-                token_data['s3_dead_token_penalty'] = _dt_penalty
-            else:
-                # Dead-token condition not met; explicitly clear so stale values from
-                # previous Stage 3 passes cannot carry over into the score.
-                token_data['s3_dead_token_penalty'] = 0
+                if _s3_res > 0 and _s3_current > 0:
+                    _res_dist_pct = ((_s3_res - _s3_current) / _s3_current) * 100
+                    if 0 < _res_dist_pct < 5:
+                        ctx_penalty += 10
+                        logger.info(f"   ⚠️ STAGE3_NEAR_RESISTANCE [{_s3_name}]: {_res_dist_pct:.1f}% to resistance — -10pts")
 
-            # CONTEXTUAL penalties — NO metrics_db calls here (prohibited)
-            # Initialize from dead token penalty (Task #16) so it carries through to final score.
-            ctx_penalty = int(token_data.get('s3_dead_token_penalty', 0) or 0)
-            if token_data.get('s3_near_resistance'):
-                ctx_penalty += 8
-            if token_data.get('s3_wyckoff_weak'):
-                ctx_penalty += 4
-            if token_data.get('s3_continuation_weak'):
-                ctx_penalty += 5
-            if token_data.get('s3_pump_speed_high'):
-                ctx_penalty += 6
-            if token_data.get('s3_past_pump'):
-                ctx_penalty += 4
-            # 🔧 Task #20: FK borderline penalty — applies when FK was borderline, not deferred
-            if token_data.get('fk_borderline_penalty'):
-                _fk_bp = int(token_data['fk_borderline_penalty'])
-                ctx_penalty += _fk_bp
-                logger.info(
-                    f"   ⚠️ STAGE3_FK_BORDERLINE [{token_data.get('name', '?')}]: "
-                    f"+{_fk_bp}pt contextual penalty (borderline lower-low structure)"
-                )
+                _is_breakout_entry = bool(force_entry_type == 'BREAKOUT' or token_data.get('entry_type') == 'BREAKOUT')
+                if _is_breakout_entry and vol_ratio < 1.5:
+                    ctx_penalty += 12
+                    logger.info(f"   ⚠️ STAGE3_WEAK_BREAKOUT [{_s3_name}]: breakout but vol={vol_ratio:.1f}x < 1.5x — -12pts")
+
+                if _s3_res > 0 and _s3_sup > 0 and _s3_current > 0:
+                    _upside_pct = ((_s3_res - _s3_current) / _s3_current) * 100
+                    _downside_pct = ((_s3_current - _s3_sup) / _s3_current) * 100
+                    if _upside_pct < 10 or _downside_pct > 10:
+                        ctx_penalty += 8
+                        logger.info(
+                            f"   ⚠️ STAGE3_BAD_RR [{_s3_name}]: "
+                            f"upside={_upside_pct:.1f}% downside={_downside_pct:.1f}% — -8pts"
+                        )
+
+                if token_data.get('s3_near_resistance'):
+                    ctx_penalty += 5
+                if token_data.get('s3_pump_speed_high'):
+                    ctx_penalty += 6
+
+            except Exception as _s3_err:
+                logger.debug(f"   Stage 3 entry quality calc error: {_s3_err}")
+
             token_data['s3_contextual_penalty'] = ctx_penalty
+            if ctx_penalty > 0:
+                logger.info(f"   📊 STAGE3_ENTRY_QUALITY [{_s3_name}]: total penalty=-{ctx_penalty}pts")
 
-        # Task #17: Stage 3 pass counter — only when Stage 3 actually ran
         if resume_from_stage <= 3 and METRICS_DB_AVAILABLE and metrics_db:
             try:
                 metrics_db.log_stage_passed(3)
@@ -5697,8 +5756,12 @@ class EntryGates:
         stage_gate_penalty = min(0.5, float(token_data.get('stage_gate_penalty', 0) or 0))
         stage_score_adj    = max(0.0, stage_score - stage_gate_penalty)
 
+        # ── Structure bonus (Apr 2026) ────────────────────────────────────────
+        _struct_score = int(token_data.get('structure_score', 0) or 0)
+        _structure_bonus = 10 if _struct_score >= 60 else (5 if _struct_score >= 40 else 0)
+
         # ── Final score (0-100) ────────────────────────────────────────────────
-        raw_score   = stage_score_adj + pattern_score + volume_score + pressure_contribution
+        raw_score   = stage_score_adj + pattern_score + volume_score + pressure_contribution + _structure_bonus
         total_score = max(0, min(100, int(raw_score) - ctx_penalty))
 
         # Task #17: Log all-token pipeline score for distribution tracking
@@ -5749,19 +5812,20 @@ class EntryGates:
         _s4_pattern_stage = str(token_data.get('pattern_stage', 'none') or 'none')
         _s4_pattern_conf  = int(token_data.get('pattern_confidence', 0) or 0)
         _s4_confirmed_pat = token_data.get('confirmed_pattern')
+        _s4_structure_sc  = int(token_data.get('structure_score', 0) or 0)
         _s4_valid_stages  = ('forming', 'confirmed', 'breaking')
-        _s4_needs_gate    = (
-            _s4_confirmed_pat is None and _s4_pattern_stage not in _s4_valid_stages
+
+        _s4_has_pattern_or_structure = bool(
+            _s4_confirmed_pat or
+            _s4_pattern_stage in _s4_valid_stages or
+            _s4_pattern_conf >= 45 or
+            _s4_structure_sc >= 50
         )
-        _s4_conf_fail = (
-            _s4_pattern_conf < 60
-            and not (_s4_pattern_stage == 'forming' and pressure_score >= 65)
-        )
-        if _s4_needs_gate or _s4_conf_fail:
+
+        if not _s4_has_pattern_or_structure:
             _gate_reason = (
-                "no confirmed pattern + invalid stage"
-                if _s4_needs_gate else
-                f"pattern_confidence {_s4_pattern_conf} < 60 with pressure {pressure_score}/100"
+                f"conf={_s4_pattern_conf}<45, structure={_s4_structure_sc}<50, "
+                f"stage={_s4_pattern_stage}, no confirmed pattern"
             )
             if METRICS_DB_AVAILABLE and metrics_db:
                 try:
@@ -5815,51 +5879,9 @@ class EntryGates:
         # Increment Stage 4 re-entry counter for next loop
         token_data['stage4_reentries_count'] = _s4_reentries + 1
 
-        # ── Minimum floors ─────────────────────────────────────────────────────
-        if volume_score < 10:
-            if METRICS_DB_AVAILABLE and metrics_db:
-                try:
-                    metrics_db.add_rejection_reason('STAGE_FLOOR_VOL')
-                except Exception:
-                    pass
-            _log_eval_outcome(
-                token_data, 'LOW_SCORE', 'STAGE_FLOOR_VOL',
-                f"vol_ratio {vol_ratio:.1f}x below 1.0x minimum"
-            )
-            return {
-                'passed': False,
-                'defer_reason': (
-                    f"STAGE_FLOOR_VOL: Volume ratio {vol_ratio:.1f}x below 1.0x minimum. "
-                    f"Wait for volume expansion."
-                ),
-                'defer_resume_stage': 4,
-                'entry_score': total_score,
-                'signal_tier': 'DEFER',
-                'entry_type': 'NONE',
-            }
-        if pressure_score < 40 and signal_type != 'STRONG':
-            if METRICS_DB_AVAILABLE and metrics_db:
-                try:
-                    metrics_db.add_rejection_reason('STAGE_FLOOR_PRESSURE')
-                except Exception:
-                    pass
-            _log_eval_outcome(
-                token_data, 'LOW_SCORE', 'STAGE_FLOOR_PRESSURE',
-                f"Pressure {pressure_score}/100 below 40 minimum, signal_type={signal_type}"
-            )
-            return {
-                'passed': False,
-                'defer_reason': (
-                    f"STAGE_FLOOR_PRESSURE: Pressure {pressure_score}/100 below 40 minimum "
-                    f"with no STRONG pattern. Wait for accumulation to develop."
-                ),
-                'defer_resume_stage': 4,
-                'entry_score': total_score,
-                'signal_tier': 'DEFER',
-                'entry_type': 'NONE',
-            }
-
-        # ── Score tier mapping ─────────────────────────────────────────────────
+        # ── Stage 4 Final Decision (Apr 2026) ────────────────────────────────
+        # Simple rule: score >= 50 → SEND SIGNAL. No hidden filters.
+        # Score tier mapping:
         if total_score >= 75:
             signal_tier = 'STRONG_BUY'
         elif total_score >= 60:
@@ -5869,79 +5891,20 @@ class EntryGates:
         else:
             _log_eval_outcome(
                 token_data, 'LOW_SCORE', 'STAGE_SCORE_LOW',
-                f"score {total_score}/100 below 50 (stage={stage_score_adj:.0f} pat={pattern_score} vol={volume_score} penalty=-{ctx_penalty})"
+                f"score {total_score}/100 below 50 (stage={stage_score_adj:.0f} pat={pattern_score} vol={volume_score} struct_bonus={_structure_bonus} penalty=-{ctx_penalty})"
             )
             return {
                 'passed': False,
                 'defer_reason': (
                     f"STAGE_SCORE_LOW: Entry score {total_score}/100 below 50pt minimum "
                     f"(stage={stage_score_adj:.0f} pattern={pattern_score} vol={volume_score} "
-                    f"pressure={pressure_contribution} penalty=-{ctx_penalty})."
+                    f"struct_bonus={_structure_bonus} pressure={pressure_contribution} penalty=-{ctx_penalty})."
                 ),
                 'defer_resume_stage': 2,
                 'entry_score': total_score,
                 'signal_tier': 'DEFER',
                 'entry_type': 'NONE',
             }
-
-        # ── SPECULATIVE safety lock ────────────────────────────────────────────
-        if signal_tier == 'SPECULATIVE':
-            if signal_type != 'SPECULATIVE':
-                _log_eval_outcome(
-                    token_data, 'LOW_SCORE', 'SPECULATIVE_SAFETY_LOCK',
-                    f"score {total_score} speculative but signal_type={signal_type}"
-                )
-                return {
-                    'passed': False,
-                    'defer_reason': (
-                        f"SPECULATIVE_SAFETY_LOCK: Score {total_score} speculative "
-                        f"but signal_type={signal_type} (need SPECULATIVE)."
-                    ),
-                    'defer_resume_stage': 2,
-                    'entry_score': total_score,
-                    'signal_tier': 'DEFER',
-                    'entry_type': 'NONE',
-                }
-            # Use the local token_stage variable (already resolved above)
-            _ok_stages = {'shakeout', 'accumulation', 'reclassified_bounce', 'reclassified_pressure'}
-            if token_stage not in _ok_stages:
-                _log_eval_outcome(
-                    token_data, 'LOW_SCORE', 'SPECULATIVE_SAFETY_LOCK',
-                    f"stage '{token_stage}' not shakeout/accumulation"
-                )
-                return {
-                    'passed': False,
-                    'defer_reason': (
-                        f"SPECULATIVE_SAFETY_LOCK: Stage '{token_stage}' is not "
-                        f"shakeout/accumulation — speculative entry blocked."
-                    ),
-                    'defer_resume_stage': 2,
-                    'entry_score': total_score,
-                    'signal_tier': 'DEFER',
-                    'entry_type': 'NONE',
-                }
-            _res_dist = float(
-                token_data.get('distance_to_resistance', 100) or
-                (chart_data.get('distance_to_resistance', 100) if chart_data else 100) or
-                100
-            )
-            # Task spec: resistance gap must be >12% — no validation qualifier required
-            if 0 < _res_dist < 12:
-                _log_eval_outcome(
-                    token_data, 'LOW_SCORE', 'SPECULATIVE_SAFETY_LOCK',
-                    f"resistance only {_res_dist:.1f}% away, need >12% gap"
-                )
-                return {
-                    'passed': False,
-                    'defer_reason': (
-                        f"SPECULATIVE_SAFETY_LOCK: Resistance only {_res_dist:.1f}% away "
-                        f"— need >12% gap for speculative entry."
-                    ),
-                    'defer_resume_stage': 2,
-                    'entry_score': total_score,
-                    'signal_tier': 'DEFER',
-                    'entry_type': 'NONE',
-                }
 
         # ── Stage 4: Entry type ────────────────────────────────────────────────
         entry_type: str
@@ -6037,7 +6000,8 @@ class EntryGates:
             f"   ✅ PIPELINE [{token_name}]: "
             f"score={total_score}/100 tier={signal_tier} type={entry_type} | "
             f"stage={stage_score_adj:.0f} pat={pattern_score} vol={volume_score} "
-            f"pressure={pressure_contribution} penalty=-{ctx_penalty} "
+            f"struct_bonus={_structure_bonus} pressure={pressure_contribution} "
+            f"penalty=-{ctx_penalty} structure_score={_struct_score} "
             f"(resumed_from_stage={resume_from_stage})"
         )
 

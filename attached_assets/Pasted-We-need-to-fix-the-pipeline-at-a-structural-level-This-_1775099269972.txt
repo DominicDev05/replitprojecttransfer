@@ -1,0 +1,387 @@
+We need to fix the pipeline at a structural level. This is not about tuning — it’s about correcting how the system thinks.
+
+Read this carefully. This defines the new system.
+
+---
+
+# 🚨 1. CORE PROBLEM
+
+The current pipeline mixes 3 different concepts:
+
+1. QUALITY → “Is the token bullish?”
+2. SAFETY → “Is the token manipulated or a rug?”
+3. TIMING → “Is this a good entry right now?”
+
+Because these are mixed:
+
+- Good tokens are blocked early (Stage 2 too strict)
+- Stage 3 is inconsistent (does safety + structure + timing)
+- Bad tokens still pass (no holder anomaly detection)
+- Entry timing is poor (buying into resistance)
+
+---
+
+# 🎯 2. TARGET SYSTEM (NEW ARCHITECTURE)
+
+We separate responsibilities clearly:
+
+---
+
+## ✅ PIPELINE 0 — SECURITY LAYER (NEW STRUCTURE)
+
+Runs BEFORE Stage 1.
+
+Goal:
+Filter out scams, manipulation, and structurally unsafe tokens.
+
+---
+
+### IMPLEMENT:
+
+## 2.1 HOLDER ANALYSIS SYSTEM (NEW — CRITICAL)
+
+We must detect fake organic growth.
+
+---
+
+### A) HOLDER DENSITY
+
+holder_density = holders / (market_cap / 1000)
+
+---
+
+### B) EXPECTED HOLDER RANGES
+
+def expected_holders(mc):
+    if mc < 150_000:
+        return (200, 1200)
+    elif mc < 300_000:
+        return (500, 2500)
+    else:
+        return (1000, 5000)
+
+---
+
+### C) FILTER LOGIC
+
+low, high = expected_holders(mc)
+
+IF holders > high * 3:
+    → HARD BLOCK
+
+ELIF holders > high * 2:
+    → FLAG (apply penalty later)
+
+IF mc < 200_000 AND holders > 5000:
+    → HARD BLOCK
+
+IF holders < low:
+    → FLAG (weak adoption)
+
+---
+
+### D) DISTRIBUTION CHECK
+
+IF top_10_holder_pct > 60:
+    → HARD BLOCK
+
+ELIF top_10_holder_pct > 40:
+    → FLAG
+
+---
+
+### E) HOLDER GROWTH SPEED
+
+Track holders over time:
+
+IF holders increase >100% within 10 minutes:
+    → FLAG as manipulation
+
+---
+
+### F) CLUSTER DETECTION (already exists)
+
+IF cluster detection fails:
+    → HARD BLOCK
+
+---
+
+## 2.2 MOVE THESE FROM STAGE 3 → SECURITY LAYER
+
+- LIFETIME_PND (MODIFIED, see below)
+- PND_VERTICAL_DUMPS (MODIFIED)
+- PND_CYCLE
+- PUMP_HISTORY_KILLER
+
+---
+
+### MODIFY LIFETIME_PND (IMPORTANT)
+
+CURRENT: permanent hard block  
+NEW:
+
+IF past PND detected:
+    IF current structure_score >= 60:
+        → ALLOW
+    ELSE:
+        → BLOCK
+
+---
+
+### MODIFY PND_VERTICAL_DUMPS
+
+CURRENT:
+- 2 dumps → block
+
+NEW:
+- require 3–4 dumps
+
+AND:
+- ignore dumps if recovery occurs within 3 candles
+
+---
+
+---
+
+## ✅ STAGE 1 — MOMENTUM / LIFECYCLE
+
+Goal:
+“Is the token alive and worth analyzing?”
+
+---
+
+### FIX BLOW-OFF LOGIC
+
+Currently too aggressive.
+
+---
+
+### MODIFY:
+
+IF:
+- higher lows exist
+OR
+- price holds >70% of spike
+
+→ DO NOT classify as blow-off
+
+Only classify blow-off if:
+- sharp pump
+- AND immediate breakdown
+- AND no structure
+
+---
+
+---
+
+## ✅ STAGE 2 — STRUCTURE / PATTERN (CRITICAL FIX)
+
+Goal:
+“Is this token bullish or becoming bullish?”
+
+---
+
+### CURRENT PROBLEM:
+- Pattern detector too strict
+- conf=0 even on valid setups
+- requires perfect textbook patterns
+
+---
+
+### REQUIRED CHANGES:
+
+---
+
+## 2.1 LOWER CONFIDENCE THRESHOLD
+
+Change:
+pattern_conf >= 60 → pattern_conf >= 45
+
+---
+
+## 2.2 ADD STRUCTURE SCORE (NEW)
+
+Calculate:
+
+structure_score = 0–100 based on:
+
+- higher lows count
+- trendline respect
+- resistance touches
+- volume trend
+
+---
+
+### Example:
+
++20 → ≥2 higher lows  
++20 → trendline respected  
++20 → resistance tested ≥2 times  
++20 → increasing volume  
++20 → tight consolidation  
+
+---
+
+## 2.3 NEW PASS LOGIC
+
+IF:
+pattern_conf >= 45
+OR
+structure_score >= 50
+
+→ PASS
+
+ELSE:
+→ DEFER
+
+---
+
+### IMPORTANT:
+
+We are NO LONGER requiring perfect patterns.
+
+We allow developing setups.
+
+---
+
+---
+
+## ✅ STAGE 3 — ENTRY QUALITY (FULL REWRITE)
+
+Stage 3 is NOT security anymore.
+
+Goal:
+“Is this a GOOD ENTRY right now?”
+
+---
+
+### REMOVE COMPLETELY:
+
+- NO_STRUCTURE
+- PND checks
+- DEAD_TOKEN logic
+- pattern detection
+- security logic
+
+---
+
+### IMPLEMENT ONLY ENTRY FILTERS:
+
+---
+
+## 3.1 RESISTANCE DISTANCE
+
+IF distance_to_resistance < 5%:
+    → DEFER
+
+---
+
+## 3.2 BREAKOUT CONFIRMATION
+
+IF breakout AND volume < 1.5x:
+    → DEFER
+
+---
+
+## 3.3 RISK / REWARD
+
+IF upside < 10% OR downside > 10%:
+    → DEFER
+
+---
+
+## 3.4 ENTRY ALIGNMENT
+
+- breakout → must break resistance
+- support → must bounce
+- trend → must form higher low
+
+---
+
+---
+
+## ✅ STAGE 4 — FINAL DECISION
+
+---
+
+### CURRENT PROBLEM:
+STAGE4_BYPASS = True → no control
+
+---
+
+### REQUIRED CHANGE:
+
+Disable bypass
+
+---
+
+### FINAL SIGNAL RULE:
+
+IF:
+score >= 50
+AND
+AI confidence >= 45
+
+→ SEND SIGNAL
+
+---
+
+NO hidden filters after this.
+
+---
+
+---
+
+## ✅ SCORING FIX (IMPORTANT)
+
+Problem:
+Scores cluster around 40–50
+
+---
+
+### MODIFY:
+
+- Strong pattern → 30 pts
+- Strong volume → 30 pts
+- Strong structure → +10 bonus
+
+---
+
+### TARGET:
+
+Good tokens → 65–85  
+Mid tokens → 50–65  
+Bad tokens → <50  
+
+---
+
+---
+
+# 🚀 3. EXPECTED RESULT
+
+After implementing all of this:
+
+- Stage 2 allows early bullish setups
+- Stage 3 prevents bad entries (top buying)
+- Security layer removes fake tokens
+- Holder system blocks manipulation
+- Scores become meaningful
+- More valid signals reach AI
+
+---
+
+# 🔑 FINAL SUMMARY
+
+We are NOT adding complexity.
+
+We are:
+
+1. Separating QUALITY, SAFETY, and TIMING
+2. Allowing imperfect but strong setups
+3. Preventing bad entries
+4. Detecting manipulation properly
+
+---
+
+If anything is unclear, ask before implementing.
+Follow this structure exactly.
