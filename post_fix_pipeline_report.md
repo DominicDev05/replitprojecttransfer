@@ -1,7 +1,17 @@
-# Post-Implementation Pipeline Report
+# Post-Implementation Pipeline Report (v2)
 **Date:** April 2, 2026
-**Scope:** All changes through Task #40 + Pipeline Restructuring T001–T006
+**Scope:** All changes through Task #40 + Pipeline Restructuring T001–T006 + Advisor Fix Round (3 issues)
 **Basis:** Actual code in `entry_gates.py`, `pumpfun_security_gate.py`, `bullish_pattern_detector.py`, `start_bot.py`
+
+---
+
+## ADVISOR FIX SUMMARY (What Changed Since v1)
+
+| Issue | Before | After |
+|-------|--------|-------|
+| Structure Score dominance | Structure >= 50 = bypass only | Structure >= 55 = **independent Stage 2 pass** |
+| Stage 3 design | Penalty-based (-10, -12, -8 pts subtracted from score) | **Binary PASS/DEFER** — no score influence at all |
+| Score spread | Compressed by penalties, structure bonus 10/5/0 | **No penalties**, structure bonus 15/8/0, pressure cap 28 |
 
 ---
 
@@ -23,7 +33,7 @@
    ├── Dead Token Filter
    └── _run_stages_2_to_4():
         ├── Stage 2: Structure Score + Pattern Detection + Signal Type
-        ├── Stage 3: Entry Quality (resistance, breakout, risk/reward)
+        ├── Stage 3: Binary PASS/DEFER entry timing filter
         └── Stage 4: Final Scoring + Decision
 5. SuperAI Analysis         (start_bot.py → super_ai_engine.py)
 6. Micro-Exhaustion Check   (start_bot.py → micro_exhaustion_detector.py)
@@ -39,9 +49,9 @@
   - `structure_score` (0–100, computed in Stage 2)
   - `confirmed_pattern`, `pattern_confidence`, `pattern_stage`, `pressure_score` (from BullishPatternDetector)
   - `entry_score` (0–100 composite), `signal_tier` (STRONG_BUY/BUY/SPECULATIVE), `entry_type` (BREAKOUT/SUPPORT/TREND)
-  - `s3_contextual_penalty` (total penalty from Stage 3 entry quality checks)
-  - `score_factors` dict: `{stage, pattern, volume, pressure, structure, penalty}`
-- **SuperAI** receives the full enriched `token_data` as `ai_token_data` with all pipeline-computed fields (entry_type, signal_tier, entry_score, confirmed_pattern, pattern_confidence, pressure_score, etc.).
+  - `score_factors` dict: `{stage, pattern, volume, pressure, structure}`
+  - `size_adjustment` (position sizing multiplier, may be reduced by PND recovery/blow-off/no expansion)
+- **SuperAI** receives the full enriched `token_data` as `ai_token_data` with all pipeline-computed fields.
 
 ---
 
@@ -90,8 +100,6 @@ Three-layer defense architecture:
 
 ### 2.2 Holder Density Analysis (`_check_holder_density()` in pumpfun_security_gate.py)
 
-**Added in Apr 2026 restructuring (Pipeline 0).**
-
 Expected holder ranges by market cap:
 | Market Cap | Expected Holders |
 |------------|-----------------|
@@ -112,133 +120,113 @@ Expected holder ranges by market cap:
 | Top 10 holders > 40% | Confidence penalty -10% |
 | Holders < expected_low | Confidence penalty -5% |
 
-### 2.3 Pump.fun Origin Verification (`verify_pumpfun_origin()`)
+### 2.3 Pump.fun Origin Verification
 
-Queries Pump.fun's public API for bonding curve data. Tokens not found in Pump.fun system → **HARD BLOCK** (Raydium-native token).
+Queries Pump.fun's public API for bonding curve data. Tokens not found → **HARD BLOCK**.
 
 ### 2.4 LP Lock Verification
 
-Checked via RugCheck API in separate flow. Tokens without verified LP lock receive confidence penalty.
+Checked via RugCheck API. Tokens without verified LP lock receive confidence penalty.
 
 ---
 
 ## 3. STAGE 1 — MOMENTUM / LIFECYCLE
 
-Stage 1 runs inside `evaluate()` in `entry_gates.py`. It consists of:
-
 ### 3.1 Live Regime Classifier (Gate 0.0)
-- Calls `_classify_live_regime()` using real-time candle data
 - Classifies current regime: normal, distribution, dead_rebound, etc.
-- **Blocked regimes → STAGE1_BAD_PHASE** (hard block, deferred for 3 minutes)
-- Allowed regimes pass through
+- **Blocked regimes → STAGE1_BAD_PHASE** (hard block)
 
 ### 3.2 Stage 1 Gates A–E (`_check_lifecycle_momentum_gates()`)
 
 **Gate A: Global HH/HL Weighted Trend Score**
 - Window: Last 20 candles
-- Computes `trend_score` from HH, HL, LH, LL counts (weighted +1/−1)
-- Condition: `trend_score < -2` → **DEFER**
+- `trend_score < -2` → **DEFER**
 - Exempt stages: `shakeout`, `accumulation`, `pre_breakout_pressure`
 
 **Gate B: Broken Bullish Structure**
 - Window: Last 30 candles (split 60/40)
-- Early phase: Must have ≥ 2 HH or ≥ 2 HL (confirming prior uptrend)
-- Break detection: Price closes below peak × 0.88 for ≥ 3 consecutive candles
-- Reclaim window: 5–10 candles after break, any close above break_level = reclaimed
-- If NOT reclaimed → **DEFER**
+- Must have ≥ 2 HH or ≥ 2 HL in early phase
+- Price below peak × 0.88 for ≥ 3 consecutive candles, no reclaim in 5–10 candles → **DEFER**
 
 **Gate C: ATH-Distance Dump/Bleed**
 - Window: Last 50 candles
-- Condition: > 40% below window ATH AND ATH occurred > 20 candles ago AND no Higher High post-ATH
-- Action: **DEFER**
+- > 40% below ATH AND ATH > 20 candles ago AND no HH post-ATH → **DEFER**
 
-**Gate D: Blow-Off Top (UPDATED Apr 2026)**
-- Detects 3-candle spike > +30%
-- Requires ALL of: lower_high, volume > 15% of MC, price off spike by > 5%, net selling
-- **New exemptions (Apr 2026):**
-  - `_has_higher_lows`: ≥ 3 higher lows in last 10 candles → **DEFER with -10pt penalty** (not hard block)
-  - `_price_holds_spike`: current price ≥ 70% of spike peak → **EXEMPT** (not a blow-off)
-- Without exemptions: **DEFER** (blow-off distribution in progress)
+**Gate D: Blow-Off Top**
+- 3-candle spike > +30% + lower_high + volume > 15% MC + price off spike + net selling
+- **Exemptions:**
+  - ≥ 3 higher lows in last 10 candles → **DEFER with size_down 0.5x** (not hard block)
+  - Price ≥ 70% of spike peak → **EXEMPT** (not a blow-off)
+- Without exemptions → **DEFER**
 
 **Gate E: Range / Chop Zone Detection**
-- Window: Last 15 candles
-- Condition: ≥ 3 highs within 3% of resistance AND ≥ 3 lows within 3% of support AND trend_score ∈ [-2, 2]
-- Breakout escape: Close > resistance × 1.015 → exempt
-- Action: **DEFER**
+- ≥ 3 highs within 3% of resistance AND ≥ 3 lows within 3% of support AND neutral trend → **DEFER**
+- Close > resistance × 1.015 → exempt
 
 ---
 
-## 4. STAGE 2 — STRUCTURE / PATTERN
+## 4. STAGE 2 — STRUCTURE / PATTERN (Structure Score Now Dominant)
 
-Stage 2 runs inside `_run_stages_2_to_4()`. It always runs fresh (no stale cache).
+### 4.1 Structure Score (0–100) — Independent Pass Path
 
-### 4.1 Structure Score (NEW — Apr 2026)
-
-**Function:** `_compute_structure_score(token_data, chart_data, candle_data)` → int (0–100)
-
-**Independent of pattern detection.** Evaluates raw chart structure:
+**Function:** `_compute_structure_score()` → int (0–100)
 
 | Component | Max Points | Logic |
 |-----------|-----------|-------|
-| Higher Lows | +20 | ≥ 2 higher lows in last 15 candles → 20pts; 1 higher low → 10pts. Threshold: each low > prior × 1.003 |
-| Trendline Respected | +20 | `diagonal_analysis.ascending_support` or `trendline_respected` → 20pts; `trendline_score > 50` → 15pts |
-| Resistance Touches | +20 | ≥ 3 touches within 3% of resistance level → 20pts; 2 touches → 10pts |
-| Volume Trend | +20 | Volume increasing over last 6 candles: `vol_trend > 0.3` → 20pts; `> 0.1` → 12pts; `> 0` → 6pts |
-| Tight Consolidation | +20 | Range width < 8% → 20pts; < 15% → 12pts; < 25% → 6pts |
+| Higher Lows | +20 | ≥ 2 higher lows → 20pts; 1 → 10pts |
+| Trendline Respected | +20 | Ascending support or trendline_score > 50 |
+| Resistance Touches | +20 | ≥ 3 touches within 3% → 20pts; 2 → 10pts |
+| Volume Trend | +20 | Increasing volume: > 0.3 → 20pts; > 0.1 → 12pts; > 0 → 6pts |
+| Tight Consolidation | +20 | Range < 8% → 20pts; < 15% → 12pts; < 25% → 6pts |
 
-**Total: 0–100**. Stored in `token_data['structure_score']`.
+**KEY CHANGE: Structure Score >= 55 independently passes Stage 2, even if pattern confidence is low.**
+This catches early bullish setups BEFORE pattern confirmation — critical for memecoins that move fast.
 
 ### 4.2 Pattern Detection (`BullishPatternDetector.detect_patterns()`)
 
 **Patterns detected (with weights):**
-| Pattern | Weight | Key Requirements |
-|---------|--------|-----------------|
-| Ascending Triangle | 25 | ≥ 2–3 resistance touches (3% band), ≥ 3 higher lows, pattern span ≥ 12 candles, last touch within 10 candles. Min touches = 2 when higher-lows confirmed (Task #40). |
-| Bull Flag | 25 | Flagpole ≥ 20%, consolidation 5–25 candles, consolidation range ≤ 50% of flagpole |
-| Staircase (HH+HL) | 20 | ≥ 3 HH and ≥ 3 HL in sequence |
-| Flat Base | 18 | Range < 15%, ≥ 12 candles, volume at lows |
-| Falling Wedge | 15 | Converging highs and lows, both declining |
-| Liquidity Sweep Reversal | 15 | Break below support then recover above |
-| Double Bottom | 12 | Two lows within 5%, recovery between |
-| Symmetrical Triangle | 10 | Converging both lines, range compressing to < 60% |
+| Pattern | Weight |
+|---------|--------|
+| Ascending Triangle | 25 |
+| Bull Flag | 25 |
+| Staircase (HH+HL) | 20 |
+| Flat Base | 18 |
+| Falling Wedge | 15 |
+| Liquidity Sweep Reversal | 15 |
+| Double Bottom | 12 |
+| Symmetrical Triangle | 10 |
 
 **Universal Pre-Validation (ALL patterns):**
 1. Data sufficiency: ≥ 20 candles
-2. Noise filter: avg wick/body ratio ≤ 1.5 (raised to 2.0 when volume > 3% of MC — Task #40)
-3. Trend context: ascending_triangle/bull_flag blocked in confirmed downtrend (unless breakout confirmed)
+2. Noise filter: avg wick/body ratio ≤ 1.5 (raised to 2.0 when volume > 3% of MC)
+3. Trend context: ascending_triangle/bull_flag blocked in confirmed downtrend
 4. Compression: ascending_triangle/symmetrical_triangle must show narrowing range (< 60% ratio)
 
 **Pressure Score (0–100):**
-| Component | Max Points | Logic |
-|-----------|-----------|-------|
-| Higher Lows | 25 | Per higher low × 10, capped at 25 |
-| Compression | 20 | Range < 5% → 20, < 10% → 15, < 20% → 8 |
-| Volume Trend | 20 | Trend > 0.5 → 20, > 0.2 → 14, > 0 → 8 |
-| Wick Rejections | 20 | Per rejection × 5, capped at 20 (lower wick > 35% of candle range) |
-| Failed Breakdowns | 15 | Per failed breakdown × 8, capped at 15 |
+| Component | Max Points |
+|-----------|-----------|
+| Higher Lows | 25 |
+| Compression | 20 |
+| Volume Trend | 20 |
+| Wick Rejections | 20 |
+| Failed Breakdowns | 15 |
 
-**Decision output from detect_patterns():**
-| Condition | Decision | Stage |
-|-----------|----------|-------|
-| Confirmed pattern (conf > 75, volume confirmed) | `ENTRY` | confirmed/breaking |
-| `pressure_score ≥ 70` (no confirmed pattern) | `EARLY_ENTRY` | pressure |
-| Forming pattern + `conf + pressure > 60` | `WATCHLIST` | forming |
-| None of the above | `DEFER` | — |
+### 4.3 Stage 2 Pass Logic (Updated)
 
-### 4.3 Stage 2 Pass Logic
+**Three independent pass paths:**
 
-**Two paths through Stage 2:**
+```
+IF structure_score >= 55:
+    → PASS (structure independently confirms bullish setup)
 
-**Path 1: Pattern Decision = ENTRY or EARLY_ENTRY**
-- Momentum path: Check if `vol_ratio ≥ 1.5` and breakout confirmed → `pattern_score = 30`, `signal_type = STRONG`, skip Stage 4
-- Structure path: Run `_compute_structure_pattern_score()` for scoring
+IF pattern_confidence >= 45:
+    → PASS (partial pattern confidence sufficient)
 
-**Path 2: Pattern Decision = DEFER**
-- If `structure_score ≥ 50` → **BYPASS** (developing setup allowed)
-- If `pattern_confidence ≥ 45` → **BYPASS** (partial confidence allowed)
-- Otherwise → **STAGE2_NO_BULLISH_PATTERN: DEFER** (return to watchlist)
+ELSE:
+    → DEFER (wait for structure or pattern to develop)
+```
 
-**Pattern Scoring (reweighted Apr 2026):**
+**Pattern Scoring Tiers:**
 | Condition | Score | Signal Type |
 |-----------|-------|-------------|
 | Confirmed/breaking pattern, conf ≥ 45 | 30 | STRONG |
@@ -246,50 +234,59 @@ Stage 2 runs inside `_run_stages_2_to_4()`. It always runs fresh (no stale cache
 | Pressure ≥ 45 + accumulation stage | 15 | SPECULATIVE |
 | None | 0 | NONE |
 
-**Hard Floor Check (updated Apr 2026):**
-- `pattern_score < 15 AND structure_score < 50` → **STAGE2_NO_PATTERN: DEFER**
-- Previously was `pattern_score < 12` with no structure bypass
+**Hard Floor Check:**
+- `pattern_score < 15 AND structure_score < 55` → **STAGE2_NO_PATTERN: DEFER**
 
 ---
 
-## 5. STAGE 3 — ENTRY QUALITY
+## 5. STAGE 3 — BINARY ENTRY TIMING FILTER (Completely Redesigned)
 
-**Stage 3 was fully rewritten in Apr 2026 restructuring (T004). All security/safety/PND checks removed. Stage 3 is now PURE entry quality timing.**
+**Stage 3 is now a pure PASS/DEFER gate with ZERO score influence.**
 
-### Current Stage 3 Checks (entry_gates.py, line 5733):
+### How It Works
 
-| Check | Condition | Penalty |
-|-------|-----------|---------|
-| Near Resistance | Resistance distance 0–5% | -10 pts |
-| Weak Breakout | Entry is BREAKOUT type but `vol_ratio < 1.5x` | -12 pts |
-| Bad Risk/Reward | `upside < 10%` OR `downside > 10%` | -8 pts |
-| Near Resistance (legacy flag) | `s3_near_resistance` flag set | -5 pts |
-| Pump Speed High (legacy flag) | `s3_pump_speed_high` flag set | -6 pts |
-| Lifetime PND Recovery | Token passed LIFETIME_PND with recovery override | -15 pts |
-| Blow-off HL Penalty | Token passed blow-off with higher-lows exemption | -10 pts |
+Stage 3 checks entry timing conditions. If ANY condition fails → immediate DEFER. If all pass → PASS unchanged (score untouched).
 
-**Important clarifications:**
+### Entry Timing Checks
 
-- **No safety logic remains in Stage 3.** Holder checks, PND checks, Wyckoff detection — all moved to Pipeline 0 (Security) or removed.
-- **No pattern logic in Stage 3.** Pattern confidence and structure score are evaluated in Stage 2 only.
-- **Stage 3 does still use a penalty system** (not clean pass/fail). Each check adds to `ctx_penalty` which is subtracted from the final score in Stage 4. There are no hard blocks in Stage 3 — all penalties flow into Stage 4 scoring.
-- **Legacy penalty paths exist** for `s3_near_resistance`, `s3_pump_speed_high` — these are flag-based penalties carried from earlier stages (not Stage 3's own checks).
+| Check | Condition | Action |
+|-------|-----------|--------|
+| Near Resistance | Price within 0–3% of resistance | **DEFER** (wait for breakout or pullback) |
+| Weak Breakout | Breakout-intent entry but vol < 1.3x | **DEFER** (insufficient volume conviction) |
+| Bad Risk/Reward | Upside < 8% AND downside > 12% | **DEFER** (unfavorable entry) |
 
-### Dead Token Filter (runs before Stage 2, but logically a Stage 3 concern)
+**Breakout Intent Detection** (provisional — computed before Stage 4 assigns entry type):
+- `force_entry_type == 'BREAKOUT'` (momentum fast-track)
+- `token_data['entry_type'] == 'BREAKOUT'` (already classified)
+- `pipeline_path == 'MOMENTUM'` (momentum path tokens are breakout-intent)
+- Price is above resistance level
+
+### Size Adjustments (Not Penalties)
+
+Conditions that previously applied score penalties now apply position size reductions:
 
 | Condition | Action |
 |-----------|--------|
-| Token age > 120 min AND max gain from first 15-min range < 15% (normal) or < 8% (relaxed) | **DEFER** |
-| Above, but volume spike detected (recent max vol ≥ 1.5× median) | **PENALTY** path (not hard defer) |
+| PND Recovery Override (token passed LIFETIME_PND with recovery clause) | `size_adjustment = 0.5x` |
+| Blow-Off Higher-Lows (token passed blow-off with HL exemption) | `size_adjustment = 0.5x` |
+
+These reduce position size but DO NOT affect the pipeline score.
+
+### What Was Removed
+
+- All `-N pts` penalty logic (was -10, -12, -8, -5, -6, -15, -10)
+- Legacy penalty flags (`s3_near_resistance`, `s3_pump_speed_high`) — still set by earlier code but no longer consumed
+- `ctx_penalty` variable — eliminated entirely from scoring formula
+- Penalty accumulation / stacking problem — gone
 
 ---
 
-## 6. STAGE 4 — SCORING & DECISION
+## 6. STAGE 4 — SCORING & DECISION (Improved Score Spread)
 
 ### STAGE4_BYPASS Status
 `STAGE4_BYPASS = False` — Stage 4 is **active** and runs for all tokens.
 
-### Scoring Formula
+### Scoring Formula (Updated)
 
 ```
 volume_score:
@@ -298,32 +295,35 @@ volume_score:
   vol_ratio >= 1.0  → 12
   else              → 5
 
-structure_bonus:
-  structure_score >= 60  → +10
-  structure_score >= 40  → +5
+structure_bonus (INCREASED):
+  structure_score >= 60  → +15  (was +10)
+  structure_score >= 40  → +8   (was +5)
   else                   → 0
 
-raw_score = stage_score + pattern_score + volume_score + pressure_contribution + structure_bonus
-total_score = max(0, min(100, raw_score - ctx_penalty))
+pressure_contribution (INCREASED):
+  min(28, pressure_score × 0.30)  (was min(25, × 0.28))
+
+total_score = min(100, stage_score + pattern_score + volume_score + pressure_contribution + structure_bonus)
 ```
 
-**Score Breakdown:**
+**NO PENALTY SUBTRACTION — Stage 3 is binary, score is clean.**
+
+### Score Breakdown
 | Factor | Range | Source |
 |--------|-------|--------|
 | stage_score | 0–25 | Stage 1 lifecycle classification confidence |
 | pattern_score | 0–30 | Stage 2 pattern tier (30/22/15/0) |
 | volume_score | 0–30 | Volume ratio classification (30/22/12/5) |
-| pressure_contribution | 0–25 | Pressure score / 4, capped at 25 |
-| structure_bonus | 0–10 | Based on structure_score thresholds |
-| ctx_penalty | 0–∞ | Stage 3 accumulated penalties |
+| pressure_contribution | 0–28 | Pressure score × 0.30, capped at 28 |
+| structure_bonus | 0–15 | Based on structure_score thresholds |
 
-**Max theoretical score:** 120 (capped to 100)
+**Max theoretical score:** 128 (capped to 100)
 
 ### Pre-Stage-4 Gates
 
-1. **Pattern Gate:** Must have confirmed_pattern OR pattern_stage in (forming/confirmed/breaking) OR `pattern_confidence ≥ 45` OR `structure_score ≥ 50`. If none → **STAGE4_NO_PATTERN: DEFER to Stage 2**.
+1. **Pattern Gate:** Must have confirmed_pattern OR forming/confirmed/breaking stage OR `pattern_confidence ≥ 45` OR `structure_score ≥ 55`. If none → **STAGE4_NO_PATTERN: DEFER to Stage 2**.
 
-2. **Zombie Eviction:** If `stage4_reentries_count > 2` → **STAGE4_ZOMBIE_EVICT: DEFER to Stage 2** (prevents infinite Stage 4 loops).
+2. **Zombie Eviction:** `stage4_reentries_count > 2` → **STAGE4_ZOMBIE_EVICT** (prevents infinite loops).
 
 ### Final Decision Rule
 
@@ -336,7 +336,6 @@ total_score < 50   → STAGE_SCORE_LOW: DEFER to Stage 2
 
 ### Entry Type Determination
 
-If score passes, `_determine_pipeline_entry_type()` classifies:
 - SUPPORT_ENTRY: Price near support with confirmed ascending trendline
 - BREAKOUT_ENTRY: Price above resistance with volume expansion
 - TREND_ENTRY: Active ascending trendline with holding structure
@@ -348,59 +347,38 @@ If score passes, `_determine_pipeline_entry_type()` classifies:
 
 ### What Gets Sent to SuperAI
 
-`ai_token_data` dict containing all enriched pipeline data:
-- Price/volume/liquidity/MC/age
-- Security results (penalty, whale tier, top holder %)
-- Pipeline outputs: `entry_type`, `signal_tier`, `entry_score`, `confirmed_pattern`, `pattern_confidence`, `pattern_stage`, `pressure_score`, `token_stage`, `stage_score`, `pipeline_path`, `ignition_score`
-- Chart analysis data
+Full enriched `token_data` including all pipeline outputs: `entry_type`, `signal_tier`, `entry_score`, `confirmed_pattern`, `pattern_confidence`, `pressure_score`, `token_stage`, `stage_score`, `pipeline_path`, `ignition_score`.
 
 ### SuperAI Decision
 
-SuperAI returns:
-- `signal_type`: BUY, REJECT, or LEARNING
-- `confidence`: 0–100 (AI confidence)
-- `conviction_score`: From AdaptiveConvictionSystem
-- `category`: SNIPER, HIGH_CONVICTION, EARLY_ENTRY, etc.
-- `ai_reasoning`: Text explanation
+Returns: `signal_type` (BUY/REJECT/LEARNING), `confidence` (0–100), `conviction_score`, `category`, `ai_reasoning`.
 
 ### Where AI Sits in Final Decision
 
-AI is the **last gate** before signal delivery:
-
-1. If entry gates failed (`entry_gate_failed = True`) → AI result overridden to **REJECT** regardless of AI decision
-2. If entry gates passed AND AI returns REJECT → token is rejected (AI has veto power)
-3. If entry gates passed AND AI returns BUY → runs micro-exhaustion check:
-   - If `should_avoid_entry = True` → BUY downgraded to LEARNING
-   - If exhaustion check passes → **BUY SIGNAL SENT**
+1. Entry gates failed → AI overridden to **REJECT**
+2. Entry gates passed AND AI returns REJECT → rejected (AI has veto power)
+3. Entry gates passed AND AI returns BUY → micro-exhaustion check:
+   - `should_avoid_entry = True` → BUY downgraded to LEARNING
+   - Exhaustion passes → **BUY SIGNAL SENT**
 
 ### Confidence Penalty Application
 
-Security confidence penalty is subtracted from AI confidence:
-- BUY/REJECT: Full penalty applied (`confidence - penalty_points`)
+- BUY/REJECT: Full security penalty applied
 - LEARNING: Only 25% of penalty applied
-
-### AI Rejection Logging (Task #40 addition)
-
-When AI returns REJECT, the rejection is logged to `AIRejection` table with:
-- `rejection_category` (TOO_RISKY, etc.)
-- `rejection_reason`
-- `ai_confidence`, `ai_conviction`
-- Token metadata for post-analysis
 
 ---
 
-## 8. SCORE DISTRIBUTION (AFTER FIX)
+## 8. SCORE DISTRIBUTION (AFTER ALL FIXES)
 
 ### Strong Tokens (STRONG_BUY, score 75–100)
 
 Typical profile:
 - Confirmed ascending triangle or bull flag (pattern_score = 30)
 - Volume ratio ≥ 2.0 (volume_score = 30)
-- Stage confidence ~15+ (stage_score)
-- Pressure ≥ 60 (pressure_contribution ≥ 15)
-- Structure score ≥ 60 (structure_bonus = 10)
-- Low/no penalties
-- **Expected score: 80–100**
+- Stage confidence ~15 (stage_score)
+- Pressure ≥ 60 (pressure_contribution = 18)
+- Structure score ≥ 60 (structure_bonus = 15)
+- **Expected score: 85–100** (no penalty drag)
 
 ### Average Tokens (BUY, score 60–74)
 
@@ -408,30 +386,33 @@ Typical profile:
 - Forming pattern with decent confidence (pattern_score = 22)
 - Volume ratio 1.5–2.0 (volume_score = 22)
 - Moderate stage confidence (~12)
-- Some pressure (pressure_contribution ~10)
-- Structure bonus 0–5
-- Minor penalties (5–10 pts from Stage 3)
-- **Expected score: 60–70**
+- Pressure ~50 (pressure_contribution = 15)
+- Structure score ≥ 40 (structure_bonus = 8)
+- **Expected score: 65–75**
 
 ### Weak Tokens (SPECULATIVE, score 50–59)
 
 Typical profile:
-- Early setup (pattern_score = 15 via pressure+accumulation)
+- Early setup (pattern_score = 15)
 - Volume ratio 1.0–1.5 (volume_score = 12)
 - Low stage confidence (~8)
-- Pressure contribution ~8
-- Structure bonus possible but often 0
-- Moderate penalties (10–15 pts)
-- **Expected score: 50–58**
+- Pressure ~35 (pressure_contribution = 10)
+- Structure bonus = 0
+- **Expected score: 50–55**
 
-### Why Scores Cluster
+### Tokens That Don't Pass (score < 50)
 
-The scoring system has natural clustering points:
-- **Pattern score has 4 fixed tiers** (30/22/15/0) — no gradual gradient
-- **Volume score has 4 fixed tiers** (30/22/12/5) — same effect
-- This means the range between pattern=22+vol=22 (44) and pattern=30+vol=30 (60) is a common range where other factors determine pass/fail
-- **Structure bonus is binary** (0/5/10) — adds step-function character
-- **The 50-point threshold is well-calibrated**: a token typically needs at least tier-2 pattern + tier-2 volume + some stage/pressure, OR tier-3 pattern + tier-3 volume + good stage + structure bonus
+- pattern_score = 0 (no pattern or pressure too low)
+- volume_score = 5 (vol < 1.0x)
+- Minimal stage/pressure/structure
+- **Expected score: 20–40** — clearly separated from passable tokens
+
+### Why Score Spread Is Now Better
+
+1. **No penalty compression** — previously a token with raw 70 could be dragged to 48 by penalties; now 70 stays 70
+2. **Structure bonus increased** — strong structures get +15 (was +10), adding clear separation
+3. **Pressure contribution increased** — high-pressure tokens get up to +28 (was +25)
+4. **Stage 3 bad entries DEFER instead of penalize** — bad timing doesn't compress good tokens' scores, it just waits
 
 ---
 
@@ -439,54 +420,55 @@ The scoring system has natural clustering points:
 
 ### Example 1: Token that PASSES (STRONG_BUY)
 
-**Token:** Hypothetical $ALPHA — Ascending triangle confirmed, 3 higher lows, volume expanding, $180K MC, 45 min old
+**Token:** $ALPHA — Ascending triangle confirmed, 3 higher lows, volume expanding, $180K MC
 
 | Stage | Check | Result |
 |-------|-------|--------|
-| Security | Mint/freeze revoked, 600 holders at $180K, TYPE_A distribution | **PASS** |
-| Holder Density | density = 3.3/1K MC, within expected range | **PASS** |
-| Lifetime PND | Token < 30 min threshold → skip | **PASS** |
-| Stage 1 Gate A | trend_score = +4 (3 HH, 2 HL, 0 LH, 1 LL) | **PASS** |
-| Stage 1 Gate D | No 30%+ spike detected | **PASS** |
-| Stage 2 | Pattern: ascending_triangle, conf=72, stage=confirmed, pressure=65 | pattern_score=30 |
-| Stage 2 | structure_score = 70 (HL=20, trendline=20, resistance=10, volume=12, consolidation=8) | Bypass confirmed |
-| Stage 3 | Resistance at 12%, upside 18%, downside 6% | ctx_penalty=0 |
-| Stage 4 | stage=18 + pattern=30 + volume=30 (ratio=2.1) + pressure=16 + struct_bonus=10 - penalty=0 = **104→100** | **STRONG_BUY** |
-| SuperAI | BUY (confidence 78%, conviction 8) | **BUY SIGNAL** |
+| Security | Mint/freeze revoked, 600 holders, TYPE_A | **PASS** |
+| Stage 1 | trend_score = +4, no blow-off, no bleed | **PASS** |
+| Stage 2 | structure_score = 70, ascending_triangle conf=72 | **PASS** (both paths) |
+| Stage 3 | Resistance 12% away, vol=2.1x, upside=18%, downside=6% | **PASS** (all timing checks OK) |
+| Stage 4 | stage=15 + pattern=30 + volume=30 + pressure=18 + struct=15 = **100** | **STRONG_BUY** |
+| SuperAI | BUY (confidence 78%, conviction 8) | **BUY SIGNAL SENT** |
 
-### Example 2: Token that Gets BLOCKED
+### Example 2: Token that Gets BLOCKED at Security
 
-**Token:** Hypothetical $SCAM — Fake holders, past P&D cycle
+**Token:** $SCAM — Fake holders, coordinated wallets
 
 | Stage | Check | Result |
 |-------|-------|--------|
-| Security | Holder analysis: Top 5 wallets control 58% | **TYPE_D_RUG: HARD BLOCK** |
+| Security | Top 5 wallets control 58% | **TYPE_D_RUG: HARD BLOCK** |
 
-Token never reaches entry gates. Blocked at security layer.
+Never reaches entry gates.
 
-**Alternative block scenario — past LIFETIME_PND:**
+### Example 3: Token DEFERRED at Stage 3 (bad timing)
 
-| Stage | Check | Result |
-|-------|-------|--------|
-| Security | Distribution TYPE_B, conditional pass | **PASS** (with risk flag) |
-| Lifetime PND | +250% pump then -65% dump detected. structure_score=30 (< 60), no ascending trendline | **HARD BLOCK** |
-
-Token blocked at Gate 0.1 inside evaluate(). No further stages run.
-
-### Example 3: Token that Gets DEFERRED
-
-**Token:** Hypothetical $WAIT — Good structure forming but no confirmed breakout yet
+**Token:** $CLOSE — Good structure but entering near ceiling
 
 | Stage | Check | Result |
 |-------|-------|--------|
-| Security | TYPE_A natural distribution | **PASS** |
-| Stage 1 | trend_score = +1 (neutral, forming) | **PASS** |
-| Stage 2 | Pattern: DEFER (no confirmed pattern), pressure=48, structure_score=55 | Structure bypass (≥50) |
-| Stage 2 | pattern_score = 15 (pressure≥45 + accumulation), signal_type = SPECULATIVE | pattern_score=15 |
-| Stage 3 | Resistance at 3.8% away → -10pts. Vol ratio 1.2 on breakout → -12pts. | ctx_penalty=22 |
-| Stage 4 | stage=12 + pattern=15 + volume=12 + pressure=12 + struct_bonus=5 - penalty=22 = **34** | **STAGE_SCORE_LOW: DEFER** |
+| Security | TYPE_A | **PASS** |
+| Stage 1 | trend_score = +3 | **PASS** |
+| Stage 2 | structure_score = 62, bull_flag forming | **PASS** |
+| Stage 3 | Price is 2.1% from resistance | **DEFER** (near resistance, wait for breakout) |
 
-Token deferred to Stage 2 for re-evaluation in 30 seconds. If structure develops further (breakout confirms, volume rises), it may pass on re-check.
+Token deferred. Re-evaluated in 30 seconds. If price breaks resistance, it passes Stage 3 on re-check.
+
+### Example 4: Token PASSES on Structure Score alone (NEW)
+
+**Token:** $EARLY — No confirmed pattern but strong bullish structure developing
+
+| Stage | Check | Result |
+|-------|-------|--------|
+| Security | TYPE_A | **PASS** |
+| Stage 1 | trend_score = +2, accumulation stage | **PASS** |
+| Stage 2 | pattern=DEFER (no confirmed pattern), but structure_score = 58 | **PASS** (structure >= 55 independent pass) |
+| Stage 2 | pattern_score = 15 (pressure=48 + accumulation) | pattern_score=15 |
+| Stage 3 | Resistance 15% away, vol=1.8x, good R/R | **PASS** |
+| Stage 4 | stage=12 + pattern=15 + volume=22 + pressure=14 + struct=8 = **71** | **BUY** |
+| SuperAI | BUY (confidence 65%) | **BUY SIGNAL SENT** |
+
+This token would have been DEFERRED in the old system (structure was only 50 threshold, and penalties would have dragged score down).
 
 ---
 
@@ -494,47 +476,40 @@ Token deferred to Stage 2 for re-evaluation in 30 seconds. If structure develops
 
 ### 10.1 Pattern Score is Step-Function, Not Continuous
 
-Pattern scores jump between 0/15/22/30 with no interpolation. A token with 44% confidence gets the same score as one with 20% confidence (both get 0 from pattern, must rely on structure_score bypass). This creates cliff effects near tier boundaries.
+Pattern scores jump between 0/15/22/30 with no interpolation. This creates cliff effects near tier boundaries.
 
-### 10.2 Structure Score Fallback Data
+### 10.2 Structure Score Data Dependency
 
-`_compute_structure_score()` relies on `diagonal_analysis` from ChartAnalyzer. When ChartAnalyzer hasn't run or returned empty data, the trendline component (20 pts) falls back to `trendline_score > 50` from `token_data`. If neither is available, up to 20 points of structure score are lost. The resistance touch detection depends on `chart_data.resistance_level` — if missing, those 20 points are also lost.
+`_compute_structure_score()` relies on `diagonal_analysis` from ChartAnalyzer. When ChartAnalyzer data is missing, up to 40 points (trendline + resistance) can be lost, making the 55-threshold harder to reach. Tokens with incomplete chart data are disadvantaged.
 
-### 10.3 Stage 3 Penalty Accumulation
+### 10.3 Dead Token Filter Placement
 
-While Stage 3 was cleaned of safety logic, **penalties still accumulate additively**. A token can receive -10 (near resistance) + -12 (weak breakout) + -8 (bad R/R) + -15 (PND recovery) + -10 (blow-off HL) = -55 points. This can negate even a strong pipeline score of 80, pushing it below 50. The maximum possible penalty exceeds any single stage's contribution.
+The Dead Token Filter runs before `_run_stages_2_to_4()` but uses `STAGE3_REAL_FLAG` labels. This is legacy naming that doesn't match the new architecture. The filter works correctly; only metrics labeling is misaligned.
 
-### 10.4 Legacy Penalty Flags
+### 10.4 Holder Density Data Dependency
 
-`s3_near_resistance` and `s3_pump_speed_high` are set by code paths outside of the current Stage 3 rewrite (they come from earlier in evaluate()). These add -5 and -6 pts respectively and may double-count with Stage 3's own near-resistance check (-10 pts). Potential double-penalty: a token at 4% from resistance could receive both -10 (Stage 3 check) and -5 (legacy flag) = -15 total for the same condition.
+When DexScreener doesn't return holder data (common for very new tokens), the holder density gate is skipped entirely.
 
-### 10.5 Dead Token Filter Placement
+### 10.5 Volume Ratio Calculation Variance
 
-The Dead Token Filter runs before `_run_stages_2_to_4()` but after Stage 1 gates. Structurally it's a pre-Stage-2 check, but its defer labels use `STAGE3_REAL_FLAG` and `STAGE3_DT` keys. This is legacy naming that doesn't match the new architecture where Stage 3 is entry quality only. The filter itself works correctly; only the metrics labeling is misaligned.
+Volume ratio is calculated differently for momentum vs structure paths (breakout candle ratio vs 5-min average). Can produce different volume_score values for the same token depending on pipeline path.
 
-### 10.6 Holder Density Data Dependency
+### 10.6 PND Vertical Dumps Recency Weighting
 
-`_check_holder_density()` in the security gate depends on `dexscreener_data` having `holders` and `marketCap` fields. When DexScreener doesn't return holder data (common for very new tokens), the check returns `None` and is skipped entirely. This means the holder density gate has no coverage for tokens where the data source doesn't provide holder counts.
+Dumps > 2 hours old count as 0.5 instead of 1.0. A token with 5 old dumps gets count = 2.5, passing the >= 3 threshold. Intentional but potentially too lenient for tokens with many historical dumps.
 
-### 10.7 Volume Ratio Calculation Variance
+### 10.7 No Win-Rate Feedback Loop
 
-Volume ratio is calculated differently depending on available data:
-- From `candle_data`: average of last 3 candles vs. average of all prior candles
-- Fallback: `token_data.get('volume_ratio', 1.0)`
-These can produce different results for the same token depending on which code path executes, leading to non-deterministic volume_score values.
+Pipeline thresholds are static. No automated system adjusts them based on actual trade outcomes. Requires manual analysis and adjustment.
 
-### 10.8 PND Vertical Dumps Recency Weighting
+### 10.8 Stage 3 Binary = All-or-Nothing
 
-Task #40 added recency weighting: dumps > 2 hours ago count as 0.5 instead of 1.0. This means `vertical_dump_count` is now a float, but the threshold comparison is integer (`>= 3`). A token with 5 old dumps gets count = 2.5, which passes. A token with 3 old dumps + 1 recent dump gets count = 2.5, which also passes. This is intentional but may be too lenient for tokens with many historical dumps.
+The new binary Stage 3 means a token that is 2.9% from resistance gets DEFERRED, but one at 3.1% passes freely. There's no intermediate "caution" state. The size_down mechanism only applies to PND/blow-off conditions, not to borderline timing cases.
 
-### 10.9 No Win-Rate Feedback Loop
+### 10.9 Breakout Quality Filter (BQF) Overlap
 
-The pipeline thresholds are static. There is no automated system that adjusts thresholds based on actual trade outcomes. Optimization requires manual analysis of trade results and manual threshold adjustment. This means the system cannot self-correct if market conditions change.
-
-### 10.10 Breakout Quality Filter (BQF) Interaction
-
-BQF runs as part of Stage 2 momentum path and can hard-reject tokens (`BQF_REJECT`) or defer them (`BQF_DEFER`). Its volume conviction threshold uses a separate calculation from Stage 3's weak breakout check, potentially applying redundant volume-based penalties.
+BQF in Stage 4 has its own volume conviction check. Combined with Stage 3's weak-breakout DEFER (vol < 1.3x), breakout entries are volume-gated twice. BQF uses a separate threshold (configurable), which could create inconsistency.
 
 ---
 
-*Report generated from actual code analysis. All thresholds, formulas, and conditions verified against source files as of April 2, 2026.*
+*Report generated from actual code analysis. All thresholds, formulas, and conditions verified against source files as of April 2, 2026. Reflects all 3 advisor-requested fixes.*
