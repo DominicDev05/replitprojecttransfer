@@ -1362,13 +1362,34 @@ class EntryGates:
         # the standard `passed = len(rejection_reasons) == 0` below
         # stays correct.
         # =========================================================================
-        if len(hard_block_reasons) == 0 and len(rejection_reasons) == 0:
+        _has_only_dead_token_rejections = (
+            len(rejection_reasons) > 0 and
+            all('DEAD_TOKEN' in r or 'Dead token' in r or 'STAGE3_REAL_FLAG' in r for r in rejection_reasons)
+        )
+        if len(hard_block_reasons) == 0 and (len(rejection_reasons) == 0 or _has_only_dead_token_rejections):
             try:
                 _resume_stage = int(token_data.get('defer_resume_stage', 2) or 2)
                 _pipeline = self._run_stages_2_to_4(
                     token_data, chart_data, candle_data, token_name,
                     resume_from_stage=_resume_stage,
                 )
+                if _has_only_dead_token_rejections:
+                    _dt_struct_score = int(token_data.get('structure_score', 0) or 0)
+                    _dt_pat_conf = int(token_data.get('pattern_confidence', 0) or 0)
+                    if _dt_struct_score >= 55 or _dt_pat_conf >= 45:
+                        _cleared_reasons = list(rejection_reasons)
+                        rejection_reasons[:] = [
+                            r for r in rejection_reasons
+                            if 'DEAD_TOKEN' not in r and 'Dead token' not in r and 'STAGE3_REAL_FLAG' not in r
+                        ]
+                        token_data.pop('token_state', None)
+                        token_data.pop('defer_recheck', None)
+                        token_data.pop('defer_reason', None)
+                        logger.info(
+                            f"   🔄 DEAD_TOKEN_OVERRIDE [{token_name}]: Stage 2 passed "
+                            f"(structure={_dt_struct_score} pattern_conf={_dt_pat_conf}) — "
+                            f"clearing DEAD_TOKEN rejection (was: {_cleared_reasons[0][:80]})"
+                        )
                 if not _pipeline['passed']:
                     _pipe_defer = _pipeline['defer_reason']
                     rejection_reasons.append(_pipe_defer)
@@ -5356,6 +5377,8 @@ class EntryGates:
         Returns dict with keys: passed, entry_score, signal_tier, entry_type,
         defer_reason (if not passed), defer_resume_stage (if not passed).
         """
+        token_data['stage4_passed'] = False
+
         stage_score   = float(token_data.get('stage_score', 10) or 10)
         pipeline_path = token_data.get('pipeline_path', 'STRUCTURE')
 
@@ -5777,7 +5800,7 @@ class EntryGates:
                 if not _s3_defer_reason and _s3_res > 0 and _s3_sup > 0 and _s3_current > 0:
                     _upside_pct = ((_s3_res - _s3_current) / _s3_current) * 100
                     _downside_pct = ((_s3_current - _s3_sup) / _s3_current) * 100
-                    if _upside_pct < 8 and _downside_pct > 12:
+                    if _upside_pct < 6 and _downside_pct > 15:
                         _s3_defer_reason = (
                             f"STAGE3_BAD_RR: upside={_upside_pct:.1f}% downside={_downside_pct:.1f}% — "
                             f"unfavorable risk/reward, wait for better entry"
@@ -5876,6 +5899,8 @@ class EntryGates:
             token_data['signal_tier']          = _bypass_tier
             token_data['entry_type']           = _bypass_entry
             token_data['pipeline_signal_type'] = signal_type
+            if total_score >= 50:
+                token_data['stage4_passed'] = True
 
             logger.info(
                 f"   ⏩ STAGE4_BYPASS [{token_name}]: "
@@ -5971,6 +5996,13 @@ class EntryGates:
         # ── Stage 4 Final Decision (Apr 2026) ────────────────────────────────
         # Simple rule: score >= 50 → SEND SIGNAL. No hidden filters.
         # Score tier mapping:
+        if total_score >= 50:
+            token_data['stage4_passed'] = True
+            logger.info(
+                f"   🏁 STAGE4_PASSED [{token_data.get('name', '?')}]: "
+                f"score={total_score}/100 — stage4_passed=True (downstream blocking disallowed)"
+            )
+
         if total_score >= 75:
             signal_tier = 'STRONG_BUY'
         elif total_score >= 60:

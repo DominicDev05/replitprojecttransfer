@@ -508,6 +508,8 @@ async def main():
 
     processed_tokens = set()
     last_reset_time = time.time()
+    _signals_expected = 0
+    _signals_sent = 0
     
     # 🔥 DEFER QUEUE (Jan 11, 2026): Tokens too new (<3min) are queued for recheck
     # Dict of {token_address: {'token_data': data, 'defer_until': timestamp, 'discovered_at': timestamp}}
@@ -1709,6 +1711,16 @@ async def main():
                                 token_data['entry_gate_failed'] = False
                                 token_data['entry_gate_reasons'] = []
                                 token_data['entry_gate_hard_block'] = False
+
+                            _entry_score = int(token_data.get('entry_score', 0) or 0)
+                            if _entry_score >= 50:
+                                logger.info(
+                                    f"📋 SIGNAL_ELIGIBLE [{token_name}]: score={_entry_score}/100 "
+                                    f"tier={token_data.get('signal_tier', 'UNKNOWN')} "
+                                    f"type={token_data.get('entry_type', 'UNKNOWN')} "
+                                    f"gate_failed={token_data.get('entry_gate_failed', False)}"
+                                )
+                                _signals_expected += 1
                                 
                         except Exception as gate_error:
                             logger.error(f"❌ Entry gate evaluation error for {token_name}: {gate_error}")
@@ -1733,49 +1745,67 @@ async def main():
                             timing_gate_passed, timing_gate_reason = pre_ai_timing_gate(token_data, candle_data)
                             
                             if not timing_gate_passed:
-                                # 🔥 Feb 23, 2026: Check for HARD BLOCK (bearish trendline) vs DEFER (falling knife)
-                                is_hard_block = token_data.get('pre_ai_timing_hard_block', False)
-                                
-                                if is_hard_block:
-                                    # HARD BLOCK: Bearish trendline detected - REJECT entirely, no defer queue
-                                    logger.error(f"🚫 PRE-AI TIMING GATE: {token_name} → HARD BLOCK (bearish trendline)")
-                                    logger.error(f"   Reason: {timing_gate_reason}")
-                                    rejection_tracker.log_rejection(token_data, "PRE_AI_TIMING_HARD_BLOCK", timing_gate_reason)
-                                    continue  # Complete rejection - no DEDE, no retry
-                                
-                                # DEFER: Falling knife only - send to DEDE for re-evaluation
-                                logger.warning(f"🔻 PRE-AI TIMING GATE: {token_name} → DEFER to DEDE")
-                                logger.warning(f"   Reason: {timing_gate_reason}")
-                                
-                                token_data['defer_recheck'] = True
-                                token_data['defer_reason'] = timing_gate_reason
-                                token_data['token_state'] = 'PRE_AI_TIMING_DEFER'
-                                
-                                token_address = token_data.get('address', '')
-                                defer_attempts = token_data.get('defer_attempts', 0) + 1
-                                token_data['defer_attempts'] = defer_attempts
-                                
-                                if token_address and token_address not in deferred_tokens:
-                                    deferred_tokens[token_address] = {
-                                        'token_data': token_data.copy(),
-                                        'defer_until': time.time() + 180,
-                                        'discovered_at': token_data.get('discovery_time', time.time()),
-                                        'defer_reason': timing_gate_reason,
-                                        'dede_snapshot': {
-                                            'market_cap': token_data.get('market_cap', 0),
-                                            'liquidity': token_data.get('liquidity', 0),
-                                            'holder_count': token_data.get('holder_count', 0),
-                                            'current_price': token_data.get('current_price', 0),
-                                            'defer_price': token_data.get('current_price', 0),
-                                            'defer_attempts': defer_attempts
-                                        }
-                                    }
-                                    logger.info(f"   ⏳ Added to defer queue: {token_name} (attempt {defer_attempts})")
+                                _stage4_passed = token_data.get('stage4_passed', False)
+
+                                if _stage4_passed:
+                                    logger.info(
+                                        f"🔄 PRE-AI TIMING GATE → SIZE_DOWN [{token_name}]: "
+                                        f"stage4_passed=True, converting DEFER/BLOCK to SIZE_DOWN. "
+                                        f"Original reason: {timing_gate_reason[:120]}"
+                                    )
+                                    token_data['pre_ai_timing_size_down'] = True
+                                    token_data['pre_ai_timing_original_reason'] = timing_gate_reason
+                                    _current_size = token_data.get('size_adjustment', 1.0)
+                                    token_data['size_adjustment'] = min(_current_size, 0.5)
+                                    if 'conviction_penalty' not in token_data:
+                                        token_data['conviction_penalty'] = 0
+                                    token_data['conviction_penalty'] = token_data.get('conviction_penalty', 0) + 5
+                                    logger.info(
+                                        f"   📉 SIZE_DOWN applied [{token_name}]: "
+                                        f"size_adjustment={token_data['size_adjustment']}, "
+                                        f"conviction_penalty +5 (timing gate concern despite stage4_passed)"
+                                    )
                                 else:
-                                    logger.info(f"   ⏭️ Already in defer queue: {token_name}")
-                                
-                                rejection_tracker.log_rejection(token_data, "PRE_AI_TIMING_DEFER", timing_gate_reason)
-                                continue
+                                    is_hard_block = token_data.get('pre_ai_timing_hard_block', False)
+
+                                    if is_hard_block:
+                                        logger.error(f"🚫 PRE-AI TIMING GATE: {token_name} → HARD BLOCK (bearish trendline)")
+                                        logger.error(f"   Reason: {timing_gate_reason}")
+                                        rejection_tracker.log_rejection(token_data, "PRE_AI_TIMING_HARD_BLOCK", timing_gate_reason)
+                                        continue
+
+                                    logger.warning(f"🔻 PRE-AI TIMING GATE: {token_name} → DEFER to DEDE")
+                                    logger.warning(f"   Reason: {timing_gate_reason}")
+
+                                    token_data['defer_recheck'] = True
+                                    token_data['defer_reason'] = timing_gate_reason
+                                    token_data['token_state'] = 'PRE_AI_TIMING_DEFER'
+
+                                    token_address = token_data.get('address', '')
+                                    defer_attempts = token_data.get('defer_attempts', 0) + 1
+                                    token_data['defer_attempts'] = defer_attempts
+
+                                    if token_address and token_address not in deferred_tokens:
+                                        deferred_tokens[token_address] = {
+                                            'token_data': token_data.copy(),
+                                            'defer_until': time.time() + 180,
+                                            'discovered_at': token_data.get('discovery_time', time.time()),
+                                            'defer_reason': timing_gate_reason,
+                                            'dede_snapshot': {
+                                                'market_cap': token_data.get('market_cap', 0),
+                                                'liquidity': token_data.get('liquidity', 0),
+                                                'holder_count': token_data.get('holder_count', 0),
+                                                'current_price': token_data.get('current_price', 0),
+                                                'defer_price': token_data.get('current_price', 0),
+                                                'defer_attempts': defer_attempts
+                                            }
+                                        }
+                                        logger.info(f"   ⏳ Added to defer queue: {token_name} (attempt {defer_attempts})")
+                                    else:
+                                        logger.info(f"   ⏭️ Already in defer queue: {token_name}")
+
+                                    rejection_tracker.log_rejection(token_data, "PRE_AI_TIMING_DEFER", timing_gate_reason)
+                                    continue
                             
                             logger.info(f"✅ Pre-AI Timing Gate PASSED for {token_name} - proceeding to AI analysis")
                             
@@ -2430,9 +2460,13 @@ async def main():
                                         token_name=token_name,
                                         success=True
                                     )
-                                    
-                                    # 🔥 CRITICAL FIX: Wrap berlin_scheduler in separate try/catch
-                                    # If this fails, monitoring startup should still proceed
+                                    _signals_sent += 1
+                                    _lost = _signals_expected - _signals_sent
+                                    logger.info(
+                                        f"📊 SIGNAL_PIPELINE_METRIC: sent={_signals_sent} "
+                                        f"expected={_signals_expected} lost={_lost}"
+                                    )
+
                                     try:
                                         berlin_scheduler.log_signal_sent(signal_type)
                                         logger.info(f"📊 Hourly metrics updated: {signal_type} signal counted")
