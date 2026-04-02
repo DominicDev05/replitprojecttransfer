@@ -6,3 +6,9 @@ id = "ybBn1n-NJK5GM86j71Scl"
 uri = "file://BOT_TECHNICAL_OVERVIEW.md"
 type = "text"
 title = "Bot Technical Overview — Full System Brief"
+
+[[outputs]]
+id = "kBFtuQ0tzxswPqRQRx-Vp"
+uri = "file://post_fix_pipeline_report.md"
+type = "text"
+title = "Post-Fix Pipeline Report"

@@ -1,0 +1,178 @@
+I want you to generate a FULL post-implementation report of the bot after Task #40 and all recent fixes.
+
+Create a file called: `post_fix_pipeline_report.md`
+
+The goal is for an external expert to review and APPROVE the system.
+So this must be extremely clear, detailed, and precise — not high-level summaries.
+
+---
+
+# 🚨 IMPORTANT
+
+Do NOT describe what the system *should* do.
+
+ONLY describe:
+👉 what the system ACTUALLY does right now (based on code)
+
+---
+
+# 📊 REQUIRED STRUCTURE
+
+---
+
+## 1. FULL PIPELINE FLOW (STEP BY STEP)
+
+Describe EXACTLY what happens from discovery → signal.
+
+Include:
+
+* exact order of execution
+* which file/function runs what
+* what data is passed between stages
+
+---
+
+## 2. SECURITY LAYER (PRE-PIPELINE)
+
+Explain ALL checks before Stage 1:
+
+* Holder system:
+
+  * exact formulas
+  * thresholds
+  * penalties vs hard blocks
+* PND logic (LIFETIME_PND, vertical dumps, etc.)
+* Liquidity / rug checks
+* Cluster detection
+
+For EACH rule:
+
+* condition
+* threshold
+* action (block / penalty / defer)
+
+---
+
+## 3. STAGE 1 — MOMENTUM / LIFECYCLE
+
+* Exact classification logic
+* Blow-off detection (UPDATED version)
+* ALL thresholds and conditions
+* When tokens are blocked vs passed
+
+---
+
+## 4. STAGE 2 — STRUCTURE / PATTERN
+
+CRITICAL SECTION
+
+Explain:
+
+### Pattern detection:
+
+* thresholds (confidence, touches, wick ratio, etc.)
+* what changed from before
+
+### NEW: Structure Score (if implemented)
+
+* exact formula
+* all components
+* weights
+
+### PASS LOGIC:
+
+* exact conditions to pass / defer
+
+---
+
+## 5. STAGE 3 — ENTRY QUALITY
+
+Explain EXACTLY what Stage 3 does now.
+
+* List ALL checks
+* For each:
+
+  * condition
+  * threshold
+  * action
+
+VERY IMPORTANT:
+Clarify if Stage 3 still contains:
+
+* any safety logic
+* any pattern logic
+
+---
+
+## 6. STAGE 4 — SCORING & DECISION
+
+* Is STAGE4_BYPASS still active?
+* Full scoring formula
+* All contributing factors
+* Penalties
+* Final send conditions
+
+---
+
+## 7. AI SYSTEM INTERACTION
+
+* What gets sent to AI
+* What AI can block
+* Exact thresholds (confidence, conviction)
+* Where AI sits in final decision
+
+---
+
+## 8. SCORE DISTRIBUTION (AFTER FIX)
+
+Based on current logic:
+
+* What scores do:
+
+  * strong tokens get?
+  * average tokens get?
+  * weak tokens get?
+
+Explain WHY scores cluster or spread.
+
+---
+
+## 9. TOKEN EXAMPLES (VERY IMPORTANT)
+
+Give 3 real examples:
+
+1. A token that PASSES
+2. A token that gets BLOCKED
+3. A token that gets DEFERRED
+
+For each:
+
+* show step-by-step decisions across all stages
+* include actual numbers (conf, pressure, score, etc.)
+
+---
+
+## 10. KNOWN LIMITATIONS (HONEST SECTION)
+
+List current weaknesses:
+
+* where system might still fail
+* edge cases not solved
+* anything still “hacky”
+
+---
+
+# 🚨 FINAL NOTE
+
+This report must be:
+
+* technical
+* precise
+* based on actual code
+* no assumptions
+
+If something is unclear in the code, say so.
+
+---
+
+Once finished, I will send this to an external reviewer for approval.
