@@ -1,0 +1,144 @@
+Please generate a COMPLETE technical documentation file of my memecoin bot system.
+
+Create a file called: `bot_full_architecture.md`
+
+The goal is to explain the ENTIRE system in detail so that an external expert can fully understand, debug, and optimize it.
+
+Include the following sections:
+
+---
+
+## 1. High-Level Overview
+
+* What the bot does (end-to-end)
+* Main goal (e.g. find high ROI memecoins early)
+* General pipeline flow (Discovery → Filtering → Security → AI → Signals)
+
+---
+
+## 2. Full Pipeline Breakdown (VERY IMPORTANT)
+
+For EACH stage (Stage 0–4), explain:
+
+### Stage 0 – Discovery
+
+* Data sources (APIs used: BirdEye, DexScreener, etc.)
+* How tokens are discovered
+* Frequency of discovery
+* Any filters applied here
+
+### Stage 1 – Initial Filtering (Bad Phase / Regime Filter)
+
+* ALL rules used (exact conditions, thresholds)
+* Definitions (e.g. blow-off top, distribution, dead rebound)
+* Code logic (pseudo or real)
+* Examples of decisions
+
+### Stage 2 – Pattern / Pressure Detection
+
+* How patterns are detected (trendlines, triangles, etc.)
+* What “pressure” means and how it is calculated
+* Confidence score calculation (conf=0 issue especially important)
+* ALL thresholds and conditions
+* When tokens are DEFERRED vs PASSED
+
+### Stage 3 – Security / Structure Checks
+
+* ALL security checks (P&D detection, vertical dumps, etc.)
+* Definitions of:
+
+  * PND
+  * Dead token
+  * Falling knife
+* Volume requirements
+* Structure checks (if any)
+* EXACT reasons a token is blocked
+
+### Stage 4 – Scoring & Entry Decision
+
+* How scoring works (0–100 system)
+* What factors influence score
+* Threshold for signal
+* Entry types (breakout, support, trend)
+* Why some tokens are “bypassed to AI”
+
+---
+
+## 3. AI SYSTEM
+
+* What the AI does exactly
+* Input given to AI
+* Output format
+* How AI influences final decision
+* When AI overrides pipeline (if it does)
+
+---
+
+## 4. SIGNAL SYSTEM
+
+* Conditions required to send a signal
+* Where signals are sent (Telegram etc.)
+* Why some tokens are scored but NOT sent
+* Any hidden filters after Stage 4
+
+---
+
+## 5. TOKEN LIFECYCLE / STATE MANAGEMENT
+
+* How tokens are tracked over time
+* Re-evaluation logic (how often)
+* Whether tokens have states (watching, rejected, etc.)
+* Why same token appears multiple times
+
+---
+
+## 6. DATA & METRICS
+
+* How market cap is calculated (IMPORTANT – static MC issue)
+* Volume calculations
+* Holder count usage (if any)
+* Liquidity checks
+
+---
+
+## 7. LOGGING SYSTEM
+
+* How logs are generated (like the hourly report)
+* What each metric means
+* How “defer accuracy” is calculated
+
+---
+
+## 8. KNOWN ISSUES / EDGE CASES
+
+* Any known bugs (e.g. static market cap)
+* Situations where system behaves incorrectly
+
+---
+
+## 9. CODE STRUCTURE
+
+* File structure (important files + purpose)
+* Key functions for each stage
+* How data flows between files/modules
+
+---
+
+## 10. CONFIG / PARAMETERS
+
+* ALL thresholds (very important)
+* Hardcoded values
+* Config files or env variables
+
+---
+
+IMPORTANT:
+
+* Be VERY detailed and technical
+* Include actual logic, not summaries
+* If possible include code snippets
+* Do NOT skip edge cases
+
+---
+
+The output should be clean, structured, and readable so another developer can fully understand and improve the system.
