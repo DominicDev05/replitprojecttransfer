@@ -1357,16 +1357,23 @@ class EntryGates:
 
         # =========================================================================
         # STAGES 2-4: DUAL-PATH ENTRY PIPELINE (Mar 2026)
-        # Runs only when there are no hard blocks AND no existing DEFERs.
+        # Runs only when there are no hard blocks.
         # If it fires a DEFER, it appends to rejection_reasons so that
         # the standard `passed = len(rejection_reasons) == 0` below
         # stays correct.
+        #
+        # Task #42: Stages 2-4 now run whenever hard_block_reasons is empty,
+        # regardless of soft rejection_reasons. Only hard blocks (NO_STRUCTURE,
+        # PURE_PUMP) prevent the pipeline from running. If Stage 4 passes
+        # (stage4_passed=True), all pre-pipeline soft rejections are cleared
+        # since Stage 4 is the FINAL authority for BUY/REJECT.
         # =========================================================================
         _has_only_dead_token_rejections = (
             len(rejection_reasons) > 0 and
             all('DEAD_TOKEN' in r or 'Dead token' in r or 'STAGE3_REAL_FLAG' in r for r in rejection_reasons)
         )
-        if len(hard_block_reasons) == 0 and (len(rejection_reasons) == 0 or _has_only_dead_token_rejections):
+        _has_pre_pipeline_soft_rejections = len(rejection_reasons) > 0 and len(hard_block_reasons) == 0
+        if len(hard_block_reasons) == 0:
             try:
                 _resume_stage = int(token_data.get('defer_resume_stage', 2) or 2)
                 _pipeline = self._run_stages_2_to_4(
@@ -1376,7 +1383,7 @@ class EntryGates:
                 if _has_only_dead_token_rejections:
                     _dt_struct_score = int(token_data.get('structure_score', 0) or 0)
                     _dt_pat_conf = int(token_data.get('pattern_confidence', 0) or 0)
-                    if _dt_struct_score >= 55 or _dt_pat_conf >= 45:
+                    if _dt_struct_score >= 50 or _dt_pat_conf >= 45:
                         _cleared_reasons = list(rejection_reasons)
                         rejection_reasons[:] = [
                             r for r in rejection_reasons
@@ -1390,6 +1397,20 @@ class EntryGates:
                             f"(structure={_dt_struct_score} pattern_conf={_dt_pat_conf}) — "
                             f"clearing DEAD_TOKEN rejection (was: {_cleared_reasons[0][:80]})"
                         )
+                if _has_pre_pipeline_soft_rejections and token_data.get('stage4_passed', False):
+                    _cleared_soft = list(rejection_reasons)
+                    _pre_pipeline_count = len(_cleared_soft)
+                    rejection_reasons[:] = [
+                        r for r in rejection_reasons
+                        if r not in _cleared_soft
+                    ]
+                    token_data.pop('defer_recheck', None)
+                    token_data.pop('defer_reason', None)
+                    logger.info(
+                        f"   🔄 STAGE4_SOFT_OVERRIDE [{token_name}]: stage4_passed=True — "
+                        f"clearing {_pre_pipeline_count} pre-pipeline soft rejection(s): "
+                        f"{_cleared_soft[0][:80] if _cleared_soft else 'none'}"
+                    )
                 if not _pipeline['passed']:
                     _pipe_defer = _pipeline['defer_reason']
                     rejection_reasons.append(_pipe_defer)
@@ -2043,8 +2064,11 @@ class EntryGates:
 
         # Architect: dynamic threshold based on ATR — memecoins vary wildly
         # macro_trend_atr_pct is set later in this gate; use stored value from prior evaluations
+        # Task #42: Relaxed from max(8, ATR*300) to max(5, ATR*200) with cap 12 (was 20).
+        # Previous threshold over-blocked: 8-20% range caught too many tokens that could
+        # have been valid entries. Now only defers within 5-12% of multi-touch resistance.
         _atr_pct = token_data.get('macro_trend_atr_pct', 0) or 0.06
-        _resist_authority_threshold = min(20.0, max(8.0, _atr_pct * 300))
+        _resist_authority_threshold = min(12.0, max(5.0, _atr_pct * 200))
 
         # T003 (Mar 2026): Hard defer — within 3% of ANY resistance regardless of touch history
         # At this distance price will immediately test the level — dangerous regardless of prior touches.
@@ -5460,10 +5484,10 @@ class EntryGates:
             _raw_pattern_decision = str(token_data.get('_raw_pattern_decision', 'DEFER'))
             if _raw_pattern_decision == 'DEFER':
                 _token_nm = token_data.get('name', '?')
-                if _s2_structure_score >= 55:
+                if _s2_structure_score >= 50:
                     logger.info(
                         f"   ✅ STAGE2_STRUCTURE_PASS [{_token_nm}]: "
-                        f"structure_score={_s2_structure_score} >= 55 — structure independently passes Stage 2"
+                        f"structure_score={_s2_structure_score} >= 50 — structure independently passes Stage 2"
                     )
                 elif pattern_confidence >= 45:
                     logger.info(
@@ -5515,7 +5539,7 @@ class EntryGates:
             _td_diag = token_data.get('diagonal_analysis') or {}
             _s2_has_structure = bool(
                 confirmed_pattern or
-                _s2_structure_score >= 55 or
+                _s2_structure_score >= 50 or
                 float((chart_data.get('support_level', 0) if chart_data else 0) or
                       (chart_data.get('support_price', 0) if chart_data else 0) or
                       token_data.get('support_level', 0) or
@@ -5704,7 +5728,7 @@ class EntryGates:
                 )
                 signal_type = self._compute_signal_type(pattern_score, pressure_score)
 
-            if pattern_score < 15 and _s2_structure_score < 55:
+            if pattern_score < 15 and _s2_structure_score < 50:
                 if METRICS_DB_AVAILABLE and metrics_db:
                     try:
                         metrics_db.add_rejection_reason('STAGE2_NO_PATTERN')
@@ -5712,12 +5736,12 @@ class EntryGates:
                         pass
                 _log_eval_outcome(
                     token_data, 'NO_PATTERN', 'STAGE2_NO_PATTERN',
-                    f"Pressure {pressure_score}/100, pattern={pattern_score}<15, structure={_s2_structure_score}<55"
+                    f"Pressure {pressure_score}/100, pattern={pattern_score}<15, structure={_s2_structure_score}<50"
                 )
                 return {
                     'passed': False,
                     'defer_reason': (
-                        f"STAGE2_NO_PATTERN: pattern_score={pattern_score}<15, structure={_s2_structure_score}<55, "
+                        f"STAGE2_NO_PATTERN: pattern_score={pattern_score}<15, structure={_s2_structure_score}<50, "
                         f"pressure={pressure_score}/100. Wait for pattern or structure."
                     ),
                     'defer_resume_stage': 2,
@@ -5774,14 +5798,54 @@ class EntryGates:
                     token_data.get('support_level', 0) or 0
                 )
 
+                _s3_price_above_resistance = _s3_res > 0 and _s3_current > _s3_res
                 if _s3_res > 0 and _s3_current > 0:
                     _res_dist_pct = ((_s3_res - _s3_current) / _s3_current) * 100
-                    if 0 < _res_dist_pct < 3:
-                        _s3_defer_reason = (
-                            f"STAGE3_NEAR_RESISTANCE: price is {_res_dist_pct:.1f}% from resistance — "
-                            f"too close to ceiling, wait for breakout or pullback"
+                    if 0 < _res_dist_pct < 3 and not _s3_price_above_resistance:
+                        _s3_vol_ratio = float(
+                            (chart_data.get('volume_ratio', 1.0) if chart_data else 1.0) or
+                            token_data.get('volume_ratio', 1.0) or 1.0
                         )
-                        logger.info(f"   ⛔ STAGE3_NEAR_RESISTANCE [{_s3_name}]: {_res_dist_pct:.1f}% to resistance — DEFER")
+                        _s3_has_partial_breakout = _s3_vol_ratio >= 1.3
+                        if _s3_has_partial_breakout:
+                            current_size = token_data.get('size_adjustment', 1.0)
+                            token_data['size_adjustment'] = min(current_size, 0.5)
+                            token_data['size_down_reasons'] = token_data.get('size_down_reasons', []) + ['NEAR_RESISTANCE_PARTIAL']
+                            if 'conviction_penalty' not in token_data:
+                                token_data['conviction_penalty'] = 0
+                            token_data['conviction_penalty'] = token_data.get('conviction_penalty', 0) + 3
+                            logger.info(
+                                f"   ⚠️ STAGE3_NEAR_RESISTANCE_SIZE_DOWN [{_s3_name}]: {_res_dist_pct:.1f}% to resistance "
+                                f"but vol={_s3_vol_ratio:.1f}x >= 1.3x — SIZE_DOWN 0.5x instead of DEFER"
+                            )
+                        else:
+                            _s3_resistance_validated = bool(
+                                (chart_data.get('resistance_validated', False) if chart_data else False) or
+                                token_data.get('resistance_validated', False)
+                            )
+                            _s3_touch_count = int(
+                                (chart_data.get('resistance_touch_count', 0) if chart_data else 0) or
+                                token_data.get('resistance_touch_count', 0) or 0
+                            )
+                            _s3_confirmed_rejection = _s3_resistance_validated or _s3_touch_count >= 2
+                            if _s3_confirmed_rejection:
+                                _s3_defer_reason = (
+                                    f"STAGE3_NEAR_RESISTANCE: price is {_res_dist_pct:.1f}% from "
+                                    f"{'validated' if _s3_resistance_validated else str(_s3_touch_count) + '-touch'} "
+                                    f"resistance, vol={_s3_vol_ratio:.1f}x < 1.3x — confirmed rejection zone"
+                                )
+                                logger.info(f"   ⛔ STAGE3_NEAR_RESISTANCE [{_s3_name}]: {_res_dist_pct:.1f}% to confirmed resistance — DEFER")
+                            else:
+                                current_size = token_data.get('size_adjustment', 1.0)
+                                token_data['size_adjustment'] = min(current_size, 0.6)
+                                token_data['size_down_reasons'] = token_data.get('size_down_reasons', []) + ['NEAR_UNCONFIRMED_RESISTANCE']
+                                if 'conviction_penalty' not in token_data:
+                                    token_data['conviction_penalty'] = 0
+                                token_data['conviction_penalty'] = token_data.get('conviction_penalty', 0) + 2
+                                logger.info(
+                                    f"   ⚠️ STAGE3_NEAR_RESISTANCE_SIZE_DOWN [{_s3_name}]: {_res_dist_pct:.1f}% to unconfirmed resistance, "
+                                    f"vol={_s3_vol_ratio:.1f}x — SIZE_DOWN 0.6x (not confirmed rejection)"
+                                )
 
                 if not _s3_defer_reason:
                     _is_breakout_entry = bool(
@@ -5797,7 +5861,7 @@ class EntryGates:
                         )
                         logger.info(f"   ⛔ STAGE3_WEAK_BREAKOUT [{_s3_name}]: vol={vol_ratio:.1f}x < 1.3x — DEFER")
 
-                if not _s3_defer_reason and _s3_res > 0 and _s3_sup > 0 and _s3_current > 0:
+                if not _s3_defer_reason and _s3_res > 0 and _s3_sup > 0 and _s3_current > 0 and not _s3_price_above_resistance:
                     _upside_pct = ((_s3_res - _s3_current) / _s3_current) * 100
                     _downside_pct = ((_s3_current - _s3_sup) / _s3_current) * 100
                     if _upside_pct < 6 and _downside_pct > 15:
@@ -5933,12 +5997,12 @@ class EntryGates:
             _s4_confirmed_pat or
             _s4_pattern_stage in _s4_valid_stages or
             _s4_pattern_conf >= 45 or
-            _s4_structure_sc >= 55
+            _s4_structure_sc >= 50
         )
 
         if not _s4_has_pattern_or_structure:
             _gate_reason = (
-                f"conf={_s4_pattern_conf}<45, structure={_s4_structure_sc}<55, "
+                f"conf={_s4_pattern_conf}<45, structure={_s4_structure_sc}<50, "
                 f"stage={_s4_pattern_stage}, no confirmed pattern"
             )
             if METRICS_DB_AVAILABLE and metrics_db:

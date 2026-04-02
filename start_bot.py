@@ -1690,20 +1690,41 @@ async def main():
                                 # Track the rejection for metrics
                                 rejection_tracker.log_rejection(token_data, "ENTRY_GATE", rejection_reason)
                                 
-                                # Flag token so SuperAI can downgrade BUY → LEARNING if needed
-                                token_data['entry_gate_failed'] = True
-                                token_data['entry_gate_reasons'] = gate_rejections
-                                token_data['entry_gate_hard_block'] = False
-
-                                # 📋 WATCHLIST: Add for continuous monitoring — setup may mature later
-                                try:
-                                    watchlist_manager.add_token(
-                                        address=token_address, name=token_name,
-                                        token_data=token_data,
-                                        add_reason=f"SOFT_DEFER:{','.join(gate_rejections[:2])}"
+                                # Task #42: Stage 4 is FINAL authority — if stage4_passed=True,
+                                # override entry_gate_failed to False so the AI BUY→REJECT override
+                                # at line 1918 does NOT fire. Soft gate concerns become conviction/size
+                                # penalties instead of signal blockers.
+                                _stage4_override = token_data.get('stage4_passed', False)
+                                if _stage4_override:
+                                    logger.info(
+                                        f"🔄 STAGE4_AUTHORITY [{token_name}]: stage4_passed=True overrides "
+                                        f"soft gate failure → entry_gate_failed=False. "
+                                        f"Original rejections: {', '.join(gate_rejections[:3])}"
                                     )
-                                except Exception:
-                                    pass
+                                    token_data['entry_gate_failed'] = False
+                                    token_data['entry_gate_reasons'] = []
+                                    token_data['entry_gate_hard_block'] = False
+                                    token_data['stage4_authority_override'] = True
+                                    if 'conviction_penalty' not in token_data:
+                                        token_data['conviction_penalty'] = 0
+                                    token_data['conviction_penalty'] = token_data.get('conviction_penalty', 0) + 3
+                                    _current_size = token_data.get('size_adjustment', 1.0)
+                                    token_data['size_adjustment'] = min(_current_size, 0.75)
+                                    gates_passed = True
+                                else:
+                                    token_data['entry_gate_failed'] = True
+                                    token_data['entry_gate_reasons'] = gate_rejections
+                                    token_data['entry_gate_hard_block'] = False
+
+                                    # 📋 WATCHLIST: Add for continuous monitoring — setup may mature later
+                                    try:
+                                        watchlist_manager.add_token(
+                                            address=token_address, name=token_name,
+                                            token_data=token_data,
+                                            add_reason=f"SOFT_DEFER:{','.join(gate_rejections[:2])}"
+                                        )
+                                    except Exception:
+                                        pass
                                 
                                 # DON'T continue - let SuperAI run so we collect LEARNING data
                             else:
