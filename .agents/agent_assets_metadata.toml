@@ -36,3 +36,9 @@ id = "-G2fO_wNfnJWvc_xOV2VD"
 uri = "file://RESPONSE_TO_DOMINIC_FINAL_ARCHITECTURE.md"
 type = "text"
 title = "Final Architecture Design — Complete System Proposal"
+
+[[outputs]]
+id = "mFDkSD2WC_O9cjDTNQydG"
+uri = "file://AI_AGENT_COMPLETE_SYSTEM_DESIGN.md"
+type = "text"
+title = "AI Agent System — Complete Technical Specification"
