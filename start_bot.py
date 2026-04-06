@@ -154,6 +154,14 @@ from berlin_hourly_scheduler import berlin_scheduler
 from production_logger import prod_log
 from deferred_entry_decision_engine import evaluate_deferred_token, DEDEDecision
 
+USE_AI_AGENT = os.environ.get('USE_AI_AGENT', 'false').lower() == 'true'
+
+if USE_AI_AGENT:
+    from ai_decision_agent import evaluate_token as ai_evaluate_token, is_fallback_mode as ai_is_fallback
+    from ai_data_collector import collect_token_data as ai_collect_data
+    from ai_decision_logger import log_decision as ai_log_decision
+    import ai_wait_queue_manager as ai_wait_queue
+
 # 🔥 CRITICAL FIX (Jan 12, 2026): Robust token age calculation
 # Handles milliseconds vs seconds timestamps, timezone-aware strings, and clamps to >=0
 def calculate_token_age_minutes(created_at, current_time_seconds=None) -> float:
@@ -439,6 +447,22 @@ async def main():
     logger.info("🚀 Starting Solana Token Discovery Bot")
     logger.info("📊 Token tracking system has been reset - tracking new tokens only")
 
+    if USE_AI_AGENT:
+        logger.info("🧠 ========================================")
+        logger.info("🧠 AI AGENT MODE: ENABLED (GPT-4o-mini)")
+        logger.info("🧠 Entry pipeline: Security → AI Agent")
+        logger.info("🧠 Stages 2-4 + SuperAI: BYPASSED")
+        logger.info("🧠 ========================================")
+        try:
+            ai_wait_queue.rebuild_from_db()
+            _queue_status = ai_wait_queue.get_queue_status()
+            logger.info(f"🧠 AI WAIT queue rebuilt: {_queue_status.get('total', 0)} tokens restored from DB")
+        except Exception as _wq_err:
+            logger.warning(f"⚠️ AI WAIT queue rebuild failed (starting empty): {_wq_err}")
+        prod_log.info('ai_agent_mode', '🧠 AI Agent mode ENABLED — Stages 2-4 + SuperAI bypassed')
+    else:
+        logger.info("📊 Legacy pipeline mode: Stages 1-4 + SuperAI")
+
     # Start reliability monitoring
     start_monitoring()
 
@@ -473,6 +497,91 @@ async def main():
         logger.info("✅ Signal Outcome Tracker started - checks BUY signal outcomes every 30 min")
     except Exception as _sot_err:
         logger.warning(f"⚠️ Signal Outcome Tracker not started: {_sot_err}")
+
+    _ai_triggered_tokens = asyncio.Queue()
+
+    if USE_AI_AGENT:
+        async def _run_ai_wait_queue_monitor():
+            while True:
+                try:
+                    await asyncio.sleep(60)
+                    ai_wait_queue.cleanup_expired()
+                    queue_status = ai_wait_queue.get_queue_status()
+                    waiting_count = queue_status.get('active_count', 0)
+                    if waiting_count == 0:
+                        continue
+
+                    wait_addresses = list(ai_wait_queue._wait_queue.keys())
+
+                    prices = {}
+                    for addr in wait_addresses:
+                        try:
+                            import requests as _req
+                            _resp = _req.get(f"https://api.dexscreener.com/latest/dex/tokens/{addr}", timeout=5)
+                            if _resp.status_code == 200:
+                                _pairs = _resp.json().get('pairs', [])
+                                if _pairs:
+                                    prices[addr] = float(_pairs[0].get('priceUsd', 0) or 0)
+                        except Exception:
+                            pass
+                        await asyncio.sleep(0.5)
+
+                    triggered = ai_wait_queue.check_all_triggers(current_prices=prices)
+                    if triggered:
+                        logger.info(f"🧠 AI WAIT QUEUE: {len(triggered)} token(s) triggered for re-evaluation")
+
+                    for t_info in triggered:
+                        _tw_addr = t_info.get('address')
+                        _tw_entry = t_info.get('entry', {})
+                        _tw_trigger = t_info.get('trigger')
+                        _tw_price = t_info.get('current_price', 0)
+
+                        logger.info(f"🧠 WAIT RE-EVAL WORKER: {_tw_entry.get('symbol', _tw_addr)} triggered by {_tw_trigger}")
+                        try:
+                            _tw_token_data = _tw_entry.get('token_data', {})
+                            _tw_data_packet = await ai_collect_data(_tw_addr, _tw_token_data, partial=True)
+                            _tw_prev_eval = _tw_entry.get('latest_eval')
+                            _tw_ai_result = ai_evaluate_token(_tw_data_packet, previous_eval=_tw_prev_eval, trigger_info=_tw_trigger)
+                            _tw_decision = _tw_ai_result.get('decision', 'SKIP')
+
+                            _tw_eval_num = _tw_entry.get('evaluation_count', 0) + 1
+                            try:
+                                _tw_dec_id = ai_log_decision(
+                                    ai_result=_tw_ai_result, data_packet=_tw_data_packet,
+                                    evaluation_type='WAIT_REEVAL', evaluation_number=_tw_eval_num,
+                                    wait_token_id=_tw_entry.get('db_id'),
+                                    previous_decision_id=_tw_entry.get('latest_decision_id'),
+                                    data_collection_ms=_tw_data_packet.get('_collection_ms', 0)
+                                )
+                            except Exception:
+                                _tw_dec_id = None
+
+                            if _tw_decision == 'BUY':
+                                await _ai_triggered_tokens.put({
+                                    'address': _tw_addr,
+                                    'entry': _tw_entry,
+                                    'trigger': _tw_trigger,
+                                    'current_price': _tw_price,
+                                    'ai_result': _tw_ai_result,
+                                    'decision_id': _tw_dec_id,
+                                    '_ready_to_signal': True,
+                                })
+                                logger.info(f"🚀 WAIT→BUY: {_tw_entry.get('symbol', _tw_addr)} — queued for signal")
+                            elif _tw_decision == 'WAIT':
+                                ai_wait_queue.update_after_reeval(_tw_addr, _tw_ai_result, _tw_dec_id)
+                                logger.info(f"⏳ WAIT→WAIT: {_tw_entry.get('symbol', _tw_addr)} — still waiting (eval #{_tw_eval_num})")
+                            else:
+                                ai_wait_queue.resolve(_tw_addr, 'AI_SKIP_ON_REEVAL')
+                                logger.info(f"❌ WAIT→SKIP: {_tw_entry.get('symbol', _tw_addr)}")
+                        except Exception as _tw_err:
+                            logger.error(f"❌ WAIT re-eval error for {_tw_addr}: {_tw_err}")
+
+                except Exception as _wq_loop_err:
+                    logger.error(f"❌ AI WAIT queue monitor error: {_wq_loop_err}")
+                    await asyncio.sleep(30)
+
+        asyncio.create_task(_run_ai_wait_queue_monitor())
+        logger.info("✅ AI WAIT queue monitor started - checks triggers every 60s")
 
     # Initialize components
     solana_tracker_discovery = SolanaTrackerFilteredDiscovery()
@@ -631,6 +740,26 @@ async def main():
 
             # 🔥 COMBINE: Fresh discoveries + ready deferred tokens + watchlist-triggered tokens
             all_tokens_to_process = []
+
+            if USE_AI_AGENT:
+                while not _ai_triggered_tokens.empty():
+                    try:
+                        _atr = _ai_triggered_tokens.get_nowait()
+                        if _atr.get('_ready_to_signal'):
+                            _abr_addr = _atr.get('address', '')
+                            _abr_entry = _atr.get('entry', {})
+                            _abr_td = _abr_entry.get('token_data', {}).copy()
+                            _abr_td['address'] = _abr_addr
+                            _abr_td['_ai_wait_buy_ready'] = True
+                            _abr_td['_ai_wait_buy_result'] = _atr
+                            _abr_td['is_reevaluation'] = True
+                            all_tokens_to_process.append(_abr_td)
+                            logger.info(f"🧠 WAIT→BUY PRIORITY: {_abr_td.get('name', _abr_addr[:12])} — queued first")
+                        else:
+                            _ai_triggered_tokens.put_nowait(_atr)
+                    except asyncio.QueueEmpty:
+                        break
+
             if filtered_tokens:
                 all_tokens_to_process.extend(filtered_tokens)
 
@@ -1400,6 +1529,325 @@ async def main():
                         except Exception as e:
                             logger.warning(f"Historical analysis failed for {token_name}: {e}")
                             token_data['historical_analysis'] = {'success_rate': 50, 'confidence': 30, 'prediction': 'error'}
+
+                        # ═══════════════════════════════════════════════════════════════
+                        # 🧠 AI AGENT PIPELINE (Apr 2026)
+                        # When USE_AI_AGENT=true, bypass Stages 2-4 + SuperAI entirely.
+                        # Flow: collect multi-TF data → GPT-4o-mini evaluation → BUY/WAIT/SKIP
+                        # Security gate + mechanical safeguards still apply.
+                        # ═══════════════════════════════════════════════════════════════
+                        if USE_AI_AGENT and not ai_is_fallback():
+                            try:
+                                _ai_triggered_list = []
+                                while not _ai_triggered_tokens.empty():
+                                    try:
+                                        _ai_triggered_list.append(_ai_triggered_tokens.get_nowait())
+                                    except asyncio.QueueEmpty:
+                                        break
+
+                                is_wait_reeval = False
+                                prev_eval = None
+                                trigger_info = None
+
+                                _ready_to_signal_result = None
+                                if token_data.get('_ai_wait_buy_ready'):
+                                    _ready_to_signal_result = token_data.get('_ai_wait_buy_result', {})
+                                    is_wait_reeval = True
+                                    logger.info(f"🧠 WAIT→BUY READY: {token_name} — pre-evaluated from queue, sending signal")
+                                else:
+                                    for _tw in _ai_triggered_list:
+                                        if _tw.get('address') == token_address:
+                                            if _tw.get('_ready_to_signal'):
+                                                _ready_to_signal_result = _tw
+                                                is_wait_reeval = True
+                                                logger.info(f"🧠 WAIT→BUY READY: {token_name} — pre-evaluated, sending signal")
+                                            else:
+                                                is_wait_reeval = True
+                                                trigger_info = _tw.get('trigger')
+                                                _entry = _tw.get('entry', {})
+                                                prev_eval = _entry.get('latest_eval')
+                                                logger.info(f"🧠 WAIT RE-EVAL: {token_name} triggered by {trigger_info}")
+                                            break
+                                        else:
+                                            await _ai_triggered_tokens.put(_tw)
+
+                                if ai_wait_queue.is_in_queue(token_address) and not is_wait_reeval:
+                                    logger.info(f"⏳ AI_WAIT_QUEUE: {token_name} already in WAIT queue — skipping new eval")
+                                    continue
+
+                                if _ready_to_signal_result:
+                                    ai_result = _ready_to_signal_result.get('ai_result', {})
+                                    data_packet = {}
+                                    _collection_ms = 0
+                                else:
+                                    logger.info(f"🧠 AI AGENT: Collecting multi-timeframe data for {token_name}...")
+                                    data_packet = await ai_collect_data(
+                                        token_address,
+                                        token_data,
+                                        partial=is_wait_reeval
+                                    )
+                                    _collection_ms = data_packet.get('_collection_ms', 0)
+                                    logger.info(f"🧠 AI AGENT: Data collected in {_collection_ms}ms — evaluating with GPT-4o-mini...")
+
+                                    ai_result = ai_evaluate_token(
+                                        data_packet,
+                                        previous_eval=prev_eval,
+                                        trigger_info=trigger_info
+                                    )
+
+                                ai_decision = ai_result.get('decision', 'SKIP')
+                                ai_quality = ai_result.get('token_quality', {})
+                                ai_timing = ai_result.get('entry_timing', {})
+                                ai_confidence = ai_result.get('confidence', 0)
+                                ai_reasoning = ai_result.get('reasoning', 'AI analysis completed')
+                                ai_cost = ai_result.get('_api_cost', 0)
+                                ai_call_ms = ai_result.get('_ai_call_ms', 0)
+
+                                quality_score = ai_quality.get('score', 0) if isinstance(ai_quality, dict) else 0
+                                timing_score = ai_timing.get('score', 0) if isinstance(ai_timing, dict) else 0
+                                quality_grade = ai_quality.get('grade', '?') if isinstance(ai_quality, dict) else '?'
+                                timing_grade = ai_timing.get('grade', '?') if isinstance(ai_timing, dict) else '?'
+
+                                logger.info(
+                                    f"🧠 AI DECISION: {token_name} → {ai_decision} "
+                                    f"(Q={quality_score}/{quality_grade}, T={timing_score}/{timing_grade}, "
+                                    f"conf={ai_confidence}) [{ai_call_ms}ms, ${ai_cost:.4f}]"
+                                )
+
+                                _eval_type = 'WAIT_REEVAL' if is_wait_reeval else 'NEW'
+                                _eval_number = 1
+                                _wait_token_id = None
+                                _prev_decision_id = None
+                                if is_wait_reeval:
+                                    _wq_entry = ai_wait_queue.get_entry(token_address)
+                                    if _wq_entry:
+                                        _eval_number = _wq_entry.get('evaluation_count', 0) + 1
+                                        _wait_token_id = _wq_entry.get('db_id')
+                                        _prev_decision_id = _wq_entry.get('latest_decision_id')
+
+                                if _ready_to_signal_result:
+                                    decision_id = _ready_to_signal_result.get('decision_id')
+                                else:
+                                    try:
+                                        decision_id = ai_log_decision(
+                                            ai_result=ai_result,
+                                            data_packet=data_packet,
+                                            evaluation_type=_eval_type,
+                                            evaluation_number=_eval_number,
+                                            wait_token_id=_wait_token_id,
+                                            previous_decision_id=_prev_decision_id,
+                                            data_collection_ms=_collection_ms
+                                        )
+                                    except Exception as _log_err:
+                                        logger.error(f"AI decision log failed: {_log_err}")
+                                        decision_id = None
+
+                                    berlin_scheduler.log_ai_analyzed(ai_decision)
+                                    berlin_scheduler.log_ai_agent_eval(ai_decision)
+
+                                if ai_decision == 'SKIP':
+                                    logger.info(f"❌ AI SKIP: {token_name} — {ai_reasoning[:120]}")
+                                    rejection_tracker.log_rejection(token_data, "AI_AGENT_SKIP",
+                                        f"Q={quality_score}/{quality_grade} T={timing_score}/{timing_grade} | {ai_reasoning[:100]}")
+                                    if is_wait_reeval:
+                                        ai_wait_queue.resolve(token_address, 'AI_SKIP_ON_REEVAL')
+                                    processed_tokens.add(token_address)
+                                    continue
+
+                                elif ai_decision == 'WAIT':
+                                    if is_wait_reeval:
+                                        ai_wait_queue.update_after_reeval(token_address, ai_result, decision_id)
+                                        logger.info(f"⏳ AI WAIT (re-eval): {token_name} — still waiting, eval #{_eval_number}")
+                                    else:
+                                        ai_wait_queue.add_token(token_address, ai_result, token_data, decision_id)
+                                        logger.info(f"⏳ AI WAIT (new): {token_name} — added to WAIT queue")
+                                    _qs = ai_wait_queue.get_queue_status()
+                                    logger.info(f"   📋 AI WAIT queue: {_qs.get('active_count', 0)} tokens")
+                                    continue
+
+                                elif ai_decision == 'BUY':
+                                    if quality_score >= 80 and timing_score >= 80:
+                                        ai_position_size = 'FULL'
+                                        size_adjustment = 1.0
+                                    elif quality_score >= 60 and timing_score >= 60:
+                                        ai_position_size = 'HALF'
+                                        size_adjustment = 0.5
+                                    else:
+                                        ai_position_size = 'QUARTER'
+                                        size_adjustment = 0.25
+
+                                    if quality_score >= 80:
+                                        signal_type = 'SNIPER'
+                                        signal_category = 'SNIPER'
+                                    elif quality_score >= 70:
+                                        signal_type = 'HIGH_CONVICTION'
+                                        signal_category = 'HIGH_CONVICTION'
+                                    else:
+                                        signal_type = 'EARLY_ENTRY'
+                                        signal_category = 'EARLY_ENTRY'
+
+                                    decision = "BUY"
+                                    conviction_score = max(1, ai_confidence // 10)
+                                    final_confidence = float(ai_confidence)
+
+                                    token_data['ai_confidence'] = final_confidence
+                                    token_data['ai_reasoning'] = ai_reasoning
+                                    token_data['signal_category'] = signal_category
+                                    token_data['confidence_percentage'] = final_confidence
+                                    token_data['ml_confidence_used'] = True
+                                    token_data['bullish_prediction_type'] = 'BUY_SIGNAL'
+                                    token_data['super_ai_engine_version'] = f'AI_AGENT_{ai_result.get("_prompt_version", "1.0")}'
+                                    token_data['conviction_score'] = conviction_score
+                                    token_data['entry_confidence'] = final_confidence
+                                    token_data['size_adjustment'] = size_adjustment
+                                    token_data['ai_position_size'] = ai_position_size
+                                    _ai_pos_map = {'FULL': 'HIGH', 'HALF': 'MEDIUM', 'QUARTER': 'LOW'}
+                                    _position_confidence = _ai_pos_map.get(ai_position_size, 'MEDIUM')
+                                    token_data['ai_quality_score'] = quality_score
+                                    token_data['ai_quality_grade'] = quality_grade
+                                    token_data['ai_timing_score'] = timing_score
+                                    token_data['ai_timing_grade'] = timing_grade
+                                    token_data['ai_risk_reward'] = ai_result.get('entry_timing', {}).get('risk_reward', '') if isinstance(ai_result.get('entry_timing'), dict) else ai_result.get('risk_reward', '')
+                                    token_data['entry_gate_failed'] = False
+                                    token_data['entry_gate_hard_block'] = False
+
+                                    super_ai_result = {
+                                        'signal_type': 'BUY',
+                                        'confidence': final_confidence,
+                                        'ai_reasoning': ai_reasoning,
+                                        'category': signal_category,
+                                        'conviction_score': conviction_score,
+                                        'ai_engine_version': token_data['super_ai_engine_version'],
+                                    }
+
+                                    logger.info(
+                                        f"🚀 AI BUY: {token_name} | {signal_type} | "
+                                        f"Size={ai_position_size} | Q={quality_score}/{quality_grade} "
+                                        f"T={timing_score}/{timing_grade} | Conf={ai_confidence}%"
+                                    )
+
+                                    _stale_price = float(token_data.get('price', 0) or 0)
+                                    if _stale_price > 0:
+                                        try:
+                                            import requests as _req_fresh
+                                            _dex_url = f"https://api.dexscreener.com/latest/dex/tokens/{token_address}"
+                                            _fresh_resp = _req_fresh.get(_dex_url, timeout=5)
+                                            if _fresh_resp.status_code == 200:
+                                                _pairs = _fresh_resp.json().get('pairs', [])
+                                                if _pairs:
+                                                    _fresh_price = float(_pairs[0].get('priceUsd', 0) or 0)
+                                                    if _fresh_price > 0:
+                                                        _drift = abs(_fresh_price - _stale_price) / _stale_price
+                                                        if _drift > 0.15:
+                                                            logger.warning(
+                                                                f"⚠️ [STALE_PRICE] {token_name}: "
+                                                                f"drift={_drift:.1%} — blocking stale BUY"
+                                                            )
+                                                            rejection_tracker.log_rejection(token_data, "AI_STALE_PRICE",
+                                                                f"Price drifted {_drift:.1%} since data collection")
+                                                            continue
+                                                        token_data['price'] = _fresh_price
+                                        except Exception:
+                                            pass
+
+                                    try:
+                                        from signal_deduplicator import should_send_signal
+                                        if not should_send_signal(token_address):
+                                            logger.info(f"⏭️ AI BUY dedup: {token_name} — signal already sent recently")
+                                            processed_tokens.add(token_address)
+                                            continue
+                                    except Exception:
+                                        pass
+
+                                    telegram_success = await signal_bus.send_buy_signal(
+                                        token_data=token_data,
+                                        signal_type=signal_type,
+                                        conviction_score=conviction_score,
+                                        ai_reasoning=ai_reasoning,
+                                        super_ai_result=super_ai_result
+                                    )
+
+                                    if telegram_success:
+                                        if is_wait_reeval:
+                                            ai_wait_queue.resolve(token_address, 'BUY_SIGNAL')
+                                        try:
+                                            from signal_deduplicator import mark_signal_sent
+                                            mark_signal_sent(token_address)
+                                        except Exception:
+                                            pass
+                                        processed_tokens.add(token_address)
+                                        try:
+                                            watchlist_manager.remove_token(token_address, reason='AI_BUY_SIGNAL')
+                                        except Exception:
+                                            pass
+                                        logger.info(f"📤 AI BUY signal sent for {token_name}")
+                                        prod_log.telegram_signal(
+                                            signal_type=signal_type,
+                                            token_address=token_address,
+                                            token_name=token_name,
+                                            success=True
+                                        )
+                                        _signals_sent += 1
+                                        _signals_expected += 1
+                                        try:
+                                            berlin_scheduler.log_signal_sent(signal_type)
+                                        except Exception:
+                                            pass
+
+                                        if token_monitor_manager is not None:
+                                            try:
+                                                entry_price = token_data.get('price', 0)
+                                                entry_mc = token_data.get('market_cap', 0)
+                                                symbol = token_data.get('symbol', token_name)
+                                                if signal_type in ['SNIPER', 'HIGH_CONVICTION']:
+                                                    multipliers = [1.5, 2.0, 3.0]
+                                                elif signal_type == 'EARLY_ENTRY':
+                                                    multipliers = [1.3, 1.8, 2.5]
+                                                else:
+                                                    multipliers = [1.3, 1.5, 2.0]
+
+                                                monitoring_started = await token_monitor_manager.start_monitoring_token(
+                                                    address=token_address,
+                                                    symbol=symbol,
+                                                    name=token_name,
+                                                    entry_price=entry_price,
+                                                    entry_market_cap=int(entry_mc),
+                                                    take_profit_multipliers=multipliers,
+                                                    entry_liquidity=int(token_data.get('liquidity', 0)),
+                                                    chart_momentum=token_data.get('trend_direction', 'neutral'),
+                                                    social_strength=token_data.get('social_score', 50),
+                                                    conviction_score=conviction_score,
+                                                    signal_type=signal_type,
+                                                    signal_category=signal_category,
+                                                    ai_confidence=final_confidence,
+                                                    position_confidence=_position_confidence
+                                                )
+                                                if monitoring_started:
+                                                    logger.info(f"✅ AI monitoring ACTIVE for {token_name}")
+                                                else:
+                                                    logger.error(f"❌ AI monitoring FAILED to start for {token_name}")
+                                            except Exception as _mon_err:
+                                                logger.error(f"❌ AI monitoring error for {token_name}: {_mon_err}")
+                                        else:
+                                            logger.error(f"❌ Token monitor not available for {token_name}")
+                                    else:
+                                        logger.error(f"❌ AI BUY Telegram send FAILED for {token_name}")
+                                        prod_log.telegram_signal(
+                                            signal_type=signal_type,
+                                            token_address=token_address,
+                                            token_name=token_name,
+                                            success=False
+                                        )
+
+                                    continue
+
+                            except Exception as _ai_agent_err:
+                                logger.error(f"❌ AI Agent pipeline error for {token_name}: {_ai_agent_err}", exc_info=True)
+                                rejection_tracker.log_rejection(token_data, "AI_AGENT_ERROR", str(_ai_agent_err))
+                                continue
+
+                        elif USE_AI_AGENT and ai_is_fallback():
+                            logger.warning(f"⚠️ AI FALLBACK: {token_name} — routing through legacy pipeline")
 
                         # 🚪 ENTRY GATES: Smart entry filtering (Dec 26, 2025)
                         # Block tokens that have already pumped, low volume, poor win rates, or bearish setups

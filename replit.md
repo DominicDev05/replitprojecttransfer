@@ -15,16 +15,21 @@ NO SAFETY FILTERS FOR ACTIVE POSITIONS - Once monitoring starts, decisions are O
 
 ## System Architecture
 
-### GPT-4o-mini AI Decision Agent (Apr 2026 — In Development)
-Replacing the rule-based entry pipeline (Stages 1-4) with a single LLM-based agent.
+### GPT-4o-mini AI Decision Agent (Apr 2026 — INTEGRATED)
+Replaces the rule-based entry pipeline (Stages 2-4 + SuperAI) with a single LLM-based agent.
 Toggle: `USE_AI_AGENT` env var (true=new AI, false=old pipeline). AI handles entry only; exit system unchanged.
+Integration complete in `start_bot.py` — AI pipeline inserted after security gate, before legacy entry gates.
+Fallback mode: 3+ API errors in 10 min → routes ALL tokens through old pipeline. Auto-recovery every 5 min.
 
-**New Modules:**
+**Modules:**
 -   `ai_prompt_templates.py` — System prompt v1.0, output schema, builder functions. ✅ BUILT
 -   `ai_decision_agent.py` — OpenAI API caller, resilient parser, validation overrides, fallback mode. ✅ BUILT
 -   `ai_data_collector.py` — Multi-timeframe candle fetch (5m/15m/1h/4h), trend classifier, S/R, RSI, social. ✅ BUILT
 -   `ai_decision_logger.py` — Logs decisions to `ai_decisions` table, updates daily `ai_system_metrics`. ✅ BUILT
 -   `ai_wait_queue_manager.py` — In-memory + DB queue (max 15), 5 trigger types, expiry/invalidation/eviction. ✅ BUILT
+-   `start_bot.py` integration — AI pipeline wired with toggle, WAIT queue monitor, signal execution. ✅ INTEGRATED
+-   `unified_sender.py` — AI signal format shows Quality/Timing scores + position size in Telegram signals. ✅ BUILT
+-   `berlin_hourly_scheduler.py` — AI Agent metrics section in hourly report (evals, BUY/WAIT/SKIP, costs, latency). ✅ BUILT
 
 **New DB Tables:**
 -   `ai_decisions` — Every AI evaluation with scores, reasoning, latency, cost, outcomes.

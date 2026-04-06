@@ -660,6 +660,59 @@ class BerlinHourlyScheduler:
         except Exception:
             pass
 
+        ai_agent_text = ""
+        try:
+            _use_ai = os.environ.get('USE_AI_AGENT', 'false').lower() == 'true'
+            if _use_ai:
+                from models import AIDecision as _AID
+                from app import db as _db_aid, app as _app_aid
+                import datetime as _dt_aid
+                _aid_end = hour_slot.astimezone(_dt_aid.timezone.utc).replace(tzinfo=None)
+                _aid_start = _aid_end - timedelta(hours=1)
+                with _app_aid.app_context():
+                    _all_ai = _db_aid.session.query(_AID).filter(
+                        _AID.created_at >= _aid_start,
+                        _AID.created_at < _aid_end,
+                    ).all()
+                    if _all_ai:
+                        _ai_total = len(_all_ai)
+                        _ai_buy = sum(1 for d in _all_ai if d.decision == 'BUY')
+                        _ai_wait = sum(1 for d in _all_ai if d.decision == 'WAIT')
+                        _ai_skip = sum(1 for d in _all_ai if d.decision == 'SKIP')
+                        _ai_reeval = sum(1 for d in _all_ai if d.evaluation_type == 'WAIT_REEVAL')
+                        _ai_cost = sum(d.api_cost_usd or 0 for d in _all_ai)
+                        _ai_avg_latency = sum(d.total_latency_ms or 0 for d in _all_ai) / _ai_total
+                        _ai_avg_q = sum(d.token_quality_score or 0 for d in _all_ai if d.token_quality_score) / max(1, sum(1 for d in _all_ai if d.token_quality_score))
+                        _ai_avg_t = sum(d.entry_timing_score or 0 for d in _all_ai if d.entry_timing_score) / max(1, sum(1 for d in _all_ai if d.entry_timing_score))
+                        _size_counts = {}
+                        for d in _all_ai:
+                            if d.position_size and d.decision == 'BUY':
+                                _size_counts[d.position_size] = _size_counts.get(d.position_size, 0) + 1
+                        _size_parts = [f"{k}: {v}" for k, v in sorted(_size_counts.items())]
+                        _size_line = f"  Position sizes: {' | '.join(_size_parts)}\n" if _size_parts else ""
+
+                        _wq_line = ""
+                        try:
+                            from ai_wait_queue_manager import ai_wait_queue as _awq
+                            _wqs = _awq.get_queue_status()
+                            _wq_active = _wqs.get('active_count', 0)
+                            if _wq_active > 0:
+                                _wq_line = f"  WAIT queue active: {_wq_active}\n"
+                        except Exception:
+                            pass
+
+                        ai_agent_text = (
+                            f"🤖 AI AGENT (GPT-4o-mini)\n\n"
+                            f"Evaluations:  {_ai_total} ({_ai_reeval} re-evals)\n"
+                            f"  BUY: {_ai_buy} | WAIT: {_ai_wait} | SKIP: {_ai_skip}\n"
+                            f"{_size_line}"
+                            f"Avg scores:   Q={_ai_avg_q:.0f} T={_ai_avg_t:.0f}\n"
+                            f"Avg latency:  {_ai_avg_latency:.0f}ms | Cost: ${_ai_cost:.4f}\n"
+                            f"{_wq_line}"
+                        )
+        except Exception as _aie:
+            logger.debug(f"AI agent metrics skipped: {_aie}")
+
         # ── Defer Audit accuracy snippet (Task #13) ──────────────────────────
         defer_accuracy_snippet = ""
         try:
@@ -715,6 +768,8 @@ class BerlinHourlyScheduler:
             report += f"\n{sep}\n{watchlist_text}"
         if ai_rejection_text:
             report += f"\n{sep}\n{ai_rejection_text}"
+        if ai_agent_text:
+            report += f"\n{sep}\n{ai_agent_text}"
         report += (
             f"\n{sep}\n"
             f"{top_candidates_text}"
@@ -1019,6 +1074,16 @@ class BerlinHourlyScheduler:
     def log_ai_analyzed(self, signal_type: str):
         """Log AI analysis to PostgreSQL (tracks all AI-analyzed tokens regardless of send status)"""
         metrics_db.increment_counter('ai_analyzed', 1)
+
+    def log_ai_agent_eval(self, decision: str):
+        """Log AI agent evaluation decision (BUY/WAIT/SKIP) to PostgreSQL"""
+        metrics_db.increment_counter('ai_agent_evals', 1)
+        if decision == 'BUY':
+            metrics_db.increment_counter('ai_agent_buys', 1)
+        elif decision == 'WAIT':
+            metrics_db.increment_counter('ai_agent_waits', 1)
+        elif decision == 'SKIP':
+            metrics_db.increment_counter('ai_agent_skips', 1)
     
     def log_signal_sent(self, signal_type: str):
         """

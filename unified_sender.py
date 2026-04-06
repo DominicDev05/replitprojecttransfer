@@ -1809,30 +1809,42 @@ def format_enhanced_signal_message(token_data: Dict, signal_type: str, convictio
         
         clean_ai_reasoning = _clean_buy_reasoning(ai_reasoning, token_data)
 
-        # ── Pipeline scoring line (Mar 2026) ─────────────────────────────────
-        # Surface entry_score, signal_tier, entry_type from the 4-stage pipeline
-        _p_score  = token_data.get('entry_score')
-        _p_tier   = token_data.get('signal_tier', '')
-        _p_type   = token_data.get('entry_type', '')
         _pipeline_line = ""
-        if _p_score is not None:
-            _tier_emoji = (
-                "🔥" if _p_tier == 'STRONG_BUY'
-                else "✅" if _p_tier == 'BUY'
-                else "⚡" if _p_tier == 'SPECULATIVE'
-                else ""
-            )
-            _type_display = {
-                'SUPPORT': 'Support bounce',
-                'BREAKOUT': 'Breakout',
-                'TREND': 'Trend continuation',
-                'BREAKOUT_ENTRY': 'Breakout',
-                'SUPPORT_ENTRY': 'Support bounce',
-                'MOMENTUM_ENTRY': 'Momentum',
-            }.get(str(_p_type), str(_p_type))
+        _ai_q = token_data.get('ai_quality_score')
+        _ai_t = token_data.get('ai_timing_score')
+        _ai_ps = token_data.get('ai_position_size')
+        if _ai_q is not None and _ai_t is not None:
+            _ai_qg = token_data.get('ai_quality_grade', '?')
+            _ai_tg = token_data.get('ai_timing_grade', '?')
+            _size_emoji = {'FULL': '🟢', 'HALF': '🟡', 'QUARTER': '🟠'}.get(_ai_ps, '⚪')
+            _rr = token_data.get('ai_risk_reward', '')
+            _rr_part = f" | R/R: {_rr}" if _rr else ""
             _pipeline_line = (
-                f"\n{_tier_emoji} Score: {_p_score}/100 ({_p_tier}) | Entry: {_type_display}"
+                f"\n📊 Quality: {_ai_q}/100 ({_ai_qg}) | Timing: {_ai_t}/100 ({_ai_tg})"
+                f"\n{_size_emoji} Size: {_ai_ps}{_rr_part}"
             )
+        else:
+            _p_score  = token_data.get('entry_score')
+            _p_tier   = token_data.get('signal_tier', '')
+            _p_type   = token_data.get('entry_type', '')
+            if _p_score is not None:
+                _tier_emoji = (
+                    "🔥" if _p_tier == 'STRONG_BUY'
+                    else "✅" if _p_tier == 'BUY'
+                    else "⚡" if _p_tier == 'SPECULATIVE'
+                    else ""
+                )
+                _type_display = {
+                    'SUPPORT': 'Support bounce',
+                    'BREAKOUT': 'Breakout',
+                    'TREND': 'Trend continuation',
+                    'BREAKOUT_ENTRY': 'Breakout',
+                    'SUPPORT_ENTRY': 'Support bounce',
+                    'MOMENTUM_ENTRY': 'Momentum',
+                }.get(str(_p_type), str(_p_type))
+                _pipeline_line = (
+                    f"\n{_tier_emoji} Score: {_p_score}/100 ({_p_tier}) | Entry: {_type_display}"
+                )
 
         message = f"""🚨 NEW MEMECOIN SIGNAL 🚨
 

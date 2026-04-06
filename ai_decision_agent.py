@@ -7,7 +7,7 @@ from datetime import datetime
 
 logger = logging.getLogger(__name__)
 
-MODEL_NAME = "gpt-4o-mini"
+MODEL_NAME = os.environ.get('AI_AGENT_MODEL', 'gpt-4o-mini')
 API_TIMEOUT = 15
 MAX_RETRIES = 1
 FALLBACK_COOLDOWN = 300
@@ -224,6 +224,7 @@ def evaluate_token(data_packet, previous_eval=None, trigger_info=None):
 
     client = _get_client()
     if not client:
+        _track_api_error()
         return {
             'decision': 'SKIP',
             'confidence': 0,
