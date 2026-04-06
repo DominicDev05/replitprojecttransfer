@@ -1,0 +1,216 @@
+Hey,
+
+I went through the full v2 spec in detail.
+
+First — this is very strong work. The structure, the fixed schema, the strict JSON enforcement, and the clarity around GPT-5-mini are exactly what we need. This is the first time the system actually feels buildable.
+
+That said — after reviewing it carefully, I found several critical gaps that we need to fix BEFORE we start building.
+
+This is important: these are not minor tweaks. These are structural issues that will directly impact whether the system becomes profitable or not.
+
+---
+
+# 1. MULTI-TIMEFRAME CONTEXT (CRITICAL — MUST ADD)
+
+Right now, the input is too short-term focused (≈30min window).
+
+This creates a major blind spot.
+
+Example:
+
+* short-term bounce looks bullish
+* but 1h / 4h trend is clearly bearish
+
+The AI will incorrectly classify this as a BUY.
+
+---
+
+## Required change:
+
+We need to explicitly include:
+
+* 5m context (short-term)
+* 15m context (mid)
+* 1h context (trend)
+* optional 4h context (macro)
+
+---
+
+## Question:
+
+How do you want to represent this?
+
+Options:
+
+1. raw candles (heavy)
+2. summarized metrics (preferred)
+3. hybrid
+
+---
+
+But we MUST include higher timeframe trend.
+
+---
+
+# 2. TREND DEFINITION (MISSING)
+
+Right now trend is not explicitly defined.
+
+We need:
+
+For each timeframe:
+
+* higher highs? (bool)
+* higher lows? (bool)
+* trend direction (bullish / bearish / neutral)
+
+---
+
+Otherwise AI is guessing trend indirectly.
+
+---
+
+# 3. “SIMILAR TOKENS” FEATURE (CURRENTLY LOW VALUE)
+
+The current definition:
+
+* market cap
+* liquidity ratio
+* age
+
+This does NOT capture:
+
+* price behavior
+* structure
+* momentum
+
+---
+
+Conclusion:
+
+👉 As implemented, this feature likely adds noise, not signal.
+
+---
+
+## Options:
+
+1. REMOVE it (simplest)
+2. or redesign it using:
+
+   * recent price patterns
+   * volatility profiles
+   * momentum similarity
+
+---
+
+Question:
+
+What is your intended benefit of this feature?
+
+---
+
+# 4. INSUFFICIENT CONTEXT FOR AI DECISION
+
+Even with structured input:
+
+AI is only as good as what we feed it.
+
+Right now:
+👉 It still cannot fully “see” the chart behavior.
+
+---
+
+We need to ensure:
+
+* trend (multi-TF)
+* momentum (acceleration, not just %)
+* structure clarity (not just proximity to resistance)
+
+---
+
+Otherwise we repeat the same failure as before:
+👉 local signals misinterpreted as global strength
+
+---
+
+# 5. HARD RULE EXAMPLE (DOWN-TREND BOUNCE)
+
+You defined:
+
+“A bounce in a downtrend is not a buy unless reversal is confirmed”
+
+---
+
+But:
+
+👉 This rule is NOT enforceable with current data
+
+---
+
+Because:
+
+* we don’t explicitly define downtrend across timeframes
+* we don’t define reversal conditions clearly
+
+---
+
+So AI cannot reliably follow this rule.
+
+---
+
+# 6. OVER-CONSTRAINING VS INTELLIGENCE
+
+The schema is very strict (which is good for parsing).
+
+But we must be careful:
+
+👉 If we over-structure inputs, we reduce AI’s ability to reason.
+
+---
+
+We need balance:
+
+* structured enough for consistency
+* flexible enough for context
+
+---
+
+# 🔥 WHAT I THINK WE SHOULD DO
+
+Before building, I want us to:
+
+---
+
+## LOCK THESE ADDITIONS:
+
+1. Multi-timeframe context (mandatory)
+2. Explicit trend fields (mandatory)
+3. Remove or redesign “similar tokens”
+4. Ensure AI has enough context to understand structure
+
+---
+
+---
+
+# FINAL QUESTIONS
+
+I want your honest take:
+
+1. Do you agree that 30min context is insufficient?
+2. How would you implement multi-timeframe without blowing up cost/latency?
+3. Do you think “similar tokens” adds real predictive value?
+4. What is the minimal dataset that still allows correct decisions?
+
+---
+
+# FINAL
+
+We are VERY close.
+
+But these issues will absolutely impact performance if not fixed now.
+
+Let’s refine this once more and then lock the spec for build.
+
+—
+
+Dominic
