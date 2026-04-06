@@ -54,3 +54,9 @@ id = "F0JiHfjtgkUvl9OQic0yH"
 uri = "file://AI_AGENT_BUILD_SPEC_FINAL.md"
 type = "text"
 title = "100% Build-Ready Specification — Complete System Design"
+
+[[outputs]]
+id = "MdVOL7RPvyKv4boJmXC5P"
+uri = "file://AI_AGENT_FINAL_SPEC_V2.md"
+type = "text"
+title = "FINAL Specification v2.0 — 100% Build-Ready, All 10 Sections Defined"

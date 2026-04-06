@@ -1,0 +1,325 @@
+Hey,
+
+I went through your full build spec in detail.
+
+First of all — very strong work.
+
+The database setup, PostgreSQL integration, and the idea of adding new tables without touching existing infrastructure is exactly what we want. The overall direction is correct.
+
+---
+
+## 🔒 Decision: AI Model
+
+We are locking this now:
+
+👉 We will use **GPT-5-mini (OpenAI)** as the AI engine.
+
+Reasoning:
+
+* fast response time (low latency)
+* low cost per call (critical for scaling)
+* sufficient reasoning for our use case
+* stable API
+
+We are NOT building our own model — we are building an AI agent around this.
+
+---
+
+## ⚠️ But — we are NOT 100% build-ready yet
+
+Even though the document says “nothing left undefined”, I strongly disagree.
+
+We are close — but not finished.
+
+And this matters, because:
+👉 fixing mistakes now = easy
+👉 fixing them later = painful
+
+---
+
+# 🔥 I want us to finalize this like our lives depend on it
+
+This system must:
+👉 actually become profitable
+👉 not just “better”
+
+So we need full clarity.
+
+---
+
+# 📋 FULL CHECKLIST — MUST BE COMPLETED
+
+I want you to go through each of these and define them EXACTLY.
+
+---
+
+## 1. AI INPUT SCHEMA (CRITICAL)
+
+Right now this is still vague.
+
+We need a FIXED JSON structure.
+
+Questions:
+
+* What exact fields do we send?
+* Are we sending raw candles or summarized data?
+* How many candles? (5m? 1m? how many?)
+* How do we represent trend? (HH/HL or calculated?)
+* How do we represent volume? (ratio? absolute? trend?)
+
+---
+
+👉 Important:
+
+If input is inconsistent → AI becomes inconsistent → system fails.
+
+---
+
+## 2. AI PROMPT (CORE OF SYSTEM)
+
+This is the brain.
+
+We need:
+
+* FULL system prompt
+* EXACT wording
+* clear rules
+* no ambiguity
+
+---
+
+Questions:
+
+* How do we define “good entry”?
+* How do we define “bad timing”?
+* Do we enforce selectivity (top % logic)?
+* Do we include relative comparison or not?
+
+---
+
+👉 This is the MOST important part of the system.
+
+---
+
+## 3. AI OUTPUT SCHEMA (MUST BE STRICT)
+
+We need EXACT JSON output.
+
+Example direction:
+
+* decision (BUY / WAIT / SKIP)
+* confidence
+* strength
+* timing
+* trigger (if WAIT)
+* reasoning
+
+---
+
+Questions:
+
+* Is trigger structured or free text?
+* How do we parse it reliably?
+* What happens if JSON is invalid?
+
+---
+
+---
+
+## 4. WAIT SYSTEM (CORE MECHANIC)
+
+This is the biggest upgrade — must be perfect.
+
+---
+
+Questions:
+
+* Where exactly are WAIT tokens stored? (table structure?)
+
+* What trigger types are allowed?
+
+  * price?
+  * market cap?
+  * breakout?
+  * volume?
+
+* How often do we check triggers?
+
+* Max WAIT tokens allowed?
+
+* Expiry time? (e.g. 30 min / 2h?)
+
+* Max re-evaluations per token?
+
+---
+
+👉 Without strict limits:
+
+* system overload
+* cost explosion
+* noise
+
+---
+
+## 5. AI CALL LOGIC (COST + PERFORMANCE)
+
+We must control cost tightly.
+
+---
+
+Questions:
+
+* When EXACTLY do we call AI?
+* Max calls per token?
+* Cooldown between calls?
+* Do we re-call on every small change or only major triggers?
+
+---
+
+👉 Target:
+~$30/month max
+
+---
+
+## 6. FAILURE HANDLING
+
+NOT defined yet.
+
+---
+
+We need:
+
+* what if AI fails?
+* what if API times out?
+* what if response is invalid JSON?
+* what if decision is unclear?
+
+---
+
+👉 System must NEVER crash.
+
+---
+
+## 7. LATENCY (IMPORTANT)
+
+I disagree with worst-case assumptions.
+
+---
+
+I want YOUR numbers:
+
+* time from token → decision
+* time from trigger → re-evaluation → execution
+
+---
+
+Also:
+
+👉 confirm that we are optimizing for confirmation entries, not first-second entries.
+
+---
+
+## 8. DATABASE — EXTENSION
+
+You defined ai_decisions.
+
+But we likely need more clarity:
+
+---
+
+Do we also have:
+
+* wait_tokens table?
+* triggers table?
+* re_evaluations history?
+* trade-performance linking?
+
+---
+
+👉 I want full schema overview.
+
+---
+
+## 9. SYSTEM REPLACEMENT (VERY IMPORTANT)
+
+This must be clear:
+
+👉 This system REPLACES the old one.
+
+---
+
+Questions:
+
+* Are Stage 2–4 fully disabled?
+* Is reporting updated to AI decisions?
+* Are signals 100% AI-based?
+
+---
+
+👉 We cannot run two brains.
+
+---
+
+## 10. FULL BUILD PLAN
+
+Before we code:
+
+I want:
+
+* step-by-step implementation order
+* dependencies
+* testing approach
+* rollout plan
+
+---
+
+# 🧠 FINAL QUESTIONS (CRITICAL THINKING)
+
+I want your honest opinion:
+
+---
+
+## 1. Where will this system FAIL?
+
+Not theory — real trading:
+
+* late entries?
+* bad WAIT loops?
+* overtrading?
+* missed runners?
+
+---
+
+## 2. What is the weakest part of this design?
+
+If you had to bet:
+
+👉 what breaks first?
+
+---
+
+## 3. If THIS fails — what would you change next?
+
+---
+
+# 🏁 FINAL
+
+We are VERY close.
+
+Now we must:
+
+👉 turn this from “good design” → **perfect implementation plan**
+
+No assumptions. No gaps.
+
+Everything defined.
+
+---
+
+I want your FINAL version of the system spec after this.
+
+Then we build once — clean, complete, and production-ready.
+
+—
+
+Dominic
