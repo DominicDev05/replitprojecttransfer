@@ -46,3 +46,9 @@ integrations = ["web_scraper:1.0.0"]
 [postMerge]
 path = "scripts/post-merge.sh"
 timeoutMs = 60000
+
+[userenv]
+
+[userenv.shared]
+USE_AI_AGENT = "true"
+AI_AGENT_MODEL = "gpt-4o-mini"

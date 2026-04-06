@@ -1,0 +1,110 @@
+📊 HOURLY PIPELINE REPORT
+⏰ 18:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          286
+After Volume:        112
+After Security:      13
+→ Entered Pipeline:  11
+→ AI Analyzed:       0
+
+Signals Sent:        0
+  (Pipeline score breakdown — not all were sent):
+  • Strong scored:   0
+  • Standard scored: 0
+  • Speculative:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Blow Off Top: 3
+   Pre Breakout Pressure: 2
+   Shakeout: 2
+
+Bad Stages:
+• Distribution: 4
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   0 tokens
+Structure Path:  2 tokens
+Both Path:       2 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+(counts = evaluation events — same token re-evaluated multiple times counts each time)
+
+Stage 1 (Bad Phase):             7 blocked
+  → 4 passed to Stage 2
+
+Stage 2 (No Pattern / Pressure): 0 blocked
+  → 1 passed to Stage 3
+
+Stage 3 (Entry Quality):         0 blocked
+  → 1 passed to Stage 4
+
+Stage 4 (All Gates):             1 blocked
+  breakdown:
+    BQF Reject:      1
+  → 0 passed to AI analysis ⛔
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  0
+40–59:  1
+20–39:  0
+0–19:   0
+
+Avg: 52 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: FK(3 ✅) CONT(1 ✅)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+   No candidates tracked yet
+
+⚠️ PIPELINE BOTTLENECK: Stage 1 (Bad Phase)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+286 → 112 → 13 → 11 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 1/11 (9%) | Stage 3: 1/1 (100%) | Signal: 0/1 (0%)
+⏱️ NEXT REPORT: 19:00
