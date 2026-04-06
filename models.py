@@ -1699,3 +1699,142 @@ class PipelineOutcomeLog(db.Model):
         Index('idx_pol_evaluated_at',  'evaluated_at'),
         Index('idx_pol_token_address', 'token_address'),
     )
+
+
+class AIDecision(db.Model):
+    __tablename__ = 'ai_decisions'
+
+    id = db.Column(db.Integer, primary_key=True)
+    token_address = db.Column(db.String(64), nullable=False)
+    token_name = db.Column(db.String(200))
+    token_symbol = db.Column(db.String(50))
+
+    decision = db.Column(db.String(10), nullable=False)
+    confidence = db.Column(db.Integer, nullable=False)
+    token_quality_score = db.Column(db.Integer)
+    token_quality_grade = db.Column(db.String(1))
+    entry_timing_score = db.Column(db.Integer)
+    entry_timing_grade = db.Column(db.String(1))
+    position_size = db.Column(db.String(10))
+
+    reasoning = db.Column(db.Text)
+    quality_strengths = db.Column(db.Text)
+    quality_weaknesses = db.Column(db.Text)
+    timing_structure = db.Column(db.Text)
+    timing_momentum = db.Column(db.Text)
+    risk_reward = db.Column(db.String(20))
+
+    market_cap = db.Column(db.Float)
+    liquidity = db.Column(db.Float)
+    volume_24h = db.Column(db.Float)
+    volume_5m = db.Column(db.Float)
+    price_at_eval = db.Column(db.Float)
+    age_hours = db.Column(db.Float)
+    holder_count = db.Column(db.Integer)
+    top10_concentration = db.Column(db.Float)
+    social_score = db.Column(db.Integer)
+    rsi = db.Column(db.Float)
+    trend_direction = db.Column(db.String(20))
+
+    evaluation_type = db.Column(db.String(15), nullable=False)
+    evaluation_number = db.Column(db.Integer, default=1)
+    wait_token_id = db.Column(db.Integer)
+    previous_decision_id = db.Column(db.Integer)
+
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    data_collection_ms = db.Column(db.Integer)
+    ai_call_ms = db.Column(db.Integer)
+    total_latency_ms = db.Column(db.Integer)
+
+    model_used = db.Column(db.String(50))
+    prompt_version = db.Column(db.String(10))
+    api_cost_usd = db.Column(db.Float)
+
+    outcome_roi_1h = db.Column(db.Float)
+    outcome_roi_4h = db.Column(db.Float)
+    outcome_roi_24h = db.Column(db.Float)
+    outcome_category = db.Column(db.String(20))
+    outcome_updated_at = db.Column(db.DateTime)
+
+    __table_args__ = (
+        Index('idx_ai_dec_token', 'token_address'),
+        Index('idx_ai_dec_decision', 'decision'),
+        Index('idx_ai_dec_created', 'created_at'),
+        Index('idx_ai_dec_eval_type', 'evaluation_type'),
+    )
+
+
+class AIWaitQueue(db.Model):
+    __tablename__ = 'ai_wait_queue'
+
+    id = db.Column(db.Integer, primary_key=True)
+    token_address = db.Column(db.String(64), nullable=False)
+    token_name = db.Column(db.String(200))
+    token_symbol = db.Column(db.String(50))
+
+    status = db.Column(db.String(15), nullable=False, default='WAITING')
+    priority_score = db.Column(db.Float)
+
+    initial_decision_id = db.Column(db.Integer, nullable=False)
+    latest_decision_id = db.Column(db.Integer)
+
+    trigger_conditions = db.Column(db.Text, nullable=False)
+    invalidation_condition = db.Column(db.Text)
+
+    evaluation_count = db.Column(db.Integer, default=1)
+    price_at_creation = db.Column(db.Float)
+    current_price = db.Column(db.Float)
+
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    max_wait_until = db.Column(db.DateTime, nullable=False)
+    last_checked_at = db.Column(db.DateTime)
+    last_evaluation_at = db.Column(db.DateTime)
+    resolved_at = db.Column(db.DateTime)
+
+    resolution_reason = db.Column(db.String(50))
+
+    __table_args__ = (
+        Index('idx_ai_wait_token', 'token_address'),
+        Index('idx_ai_wait_status', 'status'),
+        Index('idx_ai_wait_created', 'created_at'),
+    )
+
+
+class AISystemMetrics(db.Model):
+    __tablename__ = 'ai_system_metrics'
+
+    id = db.Column(db.Integer, primary_key=True)
+    date = db.Column(db.Date, nullable=False, unique=True)
+
+    total_evaluations = db.Column(db.Integer, default=0)
+    buy_count = db.Column(db.Integer, default=0)
+    wait_count = db.Column(db.Integer, default=0)
+    skip_count = db.Column(db.Integer, default=0)
+
+    wait_to_buy_conversions = db.Column(db.Integer, default=0)
+    wait_expired = db.Column(db.Integer, default=0)
+    wait_invalidated = db.Column(db.Integer, default=0)
+
+    trades_completed = db.Column(db.Integer, default=0)
+    wins = db.Column(db.Integer, default=0)
+    losses = db.Column(db.Integer, default=0)
+    avg_win_roi = db.Column(db.Float)
+    avg_loss_roi = db.Column(db.Float)
+
+    avg_confidence_winners = db.Column(db.Float)
+    avg_confidence_losers = db.Column(db.Float)
+
+    total_api_cost_usd = db.Column(db.Float, default=0)
+    total_api_calls = db.Column(db.Integer, default=0)
+
+    avg_total_latency_ms = db.Column(db.Integer)
+    max_total_latency_ms = db.Column(db.Integer)
+
+    prompt_version = db.Column(db.String(10))
+
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    __table_args__ = (
+        Index('idx_ai_metrics_date', 'date'),
+    )

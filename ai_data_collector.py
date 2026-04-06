@@ -1,0 +1,279 @@
+import asyncio
+import time
+import logging
+from datetime import datetime
+from typing import Dict, Any, Optional
+
+logger = logging.getLogger(__name__)
+
+
+async def _fetch_candle_data(token_address, interval, limit):
+    try:
+        from dexpaprika_adapter import dexpaprika
+        candles = await dexpaprika.get_ohlcv(token_address, interval=interval, limit=limit)
+        if candles:
+            return candles
+    except Exception as e:
+        logger.warning(f"DexPaprika {interval} candles failed for {token_address}: {e}")
+    return None
+
+
+async def _fetch_multi_timeframe_candles(token_address):
+    tf_config = [
+        ('5m', '5m', 60),
+        ('15m', '15m', 30),
+        ('1h', '1h', 24),
+        ('4h', '1h', 96),
+    ]
+
+    tasks = [_fetch_candle_data(token_address, interval, limit) for _, interval, limit in tf_config]
+    results = await asyncio.gather(*tasks, return_exceptions=True)
+
+    candle_data = {}
+    for i, (tf_name, _, _) in enumerate(tf_config):
+        result = results[i]
+        if isinstance(result, Exception) or result is None:
+            candle_data[tf_name] = None
+        else:
+            candle_data[tf_name] = result
+
+    return candle_data
+
+
+def _classify_trend(candles):
+    if not candles or len(candles) < 5:
+        return {'trend': 'unknown', 'momentum': 'unknown', 'higher_lows': False, 'lower_highs': False}
+
+    recent = candles[-10:] if len(candles) >= 10 else candles
+    closes = [c.get('close', c.get('c', 0)) for c in recent]
+    highs = [c.get('high', c.get('h', 0)) for c in recent]
+    lows = [c.get('low', c.get('l', 0)) for c in recent]
+    volumes = [c.get('volume', c.get('v', 0)) for c in recent]
+
+    if len(closes) < 3:
+        return {'trend': 'unknown', 'momentum': 'unknown', 'higher_lows': False, 'lower_highs': False}
+
+    higher_lows = all(lows[i] >= lows[i-1] * 0.98 for i in range(max(1, len(lows)-4), len(lows)))
+    lower_highs = all(highs[i] <= highs[i-1] * 1.02 for i in range(max(1, len(highs)-4), len(highs)))
+
+    first_half_avg = sum(closes[:len(closes)//2]) / max(1, len(closes[:len(closes)//2]))
+    second_half_avg = sum(closes[len(closes)//2:]) / max(1, len(closes[len(closes)//2:]))
+
+    if first_half_avg == 0:
+        pct_change = 0
+    else:
+        pct_change = ((second_half_avg - first_half_avg) / first_half_avg) * 100
+
+    if pct_change > 3:
+        trend = 'bullish'
+    elif pct_change < -3:
+        trend = 'bearish'
+    elif abs(pct_change) < 1 and not higher_lows and not lower_highs:
+        trend = 'choppy'
+    else:
+        trend = 'neutral'
+
+    vol_first = sum(volumes[:len(volumes)//2]) / max(1, len(volumes[:len(volumes)//2]))
+    vol_second = sum(volumes[len(volumes)//2:]) / max(1, len(volumes[len(volumes)//2:]))
+
+    if vol_first == 0:
+        momentum = 'unknown'
+    elif vol_second > vol_first * 1.3:
+        momentum = 'accelerating'
+    elif vol_second < vol_first * 0.7:
+        momentum = 'decelerating'
+    elif pct_change < -2 and vol_second > vol_first:
+        momentum = 'reversing'
+    else:
+        momentum = 'steady'
+
+    return {
+        'trend': trend,
+        'momentum': momentum,
+        'higher_lows': higher_lows,
+        'lower_highs': lower_highs,
+        'pct_change': round(pct_change, 2),
+    }
+
+
+def _analyze_candles(candles):
+    if not candles or len(candles) < 3:
+        return None
+
+    closes = [c.get('close', c.get('c', 0)) for c in candles]
+    highs = [c.get('high', c.get('h', 0)) for c in candles]
+    lows = [c.get('low', c.get('l', 0)) for c in candles]
+    volumes = [c.get('volume', c.get('v', 0)) for c in candles]
+
+    current_price = closes[-1] if closes else 0
+    high_price = max(highs) if highs else 0
+    low_price = min(lows) if lows else 0
+
+    avg_volume = sum(volumes) / len(volumes) if volumes else 0
+    recent_volume = volumes[-1] if volumes else 0
+
+    recent_6_vols = volumes[-6:] if len(volumes) >= 6 else volumes
+    declining_volume = all(recent_6_vols[i] <= recent_6_vols[i-1] for i in range(1, len(recent_6_vols))) if len(recent_6_vols) >= 2 else False
+
+    return {
+        'current_price': current_price,
+        'high': high_price,
+        'low': low_price,
+        'avg_volume': round(avg_volume, 2),
+        'recent_volume': recent_volume,
+        'volume_ratio': round(recent_volume / avg_volume, 2) if avg_volume > 0 else 0,
+        'candle_count': len(candles),
+        'declining_volume_6_candles': declining_volume,
+    }
+
+
+def _calculate_rsi_simple(prices, period=14):
+    if len(prices) < period + 1:
+        return None
+    deltas = [prices[i] - prices[i-1] for i in range(1, len(prices))]
+    gains = [d if d > 0 else 0 for d in deltas[-period:]]
+    losses = [-d if d < 0 else 0 for d in deltas[-period:]]
+    avg_gain = sum(gains) / period
+    avg_loss = sum(losses) / period
+    if avg_loss == 0:
+        return 100.0
+    rs = avg_gain / avg_loss
+    return round(100 - (100 / (1 + rs)), 1)
+
+
+def _get_support_resistance(candles):
+    if not candles or len(candles) < 10:
+        return {'support': None, 'resistance': None}
+
+    closes = [c.get('close', c.get('c', 0)) for c in candles]
+    highs = [c.get('high', c.get('h', 0)) for c in candles]
+    lows = [c.get('low', c.get('l', 0)) for c in candles]
+    current = closes[-1]
+
+    supports = []
+    resistances = []
+
+    for i in range(2, len(lows) - 2):
+        if lows[i] < lows[i-1] and lows[i] < lows[i-2] and lows[i] < lows[i+1] and lows[i] < lows[i+2]:
+            if lows[i] < current:
+                supports.append(lows[i])
+
+    for i in range(2, len(highs) - 2):
+        if highs[i] > highs[i-1] and highs[i] > highs[i-2] and highs[i] > highs[i+1] and highs[i] > highs[i+2]:
+            if highs[i] > current:
+                resistances.append(highs[i])
+
+    nearest_support = max(supports) if supports else min(lows)
+    nearest_resistance = min(resistances) if resistances else max(highs)
+
+    support_dist = ((current - nearest_support) / current * 100) if current > 0 and nearest_support else 0
+    resistance_dist = ((nearest_resistance - current) / current * 100) if current > 0 and nearest_resistance else 0
+
+    return {
+        'support': nearest_support,
+        'resistance': nearest_resistance,
+        'support_distance_pct': round(support_dist, 2),
+        'resistance_distance_pct': round(resistance_dist, 2),
+    }
+
+
+async def _fetch_social_data(token_data):
+    try:
+        from social_verification import SocialVerifier
+        verifier = SocialVerifier()
+        result = await verifier.assess_social(token_data)
+        return {
+            'social_score': result.get('social_score'),
+            'tweet_count': result.get('tweet_count', result.get('mention_count_24h', 0)),
+            'unique_users': result.get('unique_users', 0),
+            'avg_engagement': result.get('avg_engagement', 0),
+            'sentiment_score': result.get('sentiment_score'),
+            'is_trending': result.get('is_trending', False),
+            'social_status': result.get('social_status', 'unknown'),
+        }
+    except Exception as e:
+        logger.warning(f"Social data fetch failed: {e}")
+        return None
+
+
+async def collect_token_data(token_address, token_data, partial=False):
+    start_time = time.time()
+
+    tasks = [_fetch_multi_timeframe_candles(token_address)]
+    if not partial:
+        social_data_input = {
+            'name': token_data.get('name', ''),
+            'symbol': token_data.get('symbol', ''),
+            'market_cap': token_data.get('market_cap', 0),
+            'age_hours': token_data.get('age_hours', 0),
+            'vol_5min': token_data.get('vol_5min', 0),
+        }
+        tasks.append(_fetch_social_data(social_data_input))
+    else:
+        tasks.append(asyncio.coroutine(lambda: None)() if False else asyncio.sleep(0))
+
+    results = await asyncio.gather(*tasks, return_exceptions=True)
+
+    multi_tf_candles = results[0] if not isinstance(results[0], Exception) else {}
+    social = results[1] if len(results) > 1 and not isinstance(results[1], Exception) and not partial else None
+
+    tf_trends = {}
+    for tf_name in ['5m', '15m', '1h', '4h']:
+        candles = multi_tf_candles.get(tf_name) if isinstance(multi_tf_candles, dict) else None
+        tf_trends[tf_name] = _classify_trend(candles)
+
+    candles_5m = multi_tf_candles.get('5m') if isinstance(multi_tf_candles, dict) else None
+    candle_analysis = _analyze_candles(candles_5m)
+
+    sr_data = _get_support_resistance(candles_5m) if candles_5m else {'support': None, 'resistance': None}
+
+    closes_5m = [c.get('close', c.get('c', 0)) for c in candles_5m] if candles_5m else []
+    rsi = _calculate_rsi_simple(closes_5m)
+
+    data_packet = {
+        'token': {
+            'address': token_address,
+            'name': token_data.get('name', ''),
+            'symbol': token_data.get('symbol', ''),
+        },
+        'market': {
+            'market_cap': token_data.get('market_cap', 0),
+            'liquidity': token_data.get('liquidity', 0),
+            'liquidity_mc_ratio': round(token_data.get('liquidity', 0) / max(1, token_data.get('market_cap', 1)) * 100, 1),
+            'volume_24h': token_data.get('volume_24h', token_data.get('vol_24h', 0)),
+            'volume_5m': token_data.get('vol_5min', token_data.get('volume_5m', 0)),
+            'price': token_data.get('price', candle_analysis.get('current_price', 0) if candle_analysis else 0),
+            'age_hours': token_data.get('age_hours', 0),
+            'lp_locked': token_data.get('lp_locked', token_data.get('liquidity_locked', None)),
+        },
+        'holders': {
+            'count': token_data.get('holder_count', None),
+            'top10_concentration': token_data.get('top10_concentration', None),
+            'holder_growth_trend': token_data.get('holder_growth_trend', None),
+            'holder_type': token_data.get('holder_type', None),
+        },
+        'social': social if social else {
+            'social_score': None,
+            'tweet_count': None,
+            'unique_users': None,
+            'avg_engagement': None,
+            'sentiment_score': None,
+            'is_trending': None,
+            'social_status': 'unavailable',
+        },
+        'technical': {
+            'rsi': rsi,
+            'support': sr_data.get('support'),
+            'resistance': sr_data.get('resistance'),
+            'support_distance_pct': sr_data.get('support_distance_pct'),
+            'resistance_distance_pct': sr_data.get('resistance_distance_pct'),
+        },
+        'candle_analysis': candle_analysis,
+        'timeframe_trends': tf_trends,
+        '_collection_ms': int((time.time() - start_time) * 1000),
+    }
+
+    if partial and token_data.get('_previous_social'):
+        data_packet['social'] = token_data['_previous_social']
+
+    return data_packet

@@ -1,0 +1,337 @@
+import os
+import json
+import time
+import logging
+import traceback
+from datetime import datetime
+
+logger = logging.getLogger(__name__)
+
+MODEL_NAME = "gpt-4o-mini"
+API_TIMEOUT = 15
+MAX_RETRIES = 1
+FALLBACK_COOLDOWN = 300
+MIN_CALL_INTERVAL = 2.0
+
+_last_call_time = 0
+_api_errors_recent = []
+_fallback_mode = False
+_fallback_activated_at = 0
+
+
+def _get_client():
+    try:
+        from openai import OpenAI
+        api_key = os.environ.get('OPENAI_API_KEY')
+        if not api_key:
+            logger.error("OPENAI_API_KEY not set")
+            return None
+        return OpenAI(api_key=api_key, timeout=API_TIMEOUT)
+    except ImportError:
+        logger.error("openai package not installed")
+        return None
+
+
+def _enforce_rate_limit():
+    global _last_call_time
+    now = time.time()
+    elapsed = now - _last_call_time
+    if elapsed < MIN_CALL_INTERVAL:
+        time.sleep(MIN_CALL_INTERVAL - elapsed)
+    _last_call_time = time.time()
+
+
+def _track_api_error():
+    global _api_errors_recent, _fallback_mode, _fallback_activated_at
+    now = time.time()
+    _api_errors_recent = [t for t in _api_errors_recent if now - t < 600]
+    _api_errors_recent.append(now)
+    if len(_api_errors_recent) >= 3:
+        _fallback_mode = True
+        _fallback_activated_at = now
+        logger.error("AI_AGENT: 3+ API errors in 10 min — FALLBACK MODE ACTIVATED")
+
+
+def _check_fallback_recovery():
+    global _fallback_mode, _fallback_activated_at, _api_errors_recent
+    if not _fallback_mode:
+        return
+    if time.time() - _fallback_activated_at > FALLBACK_COOLDOWN:
+        logger.info("AI_AGENT: Attempting API recovery check...")
+        _fallback_mode = False
+        _api_errors_recent = []
+
+
+def is_fallback_mode():
+    _check_fallback_recovery()
+    return _fallback_mode
+
+
+def _parse_and_validate(response_text):
+    from ai_prompt_templates import VALID_TRIGGER_TYPES
+
+    try:
+        data = json.loads(response_text)
+    except json.JSONDecodeError as e:
+        return None, f"INVALID_JSON: {str(e)}"
+
+    if isinstance(data.get('token_quality'), (int, float)):
+        score = int(data['token_quality'])
+        data['token_quality'] = {
+            'score': score,
+            'grade': _score_to_grade(score),
+            'strengths': data.pop('quality_strengths', []),
+            'weaknesses': data.pop('quality_weaknesses', []),
+        }
+
+    if isinstance(data.get('entry_timing'), (int, float)):
+        score = int(data['entry_timing'])
+        data['entry_timing'] = {
+            'score': score,
+            'grade': _score_to_grade(score),
+            'structure': data.pop('timing_structure', ''),
+            'momentum': data.pop('timing_momentum', ''),
+            'risk_reward': data.pop('risk_reward', 'neutral'),
+        }
+
+    if 'decision' not in data:
+        return None, "MISSING_FIELD:decision"
+
+    if 'confidence' not in data:
+        tq = data.get('token_quality', {})
+        et = data.get('entry_timing', {})
+        tq_score = tq.get('score', 0) if isinstance(tq, dict) else int(tq)
+        et_score = et.get('score', 0) if isinstance(et, dict) else int(et)
+        data['confidence'] = int((tq_score + et_score) / 2)
+
+    if 'reasoning' not in data:
+        data['reasoning'] = data.get('analysis', data.get('summary', 'No reasoning provided'))
+
+    if data['decision'] not in ('BUY', 'WAIT', 'SKIP'):
+        return None, f"INVALID_DECISION:{data['decision']}"
+
+    data['confidence'] = int(data['confidence'])
+    if not (0 <= data['confidence'] <= 100):
+        data['confidence'] = max(0, min(100, data['confidence']))
+
+    tq = data.get('token_quality', {})
+    et = data.get('entry_timing', {})
+
+    if not isinstance(tq, dict):
+        tq = {'score': int(tq) if isinstance(tq, (int, float)) else 0}
+        data['token_quality'] = tq
+    if not isinstance(et, dict):
+        et = {'score': int(et) if isinstance(et, (int, float)) else 0}
+        data['entry_timing'] = et
+
+    if 'score' not in tq:
+        tq['score'] = 0
+    if 'score' not in et:
+        et['score'] = 0
+
+    tq['score'] = int(tq.get('score', 0))
+    et['score'] = int(et.get('score', 0))
+
+    if 'grade' not in tq:
+        tq['grade'] = _score_to_grade(tq['score'])
+    if 'grade' not in et:
+        et['grade'] = _score_to_grade(et['score'])
+
+    if data['decision'] == 'BUY':
+        if tq['score'] < 60:
+            logger.warning(f"VALIDATION_OVERRIDE: AI said BUY but quality={tq['score']} < 60")
+            data['decision'] = 'SKIP'
+            data['_override_reason'] = 'QUALITY_BELOW_B'
+        elif et['score'] < 60:
+            logger.warning(f"VALIDATION_OVERRIDE: AI said BUY but timing={et['score']} < 60")
+            data['decision'] = 'SKIP'
+            data['_override_reason'] = 'TIMING_BELOW_B'
+        elif data['confidence'] < 60:
+            logger.warning(f"VALIDATION_OVERRIDE: AI said BUY but confidence={data['confidence']} < 60")
+            data['decision'] = 'SKIP'
+            data['_override_reason'] = 'CONFIDENCE_BELOW_60'
+
+    if data['decision'] == 'BUY' and not data.get('position_size'):
+        data['position_size'] = 'QUARTER'
+
+    if data['decision'] == 'WAIT':
+        wd = data.get('watch_details')
+        if not wd:
+            raw_triggers = data.get('wait_triggers', data.get('triggers', []))
+            inv_price = data.get('invalidation_price')
+            if raw_triggers or inv_price:
+                wd = {'triggers': [], 'invalidation_price': inv_price}
+                for rt in raw_triggers:
+                    ttype = rt.get('type', rt.get('trigger', ''))
+                    if ttype in VALID_TRIGGER_TYPES:
+                        wd['triggers'].append({
+                            'type': ttype,
+                            'price': rt.get('price'),
+                            'volume_req': rt.get('volume_req', rt.get('volume_requirement', '')),
+                        })
+                data['watch_details'] = wd
+
+        if not wd or not wd.get('triggers'):
+            return None, "WAIT_WITHOUT_TRIGGERS"
+        for trigger in wd['triggers']:
+            raw_type = trigger.get('type', trigger.get('trigger', ''))
+            if raw_type not in VALID_TRIGGER_TYPES:
+                return None, f"INVALID_TRIGGER:{raw_type}"
+            trigger['type'] = raw_type
+        if 'invalidation_price' not in wd or wd['invalidation_price'] is None:
+            return None, "WAIT_WITHOUT_INVALIDATION"
+
+    if not tq.get('strengths'):
+        tq['strengths'] = []
+    if not tq.get('weaknesses'):
+        tq['weaknesses'] = []
+    if not et.get('rr_detail'):
+        et['rr_detail'] = ''
+
+    return data, "OK"
+
+
+def _score_to_grade(score):
+    if score >= 80:
+        return 'A'
+    elif score >= 60:
+        return 'B'
+    elif score >= 40:
+        return 'C'
+    return 'D'
+
+
+def _estimate_cost(input_tokens, output_tokens):
+    input_cost = (input_tokens / 1_000_000) * 0.15
+    output_cost = (output_tokens / 1_000_000) * 0.60
+    return round(input_cost + output_cost, 6)
+
+
+def evaluate_token(data_packet, previous_eval=None, trigger_info=None):
+    from ai_prompt_templates import SYSTEM_PROMPT, PROMPT_VERSION, build_evaluation_prompt, build_reeval_prompt
+
+    if is_fallback_mode():
+        return {
+            'decision': 'SKIP',
+            'confidence': 0,
+            'reasoning': 'AI agent in fallback mode — API errors',
+            '_fallback': True,
+            '_model': None,
+            '_prompt_version': PROMPT_VERSION,
+            '_api_cost': 0,
+            '_ai_call_ms': 0,
+        }
+
+    client = _get_client()
+    if not client:
+        return {
+            'decision': 'SKIP',
+            'confidence': 0,
+            'reasoning': 'AI agent unavailable — no API key',
+            '_fallback': True,
+            '_model': None,
+            '_prompt_version': PROMPT_VERSION,
+            '_api_cost': 0,
+            '_ai_call_ms': 0,
+        }
+
+    if previous_eval and trigger_info:
+        user_content = build_reeval_prompt(data_packet, previous_eval, trigger_info)
+    else:
+        user_content = build_evaluation_prompt(data_packet)
+
+    for attempt in range(1, MAX_RETRIES + 2):
+        _enforce_rate_limit()
+        call_start = time.time()
+
+        try:
+            messages = [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": user_content}
+            ]
+
+            if attempt > 1:
+                messages.append({
+                    "role": "user",
+                    "content": "Your previous response was not valid JSON. Return ONLY the JSON object with all required fields: token_quality, entry_timing, decision, confidence, reasoning."
+                })
+
+            response = client.chat.completions.create(
+                model=MODEL_NAME,
+                messages=messages,
+                temperature=0,
+                max_tokens=800,
+                response_format={"type": "json_object"}
+            )
+
+            call_ms = int((time.time() - call_start) * 1000)
+            raw_text = response.choices[0].message.content
+
+            input_tokens = response.usage.prompt_tokens if response.usage else 0
+            output_tokens = response.usage.completion_tokens if response.usage else 0
+            cost = _estimate_cost(input_tokens, output_tokens)
+
+            parsed, status = _parse_and_validate(raw_text)
+
+            if parsed and status == "OK":
+                parsed['_model'] = MODEL_NAME
+                parsed['_prompt_version'] = PROMPT_VERSION
+                parsed['_api_cost'] = cost
+                parsed['_ai_call_ms'] = call_ms
+                parsed['_input_tokens'] = input_tokens
+                parsed['_output_tokens'] = output_tokens
+
+                token_name = data_packet.get('token', {}).get('symbol', 'unknown')
+                logger.info(
+                    f"AI_DECISION: {token_name} → {parsed['decision']} "
+                    f"(quality={parsed['token_quality']['score']}/{parsed['token_quality']['grade']}, "
+                    f"timing={parsed['entry_timing']['score']}/{parsed['entry_timing']['grade']}, "
+                    f"conf={parsed['confidence']}) [{call_ms}ms, ${cost:.4f}]"
+                )
+                return parsed
+            else:
+                logger.warning(f"AI_PARSE_FAIL attempt {attempt}: {status}")
+                if attempt > MAX_RETRIES:
+                    logger.error(f"AI_PARSE_FAIL: giving up after {attempt} attempts. Status: {status}")
+                    return {
+                        'decision': 'SKIP',
+                        'confidence': 0,
+                        'reasoning': f'AI parse failure: {status}',
+                        '_parse_error': status,
+                        '_raw_response': raw_text[:500] if raw_text else None,
+                        '_model': MODEL_NAME,
+                        '_prompt_version': PROMPT_VERSION,
+                        '_api_cost': cost,
+                        '_ai_call_ms': call_ms,
+                    }
+
+        except Exception as e:
+            call_ms = int((time.time() - call_start) * 1000)
+            error_str = str(e)
+            logger.error(f"AI_API_ERROR attempt {attempt}: {error_str}")
+
+            _track_api_error()
+
+            if attempt > MAX_RETRIES:
+                return {
+                    'decision': 'SKIP',
+                    'confidence': 0,
+                    'reasoning': f'AI API error: {error_str[:200]}',
+                    '_api_error': error_str[:500],
+                    '_model': MODEL_NAME,
+                    '_prompt_version': PROMPT_VERSION,
+                    '_api_cost': 0,
+                    '_ai_call_ms': call_ms,
+                }
+
+            time.sleep(5)
+
+    return {
+        'decision': 'SKIP',
+        'confidence': 0,
+        'reasoning': 'AI evaluation failed',
+        '_model': MODEL_NAME,
+        '_prompt_version': PROMPT_VERSION,
+        '_api_cost': 0,
+        '_ai_call_ms': 0,
+    }

@@ -15,10 +15,31 @@ NO SAFETY FILTERS FOR ACTIVE POSITIONS - Once monitoring starts, decisions are O
 
 ## System Architecture
 
-### Core Pipeline Architecture (Apr 2026 Restructure)
+### GPT-4o-mini AI Decision Agent (Apr 2026 — In Development)
+Replacing the rule-based entry pipeline (Stages 1-4) with a single LLM-based agent.
+Toggle: `USE_AI_AGENT` env var (true=new AI, false=old pipeline). AI handles entry only; exit system unchanged.
+
+**New Modules:**
+-   `ai_prompt_templates.py` — System prompt v1.0, output schema, builder functions. ✅ BUILT
+-   `ai_decision_agent.py` — OpenAI API caller, resilient parser, validation overrides, fallback mode. ✅ BUILT
+-   `ai_data_collector.py` — Multi-timeframe candle fetch (5m/15m/1h/4h), trend classifier, S/R, RSI, social. ✅ BUILT
+-   `ai_decision_logger.py` — Logs decisions to `ai_decisions` table, updates daily `ai_system_metrics`. ✅ BUILT
+-   `ai_wait_queue_manager.py` — In-memory + DB queue (max 15), 5 trigger types, expiry/invalidation/eviction. ✅ BUILT
+
+**New DB Tables:**
+-   `ai_decisions` — Every AI evaluation with scores, reasoning, latency, cost, outcomes.
+-   `ai_wait_queue` — Persistent WAIT queue surviving restarts.
+-   `ai_system_metrics` — Daily aggregates (eval counts, costs, win rates).
+
+**Decision Matrix:** Quality≥60 AND Timing≥60→BUY; Quality≥60 AND Timing 35-59→WAIT; else→SKIP.
+**Position Sizing:** FULL (both≥80), HALF (both≥60, one<80), QUARTER (marginal).
+**Multi-TF Rules:** 1h bearish+5m bullish=bounce trap (timing cap 40); 4h+1h bearish=macro downtrend (cap 30).
+**Cost:** ~$0.0004/call, ~$27/month at 85 calls/day.
+
+### Legacy Pipeline Architecture (will be bypassed when USE_AI_AGENT=true)
 The pipeline separates three concerns: QUALITY, SAFETY, and TIMING.
 
-**Pipeline 0 — Security Layer** (pre-Stage-1):
+**Pipeline 0 — Security Layer** (pre-Stage-1, still active in both modes):
 -   Holder density analysis: expected holder ranges per MC, sybil/bot detection
 -   Holder distribution check: top-10 concentration blocks (>60% block, >40% flag)
 -   LIFETIME_PND with recovery clause (structure_score >= 60 allows past P&D tokens)
@@ -35,23 +56,14 @@ The pipeline separates three concerns: QUALITY, SAFETY, and TIMING.
 **Stage 2 — Structure/Pattern** (structure-score dominant):
 -   Structure Score (0-100): higher_lows + trendline + resistance_touches + volume_trend + consolidation
 -   Pass logic: structure_score >= 55 (independent pass) OR pattern_conf >= 45
--   Pattern scoring reweighted: 30/22/15/0 (was 25/18/12/0)
--   Structure Score catches early bullish setups BEFORE pattern confirmation
 
-**Stage 3 — Entry Timing** (binary PASS/DEFER, no score influence):
+**Stage 3 — Entry Timing** (binary PASS/DEFER):
 -   Near resistance (<3%) → DEFER
 -   Weak breakout (vol < 1.3x) → DEFER
 -   Bad risk/reward (upside < 8% AND downside > 12%) → DEFER
--   PND recovery / blow-off flags → size_down (not score penalty)
--   No penalty system — clean binary gate
 
-**Stage 4 — Final Decision** (re-enabled, STAGE4_BYPASS=False):
+**Stage 4 — Final Decision**:
 -   Simple rule: score >= 50 → SEND SIGNAL
--   Score tiers: STRONG_BUY (75+), BUY (60+), SPECULATIVE (50+)
--   Volume scoring: 30/22/12/5
--   Structure bonus: +15 (score>=60), +8 (score>=40)
--   Pressure contribution: 0.30x multiplier, cap 28
--   No penalty subtraction (Stage 3 is binary)
 
 ### Additional Features
 -   **Ignition Engine**: Identifies tokens poised to pump using an "Ignition Score."
@@ -72,6 +84,7 @@ The system uses Flask with an event-driven, queue-based architecture. It incorpo
 ## External Dependencies
 
 ### Primary APIs
+-   **OpenAI API** (GPT-4o-mini): AI entry decision agent. Key: OPENAI_API_KEY.
 -   **DexScreener API**: Token discovery, real-time price, liquidity lock verification.
 -   **TweetScout API**: Social media verification and engagement.
 -   **GoPlus API**: Token security analysis.
@@ -95,3 +108,4 @@ The system uses Flask with an event-driven, queue-based architecture. It incorpo
 -   **AsyncIO**: Asynchronous processing.
 -   **Requests Library**: HTTP client operations.
 -   **PostgreSQL**: Persistent data storage.
+-   **OpenAI Python SDK**: openai>=2.30.0 for GPT-4o-mini integration.
