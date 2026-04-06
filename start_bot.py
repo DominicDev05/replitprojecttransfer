@@ -1666,6 +1666,21 @@ async def main():
                                     continue
 
                                 elif ai_decision == 'BUY':
+                                    _MIN_BUY_QUALITY = 65
+                                    _MIN_BUY_CONFIDENCE = 60
+                                    if quality_score < _MIN_BUY_QUALITY or ai_confidence < _MIN_BUY_CONFIDENCE:
+                                        logger.info(
+                                            f"⛔ AI BUY BELOW THRESHOLD: {token_name} — "
+                                            f"Q={quality_score} (min {_MIN_BUY_QUALITY}) "
+                                            f"conf={ai_confidence} (min {_MIN_BUY_CONFIDENCE}) → demoted to SKIP"
+                                        )
+                                        rejection_tracker.log_rejection(token_data, "AI_BUY_BELOW_THRESHOLD",
+                                            f"Q={quality_score}/{quality_grade} T={timing_score}/{timing_grade} conf={ai_confidence}")
+                                        processed_tokens.add(token_address)
+                                        if is_wait_reeval:
+                                            ai_wait_queue.resolve(token_address, 'BUY_BELOW_THRESHOLD')
+                                        continue
+
                                     if quality_score >= 80 and timing_score >= 80:
                                         ai_position_size = 'FULL'
                                         size_adjustment = 1.0
