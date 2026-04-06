@@ -12,3 +12,9 @@ id = "kBFtuQ0tzxswPqRQRx-Vp"
 uri = "file://post_fix_pipeline_report.md"
 type = "text"
 title = "Pipeline Report v2 — After Advisor Fixes"
+
+[[outputs]]
+id = "gPBWC8SiNtpYcF9rjaxFw"
+uri = "file://AI_SYSTEMS_COMPLETE_GUIDE.md"
+type = "text"
+title = "Complete AI Systems Guide — All 30+ Systems Documented"
