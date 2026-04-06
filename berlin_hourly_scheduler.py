@@ -675,8 +675,10 @@ class BerlinHourlyScheduler:
                         _AID.created_at < _aid_end,
                     ).all()
                     if _all_ai:
+                        _ai_model = os.environ.get('AI_AGENT_MODEL', 'gpt-4o-mini')
                         _ai_total = len(_all_ai)
-                        _ai_buy = sum(1 for d in _all_ai if d.decision == 'BUY')
+                        _ai_buys = [d for d in _all_ai if d.decision == 'BUY']
+                        _ai_buy = len(_ai_buys)
                         _ai_wait = sum(1 for d in _all_ai if d.decision == 'WAIT')
                         _ai_skip = sum(1 for d in _all_ai if d.decision == 'SKIP')
                         _ai_reeval = sum(1 for d in _all_ai if d.evaluation_type == 'WAIT_REEVAL')
@@ -685,12 +687,27 @@ class BerlinHourlyScheduler:
                         _ai_avg_q = sum(d.token_quality_score or 0 for d in _all_ai if d.token_quality_score) / max(1, sum(1 for d in _all_ai if d.token_quality_score))
                         _ai_avg_t = sum(d.entry_timing_score or 0 for d in _all_ai if d.entry_timing_score) / max(1, sum(1 for d in _all_ai if d.entry_timing_score))
                         _ai_avg_conf = sum(d.confidence or 0 for d in _all_ai) / _ai_total
+
+                        _buy_avg_line = ""
+                        if _ai_buys:
+                            _buy_avg_q = sum(d.token_quality_score or 0 for d in _ai_buys) / len(_ai_buys)
+                            _buy_avg_t = sum(d.entry_timing_score or 0 for d in _ai_buys) / len(_ai_buys)
+                            _buy_avg_conf = sum(d.confidence or 0 for d in _ai_buys) / len(_ai_buys)
+                            _buy_avg_line = f"BUY avg:      Q={_buy_avg_q:.0f} T={_buy_avg_t:.0f} Conf={_buy_avg_conf:.0f}\n"
+
                         _size_counts = {}
-                        for d in _all_ai:
-                            if d.position_size and d.decision == 'BUY':
+                        for d in _ai_buys:
+                            if d.position_size:
                                 _size_counts[d.position_size] = _size_counts.get(d.position_size, 0) + 1
                         _size_parts = [f"{k}: {v}" for k, v in sorted(_size_counts.items())]
                         _size_line = f"  Position sizes: {' | '.join(_size_parts)}\n" if _size_parts else ""
+
+                        _filtered_line = ""
+                        _filtered_count = sum(1 for d in _all_ai if d.decision == 'BUY' and (
+                            (d.token_quality_score or 0) < 65 or (d.confidence or 0) < 60
+                        ))
+                        if _filtered_count > 0:
+                            _filtered_line = f"  Filtered (below threshold): {_filtered_count}\n"
 
                         _wq_line = ""
                         try:
@@ -713,13 +730,15 @@ class BerlinHourlyScheduler:
                                 _wc_skip = sum(1 for w in _resolved_this_hour if w.resolution_reason in ('AI_SKIP_ON_REEVAL', 'MAX_EVALS_SKIP', 'BUY_BELOW_THRESHOLD'))
                                 _wc_expired = sum(1 for w in _resolved_this_hour if w.resolution_reason == 'EXPIRED')
                                 _wc_invalid = sum(1 for w in _resolved_this_hour if w.resolution_reason == 'INVALIDATED')
+                                _wc_total = len(_resolved_this_hour)
+                                _wc_rate = f" ({_wc_buy/_wc_total*100:.0f}% success)" if _wc_total > 0 and _wc_buy > 0 else ""
                                 _wc_parts = []
                                 if _wc_buy: _wc_parts.append(f"→BUY: {_wc_buy}")
                                 if _wc_skip: _wc_parts.append(f"→SKIP: {_wc_skip}")
                                 if _wc_expired: _wc_parts.append(f"Expired: {_wc_expired}")
                                 if _wc_invalid: _wc_parts.append(f"Invalid: {_wc_invalid}")
                                 if _wc_parts:
-                                    _wait_conv_line = f"  WAIT resolved: {' | '.join(_wc_parts)}\n"
+                                    _wait_conv_line = f"  WAIT resolved: {' | '.join(_wc_parts)}{_wc_rate}\n"
                         except Exception:
                             pass
 
@@ -743,11 +762,13 @@ class BerlinHourlyScheduler:
                                 )
 
                         ai_agent_text = (
-                            f"🤖 AI AGENT (GPT-4o-mini)\n\n"
+                            f"🤖 AI AGENT ({_ai_model})\n\n"
                             f"Evaluations:  {_ai_total} ({_ai_reeval} re-evals)\n"
                             f"  BUY: {_ai_buy} | WAIT: {_ai_wait} | SKIP: {_ai_skip}\n"
                             f"{_size_line}"
+                            f"{_filtered_line}"
                             f"Avg scores:   Q={_ai_avg_q:.0f} T={_ai_avg_t:.0f} Conf={_ai_avg_conf:.0f}\n"
+                            f"{_buy_avg_line}"
                             f"Avg latency:  {_ai_avg_latency:.0f}ms | Cost: ${_ai_cost:.4f}\n"
                             f"{_wq_line}"
                             f"{_wait_conv_line}"
