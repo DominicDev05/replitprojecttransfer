@@ -1,0 +1,153 @@
+Hey,
+
+I went through your full system design (AI Agent with WAIT / re-evaluation loop), and I want to say first:
+
+👉 this is the strongest proposal we’ve had so far.
+
+The structure makes sense:
+
+* single AI decision layer
+* WAIT state
+* trigger-based re-evaluation
+* clear separation of responsibilities
+
+This finally feels like a real system, not a patched one.
+
+---
+
+## My Understanding (tell me if this is correct)
+
+We are building:
+
+* A system that does NOT make one-shot decisions
+* But instead tracks tokens over time
+
+Flow:
+
+1. Token passes filters
+2. AI evaluates → BUY / WAIT / SKIP
+3. If WAIT:
+
+   * system stores trigger
+   * monitors token
+4. When trigger hits:
+
+   * AI re-evaluates with fresh data
+5. Loop continues until BUY or SKIP
+
+👉 So effectively:
+This is a continuous decision system, not a static one.
+
+---
+
+## A few important points I want your take on
+
+---
+
+### 1. Quality vs Timing Separation
+
+I think we should explicitly separate:
+
+* Token Quality (is this worth trading at all?)
+* Entry Timing (is NOW the right moment?)
+
+Because a lot of our past issues came from mixing these.
+
+---
+
+Question:
+👉 Should the AI output these as separate fields?
+
+---
+
+### 2. WAIT System — Scope & Control
+
+The WAIT idea is powerful, but I see risks:
+
+* too many tokens being tracked
+* infinite loops (WAIT → WAIT → WAIT)
+* spam re-evaluations
+
+---
+
+Questions:
+
+* How do we limit the number of active WAIT tokens?
+* Do we expire WAIT after X time?
+* How many re-evaluations max per token?
+
+---
+
+### 3. Trigger Design
+
+Right now triggers could be:
+
+* price / market cap
+* breakout
+* volume
+* structure
+
+---
+
+Question:
+
+👉 Do we standardize triggers (fixed types)?
+
+Or let AI define free-form triggers?
+
+---
+
+My concern:
+Free-form might be hard to execute reliably.
+
+---
+
+### 4. Relative vs Absolute (final check)
+
+Your approach:
+
+> Absolute first, relative as amplifier
+
+I agree with this.
+
+---
+
+But I want your final stance:
+
+👉 Should relative comparison EVER block a trade?
+
+Or only influence confidence / sizing?
+
+---
+
+### 5. Failure Modes (most important)
+
+From your system design:
+
+Where do YOU think this will still fail in practice?
+
+Not theoretically — but in real trading:
+
+* bad entries?
+* late entries?
+* overtrading?
+* missing runners?
+
+---
+
+## Final
+
+I think we are finally on the right track.
+
+But this step is critical — we need to get this architecture right before building.
+
+So please:
+
+* challenge anything you think is wrong
+* refine this into a build-ready plan
+
+I want your honest final version of the system before we start implementing.
+
+—
+
+Dominic
