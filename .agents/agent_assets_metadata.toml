@@ -48,3 +48,9 @@ id = "4m37Hcu8ax4F9yPesSIse"
 uri = "file://RESPONSE_TO_DOMINIC_FINAL_REFINEMENT.md"
 type = "text"
 title = "Final Refinement — Build-Ready Architecture with Answers"
+
+[[outputs]]
+id = "F0JiHfjtgkUvl9OQic0yH"
+uri = "file://AI_AGENT_BUILD_SPEC_FINAL.md"
+type = "text"
+title = "100% Build-Ready Specification — Complete System Design"

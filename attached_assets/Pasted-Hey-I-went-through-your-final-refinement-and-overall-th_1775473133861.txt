@@ -1,0 +1,170 @@
+Hey,
+
+I went through your final refinement and overall:
+
+👉 this is the best architecture we’ve had so far.
+
+The core design makes sense:
+
+* AI as unified decision layer
+* WAIT + re-evaluation loop
+* keeping security + infrastructure
+* shadow mode rollout
+
+So direction-wise, I fully agree.
+
+---
+
+## But before we start building, I want to make sure this is truly “100% build-ready”
+
+Right now I’d say we are at ~90%.
+
+I don’t want us to start coding and then realize we missed core pieces — debugging later is much harder than designing properly now.
+
+---
+
+## 1. DATABASE (CRITICAL — needs to be fully defined)
+
+We need a clear decision here:
+
+* What database are we using? (PostgreSQL?)
+* Where is it hosted? (local / cloud?)
+* Can both of us access it while the bot is running?
+
+---
+
+### What must be stored:
+
+* tokens (all discovered + filtered)
+* AI decisions (BUY / WAIT / SKIP + scores)
+* WAIT states (including triggers)
+* re-evaluation history
+* executed trades
+* performance data
+
+---
+
+👉 Please define:
+
+* schema (tables + fields)
+* how reads/writes happen
+* how we debug via DB
+
+---
+
+## 2. FULL MODULE BREAKDOWN
+
+I want a clear list of components:
+
+Example:
+
+* discovery module
+* security filter
+* data aggregation
+* AI agent
+* WAIT manager
+* trigger watcher
+* re-evaluation engine
+* execution engine
+* reporting system
+
+---
+
+👉 For each:
+
+* what it does
+* inputs / outputs
+* where it lives in code
+
+---
+
+## 3. AI CALL + COST
+
+We need clarity:
+
+* which provider are we using? (OpenAI / Anthropic?)
+* expected cost per hour/day?
+* how many calls per token?
+
+---
+
+Also:
+
+* do we batch calls?
+* how do we avoid unnecessary calls?
+
+---
+
+## 4. WAIT SYSTEM DETAILS
+
+This is core to the system.
+
+We need exact definition:
+
+* how triggers are stored (format)
+* how often we check them
+* max number of WAIT tokens
+* expiry logic
+* max re-evaluations per token
+
+---
+
+## 5. LATENCY / EXECUTION FLOW
+
+I want the exact timing:
+
+* discovery → AI decision (how many ms/sec?)
+* trigger → re-evaluation → execution
+
+---
+
+Because I don’t think we’ll have 5–10s delays — but I want your numbers.
+
+---
+
+## 6. FULL REPLACEMENT PLAN
+
+My requirement:
+
+👉 this is not an add-on system
+
+👉 this replaces the current decision system
+
+---
+
+So:
+
+* old Stage 2–4 logic disabled?
+* reporting updated?
+* signals fully based on AI?
+
+---
+
+We should not run two conflicting systems in production.
+
+---
+
+## 7. FINAL BUILD PLAN
+
+Before we start, I want:
+
+👉 step-by-step build plan
+
+* what gets built first
+* dependencies
+* timeline
+* how we test each part
+
+---
+
+## Final
+
+I agree with the direction.
+
+Now I want to make sure we build this **properly and completely**, not partially.
+
+Let’s finalize the full spec — then we build once, cleanly.
+
+—
+
+Dominic
