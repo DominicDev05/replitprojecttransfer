@@ -18,3 +18,9 @@ id = "gPBWC8SiNtpYcF9rjaxFw"
 uri = "file://AI_SYSTEMS_COMPLETE_GUIDE.md"
 type = "text"
 title = "Complete AI Systems Guide — All 30+ Systems Documented"
+
+[[outputs]]
+id = "kF3hVONtW9MOK0GLgIK2Q"
+uri = "file://EXPERT_RESPONSE_SYSTEM_DIRECTION.md"
+type = "text"
+title = "Expert Response — System Direction Reset Analysis"
