@@ -664,7 +664,7 @@ class BerlinHourlyScheduler:
         try:
             _use_ai = os.environ.get('USE_AI_AGENT', 'false').lower() == 'true'
             if _use_ai:
-                from models import AIDecision as _AID
+                from models import AIDecision as _AID, AIWaitQueue as _AWQ
                 from app import db as _db_aid, app as _app_aid
                 import datetime as _dt_aid
                 _aid_end = hour_slot.astimezone(_dt_aid.timezone.utc).replace(tzinfo=None)
@@ -684,6 +684,7 @@ class BerlinHourlyScheduler:
                         _ai_avg_latency = sum(d.total_latency_ms or 0 for d in _all_ai) / _ai_total
                         _ai_avg_q = sum(d.token_quality_score or 0 for d in _all_ai if d.token_quality_score) / max(1, sum(1 for d in _all_ai if d.token_quality_score))
                         _ai_avg_t = sum(d.entry_timing_score or 0 for d in _all_ai if d.entry_timing_score) / max(1, sum(1 for d in _all_ai if d.entry_timing_score))
+                        _ai_avg_conf = sum(d.confidence or 0 for d in _all_ai) / _ai_total
                         _size_counts = {}
                         for d in _all_ai:
                             if d.position_size and d.decision == 'BUY':
@@ -701,14 +702,56 @@ class BerlinHourlyScheduler:
                         except Exception:
                             pass
 
+                        _wait_conv_line = ""
+                        try:
+                            _resolved_this_hour = _db_aid.session.query(_AWQ).filter(
+                                _AWQ.resolved_at >= _aid_start,
+                                _AWQ.resolved_at < _aid_end,
+                            ).all()
+                            if _resolved_this_hour:
+                                _wc_buy = sum(1 for w in _resolved_this_hour if w.resolution_reason in ('BUY_SIGNAL', 'CONVERTED_BUY'))
+                                _wc_skip = sum(1 for w in _resolved_this_hour if w.resolution_reason in ('AI_SKIP_ON_REEVAL', 'MAX_EVALS_SKIP', 'BUY_BELOW_THRESHOLD'))
+                                _wc_expired = sum(1 for w in _resolved_this_hour if w.resolution_reason == 'EXPIRED')
+                                _wc_invalid = sum(1 for w in _resolved_this_hour if w.resolution_reason == 'INVALIDATED')
+                                _wc_parts = []
+                                if _wc_buy: _wc_parts.append(f"→BUY: {_wc_buy}")
+                                if _wc_skip: _wc_parts.append(f"→SKIP: {_wc_skip}")
+                                if _wc_expired: _wc_parts.append(f"Expired: {_wc_expired}")
+                                if _wc_invalid: _wc_parts.append(f"Invalid: {_wc_invalid}")
+                                if _wc_parts:
+                                    _wait_conv_line = f"  WAIT resolved: {' | '.join(_wc_parts)}\n"
+                        except Exception:
+                            pass
+
+                        _recent_lines = ""
+                        _sorted_ai = sorted(_all_ai, key=lambda d: d.created_at or _aid_start, reverse=True)
+                        _recent = _sorted_ai[:8]
+                        if _recent:
+                            _recent_lines = "\nRecent decisions:\n"
+                            for d in _recent:
+                                _d_sym = (d.token_symbol or d.token_name or '?')[:10]
+                                _d_dec = d.decision or '?'
+                                _d_q = d.token_quality_score or 0
+                                _d_t = d.entry_timing_score or 0
+                                _d_reason = (d.reasoning or '')[:60]
+                                _d_emoji = {'BUY': '🟢', 'WAIT': '🟡', 'SKIP': '🔴'}.get(_d_dec, '⚪')
+                                _d_type = ''
+                                if d.evaluation_type == 'WAIT_REEVAL':
+                                    _d_type = ' [RE]'
+                                _recent_lines += (
+                                    f"  {_d_emoji} {_d_sym}{_d_type} Q={_d_q} T={_d_t} — {_d_reason}\n"
+                                )
+
                         ai_agent_text = (
                             f"🤖 AI AGENT (GPT-4o-mini)\n\n"
                             f"Evaluations:  {_ai_total} ({_ai_reeval} re-evals)\n"
                             f"  BUY: {_ai_buy} | WAIT: {_ai_wait} | SKIP: {_ai_skip}\n"
                             f"{_size_line}"
-                            f"Avg scores:   Q={_ai_avg_q:.0f} T={_ai_avg_t:.0f}\n"
+                            f"Avg scores:   Q={_ai_avg_q:.0f} T={_ai_avg_t:.0f} Conf={_ai_avg_conf:.0f}\n"
                             f"Avg latency:  {_ai_avg_latency:.0f}ms | Cost: ${_ai_cost:.4f}\n"
                             f"{_wq_line}"
+                            f"{_wait_conv_line}"
+                            f"{_recent_lines}"
                         )
         except Exception as _aie:
             logger.debug(f"AI agent metrics skipped: {_aie}")

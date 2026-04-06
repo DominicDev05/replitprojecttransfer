@@ -249,7 +249,7 @@ def resolve(token_address, reason):
         today = date.today()
         metrics = AISystemMetrics.query.filter_by(date=today).first()
         if metrics:
-            if reason == 'CONVERTED_BUY':
+            if reason in ('CONVERTED_BUY', 'BUY_SIGNAL'):
                 metrics.wait_to_buy_conversions = (metrics.wait_to_buy_conversions or 0) + 1
             elif reason == 'EXPIRED':
                 metrics.wait_expired = (metrics.wait_expired or 0) + 1
