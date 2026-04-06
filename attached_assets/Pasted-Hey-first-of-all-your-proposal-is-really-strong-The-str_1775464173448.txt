@@ -1,0 +1,163 @@
+Hey,
+
+first of all — your proposal is really strong. The structure (data → single AI evaluation → decision) is the cleanest direction we’ve had so far.
+
+I think we’re finally moving away from the fragmented logic that has been causing issues.
+
+---
+
+But before we move forward, I want to pressure-test a few things with you. I don’t want us to just agree — I want us to actually challenge this properly.
+
+---
+
+## 1. Relative Strength vs Absolute Evaluation
+
+One idea that came up:
+
+Instead of asking:
+“Is this token good?”
+
+We ask:
+“Is this token strong compared to others right now (top 10–20%)?”
+
+---
+
+I see the value in this:
+
+* forces selectivity
+* avoids mediocre trades
+* aligns with how memecoins actually move
+
+But I also see a potential issue:
+
+👉 What if a token is objectively good, but:
+
+* not top-tier at that exact moment
+* or just early before the real move
+
+Then we might skip something that later becomes a big winner.
+
+---
+
+**Question for you:**
+
+* Do you think relative strength filtering is actually the right approach?
+* Or should AI evaluate tokens more in isolation (absolute quality)?
+* Or maybe a hybrid?
+
+---
+
+## 2. “Hard Reject” Rules — Too Aggressive?
+
+We were thinking about adding strict rejection rules like:
+
+* lower highs + lower lows → reject
+* choppy structure → reject
+* volume divergence → reject
+
+---
+
+But I’m not fully convinced.
+
+👉 In memecoins:
+
+* a token can look bad and still reverse hard
+* “ugly charts” sometimes become the biggest runners
+
+---
+
+**Question:**
+
+* Should AI be allowed to say:
+  “bad now, but potential later”?
+
+* Instead of just:
+  BUY / SKIP
+
+Maybe:
+
+* BUY (now)
+* WAIT (watch, not ready)
+* SKIP (no interest)
+
+---
+
+## 3. Entry Timing vs Token Quality
+
+This feels like a big missing piece.
+
+Right now we are mixing:
+
+* “is this a good token?”
+* “is this a good entry right now?”
+
+---
+
+Example:
+
+* Token is strong overall
+* BUT currently at resistance → bad entry
+
+---
+
+**Question:**
+
+Do you think the AI should explicitly separate:
+
+1. Token Quality (is this worth trading at all?)
+2. Entry Timing (is NOW the right moment?)
+
+---
+
+Because this might solve a lot of our current problems.
+
+---
+
+## 4. How Would YOU Design It?
+
+I don’t want to force a direction.
+
+Based on everything:
+
+* current system issues
+* AI proposal
+* real trade data
+
+---
+
+👉 What would YOU build as the final architecture?
+
+Specifically:
+
+* What stays rule-based?
+* What becomes AI?
+* Where do we draw the line between filtering vs decision-making?
+
+---
+
+## 5. Where Could This Still Fail?
+
+Your earlier analysis of AI risks was very good.
+
+Now I want you to go one level deeper:
+
+👉 In THIS exact design (our system + AI layer):
+
+* Where do you think it will break?
+* What edge cases will kill performance?
+* What should we monitor from day 1?
+
+---
+
+## Final
+
+I think we are finally close to the right direction.
+
+But this step is critical — if we get this wrong, we’ll just loop again.
+
+So don’t hold back — challenge this, disagree if needed, and propose what you genuinely think is the best system.
+
+Looking forward to your thoughts.
+
+—
+Dominic

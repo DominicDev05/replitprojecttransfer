@@ -30,3 +30,9 @@ id = "nG9H0kbKUundj_qWEGHjM"
 uri = "file://RESPONSE_TO_DOMINIC_SYSTEM_REDESIGN.md"
 type = "text"
 title = "Response to Dominic — System Redesign Proposal"
+
+[[outputs]]
+id = "-G2fO_wNfnJWvc_xOV2VD"
+uri = "file://RESPONSE_TO_DOMINIC_FINAL_ARCHITECTURE.md"
+type = "text"
+title = "Final Architecture Design — Complete System Proposal"
