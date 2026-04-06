@@ -24,3 +24,9 @@ id = "kF3hVONtW9MOK0GLgIK2Q"
 uri = "file://EXPERT_RESPONSE_SYSTEM_DIRECTION.md"
 type = "text"
 title = "Expert Response — System Direction Reset Analysis"
+
+[[outputs]]
+id = "nG9H0kbKUundj_qWEGHjM"
+uri = "file://RESPONSE_TO_DOMINIC_SYSTEM_REDESIGN.md"
+type = "text"
+title = "Response to Dominic — System Redesign Proposal"
