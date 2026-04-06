@@ -66,3 +66,9 @@ id = "luQKGkbDBGd2Gz63-vjbJ"
 uri = "file://AI_AGENT_FINAL_SPEC_V3.md"
 type = "text"
 title = "FINAL Specification v3.0 — Multi-Timeframe, Explicit Trends, Build-Locked"
+
+[[outputs]]
+id = "fXxzCANRr-K1E8TqQvNGy"
+uri = "file://AI_AGENT_IMPLEMENTATION_PLAN.md"
+type = "text"
+title = "Implementation Plan — End-to-End Flow, Migration, 10-Day Build Schedule"

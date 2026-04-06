@@ -1,0 +1,172 @@
+Hey,
+
+I went through the v3 spec carefully.
+
+First — this is a big improvement.
+
+The multi-timeframe fix was absolutely necessary, and removing the “similar tokens” logic was the right decision. The input design now makes much more sense and addresses the biggest blind spots we identified.
+
+So from a system design perspective:
+
+👉 I agree we are very close.
+
+---
+
+## BUT — I do NOT think we should start building yet
+
+Not because the idea is wrong — but because the **implementation is not fully defined yet**.
+
+And this is critical.
+
+We’ve spent a long time on this system, and I don’t want us to build something that is only partially correct and then spend weeks debugging integration issues.
+
+---
+
+# 🚨 What is missing (must be defined before build)
+
+---
+
+## 1. FULL SYSTEM FLOW (END-TO-END)
+
+I want a complete flow, step by step:
+
+* token discovery
+* filtering
+* AI evaluation
+* WAIT handling
+* trigger monitoring
+* re-evaluation
+* BUY signal
+* SELL logic
+
+---
+
+👉 From first event to final trade — no gaps.
+
+---
+
+## 2. OLD SYSTEM — WHAT GETS REMOVED?
+
+We need to be explicit:
+
+* Are Stage 2–4 completely removed?
+* Is any part reused?
+* Is the old AI system deleted or ignored?
+
+---
+
+👉 My current thinking:
+We should NOT mix systems.
+
+---
+
+## 3. SIGNAL LOGIC (VERY IMPORTANT)
+
+Define EXACTLY:
+
+* when do we send BUY?
+* minimum confidence?
+* how do we handle borderline cases?
+
+---
+
+## 4. WAIT SYSTEM — FULL BEHAVIOR
+
+We already discussed triggers, but I want the full lifecycle:
+
+* when token enters WAIT
+* how it is stored
+* how it is monitored
+* when it expires
+* how many times we re-evaluate
+
+---
+
+## 5. SELL SYSTEM INTEGRATION
+
+We need clarity:
+
+* does existing sell logic remain unchanged?
+* does AI influence exit decisions or only entry?
+
+---
+
+---
+
+## 6. REPORTING SYSTEM
+
+This is important for debugging and optimization.
+
+Current system:
+
+* stage-based reporting
+
+New system:
+
+* AI-based
+
+---
+
+Define:
+
+* what does hourly report show?
+* AI decisions?
+* WAIT tokens?
+* re-evaluation history?
+
+---
+
+---
+
+## 7. BUILD PLAN (STEP-BY-STEP)
+
+Before coding, I want:
+
+* exact modules to build
+* order of implementation
+* dependencies
+* testing plan
+
+---
+
+---
+
+# ⚠️ MOST IMPORTANT POINT
+
+We must avoid:
+
+👉 half-old / half-new system
+
+---
+
+This needs to be:
+
+## 🔥 clean transition
+
+---
+
+# 🧠 MY CURRENT POSITION
+
+---
+
+## 👉 System design: YES ✅
+
+## 👉 Ready to build: NOT YET ❌
+
+---
+
+We are one step away.
+
+---
+
+Once we define the full build + migration plan:
+
+👉 then we build once, cleanly, and launch.
+
+---
+
+I want your final implementation plan before we start.
+
+—
+
+Dominic
