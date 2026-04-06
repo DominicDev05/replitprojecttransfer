@@ -72,3 +72,9 @@ id = "fXxzCANRr-K1E8TqQvNGy"
 uri = "file://AI_AGENT_IMPLEMENTATION_PLAN.md"
 type = "text"
 title = "Implementation Plan — End-to-End Flow, Migration, 10-Day Build Schedule"
+
+[[outputs]]
+id = "v0hXsKBGoZivHJllboqSl"
+uri = "file://AI_AGENT_FINAL_LOCKED_SPEC.md"
+type = "text"
+title = "FINAL LOCKED Specification — State Machine, WAIT Integration, All Gaps Closed"

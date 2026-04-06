@@ -1,0 +1,136 @@
+Hey,
+
+I went through the full implementation plan carefully.
+
+First — this is very strong. The end-to-end flow is clear, and this is the first time I feel we actually have a system that can be built properly.
+
+So overall:
+
+👉 direction = correct
+👉 structure = solid
+
+---
+
+## BUT — I still don’t think we are 100% ready to build yet
+
+We are very close, but a few critical pieces are still not fully defined.
+
+I want to fix these now instead of discovering them during implementation.
+
+---
+
+# 1. WAIT SYSTEM — NEEDS FULL INTEGRATION IN FLOW
+
+Right now WAIT exists conceptually, but not clearly in the system flow.
+
+We need:
+
+* Where exactly WAIT tokens are stored (table already defined, but flow missing)
+* How they are checked inside the main loop
+* Do WAIT tokens have priority over new tokens?
+* How often triggers are evaluated
+
+---
+
+👉 This is the core mechanic — it must be explicit.
+
+---
+
+# 2. TOKEN STATE MACHINE (IMPORTANT)
+
+We need explicit states.
+
+Example:
+
+* NEW
+* FILTERED
+* AI_ANALYZED
+* WAIT
+* RE_EVALUATE
+* BUY
+* CLOSED
+
+---
+
+👉 This will prevent duplicates, bugs, and inconsistent behavior.
+
+---
+
+# 3. AI DECISION → SIGNAL FLOW
+
+We need clarity:
+
+* Is AI the final authority?
+* Is there any rule layer after AI?
+* What confidence/strength threshold triggers BUY?
+
+---
+
+👉 This defines how signals are actually generated.
+
+---
+
+# 4. OLD SYSTEM REMOVAL
+
+We must be explicit:
+
+* Are Stage 2–4 fully removed?
+* Is any logic reused?
+* Or is this a clean replacement?
+
+---
+
+👉 We cannot mix systems.
+
+---
+
+# 5. REPORTING SYSTEM
+
+We need to update reporting:
+
+* AI decisions (BUY / WAIT / SKIP)
+* WAIT tokens
+* re-evaluation history
+
+---
+
+👉 Otherwise we cannot debug or optimize.
+
+---
+
+# 6. SELL SYSTEM
+
+We need clarity:
+
+* does existing sell logic remain unchanged?
+* does AI influence exit or only entry?
+
+---
+
+---
+
+# 7. FAILURE HANDLING
+
+We need defined behavior for:
+
+* AI API failure
+* invalid JSON
+* timeout
+
+---
+
+👉 System must never crash or stall.
+
+---
+
+# 🧠 FINAL
+
+We are extremely close.
+
+This is no longer about “idea” — it’s about clean execution.
+
+Let’s lock these last details, then build once and do it properly.
+
+—
+
+Dominic
