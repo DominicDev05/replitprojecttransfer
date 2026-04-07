@@ -848,6 +848,12 @@ class BerlinHourlyScheduler:
             _sec_rate = f"{sec_passed}/{vol_passed} ({int(sec_passed/vol_passed*100)}%)" if vol_passed > 0 else "0"
             _ai_sig_rate = f"{total_signals}/{ai_analyzed} ({int(total_signals/ai_analyzed*100)}%)" if ai_analyzed > 0 else "0/0"
 
+            _sec_blocks = {k.replace('SEC_', ''): v for k, v in rejected_reasons.items() if k.startswith('SEC_') and v > 0}
+            _sec_block_line = ""
+            if _sec_blocks:
+                _sec_parts = [f"{reason.lower().replace('_', ' ')}: {cnt}" for reason, cnt in sorted(_sec_blocks.items(), key=lambda x: -x[1])]
+                _sec_block_line = f"Security blocks: {', '.join(_sec_parts)}\n"
+
             report = (
                 f"📊 HOURLY REPORT\n"
                 f"⏰ {hour_slot.strftime('%H:%M')} Berlin\n\n"
@@ -855,6 +861,7 @@ class BerlinHourlyScheduler:
                 f"🔍 DISCOVERY → SIGNAL\n\n"
                 f"{_funnel_line}\n"
                 f"Security pass: {_sec_rate} | AI→Signal: {_ai_sig_rate}\n"
+                f"{_sec_block_line}"
                 f"{_overfilter_alert}\n"
             )
 
