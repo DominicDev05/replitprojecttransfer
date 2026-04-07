@@ -1,0 +1,99 @@
+Hi,
+
+this is a very strong analysis — you’ve correctly identified the core issue. The Sonya case is exactly the type of failure mode that needs to be eliminated.
+
+I agree with the direction of tightening holder density and tiered thresholds. The proposed ranges and density limits are much closer to Pump.fun reality and would have blocked both Sonya and KOMARI.
+
+That said, I believe we are still missing a critical layer.
+
+---
+
+## Core issue
+
+Right now, we are treating holder count as a proxy for safety.
+
+But in practice:
+
+* holder count can be easily manipulated via airdrops
+* density alone is not sufficient to detect fake distribution
+
+The real signal is not just *how many holders exist*, but *what those holders look like*.
+
+---
+
+## Required additions (critical)
+
+### 1. Dust holder ratio
+
+We should measure what percentage of wallets hold very small amounts.
+
+Example rules:
+
+* > 60% holders holding < $5 → strong red flag
+* > 80% → hard block
+
+This directly detects airdropped wallet clusters.
+
+---
+
+### 2. Average hold size
+
+Calculate:
+avg_hold = market_cap / holders
+
+If this is extremely low (e.g. <$30–50 at sub-$150k MC), it indicates artificial distribution.
+
+---
+
+### 3. Holder growth speed
+
+Track how quickly holders are added.
+
+Example:
+
+* thousands of holders added within minutes is not organic
+
+This should be an immediate block.
+
+---
+
+### 4. Distribution sanity (top holders vs total)
+
+Even with many holders, if:
+
+* top wallets still control a large %
+  → the distribution is fake
+
+---
+
+## On your thresholds
+
+The ranges you proposed are good overall.
+
+I would slightly relax the upper bounds in the $50K–$150K range (e.g. allow up to ~600–800 before hard blocking) to avoid over-filtering fast-moving legitimate tokens.
+
+---
+
+## Graduated tokens
+
+Yes — we should differentiate.
+
+Tokens that have migrated off the bonding curve can naturally accumulate more holders. Thresholds should be relaxed (e.g. 1.5–2x) for those.
+
+---
+
+## Final view
+
+Your fix solves the first layer (count + density), which is necessary.
+
+But to fully prevent this class of rugs, we need to add distribution-based signals (dust ratio, avg hold, growth speed).
+
+---
+
+If we implement both layers together, this becomes a robust protection system rather than a single heuristic.
+
+Curious to hear your thoughts on adding these distribution metrics — I think this is the missing piece.
+
+—
+
+Dominic

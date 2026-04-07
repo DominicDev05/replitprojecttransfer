@@ -3272,12 +3272,13 @@ class PumpFunSecurityGate:
         logger.info(f"   Thresholds: Top holder ≤40%, Top 5 ≤65%")
         logger.info(f"   🛡️ Wallet Cluster Detection: Block if 3+ wallets from same source hold >25%")
     
-    def _check_holder_density(self, token_address: str, dexscreener_data: Optional[Dict[str, Any]] = None) -> Optional[SecurityCheckResponse]:
+    def _check_holder_density(self, token_address: str, dexscreener_data: Optional[Dict[str, Any]] = None, graduation_status: str = 'unknown') -> Optional[SecurityCheckResponse]:
         """
-        Pipeline 0 — Holder Density Analysis (Apr 2026)
+        Pipeline 0 — Holder Density Analysis (Apr 2026, v2)
         
-        Detects fake organic growth by comparing holder count against expected ranges
-        for a given market cap. Also checks top-10 holder distribution.
+        Two-layer protection against fake holder distributions:
+        Layer 1: Count + density thresholds (tightened for Pump.fun reality)
+        Layer 2: Distribution quality signals (avg hold size, top-holder vs total sanity)
         
         Returns SecurityCheckResponse or None if data unavailable.
         """
@@ -3285,88 +3286,137 @@ class PumpFunSecurityGate:
             market_cap = 0.0
             holders = 0
             top10_pct = 0.0
+            top_holders_list = []
             
             if dexscreener_data:
                 market_cap = float(dexscreener_data.get('marketCap', 0) or dexscreener_data.get('market_cap', 0) or 0)
                 holders = int(dexscreener_data.get('holders', 0) or dexscreener_data.get('holder_count', 0) or 0)
-                top_holders = dexscreener_data.get('topHolders', [])
-                if top_holders and len(top_holders) >= 10:
-                    top10_pct = sum(float(h.get('percent', 0) or h.get('pct', 0) or 0) for h in top_holders[:10])
-                    if top10_pct > 1:
-                        pass
-                    else:
+                top_holders_list = dexscreener_data.get('topHolders', [])
+                if top_holders_list and len(top_holders_list) >= 10:
+                    top10_pct = sum(float(h.get('percent', 0) or h.get('pct', 0) or 0) for h in top_holders_list[:10])
+                    if top10_pct <= 1:
                         top10_pct = top10_pct * 100
             
-            if market_cap <= 0 or holders <= 0:
-                logger.debug(f"   ℹ️ Holder density: No MC/holder data for {token_address[:8]}, skipping")
+            if market_cap <= 0:
+                logger.debug(f"   ℹ️ Holder density: No MC data for {token_address[:8]}, skipping")
                 return None
+
+            if holders <= 0:
+                logger.warning(f"   ⚠️ [HOLDER_DENSITY | NO_DATA] {token_address[:8]}: holder count unavailable at ${market_cap/1000:.0f}K MC — penalty applied")
+                return SecurityCheckResponse(
+                    result=CheckResult.UNKNOWN,
+                    reason="holder_data_missing",
+                    details={'market_cap': market_cap, 'holders': 0, 'flags': ['no_holder_data']},
+                    confidence_penalty=0.15
+                )
+
+            is_graduated = graduation_status in ('graduated', 'graduated_to_pumpswap', 'assumed_graduated_by_suffix')
+            grad_multiplier = 1.5 if is_graduated else 1.0
             
             def expected_holders(mc):
-                if mc < 150_000:
-                    return (200, 1200)
-                elif mc < 300_000:
-                    return (500, 2500)
+                if mc < 50_000:
+                    return (10, int(150 * grad_multiplier))
+                elif mc < 150_000:
+                    return (30, int(500 * grad_multiplier))
+                elif mc < 500_000:
+                    return (80, int(1500 * grad_multiplier))
+                elif mc < 1_000_000:
+                    return (200, int(3000 * grad_multiplier))
                 else:
-                    return (1000, 5000)
+                    return (500, int(6000 * grad_multiplier))
             
             low, high = expected_holders(market_cap)
             holder_density = holders / (market_cap / 1000) if market_cap > 0 else 0
-            
+            avg_hold_size = market_cap / holders if holders > 0 else 0
+
             density_details = {
                 'holders': holders,
                 'market_cap': market_cap,
                 'holder_density': round(holder_density, 2),
+                'avg_hold_size': round(avg_hold_size, 2),
                 'expected_range': (low, high),
                 'top10_pct': round(top10_pct, 1),
+                'is_graduated': is_graduated,
                 'flags': []
             }
             
-            if market_cap < 500_000 and holder_density > 25:
-                reason = f"SUSPICIOUS_HOLDER_DENSITY: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f}/1K MC > 25) — hard block"
+            # ── LAYER 1: Count + Density hard blocks ─────────────────────────
+            
+            if market_cap < 100_000 and holder_density > 8:
+                reason = f"HOLDER_DENSITY_EXTREME: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f}/1K > 8) — airdrop pattern"
                 logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
-                density_details['flags'].append('suspicious_holder_density_extreme')
-                return SecurityCheckResponse(result=CheckResult.BLOCK, reason="suspicious_holder_density", details=density_details)
+                density_details['flags'].append('density_extreme_sub100k')
+                return SecurityCheckResponse(result=CheckResult.BLOCK, reason="holder_density_extreme", details=density_details)
 
-            if holders > high * 3:
-                reason = f"HOLDER_DENSITY_EXTREME: {holders} holders at ${market_cap/1000:.0f}K MC (expected max {high}) — likely sybil/bot farm"
+            if market_cap < 250_000 and holder_density > 6:
+                reason = f"HOLDER_DENSITY_EXTREME: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f}/1K > 6) — airdrop pattern"
+                logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
+                density_details['flags'].append('density_extreme_sub250k')
+                return SecurityCheckResponse(result=CheckResult.BLOCK, reason="holder_density_extreme", details=density_details)
+
+            if market_cap < 500_000 and holder_density > 5:
+                reason = f"HOLDER_DENSITY_SUSPICIOUS: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f}/1K > 5) — likely fake distribution"
+                logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
+                density_details['flags'].append('density_extreme_sub500k')
+                return SecurityCheckResponse(result=CheckResult.BLOCK, reason="holder_density_suspicious", details=density_details)
+
+            if holders > high * 2:
+                reason = f"HOLDER_COUNT_EXTREME: {holders} holders at ${market_cap/1000:.0f}K MC (expected max {high}, got >{high*2}) — likely sybil/bot farm"
                 logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
                 density_details['flags'].append('extreme_holder_count')
-                return SecurityCheckResponse(result=CheckResult.BLOCK, reason="holder_density_extreme", details=density_details)
-            
-            if market_cap < 200_000 and holders > 5000:
-                reason = f"HOLDER_DENSITY_SUSPICIOUS: {holders} holders at ${market_cap/1000:.0f}K MC (sub-200K with >5000 holders)"
-                logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
-                density_details['flags'].append('low_mc_high_holders')
-                return SecurityCheckResponse(result=CheckResult.BLOCK, reason="holder_density_low_mc", details=density_details)
+                return SecurityCheckResponse(result=CheckResult.BLOCK, reason="holder_count_extreme", details=density_details)
             
             if top10_pct > 60:
-                reason = f"HOLDER_DISTRIBUTION_CONCENTRATED: Top 10 holders control {top10_pct:.1f}% (>60% threshold)"
+                reason = f"HOLDER_DISTRIBUTION_CONCENTRATED: Top 10 holders control {top10_pct:.1f}% (>60%)"
                 logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
                 density_details['flags'].append('top10_concentrated')
                 return SecurityCheckResponse(result=CheckResult.BLOCK, reason="holder_distribution_concentrated", details=density_details)
+
+            # ── LAYER 2: Distribution quality signals ─────────────────────────
             
             penalty = 0.0
-            if market_cap < 500_000 and holder_density > 15:
-                density_details['flags'].append('suspicious_holder_density')
-                penalty += 0.25
-                logger.info(f"   ⚠️ [HOLDER_DENSITY | SUSPICIOUS] {token_address[:8]}: density={holder_density:.1f}/1K MC > 15 at sub-500K MC — -25pt penalty")
-            
-            if holders > high * 2:
-                density_details['flags'].append('high_holder_count')
-                penalty += 0.10
-                logger.info(f"   ⚠️ [HOLDER_DENSITY | FLAG] {token_address[:8]}: {holders} holders above 2x expected ({high*2})")
-            
+
+            if market_cap < 150_000 and avg_hold_size < 30:
+                density_details['flags'].append('dust_distribution')
+                penalty += 0.30
+                logger.warning(f"   🚨 [HOLDER_DENSITY | DUST] {token_address[:8]}: avg hold ${avg_hold_size:.0f} at ${market_cap/1000:.0f}K MC — dust wallet pattern, -30pt")
+            elif market_cap < 500_000 and avg_hold_size < 20:
+                density_details['flags'].append('dust_distribution_severe')
+                penalty += 0.35
+                logger.warning(f"   🚨 [HOLDER_DENSITY | DUST] {token_address[:8]}: avg hold ${avg_hold_size:.0f} at ${market_cap/1000:.0f}K MC — severe dust, -35pt")
+
+            if top10_pct > 0 and holders > 500 and top10_pct < 15:
+                density_details['flags'].append('fake_distribution')
+                penalty += 0.20
+                logger.warning(f"   ⚠️ [HOLDER_DENSITY | FAKE_DIST] {token_address[:8]}: {holders} holders but top10 only {top10_pct:.1f}% — artificially flat distribution, -20pt")
+
             if top10_pct > 40:
                 density_details['flags'].append('top10_moderately_concentrated')
                 penalty += 0.10
-                logger.info(f"   ⚠️ [HOLDER_DENSITY | FLAG] {token_address[:8]}: Top 10 hold {top10_pct:.1f}% (>40%)")
+                logger.info(f"   ⚠️ [HOLDER_DENSITY | FLAG] {token_address[:8]}: Top 10 hold {top10_pct:.1f}% (>40%) — -10pt")
+
+            if holders > high:
+                density_details['flags'].append('high_holder_count')
+                penalty += 0.15
+                logger.info(f"   ⚠️ [HOLDER_DENSITY | FLAG] {token_address[:8]}: {holders} holders above expected max ({high}) — -15pt")
             
+            if market_cap < 500_000 and holder_density > 3:
+                density_details['flags'].append('elevated_density')
+                penalty += 0.10
+                logger.info(f"   ⚠️ [HOLDER_DENSITY | FLAG] {token_address[:8]}: density={holder_density:.1f}/1K MC > 3 at sub-500K — -10pt")
+
             if holders < low:
                 density_details['flags'].append('weak_adoption')
                 penalty += 0.05
-                logger.info(f"   ⚠️ [HOLDER_DENSITY | FLAG] {token_address[:8]}: {holders} holders below expected min ({low})")
-            
+                logger.info(f"   ⚠️ [HOLDER_DENSITY | FLAG] {token_address[:8]}: {holders} holders below expected min ({low}) — -5pt")
+
+            if penalty >= 0.50:
+                reason = f"HOLDER_QUALITY_BLOCK: {holders} holders at ${market_cap/1000:.0f}K MC — cumulative flags ({', '.join(density_details['flags'])}) total penalty {penalty:.0%}"
+                logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
+                return SecurityCheckResponse(result=CheckResult.BLOCK, reason="holder_quality_block", details=density_details)
+
             if penalty > 0:
+                logger.info(f"   ⚠️ [HOLDER_DENSITY | FLAGGED] {token_address[:8]}: {holders} holders, penalty={penalty:.0%}, flags={density_details['flags']}")
                 return SecurityCheckResponse(
                     result=CheckResult.UNKNOWN,
                     reason="holder_density_flagged",
@@ -3374,7 +3424,7 @@ class PumpFunSecurityGate:
                     confidence_penalty=penalty
                 )
             
-            logger.info(f"   ✅ [HOLDER_DENSITY | PASS] {token_address[:8]}: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f})")
+            logger.info(f"   ✅ [HOLDER_DENSITY | PASS] {token_address[:8]}: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f}, avg_hold=${avg_hold_size:.0f})")
             return SecurityCheckResponse(result=CheckResult.PASS, reason="holder_density_ok", details=density_details)
             
         except Exception as e:
@@ -3746,7 +3796,8 @@ class PumpFunSecurityGate:
         all_checks.append(('origin', origin_pass_result))
         
         # Layer 0.5: HOLDER DENSITY CHECK (Pipeline 0 — Security Layer)
-        holder_density_result = self._check_holder_density(token_address, dexscreener_data)
+        _grad_status = origin_details.get('graduation_status', 'unknown')
+        holder_density_result = self._check_holder_density(token_address, dexscreener_data, graduation_status=_grad_status)
         if holder_density_result:
             all_checks.append(('holder_density', holder_density_result))
             if holder_density_result.result == CheckResult.BLOCK:

@@ -46,7 +46,12 @@ Fallback mode: 3+ API errors in 10 min → routes ALL tokens through old pipelin
 The pipeline separates three concerns: QUALITY, SAFETY, and TIMING.
 
 **Pipeline 0 — Security Layer** (pre-Stage-1, still active in both modes):
--   Holder density analysis: expected holder ranges per MC, sybil/bot detection
+-   Holder density v2 (Apr 2026): two-layer rug protection
+    - Layer 1: Tiered density limits — MC<$100K: block >8/1K, MC<$250K: >6/1K, MC<$500K: >5/1K
+    - Layer 1: Count limits — block at 2x expected max per MC tier (graduated tokens get 1.5x relaxation)
+    - Layer 2: Distribution quality — avg hold size <$30 = dust pattern, flat top10 + high count = fake dist
+    - Layer 2: Cumulative penalty ≥50% = hard block
+    - Missing holder data no longer silently passes — gets 15% confidence penalty
 -   Holder distribution check: top-10 concentration blocks (>60% block, >40% flag)
 -   LIFETIME_PND with recovery clause (structure_score >= 60 allows past P&D tokens)
 -   PND_VERTICAL_DUMPS: requires 3+ unrecovered dumps (was 2)
