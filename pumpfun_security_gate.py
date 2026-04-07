@@ -3272,6 +3272,51 @@ class PumpFunSecurityGate:
         logger.info(f"   Thresholds: Top holder ≤40%, Top 5 ≤65%")
         logger.info(f"   🛡️ Wallet Cluster Detection: Block if 3+ wallets from same source hold >25%")
     
+    def _fetch_holder_count(self, token_address: str) -> int:
+        """
+        Fetch total holder count via Helius DAS getTokenAccounts API.
+        Returns total holder count, or 0 on failure.
+        Uses page=1, limit=1 to get only the 'total' field — minimal data transfer.
+        """
+        try:
+            if hasattr(self, 'holders') and getattr(self.holders, 'helius_permanently_disabled', False):
+                logger.debug(f"   ℹ️ Holder count: Helius disabled, skipping for {token_address[:8]}")
+                return 0
+
+            payload = {
+                "jsonrpc": "2.0",
+                "id": "holder-count",
+                "method": "getTokenAccounts",
+                "params": {
+                    "mint": token_address,
+                    "page": 1,
+                    "limit": 1
+                }
+            }
+
+            response = requests.post(self.rpc_url, json=payload, timeout=5)
+
+            if response.status_code == 200:
+                data = response.json()
+                result = data.get('result', {})
+                total = int(result.get('total', 0))
+                if total > 0:
+                    logger.info(f"   📊 [HOLDER_COUNT] {token_address[:8]}: {total} holders (Helius DAS)")
+                return total
+            elif response.status_code == 429:
+                logger.warning(f"   ⚠️ Holder count: Helius 429 for {token_address[:8]}")
+                return 0
+            else:
+                logger.warning(f"   ⚠️ Holder count: Helius HTTP {response.status_code} for {token_address[:8]}")
+                return 0
+
+        except requests.exceptions.Timeout:
+            logger.warning(f"   ⚠️ Holder count: Helius timeout for {token_address[:8]}")
+            return 0
+        except Exception as e:
+            logger.debug(f"   ℹ️ Holder count fetch error for {token_address[:8]}: {e}")
+            return 0
+
     def _check_holder_density(self, token_address: str, dexscreener_data: Optional[Dict[str, Any]] = None, graduation_status: str = 'unknown', peak_distance_pct: float = 0.0) -> Optional[SecurityCheckResponse]:
         """
         Pipeline 0 — Holder Density Analysis (Apr 2026, v2)
@@ -3305,6 +3350,11 @@ class PumpFunSecurityGate:
             if market_cap <= 0:
                 logger.debug(f"   ℹ️ Holder density: No MC data for {token_address[:8]}, skipping")
                 return None
+
+            if holders <= 0:
+                holders = self._fetch_holder_count(token_address)
+                if holders > 0 and dexscreener_data is not None:
+                    dexscreener_data['holder_count'] = holders
 
             if holders <= 0:
                 logger.warning(f"   ⚠️ [HOLDER_DENSITY | NO_DATA] {token_address[:8]}: holder count unavailable at ${market_cap/1000:.0f}K MC — penalty applied")

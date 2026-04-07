@@ -54,7 +54,9 @@ The pipeline separates three concerns: QUALITY, SAFETY, and TIMING.
     - Layer 2: Distribution quality — avg hold size <$30 = dust pattern, flat top10 + high count = fake dist
     - Layer 2: Dust check uses ATH-adjusted avg hold size for pullback tokens
     - Layer 2: Cumulative penalty ≥50% = hard block
-    - Missing holder data no longer silently passes — gets 15% confidence penalty
+    - Holder count actively fetched via Helius DAS `getTokenAccounts` API (Apr 2026 fix)
+    - Fetched count injected into token_data so AI agent also receives real holder data
+    - Missing holder data (Helius failure) gets 15% confidence penalty
 -   Holder distribution check: top-10 concentration blocks (>60% block, >40% flag)
 -   LIFETIME_PND with recovery clause (structure_score >= 60 allows past P&D tokens)
 -   PND_VERTICAL_DUMPS: requires 3+ unrecovered dumps (was 2)
