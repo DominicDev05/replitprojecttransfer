@@ -84,3 +84,9 @@ id = "D9yjgNDa-DfDpjTlbLyhy"
 uri = "file://ai_agent_expert_analysis.md"
 type = "text"
 title = "AI Agent Expert Analysis — Full Consultation Brief"
+
+[[outputs]]
+id = "KZrAi03OlW8tfHVF0oM2J"
+uri = "file://.local/holder_density_expert_email.md"
+type = "text"
+title = "Expert Email — Holder Density Rug Pull Fix"
