@@ -1538,6 +1538,13 @@ async def main():
                         # ═══════════════════════════════════════════════════════════════
                         if USE_AI_AGENT and not ai_is_fallback():
                             try:
+                                berlin_scheduler.log_pipeline_entry(
+                                    token_data.get('token_stage', 'ai_direct'),
+                                    token_data.get('pipeline_path', 'AI_AGENT')
+                                )
+                            except Exception:
+                                pass
+                            try:
                                 _ai_triggered_list = []
                                 while not _ai_triggered_tokens.empty():
                                     try:

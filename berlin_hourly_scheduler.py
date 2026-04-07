@@ -384,47 +384,61 @@ class BerlinHourlyScheduler:
                 return f"  → {passed} passed to {dest}\n"
             return f"  → 0 passed to {dest} ⛔\n"
 
-        defer_text = "🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)\n(counts = evaluation events — same token re-evaluated multiple times counts each time)\n\n"
-
-        # Stage 1
-        defer_text += f"Stage 1 (Bad Phase):             {s1_defers} blocked\n"
-        defer_text += _pass_arrow(s1_passed, "Stage 2")
-
-        # Stage 2
-        s2_warn = " ⚠️" if s2_defers > 5 else ""
-        defer_text += f"\nStage 2 (No Pattern / Pressure): {s2_defers} blocked{s2_warn}\n"
-        defer_text += _pass_arrow(s2_passed, "Stage 3")
-
-        defer_text += f"\nStage 3 (Entry Quality):         {s3_total_blocked} blocked\n"
-        if s3_total_blocked > 0:
-            bk_lines = []
-            if s3_near_res_defers: bk_lines.append(f"    Near Resistance: {s3_near_res_defers}")
-            if s3_pump_defers:  bk_lines.append(f"    Bad R/R:         {s3_pump_defers}")
-            if s3_fk_defers:    bk_lines.append(f"    Falling Knife:   {s3_fk_defers}")
-            if s3_other_defers: bk_lines.append(f"    Other:           {s3_other_defers}")
-            if bk_lines:
-                defer_text += "  breakdown:\n" + "\n".join(bk_lines) + "\n"
-        defer_text += _pass_arrow(s3_passed, "Stage 4")
-
-        if _stage4_bypassed:
-            defer_text += f"\nStage 4: ⏩ BYPASSED — {s3_passed} sent directly to AI\n"
+        _is_ai_mode = os.environ.get('USE_AI_AGENT', 'false').lower() == 'true'
+        if _is_ai_mode and pipeline_in > 0 and s1_defers == 0 and s2_defers == 0:
+            _ai_evals = stats.get('ai_agent_evals', ai_analyzed)
+            _ai_buys = stats.get('ai_agent_buys', 0)
+            _ai_waits = stats.get('ai_agent_waits', 0)
+            _ai_skips = stats.get('ai_agent_skips', 0)
+            defer_text = (
+                "🧬 AI PIPELINE FLOW (Stages 2-4 bypassed)\n\n"
+                f"Security passed:  {sec_passed} tokens\n"
+                f"→ AI evaluated:   {_ai_evals}\n"
+                f"  🟢 BUY:  {_ai_buys}\n"
+                f"  🟡 WAIT: {_ai_waits}\n"
+                f"  🔴 SKIP: {_ai_skips}\n"
+                f"→ Signals sent:   {total_signals}\n"
+            )
         else:
-            defer_text += f"\nStage 4 (All Gates):             {s4_total_blocked} blocked\n"
-            if s4_total_blocked > 0:
-                s4_lines = []
-                if s4_defers:        s4_lines.append(f"    Entry Timing:    {s4_defers}")
-                if s4_floor_vol:     s4_lines.append(f"    Low Volume:      {s4_floor_vol}")
-                if s4_floor_pressure: s4_lines.append(f"    Low Pressure:    {s4_floor_pressure}")
-                if s4_no_pattern:    s4_lines.append(f"    No Pattern:      {s4_no_pattern}")
-                if s4_zombie:        s4_lines.append(f"    Zombie Evict:    {s4_zombie}")
-                if s4_score_low:     s4_lines.append(f"    Low Score:       {s4_score_low}")
-                if s4_speculative:   s4_lines.append(f"    Speculative Lock:{s4_speculative}")
-                if s4_bqf_defer:     s4_lines.append(f"    BQF Defer:       {s4_bqf_defer}")
-                if s4_bqf_reject:    s4_lines.append(f"    BQF Reject:      {s4_bqf_reject}")
-                if s4_other_blocked: s4_lines.append(f"    Other gates:     {s4_other_blocked}")
-                if s4_lines:
-                    defer_text += "  breakdown:\n" + "\n".join(s4_lines) + "\n"
-            defer_text += _pass_arrow(s4_passed, "AI analysis")
+            defer_text = "🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)\n(counts = evaluation events — same token re-evaluated multiple times counts each time)\n\n"
+
+            defer_text += f"Stage 1 (Bad Phase):             {s1_defers} blocked\n"
+            defer_text += _pass_arrow(s1_passed, "Stage 2")
+
+            s2_warn = " ⚠️" if s2_defers > 5 else ""
+            defer_text += f"\nStage 2 (No Pattern / Pressure): {s2_defers} blocked{s2_warn}\n"
+            defer_text += _pass_arrow(s2_passed, "Stage 3")
+
+            defer_text += f"\nStage 3 (Entry Quality):         {s3_total_blocked} blocked\n"
+            if s3_total_blocked > 0:
+                bk_lines = []
+                if s3_near_res_defers: bk_lines.append(f"    Near Resistance: {s3_near_res_defers}")
+                if s3_pump_defers:  bk_lines.append(f"    Bad R/R:         {s3_pump_defers}")
+                if s3_fk_defers:    bk_lines.append(f"    Falling Knife:   {s3_fk_defers}")
+                if s3_other_defers: bk_lines.append(f"    Other:           {s3_other_defers}")
+                if bk_lines:
+                    defer_text += "  breakdown:\n" + "\n".join(bk_lines) + "\n"
+            defer_text += _pass_arrow(s3_passed, "Stage 4")
+
+            if _stage4_bypassed:
+                defer_text += f"\nStage 4: ⏩ BYPASSED — {s3_passed} sent directly to AI\n"
+            else:
+                defer_text += f"\nStage 4 (All Gates):             {s4_total_blocked} blocked\n"
+                if s4_total_blocked > 0:
+                    s4_lines = []
+                    if s4_defers:        s4_lines.append(f"    Entry Timing:    {s4_defers}")
+                    if s4_floor_vol:     s4_lines.append(f"    Low Volume:      {s4_floor_vol}")
+                    if s4_floor_pressure: s4_lines.append(f"    Low Pressure:    {s4_floor_pressure}")
+                    if s4_no_pattern:    s4_lines.append(f"    No Pattern:      {s4_no_pattern}")
+                    if s4_zombie:        s4_lines.append(f"    Zombie Evict:    {s4_zombie}")
+                    if s4_score_low:     s4_lines.append(f"    Low Score:       {s4_score_low}")
+                    if s4_speculative:   s4_lines.append(f"    Speculative Lock:{s4_speculative}")
+                    if s4_bqf_defer:     s4_lines.append(f"    BQF Defer:       {s4_bqf_defer}")
+                    if s4_bqf_reject:    s4_lines.append(f"    BQF Reject:      {s4_bqf_reject}")
+                    if s4_other_blocked: s4_lines.append(f"    Other gates:     {s4_other_blocked}")
+                    if s4_lines:
+                        defer_text += "  breakdown:\n" + "\n".join(s4_lines) + "\n"
+                defer_text += _pass_arrow(s4_passed, "AI analysis")
         
         # Auto-detect bottleneck (use true totals for each stage)
         stage_defer_map = {
@@ -1123,6 +1137,10 @@ class BerlinHourlyScheduler:
         """Log discovered tokens count to PostgreSQL"""
         metrics_db.increment_counter('discovered', count)
     
+    def log_pipeline_entry(self, token_stage: str, pipeline_path: str):
+        """Log pipeline entry with stage distribution and path split to PostgreSQL"""
+        metrics_db.log_pipeline_entry(token_stage, pipeline_path)
+
     def log_volume_passed(self, count: int = 1):
         """Log tokens that passed volume screening to PostgreSQL"""
         metrics_db.increment_counter('validation_passed', count)

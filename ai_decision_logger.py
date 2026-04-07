@@ -1,87 +1,108 @@
 import json
 import logging
+import time
 from datetime import datetime, date
 
 logger = logging.getLogger(__name__)
 
+_MAX_RETRIES = 3
+_RETRY_DELAY = 1.0
+
+
+def _do_insert(ai_result, data_packet, evaluation_type, evaluation_number, wait_token_id, previous_decision_id, data_collection_ms):
+    from app import db
+    from models import AIDecision, AISystemMetrics
+
+    tq = ai_result.get('token_quality', {})
+    et = ai_result.get('entry_timing', {})
+    market = data_packet.get('market', {})
+    holders = data_packet.get('holders', {})
+    social = data_packet.get('social', {})
+    technical = data_packet.get('technical', {})
+    token = data_packet.get('token', {})
+
+    ai_call_ms = ai_result.get('_ai_call_ms', 0)
+    total_ms = data_collection_ms + ai_call_ms
+
+    decision_record = AIDecision(
+        token_address=token.get('address', ''),
+        token_name=token.get('name', ''),
+        token_symbol=token.get('symbol', ''),
+        decision=ai_result.get('decision', 'SKIP'),
+        confidence=ai_result.get('confidence', 0),
+        token_quality_score=tq.get('score'),
+        token_quality_grade=tq.get('grade'),
+        entry_timing_score=et.get('score'),
+        entry_timing_grade=et.get('grade'),
+        position_size=ai_result.get('position_size'),
+        reasoning=ai_result.get('reasoning', ''),
+        quality_strengths=json.dumps(tq.get('strengths', [])),
+        quality_weaknesses=json.dumps(tq.get('weaknesses', [])),
+        timing_structure=et.get('structure', ''),
+        timing_momentum=et.get('momentum', ''),
+        risk_reward=et.get('risk_reward', ''),
+        market_cap=market.get('market_cap'),
+        liquidity=market.get('liquidity'),
+        volume_24h=market.get('volume_24h'),
+        volume_5m=market.get('volume_5m'),
+        price_at_eval=market.get('price'),
+        age_hours=market.get('age_hours'),
+        holder_count=holders.get('count'),
+        top10_concentration=holders.get('top10_concentration'),
+        social_score=social.get('social_score'),
+        rsi=technical.get('rsi'),
+        trend_direction=data_packet.get('timeframe_trends', {}).get('5m', {}).get('trend'),
+        evaluation_type=evaluation_type,
+        evaluation_number=evaluation_number,
+        wait_token_id=wait_token_id,
+        previous_decision_id=previous_decision_id,
+        data_collection_ms=data_collection_ms,
+        ai_call_ms=ai_call_ms,
+        total_latency_ms=total_ms,
+        model_used=ai_result.get('_model'),
+        prompt_version=ai_result.get('_prompt_version'),
+        api_cost_usd=ai_result.get('_api_cost', 0),
+    )
+
+    db.session.add(decision_record)
+    db.session.flush()
+
+    _update_daily_metrics(ai_result, decision_record.id)
+
+    db.session.commit()
+
+    token = data_packet.get('token', {})
+    logger.info(
+        f"AI_LOG: {token.get('symbol', '?')} → {ai_result.get('decision')} "
+        f"(id={decision_record.id}, {total_ms}ms)"
+    )
+    return decision_record.id
+
 
 def log_decision(ai_result, data_packet, evaluation_type='NEW', evaluation_number=1, wait_token_id=None, previous_decision_id=None, data_collection_ms=0):
-    try:
-        from app import db
-        from models import AIDecision, AISystemMetrics
-
-        tq = ai_result.get('token_quality', {})
-        et = ai_result.get('entry_timing', {})
-        market = data_packet.get('market', {})
-        holders = data_packet.get('holders', {})
-        social = data_packet.get('social', {})
-        technical = data_packet.get('technical', {})
-        token = data_packet.get('token', {})
-
-        ai_call_ms = ai_result.get('_ai_call_ms', 0)
-        total_ms = data_collection_ms + ai_call_ms
-
-        decision_record = AIDecision(
-            token_address=token.get('address', ''),
-            token_name=token.get('name', ''),
-            token_symbol=token.get('symbol', ''),
-            decision=ai_result.get('decision', 'SKIP'),
-            confidence=ai_result.get('confidence', 0),
-            token_quality_score=tq.get('score'),
-            token_quality_grade=tq.get('grade'),
-            entry_timing_score=et.get('score'),
-            entry_timing_grade=et.get('grade'),
-            position_size=ai_result.get('position_size'),
-            reasoning=ai_result.get('reasoning', ''),
-            quality_strengths=json.dumps(tq.get('strengths', [])),
-            quality_weaknesses=json.dumps(tq.get('weaknesses', [])),
-            timing_structure=et.get('structure', ''),
-            timing_momentum=et.get('momentum', ''),
-            risk_reward=et.get('risk_reward', ''),
-            market_cap=market.get('market_cap'),
-            liquidity=market.get('liquidity'),
-            volume_24h=market.get('volume_24h'),
-            volume_5m=market.get('volume_5m'),
-            price_at_eval=market.get('price'),
-            age_hours=market.get('age_hours'),
-            holder_count=holders.get('count'),
-            top10_concentration=holders.get('top10_concentration'),
-            social_score=social.get('social_score'),
-            rsi=technical.get('rsi'),
-            trend_direction=data_packet.get('timeframe_trends', {}).get('5m', {}).get('trend'),
-            evaluation_type=evaluation_type,
-            evaluation_number=evaluation_number,
-            wait_token_id=wait_token_id,
-            previous_decision_id=previous_decision_id,
-            data_collection_ms=data_collection_ms,
-            ai_call_ms=ai_call_ms,
-            total_latency_ms=total_ms,
-            model_used=ai_result.get('_model'),
-            prompt_version=ai_result.get('_prompt_version'),
-            api_cost_usd=ai_result.get('_api_cost', 0),
-        )
-
-        db.session.add(decision_record)
-        db.session.flush()
-
-        _update_daily_metrics(ai_result, decision_record.id)
-
-        db.session.commit()
-
-        logger.info(
-            f"AI_LOG: {token.get('symbol', '?')} → {ai_result.get('decision')} "
-            f"(id={decision_record.id}, {total_ms}ms)"
-        )
-        return decision_record.id
-
-    except Exception as e:
-        logger.error(f"AI_LOG_ERROR: {e}")
+    from app import db
+    last_err = None
+    for attempt in range(_MAX_RETRIES):
         try:
-            from app import db
-            db.session.rollback()
-        except:
-            pass
-        return None
+            return _do_insert(ai_result, data_packet, evaluation_type, evaluation_number, wait_token_id, previous_decision_id, data_collection_ms)
+        except Exception as e:
+            last_err = e
+            try:
+                db.session.rollback()
+            except Exception:
+                pass
+            _is_conn_err = any(s in str(e).lower() for s in ['ssl', 'connection', 'closed unexpectedly', 'operational'])
+            if _is_conn_err and attempt < _MAX_RETRIES - 1:
+                logger.warning(f"AI_LOG_RETRY: attempt {attempt+1}/{_MAX_RETRIES} — {str(e)[:80]}")
+                try:
+                    db.engine.dispose()
+                except Exception:
+                    pass
+                time.sleep(_RETRY_DELAY * (attempt + 1))
+            else:
+                break
+    logger.error(f"AI_LOG_ERROR: {last_err}")
+    return None
 
 
 def _update_daily_metrics(ai_result, decision_id):

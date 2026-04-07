@@ -78,3 +78,9 @@ id = "v0hXsKBGoZivHJllboqSl"
 uri = "file://AI_AGENT_FINAL_LOCKED_SPEC.md"
 type = "text"
 title = "FINAL LOCKED Specification — State Machine, WAIT Integration, All Gaps Closed"
+
+[[outputs]]
+id = "D9yjgNDa-DfDpjTlbLyhy"
+uri = "file://ai_agent_expert_analysis.md"
+type = "text"
+title = "AI Agent Expert Analysis — Full Consultation Brief"

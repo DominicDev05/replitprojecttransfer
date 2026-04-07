@@ -1,0 +1,960 @@
+
+📊 HOURLY PIPELINE REPORT
+⏰ 20:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          355
+After Volume:        148
+After Security:      4
+→ Entered Pipeline:  0
+→ AI Analyzed:       4
+
+Signals Sent:        0
+  (Pipeline score breakdown — not all were sent):
+  • Strong scored:   0
+  • Standard scored: 0
+  • Speculative:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   No stage data yet
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   0 tokens
+Structure Path:  0 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+(counts = evaluation events — same token re-evaluated multiple times counts each time)
+
+Stage 1 (Bad Phase):             0 blocked
+  → 0 passed to Stage 2 ⛔
+
+Stage 2 (No Pattern / Pressure): 0 blocked
+  → 0 passed to Stage 3 ⛔
+
+Stage 3 (Entry Quality):         0 blocked
+  → 0 passed to Stage 4 ⛔
+
+Stage 4 (All Gates):             0 blocked
+  → 4 passed to AI analysis
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  0
+40–59:  0
+20–39:  0
+0–19:   0
+
+Avg: 0 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: none triggered
+
+  FK/DT sub-reasons: N/A — no WINNER_MISSED blocks this hour
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  3 (0 re-evals)
+  BUY: 0 | WAIT: 1 | SKIP: 2
+Avg scores:   Q=55 T=42 Conf=53
+Avg latency:  8611ms | Cost: $0.0013
+  WAIT resolved: Invalid: 1
+
+Recent decisions:
+  🟡 003 Q=65 T=50 — The token shows good quality but the timing is uncertain due
+  🔴 Time Q=55 T=25 — The token shows bearish trends and lacks holder data, making
+  🔴 003 Q=45 T=50 — While there is bullish momentum, the lack of holder data and
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+   No candidates tracked yet
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+🎯 Defer accuracy (24h, 60 resolved): ✅ 68% correct | ❌ 30% false positive | ❓ 2% unclear ⚠️
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY (24h)
+
+  Accumulation: 53% correct (9/17)
+  Breakout: 0% correct (0/6) ⚠️
+  Pre Breakout Pressure: 29% correct (2/7) ⚠️
+  Shakeout: 40% correct (12/30) ⚠️
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+355 → 148 → 4 → 0 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 0/0 (0%) | Stage 3: 0/0 (0%) | Signal: 0/0 (0%)
+⏱️ NEXT REPORT: 21:00
+📊 HOURLY PIPELINE REPORT
+⏰ 21:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          310
+After Volume:        136
+After Security:      13
+→ Entered Pipeline:  0
+→ AI Analyzed:       10
+
+Signals Sent:        0
+  (Pipeline score breakdown — not all were sent):
+  • Strong scored:   0
+  • Standard scored: 0
+  • Speculative:     0
+
+⚠️ OVERFILTER ALERT: 0 signals from 10 AI-analyzed tokens — check gate thresholds!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   No stage data yet
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   0 tokens
+Structure Path:  0 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+(counts = evaluation events — same token re-evaluated multiple times counts each time)
+
+Stage 1 (Bad Phase):             0 blocked
+  → 0 passed to Stage 2 ⛔
+
+Stage 2 (No Pattern / Pressure): 0 blocked
+  → 0 passed to Stage 3 ⛔
+
+Stage 3 (Entry Quality):         0 blocked
+  → 0 passed to Stage 4 ⛔
+
+Stage 4 (All Gates):             0 blocked
+  → 10 passed to AI analysis
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  0
+40–59:  0
+20–39:  0
+0–19:   0
+
+Avg: 0 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: none triggered
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  11 (2 re-evals)
+  BUY: 0 | WAIT: 4 | SKIP: 7
+Avg scores:   Q=56 T=41 Conf=53
+Avg latency:  6745ms | Cost: $0.0047
+  WAIT resolved: Invalid: 1
+
+Recent decisions:
+  🔴 BUY Q=55 T=25 — The token shows potential but the current bearish trend and 
+  🔴 BUY Q=55 T=25 — The token shows weak entry timing due to a bearish trend and
+  🟡 BUY Q=65 T=50 — The token shows good quality but the timing is uncertain due
+  🔴 VDOR Q=55 T=45 — While the token shows bullish trends, the decelerating momen
+  🔴 BUY Q=55 T=40 — The token shows potential but lacks critical holder data and
+  🔴 BUY [RE] Q=50 T=40 — The token lacks critical holder data and clear momentum conf
+  🟡 BUY Q=55 T=50 — The token shows potential with a strong social score and fav
+  🟡 BUY Q=65 T=50 — The token shows good quality but the timing is uncertain due
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+   No candidates tracked yet
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+310 → 136 → 13 → 0 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 0/0 (0%) | Stage 3: 0/0 (0%) | Signal: 0/0 (0%)
+⏱️ NEXT REPORT: 22:00
+📊 HOURLY PIPELINE REPORT
+⏰ 22:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          274
+After Volume:        125
+After Security:      11
+→ Entered Pipeline:  0
+→ AI Analyzed:       5
+
+Signals Sent:        0
+  (Pipeline score breakdown — not all were sent):
+  • Strong scored:   0
+  • Standard scored: 0
+  • Speculative:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   No stage data yet
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   0 tokens
+Structure Path:  0 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+(counts = evaluation events — same token re-evaluated multiple times counts each time)
+
+Stage 1 (Bad Phase):             0 blocked
+  → 0 passed to Stage 2 ⛔
+
+Stage 2 (No Pattern / Pressure): 0 blocked
+  → 0 passed to Stage 3 ⛔
+
+Stage 3 (Entry Quality):         0 blocked
+  → 0 passed to Stage 4 ⛔
+
+Stage 4 (All Gates):             0 blocked
+  → 5 passed to AI analysis
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  0
+40–59:  0
+20–39:  0
+0–19:   0
+
+Avg: 0 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: none triggered
+
+  FK/DT sub-reasons: N/A — no WINNER_MISSED blocks this hour
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  4 (0 re-evals)
+  BUY: 0 | WAIT: 2 | SKIP: 2
+Avg scores:   Q=60 T=39 Conf=55
+Avg latency:  7764ms | Cost: $0.0017
+  WAIT resolved: Invalid: 1
+
+Recent decisions:
+  🟡 Boo Q=65 T=50 — The token shows good quality but the timing is uncertain due
+  🟡 Boo Q=65 T=35 — The token shows potential with good quality but the current 
+  🔴 Boo Q=55 T=35 — The token shows potential but lacks clear holder data and ha
+  🔴 Boo Q=55 T=35 — The token shows weak holder data and a bearish trend on the 
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+   No candidates tracked yet
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+🎯 Defer accuracy (24h, 53 resolved): ✅ 64% correct | ❌ 34% false positive | ❓ 2% unclear ⚠️
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY (24h)
+
+  Accumulation: 56% correct (9/16)
+  Breakout: 0% correct (0/6) ⚠️
+  Pre Breakout Pressure: 50% correct (2/4)
+  Shakeout: 33% correct (9/27) ⚠️
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+274 → 125 → 11 → 0 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 0/0 (0%) | Stage 3: 0/0 (0%) | Signal: 0/0 (0%)
+⏱️ NEXT REPORT: 23:00
+📊 HOURLY PIPELINE REPORT
+⏰ 23:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          304
+After Volume:        130
+After Security:      5
+→ Entered Pipeline:  0
+→ AI Analyzed:       4
+
+Signals Sent:        0
+  (Pipeline score breakdown — not all were sent):
+  • Strong scored:   0
+  • Standard scored: 0
+  • Speculative:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   No stage data yet
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   0 tokens
+Structure Path:  0 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+(counts = evaluation events — same token re-evaluated multiple times counts each time)
+
+Stage 1 (Bad Phase):             0 blocked
+  → 0 passed to Stage 2 ⛔
+
+Stage 2 (No Pattern / Pressure): 0 blocked
+  → 0 passed to Stage 3 ⛔
+
+Stage 3 (Entry Quality):         0 blocked
+  → 0 passed to Stage 4 ⛔
+
+Stage 4 (All Gates):             0 blocked
+  → 4 passed to AI analysis
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  0
+40–59:  0
+20–39:  0
+0–19:   0
+
+Avg: 0 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: none triggered
+
+  FK/DT sub-reasons: N/A — no WINNER_MISSED blocks this hour
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  3 (1 re-evals)
+  BUY: 0 | WAIT: 1 | SKIP: 2
+Avg scores:   Q=57 T=37 Conf=53
+Avg latency:  8247ms | Cost: $0.0013
+
+Recent decisions:
+  🔴 CAT Q=55 T=25 — The token shows potential but current bearish trends and lac
+  🔴 FNJ [RE] Q=50 T=40 — The token lacks sufficient holder data and social engagement
+  🟡 FNJ Q=65 T=45 — The token shows potential with strong social engagement and 
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+   No candidates tracked yet
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+🎯 Defer accuracy (24h, 56 resolved): ✅ 62% correct | ❌ 32% false positive | ❓ 5% unclear ⚠️
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY (24h)
+
+  Accumulation: 56% correct (9/16)
+  Breakout: 0% correct (0/6) ⚠️
+  Pre Breakout Pressure: 67% correct (4/6)
+  Shakeout: 32% correct (9/28) ⚠️
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+304 → 130 → 5 → 0 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 0/0 (0%) | Stage 3: 0/0 (0%) | Signal: 0/0 (0%)
+⏱️ NEXT REPORT: 00:00
+📊 HOURLY PIPELINE REPORT
+⏰ 00:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          346
+After Volume:        162
+After Security:      17
+→ Entered Pipeline:  0
+→ AI Analyzed:       17
+
+Signals Sent:        0
+  (Pipeline score breakdown — not all were sent):
+  • Strong scored:   0
+  • Standard scored: 0
+  • Speculative:     0
+
+⚠️ OVERFILTER ALERT: 0 signals from 17 AI-analyzed tokens — check gate thresholds!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   No stage data yet
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   0 tokens
+Structure Path:  0 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+(counts = evaluation events — same token re-evaluated multiple times counts each time)
+
+Stage 1 (Bad Phase):             0 blocked
+  → 0 passed to Stage 2 ⛔
+
+Stage 2 (No Pattern / Pressure): 0 blocked
+  → 0 passed to Stage 3 ⛔
+
+Stage 3 (Entry Quality):         0 blocked
+  → 0 passed to Stage 4 ⛔
+
+Stage 4 (All Gates):             0 blocked
+  → 17 passed to AI analysis
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  0
+40–59:  0
+20–39:  0
+0–19:   0
+
+Avg: 0 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: none triggered
+
+  FK/DT sub-reasons: N/A — no WINNER_MISSED blocks this hour
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  16 (0 re-evals)
+  BUY: 0 | WAIT: 0 | SKIP: 16
+Avg scores:   Q=55 T=31 Conf=49
+Avg latency:  6965ms | Cost: $0.0066
+
+Recent decisions:
+  🔴 STNKS Q=55 T=35 — The token shows potential but has conflicting trends and ins
+  🔴 FNJ Q=55 T=25 — The token shows weak holder data and a bearish trend on the 
+  🔴 STNKS Q=55 T=35 — The token shows potential but has conflicting trends and ins
+  🔴 FNJ Q=55 T=25 — The token shows weak entry timing due to a bearish trend and
+  🔴 STNKS Q=55 T=25 — The token shows potential but lacks sufficient holder data a
+  🔴 STNKS Q=55 T=35 — The token shows potential but has conflicting trends and ins
+  🔴 STNKS Q=55 T=25 — The token shows potential but has conflicting trends and ins
+  🔴 STNKS Q=55 T=40 — The token shows some potential but lacks critical holder dat
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+   No candidates tracked yet
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+🎯 Defer accuracy (24h, 58 resolved): ✅ 60% correct | ❌ 34% false positive | ❓ 5% unclear ⚠️
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY (24h)
+
+  Accumulation: 56% correct (9/16)
+  Breakout: 0% correct (0/6) ⚠️
+  Distribution: 100% correct (2/2)
+  Pre Breakout Pressure: 67% correct (4/6)
+  Shakeout: 32% correct (9/28) ⚠️
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+346 → 162 → 17 → 0 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 0/0 (0%) | Stage 3: 0/0 (0%) | Signal: 0/0 (0%)
+⏱️ NEXT REPORT: 01:00
+📊 HOURLY PIPELINE REPORT
+⏰ 01:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          240
+After Volume:        109
+After Security:      11
+→ Entered Pipeline:  0
+→ AI Analyzed:       10
+
+Signals Sent:        0
+  (Pipeline score breakdown — not all were sent):
+  • Strong scored:   0
+  • Standard scored: 0
+  • Speculative:     0
+
+⚠️ OVERFILTER ALERT: 0 signals from 10 AI-analyzed tokens — check gate thresholds!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   No stage data yet
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   0 tokens
+Structure Path:  0 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+(counts = evaluation events — same token re-evaluated multiple times counts each time)
+
+Stage 1 (Bad Phase):             0 blocked
+  → 0 passed to Stage 2 ⛔
+
+Stage 2 (No Pattern / Pressure): 0 blocked
+  → 0 passed to Stage 3 ⛔
+
+Stage 3 (Entry Quality):         0 blocked
+  → 0 passed to Stage 4 ⛔
+
+Stage 4 (All Gates):             0 blocked
+  → 10 passed to AI analysis
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  0
+40–59:  0
+20–39:  0
+0–19:   0
+
+Avg: 0 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: none triggered
+
+  FK/DT sub-reasons: N/A — no WINNER_MISSED blocks this hour
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  10 (2 re-evals)
+  BUY: 0 | WAIT: 3 | SKIP: 7
+Avg scores:   Q=55 T=40 Conf=52
+Avg latency:  7856ms | Cost: $0.0042
+  WAIT resolved: Invalid: 1
+
+Recent decisions:
+  🟡 MOON Q=65 T=55 — The token shows good quality but the timing is not optimal d
+  🔴 MOON [RE] Q=50 T=45 — The token lacks sufficient holder and social data, and the e
+  🟡 MOON [RE] Q=50 T=55 — The token has potential but lacks sufficient holder and soci
+  🟡 MOON Q=65 T=60 — The token shows good quality but the timing is not fully ali
+  🔴 FNJ Q=55 T=25 — The token shows bearish trends and insufficient holder data,
+  🔴 MOON Q=45 T=30 — The token shows weak quality indicators and unfavorable timi
+  🔴 FNJ Q=55 T=35 — The token shows potential but lacks sufficient holder data a
+  🔴 FNJ Q=55 T=35 — The token shows some potential but lacks critical holder dat
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+   No candidates tracked yet
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+🎯 Defer accuracy (24h, 58 resolved): ✅ 60% correct | ❌ 34% false positive | ❓ 5% unclear ⚠️
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY (24h)
+
+  Accumulation: 56% correct (9/16)
+  Breakout: 0% correct (0/6) ⚠️
+  Distribution: 100% correct (2/2)
+  Pre Breakout Pressure: 67% correct (4/6)
+  Shakeout: 32% correct (9/28) ⚠️
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+240 → 109 → 11 → 0 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 0/0 (0%) | Stage 3: 0/0 (0%) | Signal: 0/0 (0%)
+⏱️ NEXT REPORT: 02:00
+📊 HOURLY PIPELINE REPORT
+⏰ 02:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          201
+After Volume:        72
+After Security:      0
+→ Entered Pipeline:  0
+→ AI Analyzed:       0
+
+Signals Sent:        0
+  (Pipeline score breakdown — not all were sent):
+  • Strong scored:   0
+  • Standard scored: 0
+  • Speculative:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   No stage data yet
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   0 tokens
+Structure Path:  0 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+(counts = evaluation events — same token re-evaluated multiple times counts each time)
+
+Stage 1 (Bad Phase):             0 blocked
+  → 0 passed to Stage 2 ⛔
+
+Stage 2 (No Pattern / Pressure): 0 blocked
+  → 0 passed to Stage 3 ⛔
+
+Stage 3 (Entry Quality):         0 blocked
+  → 0 passed to Stage 4 ⛔
+
+Stage 4 (All Gates):             0 blocked
+  → 0 passed to AI analysis ⛔
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  0
+40–59:  0
+20–39:  0
+0–19:   0
+
+Avg: 0 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: none triggered
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+   No candidates tracked yet
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+201 → 72 → 0 → 0 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 0/0 (0%) | Stage 3: 0/0 (0%) | Signal: 0/0 (0%)
+⏱️ NEXT REPORT: 03:00
+📊 HOURLY PIPELINE REPORT
+⏰ 03:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          232
+After Volume:        45
+After Security:      1
+→ Entered Pipeline:  0
+→ AI Analyzed:       1
+
+Signals Sent:        0
+  (Pipeline score breakdown — not all were sent):
+  • Strong scored:   0
+  • Standard scored: 0
+  • Speculative:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   No stage data yet
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   0 tokens
+Structure Path:  0 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+(counts = evaluation events — same token re-evaluated multiple times counts each time)
+
+Stage 1 (Bad Phase):             0 blocked
+  → 0 passed to Stage 2 ⛔
+
+Stage 2 (No Pattern / Pressure): 0 blocked
+  → 0 passed to Stage 3 ⛔
+
+Stage 3 (Entry Quality):         0 blocked
+  → 0 passed to Stage 4 ⛔
+
+Stage 4 (All Gates):             0 blocked
+  → 1 passed to AI analysis
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  0
+40–59:  0
+20–39:  0
+0–19:   0
+
+Avg: 0 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: none triggered
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+   No candidates tracked yet
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+232 → 45 → 1 → 0 → 0  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 0/0 (0%) | Stage 3: 0/0 (0%) | Signal: 0/0 (0%)
+⏱️ NEXT REPORT: 04:00
