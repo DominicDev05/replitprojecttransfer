@@ -1,0 +1,123 @@
+📊 HOURLY PIPELINE REPORT
+⏰ 05:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          309
+After Volume:        120
+After Security:      3
+→ Entered Pipeline:  3
+→ AI Analyzed:       2
+
+Signals Sent:        2
+  (Pipeline score breakdown — not all were sent):
+  • Strong scored:   0
+  • Standard scored: 0
+  • Speculative:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Ai Direct: 3
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   0 tokens
+Structure Path:  0 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 AI PIPELINE FLOW (Stages 2-4 bypassed)
+
+Security passed:  3 tokens
+→ AI evaluated:   2
+  🟢 BUY:  0
+  🟡 WAIT: 0
+  🔴 SKIP: 0
+→ Signals sent:   2
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION (all scored tokens)
+
+80+:    0
+60–79:  0
+40–59:  0
+20–39:  0
+0–19:   0
+
+Avg: 0 | Signal threshold: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+👉 NOTE: No breakout entries — check breakout logic
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ GATE ACCURACY
+
+Gates: none triggered
+
+  FK/DT sub-reasons: N/A — no WINNER_MISSED blocks this hour
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  2 (0 re-evals)
+  BUY: 2 | WAIT: 0 | SKIP: 0
+  Position sizes: HALF: 2
+Avg scores:   Q=72 T=65 Conf=70
+BUY avg:      Q=72 T=65 Conf=70
+Avg latency:  8460ms | Cost: $0.0009
+
+Recent decisions:
+  🟢 Iroha Q=72 T=65 — The token shows strong liquidity and volume with positive so
+  🟢 Iroha Q=72 T=65 — The token shows strong liquidity and social engagement, with
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+   No candidates tracked yet
+
+⚠️ PIPELINE BOTTLENECK: Stage 4 (All Gates)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 2 | Sell: 2
+🎯 Defer accuracy (24h, 41 resolved): ✅ 59% correct | ❌ 34% false positive | ❓ 7% unclear ⚠️
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🗂️ LIFECYCLE STAGE ACCURACY (24h)
+
+  Accumulation: 64% correct (9/14)
+  Breakout: 0% correct (0/3) ⚠️
+  Distribution: 100% correct (2/2)
+  Pre Breakout Pressure: 67% correct (4/6)
+  Shakeout: 38% correct (6/16) ⚠️
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PIPELINE PRESSURE
+309 → 120 → 3 → 3 → 2  (Disc→Vol→Sec→Pipe→Signal)
+Stage 2: 0/3 (0%) | Stage 3: 0/0 (0%) | Signal: 0/0 (0%)
+⏱️ NEXT REPORT: 06:00

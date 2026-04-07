@@ -718,7 +718,7 @@ class BerlinHourlyScheduler:
 
                         _filtered_line = ""
                         _filtered_count = sum(1 for d in _all_ai if d.decision == 'BUY' and (
-                            (d.token_quality_score or 0) < 65 or (d.confidence or 0) < 60
+                            (d.token_quality_score or 0) < 55 or (d.confidence or 0) < 50
                         ))
                         if _filtered_count > 0:
                             _filtered_line = f"  Filtered (below threshold): {_filtered_count}\n"
@@ -822,66 +822,109 @@ class BerlinHourlyScheduler:
         except Exception:
             evaluation_timeline_text = ""
 
-        # ── Assemble report ────────────────────────────────────────────────────
-        sep = "━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-        report = (
-            f"📊 HOURLY PIPELINE REPORT\n"
-            f"⏰ {hour_slot.strftime('%H:%M')} Berlin\n\n"
-            f"{sep}\n"
-            f"{flow_text}\n"
-            f"{sep}\n"
-            f"{stage_text}\n"
-            f"{sep}\n"
-            f"{path_text}\n"
-            f"{sep}\n"
-            f"{defer_text}\n"
-            f"{sep}\n"
-            f"{score_text}\n"
-            f"{sep}\n"
-            f"{entry_text}\n"
-            f"{sep}\n"
-            f"{blocking_text}"
-        )
-        if watchlist_text:
-            report += f"\n{sep}\n{watchlist_text}"
-        if ai_rejection_text:
-            report += f"\n{sep}\n{ai_rejection_text}"
-        if ai_agent_text:
-            report += f"\n{sep}\n{ai_agent_text}"
-        report += (
-            f"\n{sep}\n"
-            f"{top_candidates_text}"
-            f"{bottleneck_line}\n"
-            f"{sep}\n"
-            f"{monitoring_text}"
-        )
-        if defer_accuracy_snippet:
-            report += f"{defer_accuracy_snippet}\n"
-        if trade_accuracy_snippet:
-            report += f"{trade_accuracy_snippet}\n"
-
-        # Task #18: Signal outcome win-rate block
+        # ── Signal outcome win-rate ──────────────────────────────────────────
         signal_outcome_snippet = ""
         try:
             from signal_outcome_tracker import signal_outcome_tracker as _sot18
             signal_outcome_snippet = _sot18.get_hourly_win_rate_snippet()
         except Exception:
             pass
-        if signal_outcome_snippet:
-            report += f"{sep}\n{signal_outcome_snippet}\n"
 
-        # Task #19: Lifecycle stage accuracy
+        # ── Lifecycle stage accuracy ────────────────────────────────────────
         lifecycle_accuracy_snippet = ""
         try:
             from defer_audit_system import defer_audit_logger as _dal19b
             lifecycle_accuracy_snippet = _dal19b.get_lifecycle_stage_accuracy()
         except Exception:
             pass
-        if lifecycle_accuracy_snippet:
-            report += f"{sep}\n{lifecycle_accuracy_snippet}\n"
 
-        report += f"{sep}\n{pipeline_pressure_text}"
-        report += f"⏱️ NEXT REPORT: {next_report_time}\n"
+        # ── Assemble report ────────────────────────────────────────────────────
+        sep = "━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+
+        _is_ai_report = os.environ.get('USE_AI_AGENT', 'false').lower() == 'true'
+
+        if _is_ai_report:
+            _funnel_line = f"{discovered} → {vol_passed} → {sec_passed} → {ai_analyzed} AI → {total_signals} signals"
+            _sec_rate = f"{sec_passed}/{vol_passed} ({int(sec_passed/vol_passed*100)}%)" if vol_passed > 0 else "0"
+            _ai_sig_rate = f"{total_signals}/{ai_analyzed} ({int(total_signals/ai_analyzed*100)}%)" if ai_analyzed > 0 else "0/0"
+
+            report = (
+                f"📊 HOURLY REPORT\n"
+                f"⏰ {hour_slot.strftime('%H:%M')} Berlin\n\n"
+                f"{sep}\n"
+                f"🔍 DISCOVERY → SIGNAL\n\n"
+                f"{_funnel_line}\n"
+                f"Security pass: {_sec_rate} | AI→Signal: {_ai_sig_rate}\n"
+                f"{_overfilter_alert}\n"
+            )
+
+            if ai_agent_text:
+                report += f"\n{sep}\n{ai_agent_text}\n"
+            else:
+                report += f"\n{sep}\n🤖 AI AGENT — no evaluations this hour\n\n"
+
+            report += f"{sep}\n{monitoring_text}"
+
+            if signal_outcome_snippet:
+                report += f"{sep}\n{signal_outcome_snippet}\n"
+
+            if defer_accuracy_snippet or lifecycle_accuracy_snippet:
+                report += f"{sep}\n🎯 ACCURACY (24h)\n\n"
+                if defer_accuracy_snippet:
+                    report += f"{defer_accuracy_snippet}\n"
+                if lifecycle_accuracy_snippet:
+                    _lca_lines = lifecycle_accuracy_snippet.strip().split('\n')
+                    _lca_data = [l for l in _lca_lines if l.strip().startswith(('Accumulation', 'Breakout', 'Distribution', 'Pre ', 'Shakeout', 'Launch'))]
+                    if _lca_data:
+                        report += "Lifecycle: " + " | ".join(l.strip() for l in _lca_data[:4]) + "\n"
+
+            if watchlist_text:
+                report += f"\n{sep}\n{watchlist_text}"
+
+            report += f"\n{sep}\n⏱️ NEXT: {next_report_time}\n"
+
+        else:
+            report = (
+                f"📊 HOURLY PIPELINE REPORT\n"
+                f"⏰ {hour_slot.strftime('%H:%M')} Berlin\n\n"
+                f"{sep}\n"
+                f"{flow_text}\n"
+                f"{sep}\n"
+                f"{stage_text}\n"
+                f"{sep}\n"
+                f"{path_text}\n"
+                f"{sep}\n"
+                f"{defer_text}\n"
+                f"{sep}\n"
+                f"{score_text}\n"
+                f"{sep}\n"
+                f"{entry_text}\n"
+                f"{sep}\n"
+                f"{blocking_text}"
+            )
+            if watchlist_text:
+                report += f"\n{sep}\n{watchlist_text}"
+            if ai_rejection_text:
+                report += f"\n{sep}\n{ai_rejection_text}"
+            if ai_agent_text:
+                report += f"\n{sep}\n{ai_agent_text}"
+            report += (
+                f"\n{sep}\n"
+                f"{top_candidates_text}"
+                f"{bottleneck_line}\n"
+                f"{sep}\n"
+                f"{monitoring_text}"
+            )
+            if defer_accuracy_snippet:
+                report += f"{defer_accuracy_snippet}\n"
+            if trade_accuracy_snippet:
+                report += f"{trade_accuracy_snippet}\n"
+            if signal_outcome_snippet:
+                report += f"{sep}\n{signal_outcome_snippet}\n"
+            if lifecycle_accuracy_snippet:
+                report += f"{sep}\n{lifecycle_accuracy_snippet}\n"
+            report += f"{sep}\n{pipeline_pressure_text}"
+            report += f"⏱️ NEXT REPORT: {next_report_time}\n"
         
         # Send to Admin Telegram channel
         if self.telegram_token and self.admin_channel:

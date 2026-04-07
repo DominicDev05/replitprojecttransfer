@@ -1758,6 +1758,8 @@ async def main():
                                                 _pairs = _fresh_resp.json().get('pairs', [])
                                                 if _pairs:
                                                     _fresh_price = float(_pairs[0].get('priceUsd', 0) or 0)
+                                                    _fresh_mc = float(_pairs[0].get('marketCap', 0) or _pairs[0].get('fdv', 0) or 0)
+                                                    _fresh_liq = float(_pairs[0].get('liquidity', {}).get('usd', 0) or 0) if isinstance(_pairs[0].get('liquidity'), dict) else float(_pairs[0].get('liquidity', 0) or 0)
                                                     if _fresh_price > 0:
                                                         _drift = abs(_fresh_price - _stale_price) / _stale_price
                                                         if _drift > 0.15:
@@ -1769,6 +1771,10 @@ async def main():
                                                                 f"Price drifted {_drift:.1%} since data collection")
                                                             continue
                                                         token_data['price'] = _fresh_price
+                                                        if _fresh_mc > 0:
+                                                            token_data['market_cap'] = _fresh_mc
+                                                        if _fresh_liq > 0:
+                                                            token_data['liquidity'] = _fresh_liq
                                         except Exception:
                                             pass
 
