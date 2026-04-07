@@ -3272,13 +3272,18 @@ class PumpFunSecurityGate:
         logger.info(f"   Thresholds: Top holder ≤40%, Top 5 ≤65%")
         logger.info(f"   🛡️ Wallet Cluster Detection: Block if 3+ wallets from same source hold >25%")
     
-    def _check_holder_density(self, token_address: str, dexscreener_data: Optional[Dict[str, Any]] = None, graduation_status: str = 'unknown') -> Optional[SecurityCheckResponse]:
+    def _check_holder_density(self, token_address: str, dexscreener_data: Optional[Dict[str, Any]] = None, graduation_status: str = 'unknown', peak_distance_pct: float = 0.0) -> Optional[SecurityCheckResponse]:
         """
         Pipeline 0 — Holder Density Analysis (Apr 2026, v2)
         
         Two-layer protection against fake holder distributions:
         Layer 1: Count + density thresholds (tightened for Pump.fun reality)
         Layer 2: Distribution quality signals (avg hold size, top-holder vs total sanity)
+        
+        Drawdown-aware (Apr 2026): tokens that previously pumped to higher MC
+        accumulate holders at those levels. When they pull back, high holder count
+        at lower MC is normal. peak_distance_pct from chart analysis tells us how
+        far the token is from its ATH — we use this to relax thresholds.
         
         Returns SecurityCheckResponse or None if data unavailable.
         """
@@ -3312,6 +3317,18 @@ class PumpFunSecurityGate:
 
             is_graduated = graduation_status in ('graduated', 'graduated_to_pumpswap', 'assumed_graduated_by_suffix')
             grad_multiplier = 1.5 if is_graduated else 1.0
+
+            ath_mc_ratio = 1.0
+            ath_mc_estimate = market_cap
+            drawdown_relaxation = 1.0
+            is_pullback = False
+            if peak_distance_pct > 0 and peak_distance_pct < 95:
+                ath_mc_ratio = 1.0 / (1.0 - peak_distance_pct / 100.0)
+                ath_mc_estimate = market_cap * ath_mc_ratio
+                if ath_mc_ratio >= 2.0:
+                    is_pullback = True
+                    drawdown_relaxation = min(ath_mc_ratio, 3.0)
+                    logger.info(f"   📉 [HOLDER_DENSITY | DRAWDOWN] {token_address[:8]}: ATH ~${ath_mc_estimate/1000:.0f}K (current ${market_cap/1000:.0f}K, {peak_distance_pct:.0f}% off peak) → relaxation {drawdown_relaxation:.1f}x")
             
             def expected_holders(mc):
                 if mc < 50_000:
@@ -3324,10 +3341,21 @@ class PumpFunSecurityGate:
                     return (200, int(3000 * grad_multiplier))
                 else:
                     return (500, int(6000 * grad_multiplier))
-            
-            low, high = expected_holders(market_cap)
+
+            if is_pullback:
+                _, ath_high = expected_holders(ath_mc_estimate)
+                _, current_high = expected_holders(market_cap)
+                high = max(current_high, ath_high)
+                low, _ = expected_holders(market_cap)
+            else:
+                low, high = expected_holders(market_cap)
+
             holder_density = holders / (market_cap / 1000) if market_cap > 0 else 0
             avg_hold_size = market_cap / holders if holders > 0 else 0
+
+            density_limit_sub100k = 8 * drawdown_relaxation
+            density_limit_sub250k = 6 * drawdown_relaxation
+            density_limit_sub500k = 5 * drawdown_relaxation
 
             density_details = {
                 'holders': holders,
@@ -3337,31 +3365,43 @@ class PumpFunSecurityGate:
                 'expected_range': (low, high),
                 'top10_pct': round(top10_pct, 1),
                 'is_graduated': is_graduated,
+                'is_pullback': is_pullback,
+                'ath_mc_estimate': round(ath_mc_estimate, 0),
+                'drawdown_relaxation': round(drawdown_relaxation, 2),
+                'peak_distance_pct': round(peak_distance_pct, 1),
                 'flags': []
             }
             
             # ── LAYER 1: Count + Density hard blocks ─────────────────────────
             
-            if market_cap < 100_000 and holder_density > 8:
-                reason = f"HOLDER_DENSITY_EXTREME: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f}/1K > 8) — airdrop pattern"
+            if market_cap < 100_000 and holder_density > density_limit_sub100k:
+                reason = f"HOLDER_DENSITY_EXTREME: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f}/1K > {density_limit_sub100k:.0f}) — airdrop pattern"
+                if is_pullback:
+                    reason += f" [drawdown-adjusted limit from {8}/1K, ATH ~${ath_mc_estimate/1000:.0f}K]"
                 logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
                 density_details['flags'].append('density_extreme_sub100k')
                 return SecurityCheckResponse(result=CheckResult.BLOCK, reason="holder_density_extreme", details=density_details)
 
-            if market_cap < 250_000 and holder_density > 6:
-                reason = f"HOLDER_DENSITY_EXTREME: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f}/1K > 6) — airdrop pattern"
+            if market_cap < 250_000 and holder_density > density_limit_sub250k:
+                reason = f"HOLDER_DENSITY_EXTREME: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f}/1K > {density_limit_sub250k:.0f}) — airdrop pattern"
+                if is_pullback:
+                    reason += f" [drawdown-adjusted limit from {6}/1K, ATH ~${ath_mc_estimate/1000:.0f}K]"
                 logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
                 density_details['flags'].append('density_extreme_sub250k')
                 return SecurityCheckResponse(result=CheckResult.BLOCK, reason="holder_density_extreme", details=density_details)
 
-            if market_cap < 500_000 and holder_density > 5:
-                reason = f"HOLDER_DENSITY_SUSPICIOUS: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f}/1K > 5) — likely fake distribution"
+            if market_cap < 500_000 and holder_density > density_limit_sub500k:
+                reason = f"HOLDER_DENSITY_SUSPICIOUS: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f}/1K > {density_limit_sub500k:.0f}) — likely fake distribution"
+                if is_pullback:
+                    reason += f" [drawdown-adjusted limit from {5}/1K, ATH ~${ath_mc_estimate/1000:.0f}K]"
                 logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
                 density_details['flags'].append('density_extreme_sub500k')
                 return SecurityCheckResponse(result=CheckResult.BLOCK, reason="holder_density_suspicious", details=density_details)
 
             if holders > high * 2:
                 reason = f"HOLDER_COUNT_EXTREME: {holders} holders at ${market_cap/1000:.0f}K MC (expected max {high}, got >{high*2}) — likely sybil/bot farm"
+                if is_pullback:
+                    reason += f" [expected_max uses ATH ~${ath_mc_estimate/1000:.0f}K tier]"
                 logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
                 density_details['flags'].append('extreme_holder_count')
                 return SecurityCheckResponse(result=CheckResult.BLOCK, reason="holder_count_extreme", details=density_details)
@@ -3376,14 +3416,17 @@ class PumpFunSecurityGate:
             
             penalty = 0.0
 
-            if market_cap < 150_000 and avg_hold_size < 30:
+            ath_avg_hold = ath_mc_estimate / holders if holders > 0 else 0
+            dust_check_avg = ath_avg_hold if is_pullback else avg_hold_size
+
+            if market_cap < 150_000 and dust_check_avg < 30:
                 density_details['flags'].append('dust_distribution')
                 penalty += 0.30
-                logger.warning(f"   🚨 [HOLDER_DENSITY | DUST] {token_address[:8]}: avg hold ${avg_hold_size:.0f} at ${market_cap/1000:.0f}K MC — dust wallet pattern, -30pt")
-            elif market_cap < 500_000 and avg_hold_size < 20:
+                logger.warning(f"   🚨 [HOLDER_DENSITY | DUST] {token_address[:8]}: avg hold ${avg_hold_size:.0f} (ATH-adj ${ath_avg_hold:.0f}) at ${market_cap/1000:.0f}K MC — dust wallet pattern, -30pt")
+            elif market_cap < 500_000 and dust_check_avg < 20:
                 density_details['flags'].append('dust_distribution_severe')
                 penalty += 0.35
-                logger.warning(f"   🚨 [HOLDER_DENSITY | DUST] {token_address[:8]}: avg hold ${avg_hold_size:.0f} at ${market_cap/1000:.0f}K MC — severe dust, -35pt")
+                logger.warning(f"   🚨 [HOLDER_DENSITY | DUST] {token_address[:8]}: avg hold ${avg_hold_size:.0f} (ATH-adj ${ath_avg_hold:.0f}) at ${market_cap/1000:.0f}K MC — severe dust, -35pt")
 
             if top10_pct > 0 and holders > 500 and top10_pct < 15:
                 density_details['flags'].append('fake_distribution')
@@ -3399,11 +3442,12 @@ class PumpFunSecurityGate:
                 density_details['flags'].append('high_holder_count')
                 penalty += 0.15
                 logger.info(f"   ⚠️ [HOLDER_DENSITY | FLAG] {token_address[:8]}: {holders} holders above expected max ({high}) — -15pt")
-            
-            if market_cap < 500_000 and holder_density > 3:
+
+            elevated_density_limit = 3 * drawdown_relaxation
+            if market_cap < 500_000 and holder_density > elevated_density_limit:
                 density_details['flags'].append('elevated_density')
                 penalty += 0.10
-                logger.info(f"   ⚠️ [HOLDER_DENSITY | FLAG] {token_address[:8]}: density={holder_density:.1f}/1K MC > 3 at sub-500K — -10pt")
+                logger.info(f"   ⚠️ [HOLDER_DENSITY | FLAG] {token_address[:8]}: density={holder_density:.1f}/1K MC > {elevated_density_limit:.0f} at sub-500K — -10pt")
 
             if holders < low:
                 density_details['flags'].append('weak_adoption')
@@ -3424,7 +3468,8 @@ class PumpFunSecurityGate:
                     confidence_penalty=penalty
                 )
             
-            logger.info(f"   ✅ [HOLDER_DENSITY | PASS] {token_address[:8]}: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f}, avg_hold=${avg_hold_size:.0f})")
+            pullback_label = f", pullback from ~${ath_mc_estimate/1000:.0f}K" if is_pullback else ""
+            logger.info(f"   ✅ [HOLDER_DENSITY | PASS] {token_address[:8]}: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f}, avg_hold=${avg_hold_size:.0f}{pullback_label})")
             return SecurityCheckResponse(result=CheckResult.PASS, reason="holder_density_ok", details=density_details)
             
         except Exception as e:
@@ -3797,7 +3842,8 @@ class PumpFunSecurityGate:
         
         # Layer 0.5: HOLDER DENSITY CHECK (Pipeline 0 — Security Layer)
         _grad_status = origin_details.get('graduation_status', 'unknown')
-        holder_density_result = self._check_holder_density(token_address, dexscreener_data, graduation_status=_grad_status)
+        _peak_dist = float(dexscreener_data.get('peak_distance_pct', 0) or 0) if dexscreener_data else 0.0
+        holder_density_result = self._check_holder_density(token_address, dexscreener_data, graduation_status=_grad_status, peak_distance_pct=_peak_dist)
         if holder_density_result:
             all_checks.append(('holder_density', holder_density_result))
             if holder_density_result.result == CheckResult.BLOCK:

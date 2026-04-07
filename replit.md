@@ -49,7 +49,10 @@ The pipeline separates three concerns: QUALITY, SAFETY, and TIMING.
 -   Holder density v2 (Apr 2026): two-layer rug protection
     - Layer 1: Tiered density limits — MC<$100K: block >8/1K, MC<$250K: >6/1K, MC<$500K: >5/1K
     - Layer 1: Count limits — block at 2x expected max per MC tier (graduated tokens get 1.5x relaxation)
+    - Drawdown-aware: uses peak_distance_pct from chart analysis to estimate ATH MC
+    - If ATH MC ≥2x current MC → pullback mode: density limits relaxed up to 3x, expected_max uses ATH tier
     - Layer 2: Distribution quality — avg hold size <$30 = dust pattern, flat top10 + high count = fake dist
+    - Layer 2: Dust check uses ATH-adjusted avg hold size for pullback tokens
     - Layer 2: Cumulative penalty ≥50% = hard block
     - Missing holder data no longer silently passes — gets 15% confidence penalty
 -   Holder distribution check: top-10 concentration blocks (>60% block, >40% flag)
