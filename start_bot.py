@@ -1673,8 +1673,8 @@ async def main():
                                     continue
 
                                 elif ai_decision == 'BUY':
-                                    _MIN_BUY_QUALITY = 65
-                                    _MIN_BUY_CONFIDENCE = 60
+                                    _MIN_BUY_QUALITY = 55
+                                    _MIN_BUY_CONFIDENCE = 50
                                     if quality_score < _MIN_BUY_QUALITY or ai_confidence < _MIN_BUY_CONFIDENCE:
                                         logger.info(
                                             f"⛔ AI BUY BELOW THRESHOLD: {token_name} — "
@@ -1688,10 +1688,10 @@ async def main():
                                             ai_wait_queue.resolve(token_address, 'BUY_BELOW_THRESHOLD')
                                         continue
 
-                                    if quality_score >= 80 and timing_score >= 80:
+                                    if quality_score >= 75 and timing_score >= 75:
                                         ai_position_size = 'FULL'
                                         size_adjustment = 1.0
-                                    elif quality_score >= 60 and timing_score >= 60:
+                                    elif quality_score >= 55 and timing_score >= 55:
                                         ai_position_size = 'HALF'
                                         size_adjustment = 0.5
                                     else:

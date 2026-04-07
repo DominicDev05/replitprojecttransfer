@@ -36,9 +36,10 @@ Fallback mode: 3+ API errors in 10 min → routes ALL tokens through old pipelin
 -   `ai_wait_queue` — Persistent WAIT queue surviving restarts.
 -   `ai_system_metrics` — Daily aggregates (eval counts, costs, win rates).
 
-**Decision Matrix:** Quality≥60 AND Timing≥60→BUY; Quality≥60 AND Timing 35-59→WAIT; else→SKIP.
-**Position Sizing:** FULL (both≥80), HALF (both≥60, one<80), QUARTER (marginal).
-**Multi-TF Rules:** 1h bearish+5m bullish=bounce trap (timing cap 40); 4h+1h bearish=macro downtrend (cap 30).
+**Decision Matrix (v1.1):** Quality≥55 AND Timing≥50→BUY; Quality≥55 AND Timing 35-49→WAIT; else→SKIP.
+**Post-AI Gates:** Min quality 55, min confidence 50.
+**Position Sizing:** FULL (both≥75), HALF (both≥55, one<75), QUARTER (marginal).
+**Multi-TF Rules (v1.1):** Age-aware — young tokens (<4h) get relaxed 1h/4h caps; unknown TFs ignored; null holder/social data treated as neutral.
 **Cost:** ~$0.0004/call, ~$27/month at 85 calls/day.
 
 ### Legacy Pipeline Architecture (will be bypassed when USE_AI_AGENT=true)
