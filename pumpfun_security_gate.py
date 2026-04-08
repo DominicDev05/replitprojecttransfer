@@ -1173,7 +1173,7 @@ class HolderConcentrationAnalyzer:
             threshold_used = self.cluster_max_allowed_pct_pumpfun if is_pumpfun_origin else self.cluster_max_allowed_pct_raydium
             logger.info(f"🔍 Cluster Detection: Running for {token_address[:8]} (DEX={dex_id or 'unknown'}, threshold={threshold_used:.0%})")
             try:
-                cluster_result = await self._detect_wallet_clusters(token_address, largest_accounts, total_supply, is_pumpfun_origin)
+                cluster_result = await self._detect_wallet_clusters(token_address, largest_accounts, total_supply, is_pumpfun_origin, dexscreener_data=dexscreener_data)
                 
                 if cluster_result.result == CheckResult.BLOCK:
                     logger.warning(f"🚨 CLUSTER DETECTED: {token_address[:8]} - {cluster_result.reason}")
@@ -2424,7 +2424,7 @@ class HolderConcentrationAnalyzer:
             logger.debug(f"[SHARED_FUNDER] Error for {token_address[:8]}: {_e}")
             return None
 
-    async def _detect_wallet_clusters(self, token_address: str, largest_accounts: List[Dict], total_supply: float, is_pumpfun_origin: bool = False) -> SecurityCheckResponse:
+    async def _detect_wallet_clusters(self, token_address: str, largest_accounts: List[Dict], total_supply: float, is_pumpfun_origin: bool = False, dexscreener_data: Optional[Dict] = None) -> SecurityCheckResponse:
         """
         🆕 Dec 2025: Detect wallet clusters (multiple wallets controlled by same entity)
         
@@ -2533,6 +2533,78 @@ class HolderConcentrationAnalyzer:
                 if source not in source_clusters:
                     source_clusters[source] = []
                 source_clusters[source].append(wallet)
+            
+            # ═══════════════════════════════════════════════════════════════
+            # ADVANCED CLUSTER ANALYSIS v2.0 (Apr 2026)
+            # Multi-hop funding + Union-Find merge + structural/timing analysis
+            # ═══════════════════════════════════════════════════════════════
+            advanced_confidence_penalty = 0.0
+            enhanced_analysis = None
+            try:
+                from advanced_cluster_detector import AdvancedClusterDetector
+                
+                _adv_age = 12.0
+                _adv_mc = 200000.0
+                if dexscreener_data:
+                    _pc = float(
+                        dexscreener_data.get('pairCreatedAt', 0) or
+                        dexscreener_data.get('pair_created_at', 0) or 0
+                    ) / 1000.0
+                    if _pc > 0:
+                        _adv_age = max(0.01, (time.time() - _pc) / 3600.0)
+                    _mc = float(
+                        dexscreener_data.get('marketCap', 0) or
+                        dexscreener_data.get('market_cap', 0) or 0
+                    )
+                    if _mc > 0:
+                        _adv_mc = _mc
+                
+                adv_detector = AdvancedClusterDetector(self.rpc_url)
+                enhanced_analysis = await asyncio.wait_for(
+                    adv_detector.enhance_cluster_analysis(
+                        token_address=token_address,
+                        holder_addresses=holder_addresses,
+                        holder_amounts=holder_amounts,
+                        total_supply=total_supply,
+                        funding_sources_hop1=funding_sources,
+                        token_age_hours=_adv_age,
+                        holder_count=len(holder_addresses),
+                        market_cap_usd=_adv_mc,
+                    ),
+                    timeout=40.0,
+                )
+                
+                if enhanced_analysis.get('should_block_any'):
+                    _adv_reason = enhanced_analysis.get('block_reason', 'advanced_cluster_block')
+                    logger.error(f"🚨 [ADV_CLUSTER] BLOCK {token_address[:8]}: {_adv_reason}")
+                    return SecurityCheckResponse(
+                        result=CheckResult.BLOCK,
+                        reason=_adv_reason,
+                        details={
+                            'advanced_analysis': True,
+                            'risk_score': enhanced_analysis.get('highest_risk_score', 0),
+                            'merged_clusters': len(enhanced_analysis.get('merged_clusters', {})),
+                            'structure_flags': [f['type'] for f in enhanced_analysis.get('structure_flags', [])],
+                            'timing_flags': [f['type'] for f in enhanced_analysis.get('timing_flags', [])],
+                            'hops_traced': f"h2={enhanced_analysis.get('hop2_traced', 0)}, h3={enhanced_analysis.get('hop3_traced', 0)}",
+                        }
+                    )
+                
+                advanced_confidence_penalty = enhanced_analysis.get('total_confidence_penalty', 0.0)
+                
+                if enhanced_analysis.get('merged_clusters'):
+                    merged = enhanced_analysis['merged_clusters']
+                    logger.info(
+                        f"[ADV_CLUSTER] {token_address[:8]}: {len(merged)} merged clusters "
+                        f"(was {len(source_clusters)} hop-1)"
+                    )
+                    source_clusters = merged
+                    
+            except asyncio.TimeoutError:
+                logger.warning(f"[ADV_CLUSTER] Timeout for {token_address[:8]}, using basic analysis")
+            except Exception as _adv_err:
+                logger.debug(f"[ADV_CLUSTER] Enhancement error (non-fatal): {_adv_err}")
+            # ═══════════════════════════════════════════════════════════════
             
             # Check for suspicious clusters
             for source, wallets in source_clusters.items():
@@ -2680,22 +2752,31 @@ class HolderConcentrationAnalyzer:
                             )
                         else:
                             # FLAG (penalty) but not BLOCK: Distribution without sells
-                            logger.warning(f"⚠️ CLUSTER FLAGGED (NO SELLS YET): {token_address[:8]} - {len(wallets)} wallets from source {source[:8]}... holding {cluster_pct:.1%}")
-                            logger.warning(f"⚠️ No sells detected - applying confidence penalty instead of blocking")
+                            # v2.0: Use composite risk score from advanced analysis if available
+                            _enhanced_penalty = 0.15
+                            _adv_risk_score = 0
+                            if enhanced_analysis and enhanced_analysis.get('cluster_risks'):
+                                _risk = enhanced_analysis.get('cluster_risks', {}).get(source, {})
+                                _enhanced_penalty = max(0.15, _risk.get('confidence_penalty', 0.15))
+                                _adv_risk_score = _risk.get('risk_score', 0)
+                            _enhanced_penalty = max(_enhanced_penalty, advanced_confidence_penalty)
                             
-                            # Return UNKNOWN with confidence penalty instead of BLOCK
+                            logger.warning(f"⚠️ CLUSTER FLAGGED (NO SELLS YET): {token_address[:8]} - {len(wallets)} wallets from source {source[:8]}... holding {cluster_pct:.1%}")
+                            logger.warning(f"⚠️ No sells detected - applying {_enhanced_penalty:.0%} confidence penalty (adv_risk={_adv_risk_score})")
+                            
                             return SecurityCheckResponse(
                                 result=CheckResult.UNKNOWN,
-                                reason="cluster_flagged_no_sells",
+                                reason="cluster_flagged_no_sells" if _enhanced_penalty < 0.30 else "cluster_flagged_high_risk_no_sells",
                                 details={
                                     'cluster_size': len(wallets),
                                     'cluster_percentage': cluster_pct,
                                     'source_wallet': source,
                                     'clustered_wallets': wallets,
                                     'cluster_has_sold': False,
-                                    'risk': 'Potential coordinated wallets detected but no sells yet'
+                                    'advanced_risk_score': _adv_risk_score,
+                                    'risk': 'Coordinated wallets detected — advanced risk assessment applied'
                                 },
-                                confidence_penalty=0.15  # 15% confidence penalty for flagged clusters
+                                confidence_penalty=_enhanced_penalty
                             )
             
             # Check if ANY cluster has 3+ wallets (even with lower %)
@@ -2716,9 +2797,12 @@ class HolderConcentrationAnalyzer:
                 combined_cluster_pct = combined_cluster_amount / total_supply if total_supply > 0 else 0
                 
                 # 🚨 MEGA-CLUSTER CHECK: If multiple small clusters COMBINED control ≥60%, this is ONE entity
-                # Using 60% threshold because: if 3+ separate "small" clusters add up to majority control,
-                # they are almost certainly connected (as Bubblemaps would show)
-                COMBINED_CLUSTER_THRESHOLD = 0.60  # 60% combined = BLOCK
+                # v2.0: Use dynamic threshold from advanced analysis when available
+                COMBINED_CLUSTER_THRESHOLD = 0.60
+                if enhanced_analysis and enhanced_analysis.get('thresholds'):
+                    COMBINED_CLUSTER_THRESHOLD = enhanced_analysis['thresholds'].get(
+                        'combined_cluster_block_pct', 0.60
+                    )
                 
                 if combined_cluster_pct >= COMBINED_CLUSTER_THRESHOLD and len(suspicious_clusters) >= 2:
                     logger.error(f"🚨 MEGA-CLUSTER DETECTED: {len(suspicious_clusters)} separate clusters COMBINED control {combined_cluster_pct:.1%} of supply!")
@@ -2767,15 +2851,37 @@ class HolderConcentrationAnalyzer:
                         confidence_penalty=0.25  # 25% penalty for multi-cluster concentration
                     )
             
+            _adv_details = {
+                'clusters_found': len([c for c in source_clusters.values() if len(c) >= 2]),
+                'largest_cluster': max(len(c) for c in source_clusters.values()) if source_clusters else 0,
+                'traced_wallets': len(funding_sources),
+            }
+            if enhanced_analysis:
+                _adv_details['advanced_analysis'] = True
+                _adv_details['hop2_traced'] = enhanced_analysis.get('hop2_traced', 0)
+                _adv_details['hop3_traced'] = enhanced_analysis.get('hop3_traced', 0)
+                _adv_details['highest_risk_score'] = enhanced_analysis.get('highest_risk_score', 0)
+                _adv_details['structure_flags'] = [f['type'] for f in enhanced_analysis.get('structure_flags', [])]
+                _adv_details['timing_flags'] = [f['type'] for f in enhanced_analysis.get('timing_flags', [])]
+            
+            if advanced_confidence_penalty > 0.10:
+                logger.warning(
+                    f"⚠️ Cluster Detection: {token_address[:8]} sub-threshold risk "
+                    f"(penalty={advanced_confidence_penalty:.0%}, "
+                    f"risk={enhanced_analysis.get('highest_risk_score', 0) if enhanced_analysis else 0})"
+                )
+                return SecurityCheckResponse(
+                    result=CheckResult.UNKNOWN,
+                    reason="advanced_cluster_risk_sub_threshold",
+                    details=_adv_details,
+                    confidence_penalty=advanced_confidence_penalty,
+                )
+            
             logger.info(f"✅ Cluster Detection: {token_address[:8]} PASSED (no dangerous clusters found)")
             return SecurityCheckResponse(
                 result=CheckResult.PASS,
                 reason="no_dangerous_clusters",
-                details={
-                    'clusters_found': len([c for c in source_clusters.values() if len(c) >= 2]),
-                    'largest_cluster': max(len(c) for c in source_clusters.values()) if source_clusters else 0,
-                    'traced_wallets': len(funding_sources)
-                }
+                details=_adv_details,
             )
             
         except Exception as e:

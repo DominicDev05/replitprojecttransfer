@@ -1,0 +1,191 @@
+Hey,
+
+after reviewing the last case (token passed but clearly coordinated on the bubblemap), I think our **cluster detection needs a serious upgrade**. The current logic is clean, but it’s too easy to game if someone knows how we work.
+
+I want you to rethink this deeply — but I’ll also pitch concrete ideas so we can move faster.
+
+---
+
+## 🚨 Core Problem
+
+Right now we measure:
+
+* cluster size
+* % thresholds
+* 1-hop funding
+
+But we don’t truly understand:
+👉 *how the distribution was created*
+
+That’s why engineered tokens still pass.
+
+---
+
+## 🔧 Changes I want to implement
+
+### 1. Multi-hop funding (HIGH PRIORITY)
+
+Current:
+
+* 1-hop funding → not enough
+
+Fix:
+
+* Trace **2–3 hops back**
+* Build a **funding tree**, not just direct links
+* Merge wallets that share a common root (even indirectly)
+
+Goal:
+👉 Detect hidden “same entity” setups
+
+---
+
+### 2. Cluster merging (CRITICAL)
+
+Right now clusters are treated as separate if they don’t directly share a source.
+
+That’s wrong.
+
+We need:
+
+* Merge clusters if:
+
+  * they share indirect funding
+  * they interact (send between each other)
+  * they originate from same root over multiple hops
+
+👉 This prevents fake decentralization via splitting
+
+---
+
+### 3. Structure / Graph-based detection (NEW LAYER)
+
+We need to move beyond just numbers.
+
+Ideas:
+
+* Detect **hub → spoke structures** (central distributor wallet)
+* Measure:
+
+  * node centrality
+  * clustering coefficient
+  * distribution symmetry
+
+Example red flags:
+
+* One wallet distributing to many holders
+* Repeating patterns across clusters
+* Perfectly “even” distribution (too clean = suspicious)
+
+---
+
+### 4. Time-based distribution analysis
+
+Super important and currently missing.
+
+Check:
+
+* Did many wallets receive tokens within a short timeframe?
+* Were funds distributed in bursts?
+
+👉 Real organic growth = messy + gradual
+👉 Fake = synchronized
+
+---
+
+### 5. Rethink “no sells = safe”
+
+Current logic allows:
+
+* coordinated clusters
+* as long as they haven’t sold yet
+
+This is basically letting **pre-rug setups pass**
+
+Fix ideas:
+
+* If cluster is coordinated → already risky
+* Add:
+
+  * delay flag
+  * or downgrade score heavily
+
+---
+
+### 6. Dynamic thresholds instead of static ones
+
+Right now attackers can:
+
+* split into 5–10 clusters
+* stay below limits
+
+We should:
+
+* adjust thresholds based on:
+
+  * holder count
+  * token age
+  * distribution speed
+
+---
+
+### 7. Bubblemaps → structural input, not just rules
+
+Instead of:
+
+* “top 3 clusters ≥ X%”
+
+We should detect:
+
+* unnatural graph shapes
+* dependency between clusters
+* centralization patterns
+
+Basically:
+👉 mimic what a human instantly sees
+
+---
+
+## 🧠 Think like an attacker
+
+I want you to actively try to break our system:
+
+* How would you design a token to pass all checks?
+* How would you fake decentralization?
+* How would you hide coordination across wallets?
+
+Then:
+👉 build detection for exactly those strategies
+
+---
+
+## 🎯 Goal
+
+We need a system that:
+
+* blocks engineered distributions
+* catches pre-rug setups early
+* but still lets real tokens pass
+
+That balance is key.
+
+---
+
+## ⚡ Priority Order (important)
+
+1. Multi-hop funding
+2. Cluster merging
+3. Structure detection
+4. Time-based analysis
+
+---
+
+Take this as a base, but I want you to challenge everything and come back with:
+
+* weaknesses in these ideas
+* better approaches
+* anything we’re still missing
+
+Let’s make this part actually hard to game.
+
+– Dominic

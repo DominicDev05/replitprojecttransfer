@@ -63,7 +63,16 @@ The pipeline separates three concerns: QUALITY, SAFETY, and TIMING.
 -   LIFETIME_PND with recovery clause (structure_score >= 60 allows past P&D tokens)
 -   PND_VERTICAL_DUMPS: requires 3+ unrecovered dumps (was 2)
 -   PND_CYCLE, PUMP_HISTORY_KILLER
--   Wallet cluster detection, mint/freeze authority checks
+-   Wallet cluster detection v2.0 (Apr 2026): `advanced_cluster_detector.py`
+    - Multi-hop funding trace (2-3 hops via Helius `getSignaturesForAddress` + `getTransaction`)
+    - Union-Find disjoint set merges clusters sharing common hop-2/hop-3 ancestors
+    - Graph structure analysis: hub-spoke detection, Gini coefficient, CV, high centrality nodes
+    - Timing analysis: burst funding (<60s between txns), rapid distribution patterns
+    - Dynamic thresholds: age/holder/MC-aware block thresholds (young+small=stricter)
+    - Composite risk scoring (0-100) replaces binary sell/no-sell — blocks on structural+timing evidence even without sells
+    - Integrated into `_detect_wallet_clusters`: runs after hop-1, merged clusters replace source_clusters, sub-threshold risks apply confidence penalty
+    - 40s timeout + full error isolation — falls back to basic analysis on failure
+-   Mint/freeze authority checks
 -   Pump.fun origin verification, LP lock verification
 
 **Stage 1 — Momentum/Lifecycle**:
