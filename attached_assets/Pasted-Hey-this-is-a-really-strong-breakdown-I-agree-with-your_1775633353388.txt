@@ -1,0 +1,109 @@
+Hey,
+
+this is a really strong breakdown — I agree with your overall conclusion:
+👉 the system isn’t too strict at the core, but **too context-blind in a few key areas**.
+
+The rug-protection layer (mint/freeze, real cluster sells, sybil detection, shared funders) feels solid and shouldn’t be touched.
+
+Where I fully agree with you:
+
+**1. Bubblemaps top 3 ≥25% → too aggressive**
+This is probably the biggest issue right now.
+You’re right — Bubblemaps clusters ≠ same entity. We’re treating correlation as control.
+
+Turning this into a **penalty instead of a hard block** makes much more sense, otherwise we’re killing strong early tokens with whales + dev + early buyers.
+
+---
+
+**2. Holder density (especially post-ATH tokens)**
+This is a really good catch.
+
+We’re basically punishing:
+
+* tokens that had success
+* built real distribution
+* and then retraced (which is normal in memecoins)
+
+👉 I agree: once peak_distance is high, density should either be:
+
+* heavily relaxed (5–6x), or
+* ignored entirely and let cluster/sybil handle it
+
+---
+
+**3. Top 10 >60% for young tokens**
+Also agree here — this is clearly missing time context.
+
+For very early tokens, concentration is natural.
+We’re blocking them **too early in their lifecycle**.
+
+Making this:
+
+* age-aware
+  or
+* a soft penalty early on
+
+is the right move.
+
+---
+
+**4. Penalty stacking (this is dangerous)**
+This is actually a bigger issue than it looks.
+
+We’re mixing:
+
+* **real risk signals**
+* with **infrastructure failures**
+
+👉 and treating them equally.
+
+That’s wrong.
+
+I 100% agree:
+
+* API failures should be capped (~25–30%)
+* and separated from actual security concerns
+
+Otherwise we’re rejecting tokens just because our data layer isn’t perfect.
+
+---
+
+## 🧠 My addition (important)
+
+I think all of this points to one core issue:
+
+👉 We rely too much on **hard thresholds instead of weighted evaluation**
+
+A lot of these problems disappear if:
+
+* fewer things are instant BLOCKS
+* more things contribute to a **risk score**
+
+Especially for:
+
+* Bubblemaps
+* early concentration
+* density
+
+---
+
+## 🎯 Summary
+
+* Core security logic → ✅ strong, keep it
+* Context handling → ❌ needs improvement
+* Biggest issues:
+
+  * Bubblemaps thresholds
+  * density on retraced tokens
+  * early-stage concentration
+  * penalty stacking
+
+Overall I’d say:
+👉 not “too strict” in design
+👉 but **too rigid in execution**
+
+---
+
+Good stuff though — this is exactly the level of thinking we need to make this system actually hard to game while still letting real tokens through.
+
+– Dominic

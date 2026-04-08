@@ -1045,12 +1045,16 @@ class HolderConcentrationAnalyzer:
                         _log_security_summary('bubblemaps_cluster', token_address)
                         self._add_to_cache(token_address, _bm_result)
                         return _bm_result
-                    bubblemaps_confidence_penalty = float(
-                        _bm_result.details.get('bubblemaps_penalty', 0.0) if _bm_result.details else 0.0
-                    )
-                    if bubblemaps_confidence_penalty > 0:
-                        _chk['bubblemaps_cluster'] = f"penalty: {bubblemaps_confidence_penalty:.0%} (API unavailable)"
-                        logger.debug(f"⚠️ [BUBBLEMAPS] {bubblemaps_confidence_penalty:.0%} penalty for {token_address[:8]}")
+                    _bm_details = _bm_result.details or {}
+                    _bm_infra_penalty = float(_bm_details.get('bubblemaps_penalty', 0.0))
+                    _bm_security_penalty = float(_bm_details.get('bubblemaps_security_penalty', 0.0))
+                    bubblemaps_confidence_penalty = _bm_result.confidence_penalty or max(_bm_infra_penalty, _bm_security_penalty)
+                    if _bm_security_penalty > 0:
+                        _chk['bubblemaps_cluster'] = f"penalty: {_bm_security_penalty:.0%} (cluster concentration)"
+                        logger.warning(f"⚠️ [BUBBLEMAPS] {_bm_security_penalty:.0%} security penalty for {token_address[:8]}: {_bm_result.reason}")
+                    elif _bm_infra_penalty > 0:
+                        _chk['bubblemaps_cluster'] = f"penalty: {_bm_infra_penalty:.0%} (API unavailable)"
+                        logger.debug(f"⚠️ [BUBBLEMAPS] {_bm_infra_penalty:.0%} infra penalty for {token_address[:8]}")
                     else:
                         _chk['bubblemaps_cluster'] = 'pass'
                 else:
@@ -1261,36 +1265,71 @@ class HolderConcentrationAnalyzer:
         else:
             top3_combined = top_holder_pct  # Fallback to top1 if not enough holders
         
+        # Age-aware concentration thresholds (Apr 2026)
+        # Very young tokens (< 2h) naturally have high concentration — not enough
+        # buyers yet. Using hard blocks at standard thresholds kills legit tokens
+        # in their growth phase. Solution: relax thresholds for young tokens and
+        # convert marginal violations to confidence penalties instead of blocks.
+        _is_young_token = token_age_hours < 2.0
+        if _is_young_token:
+            _eff_top1 = 0.35
+            _eff_top3 = 0.60
+            _eff_top5 = 0.70
+            _eff_top10 = 0.75
+            logger.info(f"   📅 [HOLDER_GATE] Young token ({token_age_hours:.1f}h) — relaxed thresholds: top1≤35%, top3≤60%, top5≤70%, top10≤75%")
+        else:
+            _eff_top1 = self.max_top_holder_pct
+            _eff_top3 = self.max_top3_combined_pct
+            _eff_top5 = self.max_top5_combined_pct
+            _eff_top10 = self.max_top10_combined_pct
+
         # Check each threshold
         block_reason = None
         block_threshold = None
         block_value = None
         
-        if top_holder_pct > self.max_top_holder_pct:
+        if top_holder_pct > _eff_top1:
             block_reason = "top1_holder_too_high"
-            block_threshold = self.max_top_holder_pct
+            block_threshold = _eff_top1
             block_value = top_holder_pct
-            logger.error(f"🚨 [HOLDER_GATE | BLOCK] Top 1 REAL holder: {top_holder_pct:.1%} > {self.max_top_holder_pct:.0%} threshold")
-        elif top3_combined > self.max_top3_combined_pct:
+            logger.error(f"🚨 [HOLDER_GATE | BLOCK] Top 1 REAL holder: {top_holder_pct:.1%} > {_eff_top1:.0%} threshold")
+        elif top3_combined > _eff_top3:
             block_reason = "top3_holders_too_high"
-            block_threshold = self.max_top3_combined_pct
+            block_threshold = _eff_top3
             block_value = top3_combined
-            logger.error(f"🚨 [HOLDER_GATE | BLOCK] Top 3 REAL holders: {top3_combined:.1%} > {self.max_top3_combined_pct:.0%} threshold")
-        elif top5_combined > self.max_top5_combined_pct:
+            logger.error(f"🚨 [HOLDER_GATE | BLOCK] Top 3 REAL holders: {top3_combined:.1%} > {_eff_top3:.0%} threshold")
+        elif top5_combined > _eff_top5:
             block_reason = "top5_holders_too_high"
-            block_threshold = self.max_top5_combined_pct
+            block_threshold = _eff_top5
             block_value = top5_combined
-            logger.error(f"🚨 [HOLDER_GATE | BLOCK] Top 5 REAL holders: {top5_combined:.1%} > {self.max_top5_combined_pct:.0%} threshold")
-        elif top10_combined > self.max_top10_combined_pct:
+            logger.error(f"🚨 [HOLDER_GATE | BLOCK] Top 5 REAL holders: {top5_combined:.1%} > {_eff_top5:.0%} threshold")
+        elif top10_combined > _eff_top10:
             block_reason = "top10_holders_too_high"
-            block_threshold = self.max_top10_combined_pct
+            block_threshold = _eff_top10
             block_value = top10_combined
-            logger.error(f"🚨 [HOLDER_GATE | BLOCK] Top 10 REAL holders: {top10_combined:.1%} > {self.max_top10_combined_pct:.0%} threshold")
+            logger.error(f"🚨 [HOLDER_GATE | BLOCK] Top 10 REAL holders: {top10_combined:.1%} > {_eff_top10:.0%} threshold")
         
+        # For young tokens: marginal violations (exceeds standard but within relaxed)
+        # get a confidence penalty instead of a pass — the AI sees the risk signal
+        _holder_gate_penalty = 0.0
+        if _is_young_token and not block_reason:
+            if top10_combined > self.max_top10_combined_pct:
+                _holder_gate_penalty = 0.10 + (top10_combined - self.max_top10_combined_pct) * 0.50
+                _holder_gate_penalty = min(0.25, round(_holder_gate_penalty, 2))
+                logger.warning(
+                    f"⚠️ [HOLDER_GATE] Young token {token_address[:8]}: top10={top10_combined:.1%} "
+                    f"exceeds standard {self.max_top10_combined_pct:.0%} — penalty {_holder_gate_penalty:.0%} (age-relaxed pass)"
+                )
+            elif top_holder_pct > self.max_top_holder_pct:
+                _holder_gate_penalty = 0.10
+                logger.warning(
+                    f"⚠️ [HOLDER_GATE] Young token {token_address[:8]}: top1={top_holder_pct:.1%} "
+                    f"exceeds standard {self.max_top_holder_pct:.0%} — penalty {_holder_gate_penalty:.0%} (age-relaxed pass)"
+                )
+
         if block_reason:
             logger.error(f"🚨 [HOLDER_GATE | BLOCK] Too few wallets control too much supply - insider rug risk")
             logger.error(f"🚨 [HOLDER_GATE | BLOCK] Breakdown: Top1={top_holder_pct:.1%}, Top3={top3_combined:.1%}, Top5={top5_combined:.1%}, Top10={top10_combined:.1%} (LP excluded: {lp_excluded_pct:.1%})")
-            # Update tracker and emit unified summary log
             try:
                 _chk['holder_gate'] = f"BLOCK: {block_reason} (top1={top_holder_pct:.1%} top5={top5_combined:.1%})"
                 _log_security_summary('holder_gate', token_address)
@@ -1308,15 +1347,18 @@ class HolderConcentrationAnalyzer:
                     'lp_excluded_count': lp_excluded_count,
                     'threshold_violated': block_threshold,
                     'value_found': block_value,
+                    'is_young_token': _is_young_token,
                     'risk': f'High concentration: {block_reason} - {block_value:.1%} > {block_threshold:.0%} (LP excluded: {lp_excluded_pct:.1%})'
                 }
             )
         
         # Log concentration PASS with structured logging
+        if _holder_gate_penalty > 0:
+            _chk['holder_gate'] = f"penalty: {_holder_gate_penalty:.0%} (young token age-relaxed)"
         if largest_accounts and total_supply > 0:
             logger.info(f"✅ [HOLDER_GATE | PASS] Concentration check passed for {token_address[:8]}")
-            logger.info(f"   Top1={top_holder_pct:.1%} (≤{self.max_top_holder_pct:.0%}), Top3={top3_combined:.1%} (≤{self.max_top3_combined_pct:.0%})")
-            logger.info(f"   Top5={top5_combined:.1%} (≤{self.max_top5_combined_pct:.0%}), Top10={top10_combined:.1%} (≤{self.max_top10_combined_pct:.0%})")
+            logger.info(f"   Top1={top_holder_pct:.1%} (≤{_eff_top1:.0%}), Top3={top3_combined:.1%} (≤{_eff_top3:.0%})")
+            logger.info(f"   Top5={top5_combined:.1%} (≤{_eff_top5:.0%}), Top10={top10_combined:.1%} (≤{_eff_top10:.0%})")
             logger.info(f"   LP Excluded: {lp_excluded_count} addresses ({lp_excluded_pct:.1%})")
         
         # Step 5a (Task #24, Mar 2026): SHARED-FUNDER CLUSTER CHECK
@@ -1945,12 +1987,14 @@ class HolderConcentrationAnalyzer:
                 f"top3={top3_sum:.1%}, total={total_cluster_sum:.1%}"
             )
 
-            # Block rule 1: top 3 clusters combined ≥ 25%
-            if top3_sum >= 0.25:
+            # Rule 1: top 3 clusters — graduated response (Apr 2026)
+            # ≥50%: hard BLOCK (extreme, undeniable coordinated control)
+            # 25-49%: confidence penalty scaled by severity (let AI decide)
+            if top3_sum >= 0.50:
                 result = SecurityCheckResponse(
                     result=CheckResult.BLOCK,
-                    reason=f"BUBBLEMAPS_CLUSTER: top 3 clusters combined {top3_sum:.1%} "
-                           f"(≥25% threshold) — coordinated holder control detected",
+                    reason=f"BUBBLEMAPS_CLUSTER_EXTREME: top 3 clusters combined {top3_sum:.1%} "
+                           f"(≥50%) — extreme coordinated holder control",
                     details={
                         'top3_cluster_pct': round(top3_sum, 4),
                         'cluster_count': cluster_count,
@@ -1960,17 +2004,63 @@ class HolderConcentrationAnalyzer:
                 self._bubblemaps_cache[token_address] = (result, time.time() + cache_ttl)
                 return result
 
-            # Block rule 2: 4+ distinct clusters with dense combined control ≥ 35%
-            if cluster_count >= 4 and total_cluster_sum >= 0.35:
+            if top3_sum >= 0.25:
+                _bm_penalty = 0.15 + (top3_sum - 0.25) * 0.80
+                _bm_penalty = min(0.35, round(_bm_penalty, 2))
+                logger.warning(
+                    f"⚠️ [BUBBLEMAPS] {token_address[:8]}: top 3 clusters {top3_sum:.1%} "
+                    f"(≥25%) — penalty {_bm_penalty:.0%} instead of block"
+                )
+                result = SecurityCheckResponse(
+                    result=CheckResult.UNKNOWN,
+                    reason=f"BUBBLEMAPS_CLUSTER_FLAGGED: top 3 clusters {top3_sum:.1%} — "
+                           f"elevated concentration, penalty applied",
+                    details={
+                        'top3_cluster_pct': round(top3_sum, 4),
+                        'cluster_count': cluster_count,
+                        'total_cluster_pct': round(total_cluster_sum, 4),
+                        'bubblemaps_security_penalty': _bm_penalty,
+                    },
+                    confidence_penalty=_bm_penalty,
+                )
+                self._bubblemaps_cache[token_address] = (result, time.time() + cache_ttl)
+                return result
+
+            # Rule 2: 4+ clusters — graduated response (Apr 2026)
+            # ≥60%: hard BLOCK (too many coordinated clusters)
+            # 35-59%: confidence penalty (let AI weigh it)
+            if cluster_count >= 4 and total_cluster_sum >= 0.60:
                 result = SecurityCheckResponse(
                     result=CheckResult.BLOCK,
-                    reason=f"BUBBLEMAPS_DENSE_CLUSTERS: {cluster_count} clusters "
-                           f"combined {total_cluster_sum:.1%} — fragmented but coordinated control",
+                    reason=f"BUBBLEMAPS_DENSE_EXTREME: {cluster_count} clusters "
+                           f"combined {total_cluster_sum:.1%} (≥60%) — extreme fragmented control",
                     details={
                         'cluster_count': cluster_count,
                         'total_cluster_pct': round(total_cluster_sum, 4),
                         'top3_cluster_pct': round(top3_sum, 4),
                     }
+                )
+                self._bubblemaps_cache[token_address] = (result, time.time() + cache_ttl)
+                return result
+
+            if cluster_count >= 4 and total_cluster_sum >= 0.35:
+                _bm_dense_penalty = 0.15 + (total_cluster_sum - 0.35) * 0.60
+                _bm_dense_penalty = min(0.30, round(_bm_dense_penalty, 2))
+                logger.warning(
+                    f"⚠️ [BUBBLEMAPS] {token_address[:8]}: {cluster_count} clusters "
+                    f"combined {total_cluster_sum:.1%} (≥35%) — penalty {_bm_dense_penalty:.0%}"
+                )
+                result = SecurityCheckResponse(
+                    result=CheckResult.UNKNOWN,
+                    reason=f"BUBBLEMAPS_DENSE_FLAGGED: {cluster_count} clusters "
+                           f"combined {total_cluster_sum:.1%} — elevated, penalty applied",
+                    details={
+                        'cluster_count': cluster_count,
+                        'total_cluster_pct': round(total_cluster_sum, 4),
+                        'top3_cluster_pct': round(top3_sum, 4),
+                        'bubblemaps_security_penalty': _bm_dense_penalty,
+                    },
+                    confidence_penalty=_bm_dense_penalty,
                 )
                 self._bubblemaps_cache[token_address] = (result, time.time() + cache_ttl)
                 return result
@@ -3484,13 +3574,16 @@ class PumpFunSecurityGate:
             ath_mc_estimate = market_cap
             drawdown_relaxation = 1.0
             is_pullback = False
-            if peak_distance_pct > 0 and peak_distance_pct < 95:
+            is_deep_pullback = False
+            if peak_distance_pct > 0 and peak_distance_pct < 99:
                 ath_mc_ratio = 1.0 / (1.0 - peak_distance_pct / 100.0)
                 ath_mc_estimate = market_cap * ath_mc_ratio
                 if ath_mc_ratio >= 2.0:
                     is_pullback = True
-                    drawdown_relaxation = min(ath_mc_ratio, 3.0)
-                    logger.info(f"   📉 [HOLDER_DENSITY | DRAWDOWN] {token_address[:8]}: ATH ~${ath_mc_estimate/1000:.0f}K (current ${market_cap/1000:.0f}K, {peak_distance_pct:.0f}% off peak) → relaxation {drawdown_relaxation:.1f}x")
+                    drawdown_relaxation = min(ath_mc_ratio, 6.0)
+                    if peak_distance_pct >= 90:
+                        is_deep_pullback = True
+                    logger.info(f"   📉 [HOLDER_DENSITY | DRAWDOWN] {token_address[:8]}: ATH ~${ath_mc_estimate/1000:.0f}K (current ${market_cap/1000:.0f}K, {peak_distance_pct:.0f}% off peak) → relaxation {drawdown_relaxation:.1f}x{' [DEEP]' if is_deep_pullback else ''}")
             
             def expected_holders(mc):
                 if mc < 50_000:
@@ -3535,38 +3628,48 @@ class PumpFunSecurityGate:
             }
             
             # ── LAYER 1: Count + Density hard blocks ─────────────────────────
-            
-            if market_cap < 100_000 and holder_density > density_limit_sub100k:
-                reason = f"HOLDER_DENSITY_EXTREME: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f}/1K > {density_limit_sub100k:.0f}) — airdrop pattern"
-                if is_pullback:
-                    reason += f" [drawdown-adjusted limit from {8}/1K, ATH ~${ath_mc_estimate/1000:.0f}K]"
-                logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
-                density_details['flags'].append('density_extreme_sub100k')
-                return SecurityCheckResponse(result=CheckResult.BLOCK, reason="holder_density_extreme", details=density_details)
+            # Apr 2026: Deep pullback tokens (>90% off ATH) skip density Layer 1
+            # entirely — their high holder counts are organic from the prior pump.
+            # Cluster detection and sybil grid handle actual rug patterns.
+            if is_deep_pullback:
+                logger.info(
+                    f"   📉 [HOLDER_DENSITY | DEEP_PULLBACK] {token_address[:8]}: "
+                    f"{peak_distance_pct:.0f}% off ATH — skipping Layer 1 density blocks "
+                    f"(density={holder_density:.1f}/1K, holders={holders})"
+                )
+                density_details['flags'].append('deep_pullback_layer1_skipped')
+            else:
+                if market_cap < 100_000 and holder_density > density_limit_sub100k:
+                    reason = f"HOLDER_DENSITY_EXTREME: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f}/1K > {density_limit_sub100k:.0f}) — airdrop pattern"
+                    if is_pullback:
+                        reason += f" [drawdown-adjusted limit from {8}/1K, ATH ~${ath_mc_estimate/1000:.0f}K]"
+                    logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
+                    density_details['flags'].append('density_extreme_sub100k')
+                    return SecurityCheckResponse(result=CheckResult.BLOCK, reason="holder_density_extreme", details=density_details)
 
-            if market_cap < 250_000 and holder_density > density_limit_sub250k:
-                reason = f"HOLDER_DENSITY_EXTREME: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f}/1K > {density_limit_sub250k:.0f}) — airdrop pattern"
-                if is_pullback:
-                    reason += f" [drawdown-adjusted limit from {6}/1K, ATH ~${ath_mc_estimate/1000:.0f}K]"
-                logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
-                density_details['flags'].append('density_extreme_sub250k')
-                return SecurityCheckResponse(result=CheckResult.BLOCK, reason="holder_density_extreme", details=density_details)
+                if market_cap < 250_000 and holder_density > density_limit_sub250k:
+                    reason = f"HOLDER_DENSITY_EXTREME: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f}/1K > {density_limit_sub250k:.0f}) — airdrop pattern"
+                    if is_pullback:
+                        reason += f" [drawdown-adjusted limit from {6}/1K, ATH ~${ath_mc_estimate/1000:.0f}K]"
+                    logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
+                    density_details['flags'].append('density_extreme_sub250k')
+                    return SecurityCheckResponse(result=CheckResult.BLOCK, reason="holder_density_extreme", details=density_details)
 
-            if market_cap < 500_000 and holder_density > density_limit_sub500k:
-                reason = f"HOLDER_DENSITY_SUSPICIOUS: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f}/1K > {density_limit_sub500k:.0f}) — likely fake distribution"
-                if is_pullback:
-                    reason += f" [drawdown-adjusted limit from {5}/1K, ATH ~${ath_mc_estimate/1000:.0f}K]"
-                logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
-                density_details['flags'].append('density_extreme_sub500k')
-                return SecurityCheckResponse(result=CheckResult.BLOCK, reason="holder_density_suspicious", details=density_details)
+                if market_cap < 500_000 and holder_density > density_limit_sub500k:
+                    reason = f"HOLDER_DENSITY_SUSPICIOUS: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f}/1K > {density_limit_sub500k:.0f}) — likely fake distribution"
+                    if is_pullback:
+                        reason += f" [drawdown-adjusted limit from {5}/1K, ATH ~${ath_mc_estimate/1000:.0f}K]"
+                    logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
+                    density_details['flags'].append('density_extreme_sub500k')
+                    return SecurityCheckResponse(result=CheckResult.BLOCK, reason="holder_density_suspicious", details=density_details)
 
-            if holders > high * 2:
-                reason = f"HOLDER_COUNT_EXTREME: {holders} holders at ${market_cap/1000:.0f}K MC (expected max {high}, got >{high*2}) — likely sybil/bot farm"
-                if is_pullback:
-                    reason += f" [expected_max uses ATH ~${ath_mc_estimate/1000:.0f}K tier]"
-                logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
-                density_details['flags'].append('extreme_holder_count')
-                return SecurityCheckResponse(result=CheckResult.BLOCK, reason="holder_count_extreme", details=density_details)
+                if holders > high * 2:
+                    reason = f"HOLDER_COUNT_EXTREME: {holders} holders at ${market_cap/1000:.0f}K MC (expected max {high}, got >{high*2}) — likely sybil/bot farm"
+                    if is_pullback:
+                        reason += f" [expected_max uses ATH ~${ath_mc_estimate/1000:.0f}K tier]"
+                    logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
+                    density_details['flags'].append('extreme_holder_count')
+                    return SecurityCheckResponse(result=CheckResult.BLOCK, reason="holder_count_extreme", details=density_details)
             
             if top10_pct > 60:
                 reason = f"HOLDER_DISTRIBUTION_CONCENTRATED: Top 10 holders control {top10_pct:.1f}% (>60%)"
@@ -4200,11 +4303,51 @@ class PumpFunSecurityGate:
         unknown_count = len([c for c in all_checks if c[1].result == CheckResult.UNKNOWN])
         check_quality = "FULL" if unknown_count == 0 else "PARTIAL"
         
-        # 🔥 EXPERT OPTIMIZATION (Dec 7, 2025): Calculate total confidence penalty from UNKNOWN results
-        total_confidence_penalty = sum(
-            check[1].confidence_penalty for check in all_checks 
-            if check[1].result == CheckResult.UNKNOWN
-        )
+        # Confidence penalty calculation (Apr 2026 v2: separated infra vs security)
+        # Infrastructure penalties (API failures, rate limits) are capped at 25%
+        # to prevent cascading rejections when our data layer is degraded.
+        # Security penalties (real findings — clusters, sybil, density) are uncapped.
+        _INFRA_KEYWORDS = {
+            'unavailable', 'error', 'timeout', 'rate_limit', 'rate_limited',
+            'failed', 'missing', 'no_data', 'lp_lock_unknown',
+        }
+        _SECURITY_KEYWORDS = {
+            'cluster', 'sybil', 'density', 'concentration', 'coordinated',
+            'flagged', 'suspicious', 'dust', 'fresh_wallet', 'sub_threshold',
+        }
+        infra_penalty = 0.0
+        security_penalty = 0.0
+        for check_name, check_result in all_checks:
+            if check_result.result == CheckResult.UNKNOWN and check_result.confidence_penalty > 0:
+                _reason = (check_result.reason or '').lower()
+                _details = check_result.details or {}
+                _has_security_key = (
+                    _details.get('bubblemaps_security_penalty', 0) > 0
+                    or any(sk in _reason for sk in _SECURITY_KEYWORDS)
+                )
+                _has_infra_key = (
+                    _details.get('bubblemaps_penalty', 0) > 0
+                    or any(ik in _reason for ik in _INFRA_KEYWORDS)
+                )
+                if _has_security_key:
+                    security_penalty += check_result.confidence_penalty
+                elif _has_infra_key:
+                    infra_penalty += check_result.confidence_penalty
+                else:
+                    security_penalty += check_result.confidence_penalty
+
+        infra_penalty_capped = min(infra_penalty, 0.25)
+        if infra_penalty > 0.25:
+            logger.info(
+                f"   📉 [PENALTY_CAP] {token_address[:8]}: infra penalties {infra_penalty:.0%} → "
+                f"capped at 25% (was {infra_penalty:.0%} from API failures)"
+            )
+
+        try:
+            _young_token_penalty = _holder_gate_penalty
+        except NameError:
+            _young_token_penalty = 0.0
+        total_confidence_penalty = security_penalty + infra_penalty_capped + _young_token_penalty
         
         # 🔥 SECURITY SNAPSHOT (Dec 7, 2025 - Change #4): Store raw security data for AI learning
         security_snapshot = {

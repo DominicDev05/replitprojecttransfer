@@ -59,7 +59,23 @@ The pipeline separates three concerns: QUALITY, SAFETY, and TIMING.
     - Missing holder data (Helius failure) gets 15% confidence penalty
     - verify_token() wrapped with OSError safety net — I/O errors return pass-through with 25% confidence penalty instead of crashing
     - production_logger.py fully fail-safe — print() in except handlers wrapped with own try/except
--   Holder distribution check: top-10 concentration blocks (>60% block, >40% flag)
+-   Holder concentration check: age-aware thresholds (Apr 2026)
+    - Standard: top1 >25%, top3 >45%, top5 >55%, top10 >60% → BLOCK
+    - Young tokens (<2h): relaxed to top1 >35%, top3 >60%, top5 >70%, top10 >75%
+    - Marginal violations on young tokens → confidence penalty (10-25%) instead of block
+-   Bubblemaps cluster check v2 (Apr 2026): graduated response
+    - top3 clusters ≥50% → hard BLOCK (extreme)
+    - top3 clusters 25-49% → confidence penalty (15-35%, scaled)
+    - 4+ clusters ≥60% combined → hard BLOCK
+    - 4+ clusters 35-59% → confidence penalty (15-30%)
+-   Holder density v2 (Apr 2026): deep pullback awareness
+    - Drawdown relaxation cap raised 3x → 6x for retraced tokens
+    - Deep pullback (>90% off ATH): Layer 1 density blocks skipped entirely
+    - Cluster/sybil detection still active for deep pullbacks
+-   Confidence penalty stacking v2 (Apr 2026): infra vs security separation
+    - Infrastructure penalties (API failures, rate limits) capped at 25% total
+    - Security penalties (real findings — clusters, sybil, density) uncapped
+    - Prevents cascading rejections when data layer is degraded
 -   LIFETIME_PND with recovery clause (structure_score >= 60 allows past P&D tokens)
 -   PND_VERTICAL_DUMPS: requires 3+ unrecovered dumps (was 2)
 -   PND_CYCLE, PUMP_HISTORY_KILLER
