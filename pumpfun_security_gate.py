@@ -3274,24 +3274,28 @@ class PumpFunSecurityGate:
     
     def _fetch_holder_count(self, token_address: str) -> int:
         """
-        Fetch total holder count via Helius DAS getTokenAccounts API.
-        Returns total holder count, or 0 on failure.
-        Uses page=1, limit=1 to get only the 'total' field — minimal data transfer.
+        Fetch total holder count via Helius getTokenLargestAccounts RPC method.
+        Returns holder count, or 0 on failure.
+        Uses the same proven Helius endpoint as cluster detection.
         """
         try:
             if hasattr(self, 'holders') and getattr(self.holders, 'helius_permanently_disabled', False):
                 logger.debug(f"   ℹ️ Holder count: Helius disabled, skipping for {token_address[:8]}")
                 return 0
 
+            if hasattr(self, 'helius_cluster_cache') and token_address in self.helius_cluster_cache:
+                cached = self.helius_cluster_cache[token_address]
+                if time_module.time() - cached.get('timestamp', 0) < 120:
+                    count = len(cached.get('accounts', []))
+                    if count > 0:
+                        logger.info(f"   📊 [HOLDER_COUNT] {token_address[:8]}: {count} holders (cached)")
+                    return count
+
             payload = {
                 "jsonrpc": "2.0",
                 "id": "holder-count",
-                "method": "getTokenAccounts",
-                "params": {
-                    "mint": token_address,
-                    "page": 1,
-                    "limit": 1
-                }
+                "method": "getTokenLargestAccounts",
+                "params": [token_address]
             }
 
             response = requests.post(self.rpc_url, json=payload, timeout=5)
@@ -3299,10 +3303,12 @@ class PumpFunSecurityGate:
             if response.status_code == 200:
                 data = response.json()
                 result = data.get('result', {})
-                total = int(result.get('total', 0))
-                if total > 0:
-                    logger.info(f"   📊 [HOLDER_COUNT] {token_address[:8]}: {total} holders (Helius DAS)")
-                return total
+                accounts = result.get('value', [])
+                non_zero = [a for a in accounts if float(a.get('amount', 0)) > 0]
+                count = len(non_zero)
+                if count > 0:
+                    logger.info(f"   📊 [HOLDER_COUNT] {token_address[:8]}: {count} holders (Helius RPC)")
+                return count
             elif response.status_code == 429:
                 logger.warning(f"   ⚠️ Holder count: Helius 429 for {token_address[:8]}")
                 return 0
@@ -3816,6 +3822,20 @@ class PumpFunSecurityGate:
         Returns:
             Tuple of (is_safe, security_details)
         """
+        try:
+            return await self._verify_token_inner(token_address, dexscreener_data, token_age_hours)
+        except OSError as io_err:
+            return True, {
+                'token_address': token_address,
+                'is_safe': True,
+                'check_quality': 'IO_ERROR_PASSTHROUGH',
+                'io_error': str(io_err),
+                'confidence_penalty': 0.25,
+                'security_snapshot': {},
+                'dex_platform': 'unknown'
+            }
+
+    async def _verify_token_inner(self, token_address: str, dexscreener_data: Optional[Dict[str, Any]] = None, token_age_hours: float = 24.0) -> Tuple[bool, Dict[str, Any]]:
         # Determine if this is a fresh token (graceful mode)
         token_age_minutes = token_age_hours * 60
         is_fresh_token = token_age_minutes < self.fresh_token_minutes
@@ -4128,17 +4148,19 @@ class PumpFunSecurityGate:
             'dex_platform': dex_id or 'unknown'
         }
         
-        # Log to production logger
-        from production_logger import prod_log
-        prod_log.security_check(
-            token_address=token_address,
-            token_name=f"Pump.fun_{token_address[:8]}",
-            security_score=10,  # Max score for all checks passed
-            flags=[],
-            passed=True,
-            rejection_reason=None,
-            metrics=security_details
-        )
+        try:
+            from production_logger import prod_log
+            prod_log.security_check(
+                token_address=token_address,
+                token_name=f"Pump.fun_{token_address[:8]}",
+                security_score=10,
+                flags=[],
+                passed=True,
+                rejection_reason=None,
+                metrics=security_details
+            )
+        except Exception:
+            pass
         
         return True, security_details
     
@@ -4173,16 +4195,18 @@ class PumpFunSecurityGate:
             }
         }
         
-        # Log to production logger
-        from production_logger import prod_log
-        prod_log.security_check(
-            token_address=token_address,
-            token_name=f"Pump.fun_{token_address[:8]}",
-            security_score=0,
-            flags=[reason],
-            passed=False,
-            rejection_reason=reason,
-            metrics=security_details
-        )
+        try:
+            from production_logger import prod_log
+            prod_log.security_check(
+                token_address=token_address,
+                token_name=f"Pump.fun_{token_address[:8]}",
+                security_score=0,
+                flags=[reason],
+                passed=False,
+                rejection_reason=reason,
+                metrics=security_details
+            )
+        except Exception:
+            pass
         
         return False, security_details

@@ -2998,18 +2998,6 @@ class ChartAnalyzer:
                 avg_volume_all = np.mean([v for v in volumes if v > 0]) if any(v > 0 for v in volumes) else 1
                 vol_ratio = avg_vol / avg_volume_all if avg_volume_all > 0 else 1.0
                 
-                # T004 (Mar 2026): Dominant support score reform
-                # Old formula: (touch*25) + (reaction*2) + (vol*15) — single-touch bounce beat multi-touch structural
-                # Example: 1-touch 20% bounce 3xvol = 110; 3-touch 5% bounce 1xvol = 100 (wrong winner)
-                # New formula raises touch_count multiplier, adds time_spacing, reduces single-bounce sensitivity
-                # Example: 1-touch 20% bounce 3xvol = 90; 3-touch 5% bounce 1xvol spread=15 = 182.5 (correct winner)
-                dominance_score = (
-                    (touch_count * 40)              # Primary: market memory raised (was 25)
-                    + (avg_reaction * 1.5)          # Bounce magnitude reduced (was 2.0)
-                    + (min(vol_ratio, 2.0) * 10)    # Volume capped/reduced (was min(3.0)*15)
-                    + (time_spacing_score * 15)     # Time persistence: new component
-                )
-                
                 is_support = cluster_price < current_price
                 is_resistance = cluster_price > current_price
 
@@ -3030,11 +3018,18 @@ class ChartAnalyzer:
                 if len(indices) >= 2:
                     time_spread = (max(indices) - min(indices))
                     time_spacing_bonus = 0.5 if time_spread >= 10 else 0.0
-                    # Continuous score for dominance_score (capped at 3.0 — 30 candle spread = max)
                     time_spacing_score = min(time_spread / 10.0, 3.0)
                 else:
                     time_spacing_bonus = 0.0
                     time_spacing_score = 0.0
+
+                # T004 (Mar 2026): Dominant support score reform
+                dominance_score = (
+                    (touch_count * 40)
+                    + (avg_reaction * 1.5)
+                    + (min(vol_ratio, 2.0) * 10)
+                    + (time_spacing_score * 15)
+                )
 
                 # Failed break attempts: count instances where price briefly broke below
                 # cluster level but immediately closed back above (absorption behavior)

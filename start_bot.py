@@ -1232,12 +1232,14 @@ async def main():
                             # Pass DexScreener data AND token age for graceful mode
                             is_safe, security_details = await security_verifier.verify_token(token_address, token_data, token_age_hours)
                             
-                            # 📊 PRODUCTION LOGGING: Log security verification result
-                            if is_safe:
-                                prod_log.info('pumpfun_security_gate_pass', f'✅ Token {token_name} PASSED all 3 security checks', token_address=token_address, details=security_details)
-                            else:
-                                rejection_reason = security_details.get('rejection_reason', 'Unknown security failure')
-                                prod_log.error('pumpfun_security_gate_block', f'❌ Token {token_name} BLOCKED: {rejection_reason}', token_address=token_address, details=security_details)
+                            try:
+                                if is_safe:
+                                    prod_log.info('pumpfun_security_gate_pass', f'✅ Token {token_name} PASSED all 3 security checks', token_address=token_address, details=security_details)
+                                else:
+                                    rejection_reason = security_details.get('rejection_reason', 'Unknown security failure')
+                                    prod_log.error('pumpfun_security_gate_block', f'❌ Token {token_name} BLOCKED: {rejection_reason}', token_address=token_address, details=security_details)
+                            except Exception:
+                                pass
 
                             if not is_safe:
                                 # 🔧 FIX (Dec 5, 2025): Use actual rejection reason, not generic message
@@ -1424,39 +1426,49 @@ async def main():
                             
                             if mark_success:
                                 logger.info(f"✅ FIRST TIME DISCOVERY: {token_name} - Entry MC ${token_data.get('market_cap', 0):,.0f}")
-                                prod_log.token_discovered(
-                                    token_address=token_address,
-                                    token_name=token_name,
-                                    market_cap=token_data.get('market_cap', 0),
-                                    liquidity=token_data.get('liquidity', 0)
-                                )
-                                prod_log.database_write(
-                                    operation='mark_discovered',
-                                    token_address=token_address,
-                                    success=True,
-                                    details={'entry_price': token_data.get('price', 0), 'entry_mc': token_data.get('market_cap', 0)}
-                                )
+                                try:
+                                    prod_log.token_discovered(
+                                        token_address=token_address,
+                                        token_name=token_name,
+                                        market_cap=token_data.get('market_cap', 0),
+                                        liquidity=token_data.get('liquidity', 0)
+                                    )
+                                    prod_log.database_write(
+                                        operation='mark_discovered',
+                                        token_address=token_address,
+                                        success=True,
+                                        details={'entry_price': token_data.get('price', 0), 'entry_mc': token_data.get('market_cap', 0)}
+                                    )
+                                except Exception:
+                                    pass
                             else:
                                 logger.warning(f"⚠️ Failed to mark {token_name} as discovered (continuing anyway)")
-                                prod_log.database_write(
-                                    operation='mark_discovered',
-                                    token_address=token_address,
-                                    success=False,
-                                    details={'token_name': token_name}
-                                )
+                                try:
+                                    prod_log.database_write(
+                                        operation='mark_discovered',
+                                        token_address=token_address,
+                                        success=False,
+                                        details={'token_name': token_name}
+                                    )
+                                except Exception:
+                                    pass
+
+                        except OSError as io_err:
+                            import traceback
+                            logger.error(f"❌ Infrastructure I/O error for {token_name}: {io_err}")
+                            logger.error(f"   📋 Traceback: {traceback.format_exc()[-500:]}")
+                            logger.warning(f"⚠️ I/O error is infrastructure (not security) — short cooldown, will retry")
+                            continue
 
                         except Exception as e:
+                            import traceback
                             logger.error(f"❌ Security verification error for {token_name}: {e}")
-
-                            # 🚨 CRITICAL SECURITY FIX: REJECT ALL TOKENS WHEN SECURITY CHECK FAILS
-                            # This was the exact bug causing rugs like $Plasma, $MetaMask, $Back to pass!
-                            # Previous weak fallback only checked obvious names, letting sophisticated rugs through
+                            logger.error(f"   📋 Traceback: {traceback.format_exc()[-500:]}")
 
                             rejection_reason = f"Security verification failed with error: {str(e)[:100]} - BLOCKED for safety (zero tolerance for security failures)"
                             logger.error(f"🚫 SECURITY SYSTEM FAILURE BLOCK: {token_name} - {rejection_reason}")
                             rejection_tracker.log_rejection(token_data, "SECURITY_SYSTEM_FAILURE", rejection_reason)
 
-                            # BULLETPROOF: When security check fails, ALWAYS reject to prevent rugs
                             continue
 
                         # ENHANCED CHART ANALYSIS

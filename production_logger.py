@@ -70,9 +70,10 @@ class ProductionLogger:
             self._auto_cleanup()
                 
         except Exception as e:
-            # CRITICAL: Logging failures must not crash the bot
-            # Print to console but continue execution
-            print(f"⚠️ Production logger failed (non-fatal): {e}")
+            try:
+                print(f"⚠️ Production logger failed (non-fatal): {e}")
+            except Exception:
+                pass
     
     def _auto_cleanup(self):
         """
@@ -99,7 +100,10 @@ class ProductionLogger:
                     print(f"✅ Cleaned up {deleted_count} old production logs (>7 days)")
                     
         except Exception as e:
-            print(f"⚠️ Log cleanup failed (non-fatal): {e}")
+            try:
+                print(f"⚠️ Log cleanup failed (non-fatal): {e}")
+            except Exception:
+                pass
     
     def info(self, event_type, message, **kwargs):
         """Log INFO level event"""
