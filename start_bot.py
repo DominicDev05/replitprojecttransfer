@@ -1185,24 +1185,15 @@ async def main():
                         trend_direction = chart_analysis.get('trend_direction', 'neutral')
                         lifecycle_stage = chart_analysis.get('lifecycle_stage', 'unknown')
 
-                        # STRICT BLOCKING: Only block death spirals and extreme bearish at this stage
-                        # Let the 80/20 system in make_dual_mode_decision handle the rest
-                        if trend_direction == 'death_spiral' or trend_score <= -4:
-                            block_reason = f"Death spiral blocked - {trend_direction} (score: {trend_score})"
-                            logger.warning(f"💀 DEATH SPIRAL FILTER: {token_name} blocked - {block_reason}")
-                            rejection_tracker.log_rejection(token_data, "DEATH_SPIRAL_FILTER", block_reason, chart_analysis)
-                            processed_tokens.add(token_address)
-                            continue
+                        # Apr 2026: Chart trend pre-filter REMOVED.
+                        # Death spiral / bearish+decline scoring was over-blocking legit pullback tokens
+                        # before the AI agent could evaluate them. Downstream coverage:
+                        #   - AI agent: does its own 4-TF trend analysis → SKIP on bad timing
+                        #   - Legacy pipeline: Stage 1 lifecycle + BEARISH_TREND_STRUCTURE in entry_gates
+                        #   - Security gate: catches scams/rugs independently of chart pattern
+                        # Chart data is still collected and passed to downstream systems as context.
 
-                        # Enhanced chart blocking logic (existing safety checks)
-                        should_block, block_reason = chart_analyzer.should_block_signal(chart_analysis)
-                        if should_block:
-                            logger.warning(f"⚠️ CHART SAFETY FILTER: {token_name} blocked - {block_reason}")
-                            rejection_tracker.log_rejection(token_data, "CHART_SAFETY_FILTER", block_reason, chart_analysis)
-                            processed_tokens.add(token_address)
-                            continue
-
-                        # Log chart analysis for 80/20 system decision making
+                        # Log chart analysis for downstream decision making
                         is_bullish_trend = trend_direction in ['bullish', 'strong_bullish']
                         logger.info(f"📊 CHART ANALYSIS: {token_name} - {trend_direction} trend (score: {trend_score}, stage: {lifecycle_stage})")
                         logger.info(f"🎯 80/20 SYSTEM: {'✅ BULLISH' if is_bullish_trend else '⚠️ NON-BULLISH'} trend detected - passing to conviction scoring")

@@ -91,6 +91,13 @@ The pipeline separates three concerns: QUALITY, SAFETY, and TIMING.
 -   Mint/freeze authority checks
 -   Pump.fun origin verification, LP lock verification
 
+**Chart Trend Pre-Filter — REMOVED (Apr 2026):**
+-   Previously blocked tokens with `death_spiral` direction or `trend_score <= -4` before security gate
+-   Also ran `should_block_signal()` blocking peak_distance >80%, h1_change <-40%, lifecycle 'death'
+-   Removed because: over-blocking legit pullback tokens (bearish + 50% retrace = score -4 = killed)
+-   Downstream coverage: AI agent does independent 4-TF trend analysis; legacy Stage 1 has lifecycle blocking
+-   Chart analysis still runs and data is passed to AI agent / legacy pipeline as context
+
 **Stage 1 — Momentum/Lifecycle**:
 -   Token lifecycle classification (accumulation, breakout, distribution)
 -   Live regime classifier (blocks distribution/dead rebound)
