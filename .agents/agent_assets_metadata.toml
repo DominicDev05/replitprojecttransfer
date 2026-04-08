@@ -90,3 +90,9 @@ id = "KZrAi03OlW8tfHVF0oM2J"
 uri = "file://.local/holder_density_expert_email.md"
 type = "text"
 title = "Expert Email — Holder Density Rug Pull Fix"
+
+[[outputs]]
+id = "0Arb7UQk78AMi4UvRCutM"
+uri = "file://.local/security_stage_report.md"
+type = "text"
+title = "Security Stage — Full Implementation Report"
