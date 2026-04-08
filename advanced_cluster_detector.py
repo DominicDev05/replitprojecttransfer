@@ -681,13 +681,13 @@ class AdvancedClusterDetector:
 
         return {
             "single_cluster_block_pct": max(
-                0.10, min(0.25, 0.20 * combined)
+                0.15, min(0.30, 0.25 * combined)
             ),
             "combined_cluster_block_pct": max(
-                0.30, min(0.60, 0.40 * combined)
+                0.40, min(0.70, 0.50 * combined)
             ),
             "risk_score_block_threshold": max(
-                45, min(75, int(60 * combined))
+                60, min(85, int(70 * combined))
             ),
             "combined_multiplier": round(combined, 3),
             "age_factor": age_factor,
@@ -768,7 +768,6 @@ class AdvancedClusterDetector:
         should_block = (
             score >= block_threshold
             or (has_sold and cluster_pct >= single_block_pct)
-            or (cluster_pct >= 0.30 and score >= 45)
         )
 
         if score >= 80:

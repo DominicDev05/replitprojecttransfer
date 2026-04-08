@@ -2289,11 +2289,11 @@ class HolderConcentrationAnalyzer:
                 f"in one 10s window (of {len(sigs)} recent)"
             )
 
-            # Threshold raised 5 → 20 (Mar 2026):
+            # Threshold raised 5 → 20 → 35 (Apr 2026):
             # On Pump.fun, when a token appears on the discovery feed, 20-40 legitimate traders
-            # pile in simultaneously. A burst of 5 txs in 10s is completely normal organic behaviour.
-            # 20+ is still a meaningful signal of bot-coordinated launch buys.
-            if max_bucket_count >= 20:
+            # and sniper bots pile in simultaneously. Bursts of 30+ txs in 10s are normal for
+            # popular launches. 35+ indicates genuine bot-farm coordination beyond organic sniping.
+            if max_bucket_count >= 35:
                 block_result = SecurityCheckResponse(
                     result=CheckResult.BLOCK,
                     reason=f"COORDINATED_BUY: {max_bucket_count} transactions in a 10-second "

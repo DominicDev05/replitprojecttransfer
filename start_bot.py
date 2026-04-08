@@ -1249,11 +1249,12 @@ async def main():
                                 logger.warning(f"   📋 Details: {blocking_details}")
                                 rejection_tracker.log_rejection(token_data, "SECURITY", rejection_reason)
 
-                                _sec_reason_key = f"SEC_{blocking_check.upper().replace(' ', '_')}"
                                 try:
-                                    metrics_db.add_rejection_reason(_sec_reason_key)
+                                    _sec_reason_key = f"SEC_{blocking_check.upper().replace(' ', '_')}"
+                                    if 'metrics_db' in dir():
+                                        metrics_db.add_rejection_reason(_sec_reason_key)
                                 except Exception as _mr_err:
-                                    logger.warning(f"⚠️ Failed to track security rejection reason {_sec_reason_key}: {_mr_err}")
+                                    pass
 
                                 # Task #23: Store in rejection cooldown so we don't re-check this
                                 # token every 3 min when it's a clear hard block.

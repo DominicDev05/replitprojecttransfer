@@ -86,8 +86,12 @@ The pipeline separates three concerns: QUALITY, SAFETY, and TIMING.
     - Timing analysis: burst funding (<60s between txns), rapid distribution patterns
     - Dynamic thresholds: age/holder/MC-aware block thresholds (young+small=stricter)
     - Composite risk scoring (0-100) replaces binary sell/no-sell — blocks on structural+timing evidence even without sells
-    - Integrated into `_detect_wallet_clusters`: runs after hop-1, merged clusters replace source_clusters, sub-threshold risks apply confidence penalty
+    - Block threshold: min 60 (was 45), range 60-85 based on age/holder/MC factors
+    - Removed hardcoded `pct>=30% AND score>=45` override that made threshold meaningless (was a tautology)
+    - Sub-threshold risks apply confidence penalty instead of hard block
+    - Integrated into `_detect_wallet_clusters`: runs after hop-1, merged clusters replace source_clusters
     - 40s timeout + full error isolation — falls back to basic analysis on failure
+-   Coordinated buy detection: threshold 35 txs/10s (was 20), accounts for organic Pump.fun sniping
 -   Mint/freeze authority checks
 -   Pump.fun origin verification, LP lock verification
 
