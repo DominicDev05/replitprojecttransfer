@@ -268,6 +268,12 @@ async def collect_token_data(token_address, token_data, partial=False):
             'support_distance_pct': sr_data.get('support_distance_pct'),
             'resistance_distance_pct': sr_data.get('resistance_distance_pct'),
         },
+        'security': {
+            'confidence_penalty': token_data.get('security_confidence_penalty', 0),
+            'cluster_profiles': token_data.get('cluster_profiles', []),
+            'cluster_detection_failed': token_data.get('cluster_detection_failed', False),
+            'origin_confidence': token_data.get('origin_verification_confidence', 'high'),
+        },
         'candle_analysis': candle_analysis,
         'timeframe_trends': tf_trends,
         '_collection_ms': int((time.time() - start_time) * 1000),

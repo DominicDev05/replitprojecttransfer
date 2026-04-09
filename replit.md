@@ -46,6 +46,14 @@ Fallback mode: 3+ API errors in 10 min → routes ALL tokens through old pipelin
 The pipeline separates three concerns: QUALITY, SAFETY, and TIMING.
 
 **Pipeline 0 — Security Layer** (pre-Stage-1, still active in both modes):
+-   Cluster detection v3 (Apr 2026): hybrid block/penalty system
+    - HARD BLOCK only for extreme cases: single cluster ≥70%, OR 8+ wallets + selling, OR mega-cluster (3+ sources ≥70% combined + selling)
+    - PENALTY for everything else: scaled 5-45% based on cluster size, concentration %, and advanced risk score
+    - Structured cluster profiles passed to AI agent: cluster_score, cluster_type, wallets_involved, max_cluster_share, multi_hop_depth, severity
+    - AI prompt updated with SECURITY/CLUSTER RISK RULES for interpreting cluster data
+-   Pump.fun origin check v2 (Apr 2026): API 530 graceful handling
+    - When Pump.fun API returns 530 and token is on pumpswap (verified by DexScreener), allow with 15% confidence penalty
+    - Previous behavior: hard-block if token address didn't end in 'pump' — incorrect assumption
 -   Holder density v2 (Apr 2026): two-layer rug protection
     - Layer 1: Tiered density limits — MC<$100K: block >8/1K, MC<$250K: >6/1K, MC<$500K: >5/1K
     - Layer 1: Count limits — block at 2x expected max per MC tier (graduated tokens get 1.5x relaxation)

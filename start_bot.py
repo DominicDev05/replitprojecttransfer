@@ -1321,6 +1321,22 @@ async def main():
                                     security_confidence_penalty += sybil_mid_penalty
                                     token_data['security_confidence_penalty'] = security_confidence_penalty
 
+                                cluster_profiles = holders_details.get('cluster_profiles', [])
+                                if cluster_profiles:
+                                    token_data['cluster_profiles'] = cluster_profiles
+                                    _worst = max(cluster_profiles, key=lambda p: p.get('cluster_score', 0))
+                                    logger.info(f"📊 CLUSTER DATA FOR AI: {len(cluster_profiles)} clusters, worst: {_worst.get('severity','?')} ({_worst.get('max_cluster_share',0)}% share, score={_worst.get('cluster_score',0)})")
+
+                                origin_details = security_details.get('origin', {})
+                                if isinstance(origin_details, dict):
+                                    _origin_conf = origin_details.get('verification_confidence', 'high')
+                                    token_data['origin_verification_confidence'] = _origin_conf
+                                    _origin_penalty = origin_details.get('origin_confidence_penalty', 0)
+                                    if _origin_penalty > 0:
+                                        logger.warning(f"⚠️ ORIGIN PENALTY: -{_origin_penalty*100:.0f}% (API down, origin unverified)")
+                                        security_confidence_penalty += _origin_penalty
+                                        token_data['security_confidence_penalty'] = security_confidence_penalty
+
                                 # Task #27: Fresh wallet soft penalty (80%+ fresh wallets but not 100% confirmed)
                                 fresh_wallet_penalty = holders_details.get('fresh_wallet_penalty', 0)
                                 if fresh_wallet_penalty > 0:
