@@ -1,0 +1,232 @@
+📊 HOURLY REPORT
+⏰ 19:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+280 → 153 → 0 → 0 AI → 0 signals
+Security pass: 0/153 (0%) | AI→Signal: 0/0
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT — no evaluations this hour
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 20:00
+📊 HOURLY REPORT
+⏰ 20:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+388 → 135 → 0 → 0 AI → 0 signals
+Security pass: 0/135 (0%) | AI→Signal: 0/0
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT — no evaluations this hour
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 21:00
+📊 HOURLY REPORT
+⏰ 21:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+352 → 120 → 0 → 0 AI → 0 signals
+Security pass: 0/120 (0%) | AI→Signal: 0/0
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT — no evaluations this hour
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 22:00
+📊 HOURLY REPORT
+⏰ 22:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+338 → 129 → 0 → 0 AI → 0 signals
+Security pass: 0/129 (0%) | AI→Signal: 0/0
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT — no evaluations this hour
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 23:00
+📊 HOURLY REPORT
+⏰ 23:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+397 → 148 → 0 → 0 AI → 0 signals
+Security pass: 0/148 (0%) | AI→Signal: 0/0
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT — no evaluations this hour
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 00:00
+📊 HOURLY REPORT
+⏰ 00:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+340 → 121 → 0 → 0 AI → 0 signals
+Security pass: 0/121 (0%) | AI→Signal: 0/0
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT — no evaluations this hour
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 01:00
+📊 HOURLY REPORT
+⏰ 01:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+407 → 191 → 0 → 0 AI → 0 signals
+Security pass: 0/191 (0%) | AI→Signal: 0/0
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT — no evaluations this hour
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 02:00
+📊 HOURLY REPORT
+⏰ 02:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+347 → 160 → 0 → 0 AI → 0 signals
+Security pass: 0/160 (0%) | AI→Signal: 0/0
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT — no evaluations this hour
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 03:00
