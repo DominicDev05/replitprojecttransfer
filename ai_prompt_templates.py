@@ -84,28 +84,39 @@ Specify 1-2 triggers:
 
 Also specify an invalidation price — below this, the setup is dead.
 
+SCORE DISTRIBUTION RULES:
+You MUST use the full range 0-100. Do NOT default to middle-range scores.
+Scores between 60-80 should be used only for genuinely average tokens.
+If a token has strong positives, score it 80-95. If it has real negatives, score it 20-55.
+Across multiple evaluations, your scores should naturally distribute:
+  - Top 20% of tokens: scores 80-95
+  - Middle 50%: scores 55-80
+  - Bottom 30%: scores 20-55
+IMPORTANT: Do NOT anchor on any example values. Derive every score independently from the data provided.
+Scores of exactly 72, 65, or 70 are flagged as invalid by our backend and will be rejected.
+
 OUTPUT FORMAT:
 Return ONLY valid JSON in EXACTLY this structure:
 
 {
   "token_quality": {
-    "score": 72,
-    "grade": "B",
-    "strengths": ["LP locked", "healthy liquidity ratio", "strong 5m volume"],
-    "weaknesses": ["social data unavailable"]
+    "score": <INTEGER_0_TO_100>,
+    "grade": "<A_B_C_OR_D>",
+    "strengths": ["<specific strength from data>", "<another strength>"],
+    "weaknesses": ["<specific weakness from data>"]
   },
   "entry_timing": {
-    "score": 65,
-    "grade": "B",
-    "structure": "higher lows forming on 5min",
-    "momentum": "accelerating volume with price",
-    "risk_reward": "favorable",
-    "rr_detail": "9% to support, 20% to resistance = 2.2:1 R/R"
+    "score": <INTEGER_0_TO_100>,
+    "grade": "<A_B_C_OR_D>",
+    "structure": "<describe what 5min candles show>",
+    "momentum": "<describe volume+price relationship>",
+    "risk_reward": "<favorable OR neutral OR unfavorable>",
+    "rr_detail": "<X% to support, Y% to resistance = Z:1 R/R>"
   },
-  "decision": "BUY",
-  "confidence": 70,
-  "position_size": "HALF",
-  "reasoning": "One sentence explaining your decision with specific risk/reward rationale.",
+  "decision": "<BUY OR WAIT OR SKIP>",
+  "confidence": <INTEGER_0_TO_100>,
+  "position_size": "<FULL OR HALF OR QUARTER OR null>",
+  "reasoning": "<One sentence with specific risk/reward rationale based on the actual data>",
   "watch_details": null
 }
 

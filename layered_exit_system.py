@@ -2179,6 +2179,16 @@ class LayeredExitSystem:
         if layer1.triggered:
             return self._create_result(layer1, layer_decisions, token_address, current_roi, chart_analysis)
         
+        momentum_decay = self._evaluate_momentum_decay_exit(
+            token_name, token_address, current_roi, peak_roi,
+            chart_analysis, technical_context, tracking_state
+        )
+        if momentum_decay is not None:
+            layer_decisions.append(momentum_decay)
+            self._log_layer_decision(token_name, momentum_decay)
+            if momentum_decay.triggered:
+                return self._create_result(momentum_decay, layer_decisions, token_address, current_roi, chart_analysis)
+
         layer2 = self._evaluate_layer2_contextual(
             token_name, current_roi, peak_roi, drawdown_from_peak,
             chart_analysis, technical_context, tracking_state
@@ -3102,6 +3112,101 @@ class LayeredExitSystem:
             bypass_hold=False
         )
     
+    def _evaluate_momentum_decay_exit(
+        self,
+        token_name: str,
+        token_address: str,
+        current_roi: float,
+        peak_roi: float,
+        chart_analysis: Dict[str, Any],
+        technical_context: Dict[str, Any],
+        tracking_state: Any
+    ) -> Optional[LayerDecision]:
+        """
+        MOMENTUM DECAY EXIT (Apr 2026)
+        
+        Catches tokens that pumped and are now stalling with dying volume.
+        This exits BEFORE support breaks — the key pattern that killed trades
+        like Low-Key (+31% peak → -23.7% final) and IRyS (+5% → -24.5%).
+        
+        Trigger conditions (ALL must be true):
+        1. Token has pumped (peak_roi >= 10%)
+        2. Currently in profit or small loss (ROI > -5%)
+        3. Volume dropped 30%+ from recent average
+        4. Price stalling (<3% movement over recent candles)
+        
+        Action: Force exit 50% of remaining position.
+        Only fires once per token.
+        """
+        if not hasattr(self, '_momentum_decay_fired'):
+            self._momentum_decay_fired = set()
+
+        if token_address in self._momentum_decay_fired:
+            return None
+
+        if peak_roi < 10.0:
+            return None
+
+        if current_roi < -5.0:
+            return None
+
+        drawdown = peak_roi - current_roi
+        if drawdown < 3.0:
+            return None
+
+        candles = chart_analysis.get('candles', []) if chart_analysis else []
+        candles = [c for c in candles if isinstance(c, dict)] if isinstance(candles, list) else []
+
+        if len(candles) < 6:
+            return None
+
+        recent_3 = candles[-3:]
+        prior_3 = candles[-6:-3]
+
+        recent_vol = sum(c.get('volume', 0) for c in recent_3)
+        prior_vol = sum(c.get('volume', 0) for c in prior_3)
+
+        if prior_vol <= 0:
+            return None
+
+        vol_change_pct = ((recent_vol - prior_vol) / prior_vol) * 100
+
+        if vol_change_pct > -30:
+            return None
+
+        recent_closes = [c.get('close', 0) for c in recent_3 if c.get('close', 0) > 0]
+        if len(recent_closes) < 2:
+            return None
+
+        price_range_pct = 0
+        if min(recent_closes) > 0:
+            price_range_pct = ((max(recent_closes) - min(recent_closes)) / min(recent_closes)) * 100
+
+        if price_range_pct > 3.0:
+            return None
+
+        self._momentum_decay_fired.add(token_address)
+
+        logger.warning(
+            f"⚡ [{token_name}] MOMENTUM DECAY EXIT: Peak ROI +{peak_roi:.1f}%, "
+            f"current +{current_roi:.1f}%, volume dropped {vol_change_pct:.0f}%, "
+            f"price stalling ({price_range_pct:.1f}% range) → selling 50%"
+        )
+
+        return LayerDecision(
+            layer=ExitLayer.LAYER2_CONTEXTUAL,
+            action=ExitAction.TP50,
+            triggered=True,
+            signals_fired=[
+                f"MOMENTUM_DECAY: volume {vol_change_pct:.0f}% (3-candle vs prior 3)",
+                f"PRICE_STALL: {price_range_pct:.1f}% range over last 3 candles",
+                f"DRAWDOWN: peak +{peak_roi:.1f}% → current +{current_roi:.1f}%",
+            ],
+            reason=f"MOMENTUM DECAY: Volume collapsed {vol_change_pct:.0f}% + price stalling at +{current_roi:.1f}% (peak was +{peak_roi:.1f}%) → TP50% before support breaks",
+            bypass_hold=True,
+            exit_percent=50.0,
+        )
+
     def _evaluate_layer2_contextual(
         self,
         token_name: str,

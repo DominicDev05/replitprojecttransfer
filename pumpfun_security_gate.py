@@ -2778,7 +2778,31 @@ class HolderConcentrationAnalyzer:
                         }
                     )
 
+                is_medium_cluster_selling = False
                 if not is_extreme and not (is_large_coordinated and cluster_has_sold):
+                    if cluster_pct >= 0.40 and not cluster_has_sold:
+                        cluster_has_sold = await self._check_cluster_has_sold(token_address, wallets)
+                    if cluster_pct >= 0.40 and cluster_has_sold and len(wallets) >= 2:
+                        is_medium_cluster_selling = True
+                        cluster_profile['cluster_type'] = 'medium_cluster_selling'
+                        cluster_profile['severity'] = 'critical'
+                        logger.error(f"🚨 MEDIUM CLUSTER + SELLS: {token_address[:8]} - {len(wallets)} wallets, {cluster_pct:.1%}, 2+ wallets selling")
+                        logger.error(f"🚨 HARD BLOCK — medium cluster (≥40%) with active selling detected")
+                        return SecurityCheckResponse(
+                            result=CheckResult.BLOCK,
+                            reason="medium_cluster_with_sells",
+                            details={
+                                'cluster_size': len(wallets),
+                                'cluster_percentage': cluster_pct,
+                                'source_wallet': source,
+                                'clustered_wallets': wallets,
+                                'cluster_has_sold': True,
+                                'cluster_profile': cluster_profile,
+                                'risk': f'{len(wallets)} wallets holding {cluster_pct:.1%} with active selling'
+                            }
+                        )
+
+                if not is_extreme and not (is_large_coordinated and cluster_has_sold) and not is_medium_cluster_selling:
                     if cluster_pct >= 0.50:
                         if len(wallets) >= 8:
                             _penalty = 0.40

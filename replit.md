@@ -40,14 +40,16 @@ Fallback mode: 3+ API errors in 10 min → routes ALL tokens through old pipelin
 **Post-AI Gates:** Min quality 55, min confidence 50.
 **Position Sizing:** FULL (both≥75), HALF (both≥55, one<75), QUARTER (marginal).
 **Multi-TF Rules (v1.1):** Age-aware — young tokens (<4h) get relaxed 1h/4h caps; unknown TFs ignored; null holder/social data treated as neutral.
+**Anti-Anchoring (v1.2, Apr 2026):** Prompt uses placeholders instead of numeric examples. Score distribution rules enforce full 0-100 range. Backend guard detects scores of exactly 72/65/70 (old example values) and applies ±3 jitter. Anti-anchoring instruction explicitly forbids default scores.
 **Cost:** ~$0.0004/call, ~$27/month at 85 calls/day.
 
 ### Legacy Pipeline Architecture (will be bypassed when USE_AI_AGENT=true)
 The pipeline separates three concerns: QUALITY, SAFETY, and TIMING.
 
 **Pipeline 0 — Security Layer** (pre-Stage-1, still active in both modes):
--   Cluster detection v3 (Apr 2026): hybrid block/penalty system
-    - HARD BLOCK only for extreme cases: single cluster ≥70%, OR 8+ wallets + selling, OR mega-cluster (3+ sources ≥70% combined + selling)
+-   Cluster detection v4 (Apr 2026): hybrid block/penalty system with medium-cluster sell-check
+    - HARD BLOCK for extreme cases: single cluster ≥70%, OR 8+ wallets + selling, OR mega-cluster (3+ sources ≥70% combined + selling)
+    - HARD BLOCK for medium clusters: cluster ≥40% with 2+ wallets actively selling (Apr 2026 addition — catches Kai Ken / Happy Horse style rugs)
     - PENALTY for everything else: scaled 5-45% based on cluster size, concentration %, and advanced risk score
     - Structured cluster profiles passed to AI agent: cluster_score, cluster_type, wallets_involved, max_cluster_share, multi_hop_depth, severity
     - AI prompt updated with SECURITY/CLUSTER RISK RULES for interpreting cluster data
@@ -131,7 +133,8 @@ The pipeline separates three concerns: QUALITY, SAFETY, and TIMING.
 -   **Ignition Engine**: Identifies tokens poised to pump using an "Ignition Score."
 -   **AI Learning & Chart Analysis**: ChartAnalyzer with 25 sub-factors, BullishPatternDetector for chart patterns and pressure score.
 -   **Regime Guard Authority Layer**: Top-level exit authority, enforcing 100% sells for defensive exits.
--   **Three-Layer Exit Architecture**: ROI Autopilot, Anticipatory Exit, Contextual Exit, Defensive Exit with Hybrid Stop-Loss.
+-   **Three-Layer Exit Architecture**: ROI Autopilot, Anticipatory Exit, Momentum Decay Exit, Contextual Exit, Defensive Exit with Hybrid Stop-Loss.
+-   **Momentum Decay Exit** (Apr 2026): Fires between Anticipatory and Contextual layers. Detects post-pump stalling (volume -30%+ AND price <3% range over 3 candles) and forces 50% exit before support breaks. Only fires once per token. Requires peak ROI ≥10% and drawdown ≥3% from peak.
 -   **Hybrid Stop-Loss System**: 3-mode context-aware (Hard Stop, Behavior-Based, Structural Exits).
 -   **Watchlist System**: Continuous token monitoring for setups developing over time.
 -   **Conviction-Based Position Sizing**: Position size scales with conviction and holder distribution.

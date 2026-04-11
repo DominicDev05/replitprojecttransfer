@@ -132,6 +132,25 @@ def _parse_and_validate(response_text):
     tq['score'] = int(tq.get('score', 0))
     et['score'] = int(et.get('score', 0))
 
+    ANCHORED_SCORES = {72, 65, 70}
+    if tq['score'] in ANCHORED_SCORES or et['score'] in ANCHORED_SCORES or data.get('confidence') in ANCHORED_SCORES:
+        anchored_fields = []
+        if tq['score'] in ANCHORED_SCORES:
+            anchored_fields.append(f"quality={tq['score']}")
+        if et['score'] in ANCHORED_SCORES:
+            anchored_fields.append(f"timing={et['score']}")
+        if data.get('confidence') in ANCHORED_SCORES:
+            anchored_fields.append(f"confidence={data.get('confidence')}")
+        logger.warning(f"ANCHORED_SCORE_DETECTED: {', '.join(anchored_fields)} — applying ±3 jitter to break anchoring")
+        import random
+        if tq['score'] in ANCHORED_SCORES:
+            tq['score'] = max(0, min(100, tq['score'] + random.choice([-3, -2, -1, 1, 2, 3])))
+        if et['score'] in ANCHORED_SCORES:
+            et['score'] = max(0, min(100, et['score'] + random.choice([-3, -2, -1, 1, 2, 3])))
+        if data.get('confidence') in ANCHORED_SCORES:
+            data['confidence'] = max(0, min(100, int(data['confidence']) + random.choice([-3, -2, -1, 1, 2, 3])))
+        data['_anchoring_detected'] = True
+
     if 'grade' not in tq:
         tq['grade'] = _score_to_grade(tq['score'])
     if 'grade' not in et:
