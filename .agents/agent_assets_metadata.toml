@@ -96,3 +96,9 @@ id = "0Arb7UQk78AMi4UvRCutM"
 uri = "file://.local/security_stage_report.md"
 type = "text"
 title = "Security Stage — Full Implementation Report"
+
+[[outputs]]
+id = "RZw7XA913HmLWDrMbs3zc"
+uri = "file://expert_analysis_email.md"
+type = "text"
+title = "Expert Analysis — AI Scoring Bug + TP Strategy + Cluster Tuning"
