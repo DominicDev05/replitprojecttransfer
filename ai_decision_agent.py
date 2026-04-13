@@ -173,6 +173,18 @@ def _parse_and_validate(response_text):
     if data['decision'] == 'BUY' and not data.get('position_size'):
         data['position_size'] = 'QUARTER'
 
+    VALID_TP_MODES = {'SCALP', 'SWING', 'RUNNER'}
+    raw_tp_mode = str(data.get('tp_mode', '')).upper().strip()
+    if raw_tp_mode in VALID_TP_MODES:
+        data['tp_mode'] = raw_tp_mode
+    else:
+        data['tp_mode'] = 'SWING'
+
+    if data['tp_mode'] == 'RUNNER':
+        if tq['score'] < 75 or et['score'] < 65:
+            logger.warning(f"TP_MODE_OVERRIDE: RUNNER downgraded to SWING (quality={tq['score']}<75 or timing={et['score']}<65)")
+            data['tp_mode'] = 'SWING'
+
     if data['decision'] == 'WAIT':
         wd = data.get('watch_details')
         if not wd:

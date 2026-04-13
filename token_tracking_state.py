@@ -115,6 +115,8 @@ class TrackingState:
     # Feb 26, 2026: Position Confidence Tier (LOW / MEDIUM / HIGH) — drives exit sensitivity
     position_confidence: str = "MEDIUM"  # Derived from conviction score + entry structure quality
     
+    ai_tp_mode: str = "SWING"  # Apr 2026: AI-selected TP mode (SCALP/SWING/RUNNER) — set at entry
+    
     # 🔧 Jan 21, 2026: FAILSAFE ordering guard - MODE must evaluate before FAILSAFE can fire
     mode_evaluated_this_tick: bool = False  # Reset at start of each monitoring cycle
     current_stop_mode: str = "MODE_B_SOFT"  # Last known stop mode from LayeredExitSystem

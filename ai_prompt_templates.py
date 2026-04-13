@@ -3,7 +3,7 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-PROMPT_VERSION = "v1.1"
+PROMPT_VERSION = "v1.3"
 
 SYSTEM_PROMPT = """You are a memecoin entry analyst for Solana Pump.fun tokens.
 
@@ -74,6 +74,40 @@ POSITION SIZING:
 - HALF: Both scores >= 55, at least one < 75
 - QUARTER: Minimum threshold met but marginal setup
 
+TAKE-PROFIT MODE SELECTION (required for BUY and WAIT decisions):
+You MUST classify the expected trade type. This determines how aggressively we take profits.
+
+SCALP — Quick bounce or range-bound play. Use when:
+- Price is bouncing off support with resistance clearly above (ceiling visible)
+- Higher timeframes (1h, 4h) are bearish or choppy — this is a counter-trend bounce
+- Volume is low or declining — no fuel for a sustained move
+- Token is near resistance (<15% away) with no breakout volume
+- Social engagement is weak or absent
+- Expected move: 10-30%, then reversal likely
+SCALP means: grab quick profit, exit fast, tight stop-loss
+
+SWING — Standard trend continuation. Use when:
+- 5min shows higher lows and healthy structure
+- At least 15min is also bullish or neutral
+- Volume is moderate and steady (not exploding, not dying)
+- Clear support/resistance range with room to move
+- Token has decent holder count and some social activity
+- Expected move: 20-60% before exhaustion
+SWING means: balanced profit-taking at key levels, let moderate winners develop
+
+RUNNER — Strong breakout with multi-timeframe alignment. Use when:
+- 3+ timeframes are bullish or neutral (no bearish higher TFs)
+- Volume is expanding or significantly above average
+- Holder growth is positive
+- Strong social engagement or trending
+- Price structure shows breakout (above resistance with volume confirmation)
+- Expected move: 60-200%+
+RUNNER means: small early TPs, let the bulk ride with trailing stop
+
+IMPORTANT: Most Pump.fun tokens are SCALP or SWING. RUNNER should be rare (<20% of BUY signals).
+If higher timeframes are bearish, the token is almost always SCALP regardless of 5min structure.
+Do NOT default to SWING — actively evaluate the setup type.
+
 WAIT TRIGGERS (required when decision = WAIT):
 Specify 1-2 triggers:
 - breakout_above: price closes above [price] with volume confirmation
@@ -114,6 +148,7 @@ Return ONLY valid JSON in EXACTLY this structure:
     "rr_detail": "<X% to support, Y% to resistance = Z:1 R/R>"
   },
   "decision": "<BUY OR WAIT OR SKIP>",
+  "tp_mode": "<SCALP OR SWING OR RUNNER>",
   "confidence": <INTEGER_0_TO_100>,
   "position_size": "<FULL OR HALF OR QUARTER OR null>",
   "reasoning": "<One sentence with specific risk/reward rationale based on the actual data>",
@@ -158,6 +193,7 @@ OUTPUT_SCHEMA = {
             "required": ["score", "grade", "structure", "momentum", "risk_reward"]
         },
         "decision": {"type": "string", "enum": ["BUY", "WAIT", "SKIP"]},
+        "tp_mode": {"type": ["string", "null"], "enum": ["SCALP", "SWING", "RUNNER", None]},
         "confidence": {"type": "integer", "minimum": 0, "maximum": 100},
         "position_size": {"type": ["string", "null"], "enum": ["FULL", "HALF", "QUARTER", None]},
         "reasoning": {"type": "string"},

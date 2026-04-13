@@ -2639,7 +2639,8 @@ class TokenMonitoringManager:
         signal_category: str = "UNKNOWN",  # 🔥 Dec 2, 2025: Add signal_category for AI learning
         ai_confidence: float = 0,
         initial_stop_mode: str = None,  # 🔥 Jan 26, 2026: Allow forcing stop mode (e.g., MODE_B for DEDE buys)
-        position_confidence: str = 'MEDIUM'  # 🆕 T004 Feb 26, 2026: Entry quality confidence tier (HIGH/MEDIUM/LOW)
+        position_confidence: str = 'MEDIUM',  # 🆕 T004 Feb 26, 2026: Entry quality confidence tier (HIGH/MEDIUM/LOW)
+        ai_tp_mode: str = 'SWING'  # Apr 2026: AI-selected TP mode (SCALP/SWING/RUNNER)
     ) -> bool:
         """Start monitoring a new token after buy signal"""
         try:
@@ -2681,6 +2682,10 @@ class TokenMonitoringManager:
             
             logger.info(f"🆔 Started monitoring session {session_id[:8]}... for {symbol}")
             
+            if ai_tp_mode in ('SCALP', 'SWING', 'RUNNER'):
+                state.ai_tp_mode = ai_tp_mode
+                logger.info(f"🎯 [TP MODE] {symbol}: AI-selected TP mode = {ai_tp_mode}")
+
             # 🔥 Jan 26, 2026: Set initial stop mode if provided (e.g., MODE_B for DEDE deferred buys)
             if initial_stop_mode:
                 state.current_stop_mode = initial_stop_mode

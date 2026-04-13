@@ -39,6 +39,13 @@ Fallback mode: 3+ API errors in 10 min → routes ALL tokens through old pipelin
 **Decision Matrix (v1.1):** Quality≥55 AND Timing≥50→BUY; Quality≥55 AND Timing 35-49→WAIT; else→SKIP.
 **Post-AI Gates:** Min quality 55, min confidence 50.
 **Position Sizing:** FULL (both≥75), HALF (both≥55, one<75), QUARTER (marginal).
+**TP Mode System (v1.3, Apr 2026):** AI assigns SCALP/SWING/RUNNER per token at entry.
+-   SCALP: +10/+20/+30% TP ladder, -12% hard stop (quick flips, weak structure)
+-   SWING: +20/+40/+60/+80% TP ladder, -18% hard stop (default, balanced)
+-   RUNNER: +30/+60/+100/+150/+200% TP ladder, -15% hard stop → breakeven after TP1 (strong momentum)
+-   RUNNER guardrail: quality≥75 AND timing≥65 required, else downgraded to SWING
+-   Exit percentages per TP level modulated by momentum score (strong momentum → take less)
+-   TP mode stored in `TrackingState.ai_tp_mode`, displayed in Telegram buy signal
 **Multi-TF Rules (v1.1):** Age-aware — young tokens (<4h) get relaxed 1h/4h caps; unknown TFs ignored; null holder/social data treated as neutral.
 **Anti-Anchoring (v1.2, Apr 2026):** Prompt uses placeholders instead of numeric examples. Score distribution rules enforce full 0-100 range. Backend guard detects scores of exactly 72/65/70 (old example values) and applies ±3 jitter. Anti-anchoring instruction explicitly forbids default scores.
 **Cost:** ~$0.0004/call, ~$27/month at 85 calls/day.

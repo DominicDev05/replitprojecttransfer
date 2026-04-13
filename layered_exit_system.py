@@ -464,6 +464,45 @@ class LayeredExitSystem:
         
         # Default thresholds (fallback)
         self.autopilot_thresholds = self.mode_b_thresholds
+
+        self.scalp_thresholds = {
+            10:  {'action': ExitAction.TP_DYNAMIC, 'cumulative': 30, 'tp_number': 1},
+            20:  {'action': ExitAction.TP_DYNAMIC, 'cumulative': 70, 'tp_number': 2},
+            30:  {'action': ExitAction.TP_DYNAMIC, 'cumulative': 90, 'tp_number': 3},
+        }
+
+        self.swing_thresholds = {
+            20:  {'action': ExitAction.TP_DYNAMIC, 'cumulative': 25, 'tp_number': 1},
+            40:  {'action': ExitAction.TP_DYNAMIC, 'cumulative': 50, 'tp_number': 2},
+            60:  {'action': ExitAction.TP_DYNAMIC, 'cumulative': 70, 'tp_number': 3},
+            80:  {'action': ExitAction.TP_DYNAMIC, 'cumulative': 85, 'tp_number': 4},
+        }
+
+        self.runner_thresholds = {
+            30:  {'action': ExitAction.TP_DYNAMIC, 'cumulative': 15, 'tp_number': 1},
+            60:  {'action': ExitAction.TP_DYNAMIC, 'cumulative': 30, 'tp_number': 2},
+            100: {'action': ExitAction.TP_DYNAMIC, 'cumulative': 45, 'tp_number': 3},
+            150: {'action': ExitAction.TP_DYNAMIC, 'cumulative': 60, 'tp_number': 4},
+            200: {'action': ExitAction.TP_DYNAMIC, 'cumulative': 75, 'tp_number': 5},
+        }
+
+        self._tp_mode_map = {
+            'SCALP': self.scalp_thresholds,
+            'SWING': self.swing_thresholds,
+            'RUNNER': self.runner_thresholds,
+        }
+
+        self._tp_mode_exit_pcts = {
+            'SCALP': {1: 30, 2: 40, 3: 20},
+            'SWING': {1: 25, 2: 25, 3: 20, 4: 15},
+            'RUNNER': {1: 15, 2: 15, 3: 15, 4: 15, 5: 15},
+        }
+
+        self._tp_mode_stop_config = {
+            'SCALP': {'hard_stop': -12.0, 'post_tp_trail': -10.0},
+            'SWING': {'hard_stop': -18.0, 'post_tp_trail': -12.0},
+            'RUNNER': {'hard_stop': -15.0, 'post_tp_trail': -10.0, 'breakeven_after_tp1': True},
+        }
         
         # 🔥 Jan 9, 2026: Relaxed anticipatory signals at lower ROI ranges
         # Since we now take profits earlier, we can be more aggressive with anticipatory exits
@@ -1037,7 +1076,11 @@ class LayeredExitSystem:
         # MODE_A: HARD STOP (weak token)
         # =========================================================================
         if stop_mode == StopMode.MODE_A_HARD:
-            hard_stop = self.hybrid_stop_config['mode_a_threshold']  # -15%
+            _ai_tp = getattr(tracking_state, 'ai_tp_mode', None) if tracking_state else None
+            if _ai_tp and _ai_tp in self._tp_mode_stop_config:
+                hard_stop = self._tp_mode_stop_config[_ai_tp]['hard_stop']
+            else:
+                hard_stop = self.hybrid_stop_config['mode_a_threshold']  # -15%
             
             if current_roi <= hard_stop:
                 logger.warning(f"🔴 [MODE_A] {token_name}: HARD STOP HIT at ROI {current_roi:.1f}% <= {hard_stop}%")
@@ -2155,12 +2198,14 @@ class LayeredExitSystem:
         else:
             # Non-MODE_C tokens (MODE_A/MODE_B): standard autopilot TP schedule
             # 🔥 Jan 23, 2026: Pass stop_mode for MODE-aware TP thresholds
+            _tp_mode = getattr(tracking_state, 'ai_tp_mode', None) if tracking_state else None
             layer0 = self._evaluate_layer0_autopilot(
                 token_name, current_roi, max_roi, cumulative_tp_pct, stop_mode,
                 chart_analysis=chart_analysis,
                 token_address=token_address,
                 entry_price=entry_price,
-                state=tracking_state
+                state=tracking_state,
+                tp_mode=_tp_mode
             )
         
         layer_decisions.append(layer0)
@@ -2413,7 +2458,8 @@ class LayeredExitSystem:
         chart_analysis: Dict[str, Any] = None,
         token_address: str = None,
         entry_price: float = 0,
-        state=None
+        state=None,
+        tp_mode: str = None
     ) -> LayerDecision:
         """
         Layer 0: ROI Autopilot - Hard guarantees (non-negotiable)
@@ -2457,8 +2503,11 @@ class LayeredExitSystem:
                             bypass_hold=False
                         )
         
-        # 🔥 Jan 23, 2026: Select thresholds based on stop_mode
-        if stop_mode == StopMode.MODE_A_HARD:
+        if tp_mode and tp_mode in self._tp_mode_map:
+            thresholds = self._tp_mode_map[tp_mode]
+            mode_name = f"TP_{tp_mode}"
+            logger.debug(f"   [{token_name}] Using AI TP mode: {tp_mode}")
+        elif stop_mode == StopMode.MODE_A_HARD:
             thresholds = self.mode_a_thresholds
             mode_name = "MODE_A"
         elif stop_mode == StopMode.MODE_C_TRAILING:
@@ -2600,14 +2649,23 @@ class LayeredExitSystem:
             signals.append(f"[{mode_name}] ROI {current_roi:.0f}% >= {roi_threshold}% threshold (TP{tp_level}, fires={fires_so_far})")
 
             if action == ExitAction.TP_DYNAMIC:
-                # T001 (Mar 2026): DYNAMIC ALLOCATION — exit % set by momentum score
                 momentum = self._compute_momentum_score(chart_analysis or {}, current_roi, state)
                 score = momentum.get('score', 35)
                 reasoning = momentum.get('reasoning', 'no data')
-                # Map score → exit percentage (higher score = stronger momentum = take less)
-                _score_map = sorted([(75, 8), (55, 15), (35, 22), (15, 30), (0, 40)], reverse=True)
-                exit_pct = next((pct for threshold, pct in _score_map if score >= threshold), 60)
-                dynamic_reason = f"DYNAMIC_TP{tp_level}: score={score} ({reasoning}) → {exit_pct}% exit"
+
+                if tp_mode and tp_mode in self._tp_mode_exit_pcts:
+                    base_pct = self._tp_mode_exit_pcts[tp_mode].get(tp_number, 20)
+                    if score >= 75:
+                        exit_pct = max(8, int(base_pct * 0.5))
+                    elif score >= 55:
+                        exit_pct = max(10, int(base_pct * 0.7))
+                    else:
+                        exit_pct = base_pct
+                    dynamic_reason = f"TP_{tp_mode}_TP{tp_level}: score={score} ({reasoning}) → {exit_pct}% exit (base={base_pct}%)"
+                else:
+                    _score_map = sorted([(75, 8), (55, 15), (35, 22), (15, 30), (0, 40)], reverse=True)
+                    exit_pct = next((pct for threshold, pct in _score_map if score >= threshold), 60)
+                    dynamic_reason = f"DYNAMIC_TP{tp_level}: score={score} ({reasoning}) → {exit_pct}% exit"
                 exit_label = f"DYNAMIC_SKIM ({exit_pct}%)"
                 logger.info(f"🎯 [AUTOPILOT/{mode_name}] {token_name}: TP{tp_level} triggered at ROI +{current_roi:.0f}% → {exit_label} | {reasoning}")
                 if state is not None:

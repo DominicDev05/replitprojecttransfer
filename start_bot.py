@@ -1756,6 +1756,7 @@ async def main():
                                     token_data['ai_timing_score'] = timing_score
                                     token_data['ai_timing_grade'] = timing_grade
                                     token_data['ai_risk_reward'] = ai_result.get('entry_timing', {}).get('risk_reward', '') if isinstance(ai_result.get('entry_timing'), dict) else ai_result.get('risk_reward', '')
+                                    token_data['ai_tp_mode'] = ai_result.get('tp_mode', 'SWING')
                                     token_data['entry_gate_failed'] = False
                                     token_data['entry_gate_hard_block'] = False
 
@@ -1874,7 +1875,8 @@ async def main():
                                                     signal_type=signal_type,
                                                     signal_category=signal_category,
                                                     ai_confidence=final_confidence,
-                                                    position_confidence=_position_confidence
+                                                    position_confidence=_position_confidence,
+                                                    ai_tp_mode=token_data.get('ai_tp_mode', 'SWING')
                                                 )
                                                 if monitoring_started:
                                                     logger.info(f"✅ AI monitoring ACTIVE for {token_name}")
