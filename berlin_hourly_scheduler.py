@@ -390,6 +390,18 @@ class BerlinHourlyScheduler:
             _ai_buys = stats.get('ai_agent_buys', 0)
             _ai_waits = stats.get('ai_agent_waits', 0)
             _ai_skips = stats.get('ai_agent_skips', 0)
+            _tp_scalp = stats.get('ai_tp_mode_scalp', 0)
+            _tp_swing = stats.get('ai_tp_mode_swing', 0)
+            _tp_runner = stats.get('ai_tp_mode_runner', 0)
+            _tp_total = _tp_scalp + _tp_swing + _tp_runner
+            _tp_dist = ""
+            if _tp_total > 0:
+                _tp_dist = (
+                    f"\n📊 TP Modes: ⚡SCALP {_tp_scalp} | 📈SWING {_tp_swing} | 🚀RUNNER {_tp_runner}\n"
+                )
+                _dominant_pct = max(_tp_scalp, _tp_swing, _tp_runner) / _tp_total * 100
+                if _dominant_pct > 70:
+                    _tp_dist += f"  ⚠️ Dominant mode >70% — review diversity\n"
             defer_text = (
                 "🧬 AI PIPELINE FLOW (Stages 2-4 bypassed)\n\n"
                 f"Security passed:  {sec_passed} tokens\n"
@@ -398,6 +410,7 @@ class BerlinHourlyScheduler:
                 f"  🟡 WAIT: {_ai_waits}\n"
                 f"  🔴 SKIP: {_ai_skips}\n"
                 f"→ Signals sent:   {total_signals}\n"
+                f"{_tp_dist}"
             )
         else:
             defer_text = "🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)\n(counts = evaluation events — same token re-evaluated multiple times counts each time)\n\n"
@@ -1207,11 +1220,13 @@ class BerlinHourlyScheduler:
         """Log AI analysis to PostgreSQL (tracks all AI-analyzed tokens regardless of send status)"""
         metrics_db.increment_counter('ai_analyzed', 1)
 
-    def log_ai_agent_eval(self, decision: str):
+    def log_ai_agent_eval(self, decision: str, tp_mode: str = None):
         """Log AI agent evaluation decision (BUY/WAIT/SKIP) to PostgreSQL"""
         metrics_db.increment_counter('ai_agent_evals', 1)
         if decision == 'BUY':
             metrics_db.increment_counter('ai_agent_buys', 1)
+            if tp_mode:
+                metrics_db.increment_counter(f'ai_tp_mode_{tp_mode.lower()}', 1)
         elif decision == 'WAIT':
             metrics_db.increment_counter('ai_agent_waits', 1)
         elif decision == 'SKIP':

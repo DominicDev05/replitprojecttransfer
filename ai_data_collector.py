@@ -196,6 +196,79 @@ async def _fetch_social_data(token_data):
         return None
 
 
+def _compute_mode_signals(tf_trends, candle_analysis, sr_data):
+    try:
+        resistance_dist = sr_data.get('resistance_distance_pct')
+        volume_ratio = candle_analysis.get('volume_ratio') if candle_analysis else None
+
+        if resistance_dist is not None and resistance_dist < 0 and volume_ratio is not None and volume_ratio > 1.5:
+            breakout_detected = True
+        else:
+            breakout_detected = False
+
+        if resistance_dist is not None and resistance_dist > 0 and resistance_dist < 15:
+            near_resistance = True
+        else:
+            near_resistance = None if resistance_dist is None else False
+
+        alignment = 0
+        bearish_count = 0
+        for tf_name in ['5m', '15m', '1h', '4h']:
+            trend_info = tf_trends.get(tf_name, {})
+            trend = trend_info.get('trend', 'unknown')
+            if trend == 'unknown':
+                continue
+            if trend in ('bullish', 'neutral'):
+                alignment += 1
+            if trend == 'bearish':
+                bearish_count += 1
+
+        if volume_ratio is not None:
+            if volume_ratio > 1.3:
+                volume_trend = "expanding"
+            elif volume_ratio >= 0.7:
+                volume_trend = "steady"
+            else:
+                volume_trend = "declining"
+        else:
+            volume_trend = None
+
+        tf_5m = tf_trends.get('5m', {})
+        higher_lows = tf_5m.get('higher_lows', False)
+        lower_highs = tf_5m.get('lower_highs', False)
+        tf_5m_trend = tf_5m.get('trend', 'unknown')
+
+        if tf_5m_trend == 'unknown':
+            structure_type = "unknown"
+        elif higher_lows and not lower_highs:
+            structure_type = "higher_lows"
+        elif lower_highs and not higher_lows:
+            structure_type = "lower_highs"
+        elif higher_lows and lower_highs:
+            structure_type = "range"
+        else:
+            structure_type = "no_structure"
+
+        return {
+            'breakout_detected': breakout_detected,
+            'near_resistance': near_resistance,
+            'multi_tf_alignment': alignment,
+            'multi_tf_bearish_count': bearish_count,
+            'volume_trend': volume_trend,
+            'structure_type': structure_type,
+        }
+    except Exception as e:
+        logger.warning(f"Mode signals computation failed: {e}")
+        return {
+            'breakout_detected': False,
+            'near_resistance': None,
+            'multi_tf_alignment': 0,
+            'multi_tf_bearish_count': 0,
+            'volume_trend': None,
+            'structure_type': "unknown",
+        }
+
+
 async def collect_token_data(token_address, token_data, partial=False):
     start_time = time.time()
 
@@ -229,6 +302,8 @@ async def collect_token_data(token_address, token_data, partial=False):
 
     closes_5m = [c.get('close', c.get('c', 0)) for c in candles_5m] if candles_5m else []
     rsi = _calculate_rsi_simple(closes_5m)
+
+    mode_signals = _compute_mode_signals(tf_trends, candle_analysis, sr_data)
 
     data_packet = {
         'token': {
@@ -276,6 +351,7 @@ async def collect_token_data(token_address, token_data, partial=False):
         },
         'candle_analysis': candle_analysis,
         'timeframe_trends': tf_trends,
+        'mode_signals': mode_signals,
         '_collection_ms': int((time.time() - start_time) * 1000),
     }
 

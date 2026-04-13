@@ -75,38 +75,36 @@ POSITION SIZING:
 - QUARTER: Minimum threshold met but marginal setup
 
 TAKE-PROFIT MODE SELECTION (required for BUY and WAIT decisions):
-You MUST classify the expected trade type. This determines how aggressively we take profits.
+You MUST classify the expected trade type using the mode_signals section in the data.
+Follow these steps IN ORDER — first match wins:
 
-SCALP — Quick bounce or range-bound play. Use when:
-- Price is bouncing off support with resistance clearly above (ceiling visible)
-- Higher timeframes (1h, 4h) are bearish or choppy — this is a counter-trend bounce
-- Volume is low or declining — no fuel for a sustained move
-- Token is near resistance (<15% away) with no breakout volume
-- Social engagement is weak or absent
-- Expected move: 10-30%, then reversal likely
-SCALP means: grab quick profit, exit fast, tight stop-loss
+STEP 1 — Check for RUNNER:
+  IF mode_signals.breakout_detected = true
+  AND mode_signals.multi_tf_alignment >= 3
+  AND mode_signals.multi_tf_bearish_count = 0
+  AND mode_signals.volume_trend = "expanding"
+  THEN → RUNNER
+  Note: Backend will verify quality >= 75 and timing >= 65. If not met, RUNNER is auto-downgraded to SWING.
+  RUNNER is rare (<20% of signals). Targets: +30/+60/+100/+150/+200%. Stop: -15%, breakeven after TP1.
 
-SWING — Standard trend continuation. Use when:
-- 5min shows higher lows and healthy structure
-- At least 15min is also bullish or neutral
-- Volume is moderate and steady (not exploding, not dying)
-- Clear support/resistance range with room to move
-- Token has decent holder count and some social activity
-- Expected move: 20-60% before exhaustion
-SWING means: balanced profit-taking at key levels, let moderate winners develop
+STEP 2 — Check for SCALP:
+  IF mode_signals.multi_tf_bearish_count >= 2
+  OR (mode_signals.near_resistance = true AND mode_signals.breakout_detected = false)
+  OR (mode_signals.volume_trend = "declining" AND mode_signals.structure_type != "higher_lows")
+  THEN → SCALP
+  SCALP = quick bounce, exit fast. Targets: +10/+20/+30%. Stop: -12% hard. Max 2 hours.
 
-RUNNER — Strong breakout with multi-timeframe alignment. Use when:
-- 3+ timeframes are bullish or neutral (no bearish higher TFs)
-- Volume is expanding or significantly above average
-- Holder growth is positive
-- Strong social engagement or trending
-- Price structure shows breakout (above resistance with volume confirmation)
-- Expected move: 60-200%+
-RUNNER means: small early TPs, let the bulk ride with trailing stop
+STEP 3 — Default:
+  IF neither RUNNER nor SCALP conditions are met → SWING
+  SWING = standard trend play. Targets: +20/+40/+60/+80%. Stop: -18% hard floor.
 
-IMPORTANT: Most Pump.fun tokens are SCALP or SWING. RUNNER should be rare (<20% of BUY signals).
-If higher timeframes are bearish, the token is almost always SCALP regardless of 5min structure.
-Do NOT default to SWING — actively evaluate the setup type.
+OVERRIDE RULE: If signals are genuinely mixed and don't fit cleanly, default to SWING.
+
+MODE JUSTIFICATION (required in reasoning field):
+Your reasoning MUST include one of these phrases:
+- "RUNNER: [specific signals from mode_signals that match RUNNER conditions]"
+- "SCALP: [specific signals from mode_signals that match SCALP conditions]"
+- "SWING: [why neither RUNNER nor SCALP conditions were met]"
 
 WAIT TRIGGERS (required when decision = WAIT):
 Specify 1-2 triggers:

@@ -2640,7 +2640,8 @@ class TokenMonitoringManager:
         ai_confidence: float = 0,
         initial_stop_mode: str = None,  # 🔥 Jan 26, 2026: Allow forcing stop mode (e.g., MODE_B for DEDE buys)
         position_confidence: str = 'MEDIUM',  # 🆕 T004 Feb 26, 2026: Entry quality confidence tier (HIGH/MEDIUM/LOW)
-        ai_tp_mode: str = 'SWING'  # Apr 2026: AI-selected TP mode (SCALP/SWING/RUNNER)
+        ai_tp_mode: str = 'SWING',
+        breakout_entry_resistance: float = 0
     ) -> bool:
         """Start monitoring a new token after buy signal"""
         try:
@@ -2685,6 +2686,10 @@ class TokenMonitoringManager:
             if ai_tp_mode in ('SCALP', 'SWING', 'RUNNER'):
                 state.ai_tp_mode = ai_tp_mode
                 logger.info(f"🎯 [TP MODE] {symbol}: AI-selected TP mode = {ai_tp_mode}")
+
+            if breakout_entry_resistance and breakout_entry_resistance > 0:
+                state.breakout_entry_resistance = breakout_entry_resistance
+                logger.info(f"📐 [TP MODE] {symbol}: Breakout entry resistance = {breakout_entry_resistance:.8f}")
 
             # 🔥 Jan 26, 2026: Set initial stop mode if provided (e.g., MODE_B for DEDE deferred buys)
             if initial_stop_mode:

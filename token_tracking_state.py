@@ -116,6 +116,11 @@ class TrackingState:
     position_confidence: str = "MEDIUM"  # Derived from conviction score + entry structure quality
     
     ai_tp_mode: str = "SWING"  # Apr 2026: AI-selected TP mode (SCALP/SWING/RUNNER) — set at entry
+    runner_breakeven_active: bool = False  # Apr 2026: True after RUNNER TP1 fires — 0% breakeven stop
+    breakout_entry_resistance: float = 0  # Apr 2026: Resistance level at entry (for breakout failure detection)
+    stagnation_checked: bool = False  # Apr 2026: True after stagnation exit fires (single-fire)
+    peak_roi_pct: float = 0.0  # Apr 2026: Highest ROI seen during position (for stagnation check)
+    time_pressure_partial_taken: bool = False  # Apr 2026: True after 90min time pressure partial fires
     
     # 🔧 Jan 21, 2026: FAILSAFE ordering guard - MODE must evaluate before FAILSAFE can fire
     mode_evaluated_this_tick: bool = False  # Reset at start of each monitoring cycle

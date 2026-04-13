@@ -1823,8 +1823,9 @@ def format_enhanced_signal_message(token_data: Dict, signal_type: str, convictio
             _tp_mode_display = ''
             if _tp_mode:
                 _tp_emoji = {'SCALP': '⚡', 'SWING': '📈', 'RUNNER': '🚀'}.get(_tp_mode, '📊')
-                _tp_targets = {'SCALP': '+10/+20/+30%', 'SWING': '+20/+40/+60/+80%', 'RUNNER': '+30/+60/+100/+150%'}.get(_tp_mode, '')
-                _tp_mode_display = f"\n🎯 TP: {_tp_emoji} {_tp_mode} ({_tp_targets})"
+                _tp_targets = {'SCALP': '+10/+20/+30%', 'SWING': '+20/+40/+60/+80%', 'RUNNER': '+30/+60/+100/+150/+200%'}.get(_tp_mode, '')
+                _tp_stop = {'SCALP': '-12%', 'SWING': '-18%', 'RUNNER': '-15%→BE'}.get(_tp_mode, '')
+                _tp_mode_display = f"\n🎯 TP: {_tp_emoji} {_tp_mode} ({_tp_targets}) | Stop: {_tp_stop}"
             _pipeline_line = (
                 f"\n📊 Quality: {_ai_q}/100 ({_ai_qg}) | Timing: {_ai_t}/100 ({_ai_tg})"
                 f"\n{_size_emoji} Size: {_ai_ps}{_rr_part}{_tp_mode_display}"

@@ -554,6 +554,11 @@ class LayeredExitSystem:
         
         # Track post-entry P&D detection state per token
         self.post_entry_pd_triggered: Dict[str, bool] = {}
+
+        self._stagnation_fired: set = set()
+        self._breakout_failure_fired: set = set()
+        self._time_pressure_partial_fired: set = set()
+        self._time_pressure_full_fired: set = set()
         
         # =====================================================================
         # 🔥 Feb 5, 2026: EXPERT-APPROVED 9-FIX IMPLEMENTATION
@@ -1940,6 +1945,205 @@ class LayeredExitSystem:
         
         return None
     
+    def _check_stagnation_exit(
+        self,
+        token_address: str,
+        token_name: str,
+        current_roi: float,
+        peak_roi: float,
+        tracking_state: Any,
+    ) -> Optional[LayerDecision]:
+        if token_address in self._stagnation_fired:
+            return None
+
+        age_minutes = self._get_token_age_minutes(tracking_state)
+        if age_minutes < 30:
+            return None
+
+        effective_peak = peak_roi
+        ts_peak = getattr(tracking_state, 'peak_roi_pct', None) if tracking_state else None
+        if ts_peak is not None and ts_peak > effective_peak:
+            effective_peak = ts_peak
+
+        if effective_peak < 3.0 and current_roi < -3.0:
+            self._stagnation_fired.add(token_address)
+            logger.warning(
+                f"🧊 [{token_name}] STAGNATION EXIT: peak_roi={effective_peak:.1f}%<+3%, "
+                f"roi={current_roi:.1f}%<-3%, age={age_minutes:.0f}min>30 → FULL EXIT"
+            )
+            return LayerDecision(
+                layer=ExitLayer.LAYER3_DEFENSIVE,
+                action=ExitAction.FULL_EXIT,
+                triggered=True,
+                signals_fired=[
+                    f"STAGNATION: peak={effective_peak:.1f}%, roi={current_roi:.1f}%, age={age_minutes:.0f}min"
+                ],
+                reason=(
+                    f"STAGNATION EXIT: Token never gained traction (peak {effective_peak:.1f}%, "
+                    f"now {current_roi:.1f}%, {age_minutes:.0f}min) → FULL EXIT"
+                ),
+                bypass_hold=True,
+            )
+        return None
+
+    def _check_breakout_failure_exit(
+        self,
+        token_address: str,
+        token_name: str,
+        current_price: float,
+        tracking_state: Any,
+    ) -> Optional[LayerDecision]:
+        if token_address in self._breakout_failure_fired:
+            return None
+
+        tp_mode = getattr(tracking_state, 'ai_tp_mode', None) if tracking_state else None
+        if tp_mode != 'RUNNER':
+            return None
+
+        age_minutes = self._get_token_age_minutes(tracking_state)
+        if age_minutes > 20:
+            return None
+
+        resistance = getattr(tracking_state, 'breakout_entry_resistance', None) if tracking_state else None
+        if not resistance or resistance <= 0:
+            return None
+
+        if current_price < resistance:
+            self._breakout_failure_fired.add(token_address)
+            logger.warning(
+                f"💥 [{token_name}] BREAKOUT FAILURE: RUNNER price {current_price:.8f} "
+                f"< entry resistance {resistance:.8f} within {age_minutes:.0f}min → FULL EXIT"
+            )
+            return LayerDecision(
+                layer=ExitLayer.LAYER3_DEFENSIVE,
+                action=ExitAction.FULL_EXIT,
+                triggered=True,
+                signals_fired=[
+                    f"BREAKOUT_FAILURE: price<resistance({resistance:.8f}) at {age_minutes:.0f}min"
+                ],
+                reason=(
+                    f"BREAKOUT FAILURE: RUNNER price dropped below entry resistance "
+                    f"({current_price:.8f} < {resistance:.8f}) within {age_minutes:.0f}min → FULL EXIT"
+                ),
+                bypass_hold=True,
+            )
+        return None
+
+    def _check_time_pressure(
+        self,
+        token_address: str,
+        token_name: str,
+        current_roi: float,
+        tracking_state: Any,
+    ) -> Optional[LayerDecision]:
+        tp_mode = getattr(tracking_state, 'ai_tp_mode', None) if tracking_state else None
+        age_minutes = self._get_token_age_minutes(tracking_state)
+
+        if (token_address not in self._time_pressure_partial_fired
+                and tp_mode == 'SWING' and age_minutes >= 90 and current_roi > 0):
+            self._time_pressure_partial_fired.add(token_address)
+            logger.warning(
+                f"⏰ [{token_name}] TIME PRESSURE PARTIAL: SWING at {age_minutes:.0f}min, "
+                f"roi={current_roi:.1f}% → 50% exit"
+            )
+            return LayerDecision(
+                layer=ExitLayer.LAYER3_DEFENSIVE,
+                action=ExitAction.TP_DYNAMIC,
+                triggered=True,
+                signals_fired=[
+                    f"TIME_PRESSURE_90MIN: SWING age={age_minutes:.0f}min, roi={current_roi:.1f}%"
+                ],
+                reason=(
+                    f"TIME PRESSURE: SWING position open {age_minutes:.0f}min (>90min) "
+                    f"with roi={current_roi:.1f}% → 50% partial exit"
+                ),
+                bypass_hold=True,
+                exit_percent=50.0,
+            )
+
+        if (token_address not in self._time_pressure_full_fired
+                and age_minutes >= 180):
+            self._time_pressure_full_fired.add(token_address)
+            logger.warning(
+                f"⏰ [{token_name}] TIME PRESSURE FULL: {tp_mode or 'N/A'} at {age_minutes:.0f}min, "
+                f"roi={current_roi:.1f}% → FULL EXIT"
+            )
+            return LayerDecision(
+                layer=ExitLayer.LAYER3_DEFENSIVE,
+                action=ExitAction.FULL_EXIT,
+                triggered=True,
+                signals_fired=[
+                    f"TIME_PRESSURE_3H: {tp_mode or 'N/A'} age={age_minutes:.0f}min"
+                ],
+                reason=(
+                    f"TIME PRESSURE: Position open {age_minutes:.0f}min (>3h) "
+                    f"with roi={current_roi:.1f}% → FULL EXIT (all modes)"
+                ),
+                bypass_hold=True,
+            )
+
+        return None
+
+    def _check_runner_dynamic_stop(
+        self,
+        token_address: str,
+        token_name: str,
+        current_roi: float,
+        peak_roi: float,
+        tracking_state: Any,
+    ) -> Optional[LayerDecision]:
+        tp_mode = getattr(tracking_state, 'ai_tp_mode', None) if tracking_state else None
+        if tp_mode != 'RUNNER':
+            return None
+
+        tp_fires = getattr(tracking_state, 'tp_fires_count', 0) if tracking_state else 0
+
+        if tp_fires >= 2:
+            trail_pct = 10.0
+            drawdown = peak_roi - current_roi
+            if drawdown >= trail_pct and peak_roi > 0:
+                logger.warning(
+                    f"📉 [{token_name}] RUNNER TRAIL STOP: peak={peak_roi:.1f}%, "
+                    f"roi={current_roi:.1f}%, drawdown={drawdown:.1f}% >= {trail_pct}% → FULL EXIT"
+                )
+                return LayerDecision(
+                    layer=ExitLayer.LAYER3_DEFENSIVE,
+                    action=ExitAction.FULL_EXIT,
+                    triggered=True,
+                    signals_fired=[
+                        f"RUNNER_TRAIL: peak={peak_roi:.1f}%, drawdown={drawdown:.1f}%>={trail_pct}%"
+                    ],
+                    reason=(
+                        f"RUNNER TRAILING STOP: Drawdown {drawdown:.1f}% from peak "
+                        f"{peak_roi:.1f}% exceeds {trail_pct}% trail → FULL EXIT"
+                    ),
+                    bypass_hold=True,
+                )
+        elif tp_fires >= 1:
+            runner_be = getattr(tracking_state, 'runner_breakeven_active', False) if tracking_state else False
+            if not runner_be and hasattr(tracking_state, 'runner_breakeven_active'):
+                tracking_state.runner_breakeven_active = True
+                logger.info(f"🔒 [{token_name}] RUNNER BREAKEVEN: TP1 taken → stop moved to breakeven")
+
+            if runner_be and current_roi <= 0:
+                logger.warning(
+                    f"🔒 [{token_name}] RUNNER BREAKEVEN HIT: roi={current_roi:.1f}% <= 0% → FULL EXIT"
+                )
+                return LayerDecision(
+                    layer=ExitLayer.LAYER3_DEFENSIVE,
+                    action=ExitAction.FULL_EXIT,
+                    triggered=True,
+                    signals_fired=[
+                        f"RUNNER_BREAKEVEN: roi={current_roi:.1f}%<=0% after TP1"
+                    ],
+                    reason=(
+                        f"RUNNER BREAKEVEN STOP: ROI {current_roi:.1f}% hit breakeven "
+                        f"(0%) after TP1 → FULL EXIT"
+                    ),
+                    bypass_hold=True,
+                )
+        return None
+
     def _get_token_age_minutes(self, tracking_state: Any) -> float:
         """Helper to get token age in minutes from tracking state"""
         monitoring_start = None
@@ -2133,7 +2337,35 @@ class LayeredExitSystem:
             if hybrid_result.action != ExitAction.COOLDOWN:
                 return self._create_result(hybrid_result, layer_decisions, token_address, current_roi, chart_analysis)
         # ============================================================================
-        
+
+        stagnation = self._check_stagnation_exit(
+            token_address, token_name, current_roi, peak_roi, tracking_state
+        )
+        if stagnation is not None:
+            layer_decisions.append(stagnation)
+            return self._create_result(stagnation, layer_decisions, token_address, current_roi, chart_analysis)
+
+        breakout_fail = self._check_breakout_failure_exit(
+            token_address, token_name, current_price, tracking_state
+        )
+        if breakout_fail is not None:
+            layer_decisions.append(breakout_fail)
+            return self._create_result(breakout_fail, layer_decisions, token_address, current_roi, chart_analysis)
+
+        runner_stop = self._check_runner_dynamic_stop(
+            token_address, token_name, current_roi, peak_roi, tracking_state
+        )
+        if runner_stop is not None:
+            layer_decisions.append(runner_stop)
+            return self._create_result(runner_stop, layer_decisions, token_address, current_roi, chart_analysis)
+
+        time_pressure = self._check_time_pressure(
+            token_address, token_name, current_roi, tracking_state
+        )
+        if time_pressure is not None:
+            layer_decisions.append(time_pressure)
+            return self._create_result(time_pressure, layer_decisions, token_address, current_roi, chart_analysis)
+
         cumulative_tp_pct = self._get_cumulative_tp_pct(token_address)
         drawdown_from_peak = peak_roi - current_roi if peak_roi > current_roi else 0
 
@@ -3794,6 +4026,10 @@ class LayeredExitSystem:
         if token_address in self.breakout_retest_states:
             del self.breakout_retest_states[token_address]
         self.universal_tp20_fired.discard(token_address)
+        self._stagnation_fired.discard(token_address)
+        self._breakout_failure_fired.discard(token_address)
+        self._time_pressure_partial_fired.discard(token_address)
+        self._time_pressure_full_fired.discard(token_address)
     
     # =========================================================================
     # 🔥 Feb 5, 2026: EXPERT-APPROVED 9-FIX IMPLEMENTATION METHODS

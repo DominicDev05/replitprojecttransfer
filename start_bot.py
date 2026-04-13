@@ -157,7 +157,7 @@ from deferred_entry_decision_engine import evaluate_deferred_token, DEDEDecision
 USE_AI_AGENT = os.environ.get('USE_AI_AGENT', 'false').lower() == 'true'
 
 if USE_AI_AGENT:
-    from ai_decision_agent import evaluate_token as ai_evaluate_token, is_fallback_mode as ai_is_fallback
+    from ai_decision_agent import evaluate_token as ai_evaluate_token, is_fallback_mode as ai_is_fallback, check_minimum_edge
     from ai_data_collector import collect_token_data as ai_collect_data
     from ai_decision_logger import log_decision as ai_log_decision
     import ai_wait_queue_manager as ai_wait_queue
@@ -1676,7 +1676,7 @@ async def main():
                                         decision_id = None
 
                                     berlin_scheduler.log_ai_analyzed(ai_decision)
-                                    berlin_scheduler.log_ai_agent_eval(ai_decision)
+                                    berlin_scheduler.log_ai_agent_eval(ai_decision, tp_mode=ai_result.get('tp_mode'))
 
                                 if ai_decision == 'SKIP':
                                     logger.info(f"❌ AI SKIP: {token_name} — {ai_reasoning[:120]}")
@@ -1712,6 +1712,18 @@ async def main():
                                         processed_tokens.add(token_address)
                                         if is_wait_reeval:
                                             ai_wait_queue.resolve(token_address, 'BUY_BELOW_THRESHOLD')
+                                        continue
+
+                                    _edge_ok, _edge_reason = check_minimum_edge(ai_result, data_packet.get('mode_signals', {}))
+                                    if not _edge_ok:
+                                        logger.info(
+                                            f"⛔ AI TRADE FILTER: {token_name} — {_edge_reason} → demoted to SKIP"
+                                        )
+                                        rejection_tracker.log_rejection(token_data, f"AI_TRADE_FILTER_{_edge_reason}",
+                                            f"Q={quality_score} T={timing_score} conf={ai_confidence}")
+                                        processed_tokens.add(token_address)
+                                        if is_wait_reeval:
+                                            ai_wait_queue.resolve(token_address, f'TRADE_FILTER_{_edge_reason}')
                                         continue
 
                                     if quality_score >= 75 and timing_score >= 75:
@@ -1876,7 +1888,8 @@ async def main():
                                                     signal_category=signal_category,
                                                     ai_confidence=final_confidence,
                                                     position_confidence=_position_confidence,
-                                                    ai_tp_mode=token_data.get('ai_tp_mode', 'SWING')
+                                                    ai_tp_mode=token_data.get('ai_tp_mode', 'SWING'),
+                                                    breakout_entry_resistance=float(data_packet.get('indicators', {}).get('resistance', 0) or 0)
                                                 )
                                                 if monitoring_started:
                                                     logger.info(f"✅ AI monitoring ACTIVE for {token_name}")

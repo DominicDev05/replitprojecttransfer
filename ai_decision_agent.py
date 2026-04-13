@@ -67,7 +67,7 @@ def is_fallback_mode():
     return _fallback_mode
 
 
-def _parse_and_validate(response_text):
+def _parse_and_validate(response_text, mode_signals=None):
     from ai_prompt_templates import VALID_TRIGGER_TYPES
 
     try:
@@ -180,10 +180,24 @@ def _parse_and_validate(response_text):
     else:
         data['tp_mode'] = 'SWING'
 
+    data['tp_mode_raw'] = data['tp_mode']
+    data['tp_mode_override_reason'] = None
+
     if data['tp_mode'] == 'RUNNER':
-        if tq['score'] < 75 or et['score'] < 65:
-            logger.warning(f"TP_MODE_OVERRIDE: RUNNER downgraded to SWING (quality={tq['score']}<75 or timing={et['score']}<65)")
+        ms = mode_signals or {}
+        override_reason = None
+        if tq['score'] < 75:
+            override_reason = 'RUNNER_QUALITY_BELOW_75'
+        elif et['score'] < 65:
+            override_reason = 'RUNNER_TIMING_BELOW_65'
+        elif ms.get('volume_trend') == 'declining':
+            override_reason = 'RUNNER_VOLUME_DECLINING'
+        elif ms.get('multi_tf_bearish_count', 0) >= 2:
+            override_reason = 'RUNNER_BEARISH_TFS_GTE_2'
+        if override_reason:
+            logger.warning(f"TP_MODE_OVERRIDE: RUNNER → SWING ({override_reason})")
             data['tp_mode'] = 'SWING'
+            data['tp_mode_override_reason'] = override_reason
 
     if data['decision'] == 'WAIT':
         wd = data.get('watch_details')
@@ -230,6 +244,31 @@ def _score_to_grade(score):
     elif score >= 40:
         return 'C'
     return 'D'
+
+
+def check_minimum_edge(ai_result, mode_signals):
+    if not ai_result or ai_result.get('decision') != 'BUY':
+        return True, None
+
+    ms = mode_signals or {}
+    quality = ai_result.get('token_quality', {}).get('score', 0)
+    timing = ai_result.get('entry_timing', {}).get('score', 0)
+    confidence = ai_result.get('confidence', 0)
+
+    bearish = ms.get('multi_tf_bearish_count', 0)
+    vol = ms.get('volume_trend')
+    structure = ms.get('structure_type', 'unknown')
+
+    if bearish >= 2 and vol == 'declining' and quality < 65:
+        return False, 'CONFLICTING_SIGNALS'
+
+    if structure in ('no_structure', 'unknown') and vol != 'expanding':
+        return False, 'NO_STRUCTURE_NO_VOLUME'
+
+    if 55 <= quality <= 59 and 50 <= timing <= 54 and confidence < 60:
+        return False, 'MARGINAL_ALL_SCORES'
+
+    return True, None
 
 
 def _estimate_cost(input_tokens, output_tokens):
@@ -303,9 +342,10 @@ def evaluate_token(data_packet, previous_eval=None, trigger_info=None):
             output_tokens = response.usage.completion_tokens if response.usage else 0
             cost = _estimate_cost(input_tokens, output_tokens)
 
-            parsed, status = _parse_and_validate(raw_text)
+            parsed, status = _parse_and_validate(raw_text, mode_signals=data_packet.get('mode_signals', {}))
 
             if parsed and status == "OK":
+                parsed['_mode_signals'] = data_packet.get('mode_signals', {})
                 parsed['_model'] = MODEL_NAME
                 parsed['_prompt_version'] = PROMPT_VERSION
                 parsed['_api_cost'] = cost
