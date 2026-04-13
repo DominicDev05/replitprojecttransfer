@@ -1,0 +1,272 @@
+Hey,
+
+I went through the updated TP Mode System Specification carefully — and I want to start by saying this is a big improvement.
+
+The structure is strong, and it’s clear you put serious thought into:
+
+* AI output schema
+* mode definitions
+* execution engine
+* state machine
+* failure handling
+
+This is exactly the direction we need to go.
+
+However, there is one **critical gap** that we need to address before anything moves forward:
+
+---
+
+# 🔴 Missing: AI INPUT DATA SPECIFICATION
+
+Right now, the document defines in great detail:
+
+* what the AI should OUTPUT
+* how the bot should EXECUTE
+
+But it does NOT clearly define:
+
+👉 **What data the AI actually receives to make its decisions**
+
+This is a fundamental issue.
+
+---
+
+## 🧠 Why this is critical
+
+The entire TP Mode system depends on:
+
+→ AI correctly classifying the setup
+→ AI selecting the correct mode
+
+But that is ONLY possible if:
+
+👉 the AI is given the right structured data
+
+If the input is unclear, inconsistent, or incomplete:
+
+* mode selection becomes unreliable
+* decisions become inconsistent
+* system behavior becomes unpredictable
+
+And we won’t know whether failures come from:
+
+* bad logic
+* or bad input
+
+---
+
+# 📊 What needs to be added (NEW SECTION)
+
+We need a full section:
+
+## “AI INPUT DATA — FULL SPECIFICATION”
+
+This must define:
+
+---
+
+## 1. EXACT DATA STRUCTURE
+
+Example (conceptual):
+
+* price structure data
+* momentum data
+* volume data
+* liquidity data
+* holder / wallet data
+* derived structure flags
+
+Not just categories — actual fields.
+
+---
+
+## 2. DATA SOURCES
+
+For every field:
+
+* where does it come from?
+
+  * DexScreener
+  * BirdEye
+  * Solscan
+  * internal calculations
+
+---
+
+## 3. DERIVED FEATURES (VERY IMPORTANT)
+
+The AI should NOT figure everything out from raw data.
+
+We must provide precomputed signals like:
+
+* near_support (true/false)
+* near_resistance (true/false)
+* breakout_detected
+* trend_strength
+* volume_spike_ratio
+
+Without this, the AI will be inconsistent.
+
+---
+
+## 4. TIME CONTEXT
+
+* token age
+* time since last pump
+* time since breakout
+
+---
+
+## 5. NORMALIZATION
+
+Define:
+
+* percentages vs raw values
+* ratios instead of absolute numbers
+
+Example:
+
+* distance_to_resistance (%) instead of raw price
+
+---
+
+## 6. UPDATE TIMING
+
+* what data is passed at ENTRY
+* what data is updated during MONITORING
+
+---
+
+# ⚠️ Important Observation
+
+The document claims:
+
+> “quantified AI selection criteria”
+
+But without a clearly defined input layer, those criteria are not grounded in a consistent dataset.
+
+This creates hidden ambiguity.
+
+---
+
+# 🔍 Additional Points to Refine
+
+While reviewing, a few more things should be clarified further:
+
+---
+
+## 1. AI Decision Reliability
+
+We still need to define:
+
+* what happens if AI confidence is low?
+* do we override mode selection?
+* do we downgrade to safer mode?
+
+---
+
+## 2. Input Validation Layer
+
+We defined output validation well.
+
+But what about input?
+
+* missing data?
+* delayed API responses?
+* conflicting data sources?
+
+---
+
+## 3. Feature Engineering Ownership
+
+Who computes:
+
+* support / resistance?
+* trendlines?
+* structure classification?
+
+AI or backend?
+
+This must be clearly separated.
+
+---
+
+# 🎯 What I Need in the Next Version
+
+To move forward, the next version must include:
+
+---
+
+## ✅ New Section: AI INPUT DATA SPECIFICATION
+
+Fully defined:
+
+* fields
+* structure
+* sources
+* transformation logic
+
+---
+
+## ✅ Clear Separation:
+
+* Raw data (APIs)
+* Processed data (features)
+* AI input (final structured object)
+
+---
+
+## ✅ Consistency Guarantee
+
+We must ensure:
+
+👉 AI always receives the SAME type of data
+→ in the SAME format
+→ with NO ambiguity
+
+---
+
+# ⚠️ Important Mindset
+
+We need to think one level deeper:
+
+Not just:
+
+* “What should the AI do?”
+
+But:
+
+# “What EXACT information does the AI need to do it correctly?”
+
+---
+
+# 🧠 Final Thought
+
+Right now, we have:
+
+* Output layer defined ✅
+* Execution layer defined ✅
+
+But we are missing:
+
+# ❗ Input layer definition
+
+And that’s what everything depends on.
+
+---
+
+Take your time with this — this is one of the most important parts of the entire system.
+
+Also, please challenge your own assumptions here:
+
+* Are we giving the AI too little data?
+* Too much raw data?
+* Not enough structured signals?
+
+I want you to think critically about this, not just implement what seems logical.
+
+We need to be sure this layer is solid before moving forward.
+
+---
+
+Looking forward to the updated version.

@@ -1,29 +1,42 @@
 # TP MODE SYSTEM — FULL SPECIFICATION DOCUMENT
 
-**Version:** 1.0  
+**Version:** 2.0  
 **Date:** April 13, 2026  
 **Status:** SPECIFICATION — NOT YET APPROVED FOR IMPLEMENTATION  
 **Authors:** Development Team  
 **Audience:** Expert Advisor for critical review  
+
+**V2.0 Changes:** Added complete AI INPUT DATA SPECIFICATION (Section 2) per expert feedback. Defines exact fields, sources, transformations, derived features, normalization, and update timing.
 
 ---
 
 ## TABLE OF CONTENTS
 
 1. [Problem Statement](#1-problem-statement)
-2. [Current System — Exact State](#2-current-system)
-3. [Proposed System — Full Specification](#3-proposed-system)
-   - 3.1 [AI Output Schema (Strict)](#31-ai-output-schema)
-   - 3.2 [Mode Definitions (Full Spec)](#32-mode-definitions)
-   - 3.3 [Execution Engine Logic](#33-execution-engine)
-   - 3.4 [State Machine / Lifecycle](#34-state-machine)
-   - 3.5 [Risk Management](#35-risk-management)
-   - 3.6 [Event System](#36-event-system)
-   - 3.7 [Conflict Resolution (Priority Hierarchy)](#37-conflict-resolution)
-4. [Failure Handling](#4-failure-handling)
-5. [Data & Feedback System](#5-data-feedback)
-6. [Self-Criticism — What Could Go Wrong](#6-self-criticism)
-7. [Open Questions for Expert](#7-open-questions)
+2. [AI Input Data — Full Specification](#2-ai-input-data) ← **NEW IN V2.0**
+   - 2.1 [Three-Layer Data Architecture](#21-data-architecture)
+   - 2.2 [Layer 1: Raw API Data (Sources)](#22-raw-api-data)
+   - 2.3 [Layer 2: Processed Features (Backend Computations)](#23-processed-features)
+   - 2.4 [Layer 3: Final AI Input Object (Exact Schema)](#24-final-ai-input)
+   - 2.5 [Feature Engineering Ownership](#25-feature-ownership)
+   - 2.6 [Input Validation & Missing Data Handling](#26-input-validation)
+   - 2.7 [Update Timing: Entry vs Monitoring](#27-update-timing)
+   - 2.8 [Normalization Rules](#28-normalization)
+   - 2.9 [Critical Self-Assessment of Current Input Layer](#29-input-self-assessment)
+   - 2.10 [Proposed Input Improvements for TP Mode](#210-input-improvements)
+3. [Current System — Exact State](#3-current-system)
+4. [Proposed System — Full Specification](#4-proposed-system)
+   - 4.1 [AI Output Schema (Strict)](#41-ai-output-schema)
+   - 4.2 [Mode Definitions (Full Spec)](#42-mode-definitions)
+   - 4.3 [Execution Engine Logic](#43-execution-engine)
+   - 4.4 [State Machine / Lifecycle](#44-state-machine)
+   - 4.5 [Risk Management](#45-risk-management)
+   - 4.6 [Event System](#46-event-system)
+   - 4.7 [Conflict Resolution (Priority Hierarchy)](#47-conflict-resolution)
+5. [Failure Handling](#5-failure-handling)
+6. [Data & Feedback System](#6-data-feedback)
+7. [Self-Criticism — What Could Go Wrong](#7-self-criticism)
+8. [Open Questions for Expert](#8-open-questions)
 
 ---
 
@@ -77,9 +90,586 @@ Our bot just says "BUY" and applies a one-size-fits-all TP ladder that's optimiz
 
 ---
 
-## 2. CURRENT SYSTEM — EXACT STATE {#2-current-system}
+## 2. AI INPUT DATA — FULL SPECIFICATION {#2-ai-input-data}
 
-### 2.1 AI Output Schema (Current)
+This section defines the COMPLETE data pipeline that feeds the AI decision agent. It answers the question: "What EXACT information does the AI need to make correct mode selections, and where does each piece come from?"
+
+### 2.1 Three-Layer Data Architecture {#21-data-architecture}
+
+The AI input system has three layers. Each layer has a clear owner and responsibility:
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│  LAYER 1: RAW API DATA                                         │
+│  Owner: External APIs (DexScreener, DexPaprika, Helius, etc.)  │
+│  Content: Price, volume, candles, holders, social mentions      │
+│  Format: Various JSON responses, each API has its own schema   │
+│  Timing: Fetched fresh for each evaluation (~2-5 sec)          │
+└──────────────────────┬──────────────────────────────────────────┘
+                       │
+                       ▼
+┌─────────────────────────────────────────────────────────────────┐
+│  LAYER 2: PROCESSED FEATURES                                   │
+│  Owner: Backend (ai_data_collector.py, start_bot.py)           │
+│  Content: Trend classification, S/R levels, RSI, ratios, flags │
+│  Format: Structured Python dicts with consistent types         │
+│  Rule: AI NEVER computes these — backend always provides them  │
+└──────────────────────┬──────────────────────────────────────────┘
+                       │
+                       ▼
+┌─────────────────────────────────────────────────────────────────┐
+│  LAYER 3: FINAL AI INPUT OBJECT (data_packet)                  │
+│  Owner: ai_data_collector.collect_token_data()                 │
+│  Content: Clean, normalized JSON object with all fields        │
+│  Format: JSON (serialized via json.dumps for the prompt)       │
+│  Guarantee: SAME structure, SAME types, for EVERY evaluation   │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+**Critical principle:** The AI receives Layer 3 only. It never touches Layer 1. All feature engineering happens in Layer 2.
+
+---
+
+### 2.2 Layer 1: Raw API Data (Sources) {#22-raw-api-data}
+
+Every field in the AI input traces back to a specific API. Here is the complete source map:
+
+#### 2.2.1 Price, Volume & Market Data
+
+| Field | Primary Source | Fallback Source | Update Frequency |
+|-------|---------------|-----------------|------------------|
+| `price` | DexScreener API (`/tokens/{address}`) | DexPaprika 5m candle close | Per evaluation (live) |
+| `market_cap` | DexScreener API | Computed: price × supply | Per evaluation |
+| `liquidity` | DexScreener API (pool liquidity USD) | None | Per evaluation |
+| `volume_24h` | DexScreener API | SolanaTracker API | Per evaluation |
+| `volume_5m` | SolanaTracker filtered discovery | DexPaprika last 5m candle volume | At discovery time |
+| `lp_locked` | RugCheck API + DexScreener LP info | GoPlus API | At security gate (pre-AI) |
+
+#### 2.2.2 OHLCV Candle Data
+
+| Timeframe | API | Parameters | Candle Count |
+|-----------|-----|-----------|-------------|
+| 5m candles | DexPaprika `get_ohlcv()` | interval=5m, limit=60 | Up to 60 (5 hours) |
+| 15m candles | DexPaprika `get_ohlcv()` | interval=15m, limit=30 | Up to 30 (7.5 hours) |
+| 1h candles | DexPaprika `get_ohlcv()` | interval=1h, limit=24 | Up to 24 (24 hours) |
+| 4h candles | DexPaprika `get_ohlcv()` | interval=1h, limit=96 | Up to 96 1h candles (aggregated to ~4h view) |
+
+**Note on 4h:** The system fetches 96 1h candles and applies trend classification to them. It does NOT fetch actual 4h candles — DexPaprika may not support this interval for Pump.fun tokens. The trend classifier treats them as 4h context.
+
+**Each candle contains:** `open`, `high`, `low`, `close`, `volume` (OHLCV standard).
+
+#### 2.2.3 Holder & Wallet Data
+
+| Field | Source | How Fetched |
+|-------|--------|-------------|
+| `holder_count` | Helius RPC `getTokenLargestAccounts` | At security gate; injected into token_data |
+| `top10_concentration` | Helius RPC (top 10 holders % of supply) | At security gate |
+| `holder_growth_trend` | SolanaTracker discovery data | At discovery time |
+| `holder_type` | SolanaTracker discovery data | At discovery time |
+
+#### 2.2.4 Social Data
+
+| Field | Source | How Fetched |
+|-------|--------|-------------|
+| `social_score` | TweetScout API via `SocialVerifier.assess_social()` | During AI data collection (parallel) |
+| `tweet_count` | TweetScout API (mentions in 24h) | Same call |
+| `unique_users` | TweetScout API | Same call |
+| `avg_engagement` | TweetScout API (likes/retweets per mention) | Same call |
+| `sentiment_score` | TweetScout API | Same call |
+| `is_trending` | TweetScout API (above trending threshold) | Same call |
+
+#### 2.2.5 Security Data
+
+| Field | Source | How Populated |
+|-------|--------|--------------|
+| `confidence_penalty` | Security gate (accumulated from all checks) | Pre-AI. Sum of penalties from cluster, density, origin checks |
+| `cluster_profiles` | `advanced_cluster_detector.py` via Helius RPC | Pre-AI. Each profile: `{cluster_score, cluster_type, wallets_involved, max_cluster_share, multi_hop_depth, severity}` |
+| `cluster_detection_failed` | Helius API failure detection | Pre-AI. True if cluster check couldn't run |
+| `origin_confidence` | Pump.fun origin verification | Pre-AI. "high" / "medium" / "low" |
+
+---
+
+### 2.3 Layer 2: Processed Features (Backend Computations) {#23-processed-features}
+
+These are ALL the features the backend computes from raw data BEFORE passing to the AI. The AI receives the result — it never does the computation.
+
+#### 2.3.1 Trend Classification (Per Timeframe)
+
+**Function:** `_classify_trend(candles)` in `ai_data_collector.py`
+**Input:** Raw OHLCV candles for one timeframe
+**Output per timeframe:**
+
+| Derived Field | Type | How Computed | Values |
+|--------------|------|-------------|--------|
+| `trend` | string | Compares avg price of first half vs second half of last 10 candles. >3% = bullish, <-3% = bearish, <1% with no structure = choppy, else neutral | `"bullish"`, `"bearish"`, `"neutral"`, `"choppy"`, `"unknown"` |
+| `momentum` | string | Compares avg volume of first half vs second half. >1.3x = accelerating, <0.7x = decelerating, price falling + vol rising = reversing, else steady | `"accelerating"`, `"decelerating"`, `"reversing"`, `"steady"`, `"unknown"` |
+| `higher_lows` | bool | Checks if last 4 candle lows are each ≥ 98% of previous low | `true` / `false` |
+| `lower_highs` | bool | Checks if last 4 candle highs are each ≤ 102% of previous high | `true` / `false` |
+| `pct_change` | float | `((second_half_avg - first_half_avg) / first_half_avg) × 100` | e.g., `+5.2`, `-3.1` |
+
+**Edge case — no candles available:** If a timeframe returns null (young token, API failure), the entire timeframe object is `{"trend": "unknown", "momentum": "unknown", "higher_lows": false, "lower_highs": false}`.
+
+#### 2.3.2 Candle Analysis (5m Only)
+
+**Function:** `_analyze_candles(candles_5m)` in `ai_data_collector.py`
+**Input:** 5m OHLCV candles (up to 60)
+**Output:**
+
+| Derived Field | Type | How Computed | Example |
+|--------------|------|-------------|---------|
+| `current_price` | float | Last candle close | `0.000234` |
+| `high` | float | Max of all candle highs | `0.000298` |
+| `low` | float | Min of all candle lows | `0.000189` |
+| `avg_volume` | float | Mean of all candle volumes | `12450.5` |
+| `recent_volume` | float | Last candle volume | `8930.0` |
+| `volume_ratio` | float | `recent_volume / avg_volume` | `0.72` |
+| `candle_count` | int | Number of candles available | `42` |
+| `declining_volume_6_candles` | bool | Are the last 6 candle volumes strictly decreasing? | `true` / `false` |
+
+#### 2.3.3 Support & Resistance Detection
+
+**Function:** `_get_support_resistance(candles_5m)` in `ai_data_collector.py`
+**Input:** 5m OHLCV candles
+**Method:** Fractal pivot detection — a low that is lower than 2 candles before AND 2 after = support pivot. A high that is higher than 2 candles before AND 2 after = resistance pivot.
+**Output:**
+
+| Derived Field | Type | How Computed | Example |
+|--------------|------|-------------|---------|
+| `support` | float/null | Nearest pivot low below current price (or absolute min if no pivots) | `0.000198` |
+| `resistance` | float/null | Nearest pivot high above current price (or absolute max if no pivots) | `0.000312` |
+| `support_distance_pct` | float | `((current - support) / current) × 100` | `8.5` (8.5% above support) |
+| `resistance_distance_pct` | float | `((resistance - current) / current) × 100` | `15.3` (15.3% below resistance) |
+
+**Limitation:** Only uses 5m candles. Does not compute S/R from higher timeframes. For tokens with < 10 candles, returns `{support: null, resistance: null}`.
+
+#### 2.3.4 RSI
+
+**Function:** `_calculate_rsi_simple(closes, period=14)` in `ai_data_collector.py`
+**Input:** 5m close prices
+**Output:** Standard 14-period RSI (0-100) or `null` if < 15 candles available.
+
+#### 2.3.5 Liquidity/MC Ratio
+
+**Computed inline** in `collect_token_data()`:
+```
+liquidity_mc_ratio = (liquidity / market_cap) × 100
+```
+Expressed as percentage. Example: `15.3` means liquidity is 15.3% of market cap.
+
+---
+
+### 2.4 Layer 3: Final AI Input Object (Exact Schema) {#24-final-ai-input}
+
+This is the EXACT JSON object the AI receives. Every field, every type, every possible value.
+
+```json
+{
+    "token": {
+        "address": "string (Solana mint address, 32-44 chars)",
+        "name": "string (token name, e.g., 'Baby Bull')",
+        "symbol": "string (token ticker, e.g., 'BBULL')"
+    },
+    "market": {
+        "market_cap": "float (USD, e.g., 125000.0)",
+        "liquidity": "float (USD, e.g., 18750.0)",
+        "liquidity_mc_ratio": "float (percentage, e.g., 15.0)",
+        "volume_24h": "float (USD, e.g., 45000.0) — may be 0 for young tokens",
+        "volume_5m": "float (USD, e.g., 3200.0) — from discovery snapshot",
+        "price": "float (e.g., 0.000234)",
+        "age_hours": "float (e.g., 2.5) — hours since token creation",
+        "lp_locked": "bool/null (true = LP is locked, null = unknown)"
+    },
+    "holders": {
+        "count": "int/null (e.g., 342 or null if Helius failed)",
+        "top10_concentration": "float/null (percentage, e.g., 45.2 meaning top 10 hold 45.2%)",
+        "holder_growth_trend": "string/null (e.g., 'growing', 'declining', 'stable')",
+        "holder_type": "string/null (e.g., 'organic', 'bot_heavy')"
+    },
+    "social": {
+        "social_score": "float/null (0-100 composite score)",
+        "tweet_count": "int/null (mentions in 24h)",
+        "unique_users": "int/null (distinct accounts mentioning)",
+        "avg_engagement": "float/null (avg likes+retweets per mention)",
+        "sentiment_score": "float/null (positive/negative sentiment)",
+        "is_trending": "bool/null (above trending threshold)",
+        "social_status": "string ('trending', 'active', 'minimal', 'unavailable')"
+    },
+    "technical": {
+        "rsi": "float/null (0-100, 14-period RSI from 5m candles, null if <15 candles)",
+        "support": "float/null (nearest support price level)",
+        "resistance": "float/null (nearest resistance price level)",
+        "support_distance_pct": "float/null (% distance from current price to support)",
+        "resistance_distance_pct": "float/null (% distance from current price to resistance)"
+    },
+    "security": {
+        "confidence_penalty": "float (0.0 to 1.0, cumulative penalty from all security checks)",
+        "cluster_profiles": "[list of cluster profile objects — see 2.2.5]",
+        "cluster_detection_failed": "bool (true if cluster detection couldn't run)",
+        "origin_confidence": "string ('high', 'medium', 'low')"
+    },
+    "candle_analysis": {
+        "current_price": "float",
+        "high": "float (session high from 5m candles)",
+        "low": "float (session low from 5m candles)",
+        "avg_volume": "float (mean 5m candle volume)",
+        "recent_volume": "float (last 5m candle volume)",
+        "volume_ratio": "float (recent_volume / avg_volume)",
+        "candle_count": "int (number of 5m candles available)",
+        "declining_volume_6_candles": "bool (last 6 volumes strictly decreasing)"
+    },
+    "timeframe_trends": {
+        "5m": {
+            "trend": "string (bullish|bearish|neutral|choppy|unknown)",
+            "momentum": "string (accelerating|decelerating|reversing|steady|unknown)",
+            "higher_lows": "bool",
+            "lower_highs": "bool",
+            "pct_change": "float (% change first half vs second half)"
+        },
+        "15m": { "...same structure..." },
+        "1h": { "...same structure..." },
+        "4h": { "...same structure..." }
+    },
+    "_collection_ms": "int (internal: data collection time in milliseconds)"
+}
+```
+
+**For WAIT re-evaluations, an additional `context` section is added:**
+
+```json
+{
+    "context": {
+        "evaluation_type": "RE_EVAL",
+        "evaluation_number": "int (2, 3, etc.)",
+        "previous_decision": "string (WAIT)",
+        "previous_reasoning": "string",
+        "previous_price": "float",
+        "trigger_that_fired": "string (what triggered re-eval)",
+        "price_change_since_pct": "float (% price change since last eval)",
+        "time_since_last_eval_min": "float (minutes since last eval)"
+    }
+}
+```
+
+---
+
+### 2.5 Feature Engineering Ownership {#25-feature-ownership}
+
+**Critical rule: The AI does NOT compute any features.** Everything is pre-computed by the backend. The AI INTERPRETS, it does not CALCULATE.
+
+| Feature | Owner | Rationale |
+|---------|-------|-----------|
+| Trend direction (per TF) | Backend (`_classify_trend`) | Ensures consistent classification rules across all tokens |
+| Momentum classification | Backend (`_classify_trend`) | Volume comparison needs exact thresholds (1.3x, 0.7x) |
+| Higher lows / Lower highs | Backend (`_classify_trend`) | Needs 2% tolerance applied consistently |
+| Support / Resistance levels | Backend (`_get_support_resistance`) | Fractal pivot math must be deterministic |
+| RSI | Backend (`_calculate_rsi_simple`) | Standard formula, AI shouldn't reinvent this |
+| Volume ratio | Backend (`_analyze_candles`) | Simple division but must be pre-computed |
+| Declining volume flag | Backend (`_analyze_candles`) | Boolean flag prevents AI from miscounting |
+| Liquidity/MC ratio | Backend (`collect_token_data`) | Simple computation but critical for consistency |
+| Cluster risk severity | Backend (security gate) | Complex multi-hop analysis — definitely not for AI |
+| Support/resistance distance % | Backend (`_get_support_resistance`) | Normalized % is more useful than raw prices |
+| **TP mode decision** | **AI** | **This is the AI's job — classify the trade type** |
+| **Quality/timing scoring** | **AI** | **This is the AI's job — assess the token** |
+| **Risk/reward assessment** | **AI** | **This is the AI's job — evaluate entry quality** |
+
+**What the AI DOES do:**
+1. Interpret the trend data across timeframes to assess alignment
+2. Weight security risks against positive signals
+3. Evaluate risk/reward from support/resistance distances
+4. Classify the trade setup type (SCALP/SWING/RUNNER)
+5. Score quality and timing based on all input signals
+6. Decide BUY/WAIT/SKIP
+
+**What the AI does NOT do:**
+1. Calculate moving averages, RSI, or any technical indicator
+2. Identify support/resistance from raw candles
+3. Classify trends from raw price data
+4. Compute volume ratios or comparisons
+5. Detect wallet clusters or analyze holder patterns
+
+---
+
+### 2.6 Input Validation & Missing Data Handling {#26-input-validation}
+
+#### 2.6.1 What Happens When APIs Fail
+
+| Data Source | Failure Mode | What AI Receives | AI Instruction |
+|-------------|-------------|-----------------|----------------|
+| DexPaprika 5m candles | API error or timeout | `candle_analysis: null`, `technical.rsi: null`, `technical.support: null` | "If candle data is null, you cannot assess structure. Score timing ≤ 40." |
+| DexPaprika 15m candles | API error or no data (young token) | `timeframe_trends.15m: {trend: "unknown", ...}` | "If trend is unknown, ignore that timeframe. Do not penalize." |
+| DexPaprika 1h/4h candles | API error or no data (young token) | `timeframe_trends.1h/4h: {trend: "unknown", ...}` | Same — ignore unknown TFs |
+| Helius (holder data) | API error or rate limit | `holders: {count: null, top10_concentration: null, ...}` | "If holder data is null, treat as NEUTRAL. Do not penalize." |
+| TweetScout (social) | API error or no mentions | `social: {social_score: null, ..., social_status: "unavailable"}` | "If social is unavailable, treat as NEUTRAL. Do not penalize." |
+| Security gate (clusters) | Helius API failure | `security: {cluster_detection_failed: true, confidence_penalty: 0.10}` | "If cluster detection failed, treat as elevated risk. Penalize quality by 10 points." |
+| DexScreener (market data) | API error | **Token is not evaluated** — discovery skips it | AI never sees tokens with no market data |
+| SolanaTracker (discovery) | API error | **Token is not discovered** — never enters pipeline | AI never sees tokens with no discovery data |
+
+#### 2.6.2 Data Freshness Guarantees
+
+| Data Type | When Fetched | Staleness Risk |
+|-----------|-------------|---------------|
+| Market data (price, MC, liquidity) | From discovery snapshot (seconds old) | LOW — discovery is recent |
+| OHLCV candles | Fetched fresh by `collect_token_data()` | LOW — fetched at eval time |
+| Social data | Fetched fresh by `collect_token_data()` | LOW — fetched at eval time |
+| Holder data | From security gate (minutes before AI) | MEDIUM — holder count may change |
+| Security / cluster data | From security gate (minutes before AI) | MEDIUM — clusters are structural, unlikely to change fast |
+
+**Post-BUY staleness check:** After AI returns BUY, `start_bot.py` fetches a FRESH price from DexScreener. If the price has moved > 15% since the data collection, the BUY is blocked. This catches cases where the token moved during AI processing time.
+
+#### 2.6.3 Conflicting Data Sources
+
+| Conflict | How Resolved |
+|----------|-------------|
+| DexScreener price ≠ DexPaprika candle close | DexScreener price takes priority (more recent). Candle close is from last completed candle. |
+| SolanaTracker volume ≠ DexScreener volume | SolanaTracker's `vol_5min` from discovery is used for 5m volume. DexScreener's `volume_24h` is used for 24h volume. They measure different things. |
+| Security gate says HIGH risk, but AI says BUY | Both are valid. Security penalty is already applied to confidence. AI sees the penalty and cluster_profiles. If AI still says BUY despite high penalty, the post-AI quality/confidence gates will catch it if scores are too low. |
+| Holder count from Helius ≠ discovery count | Helius count (from security gate) is used because it's more recent and more accurate. Discovery count is not passed to AI. |
+
+---
+
+### 2.7 Update Timing: Entry vs Monitoring {#27-update-timing}
+
+#### 2.7.1 Data Used at ENTRY (AI Evaluation)
+
+The AI is called ONCE at entry time. It receives the full data_packet from `collect_token_data()`.
+
+```
+Timeline:
+    T=0    Token discovered by SolanaTracker
+    T=1-3s Security gate runs (cluster detection, holder checks, etc.)
+    T=3-5s collect_token_data() fetches candles + social + builds data_packet
+    T=5-7s AI evaluates data_packet → returns decision + tp_mode
+    T=7-8s Post-AI gates check (quality floor, stale price, dedup)
+    T=8-10s BUY signal sent → monitoring starts
+```
+
+Total time from discovery to monitoring: ~8-10 seconds.
+
+#### 2.7.2 Data Used During MONITORING (Exit System)
+
+After monitoring starts, the AI is NOT called again. The exit system uses:
+
+| Data | Source | Frequency |
+|------|--------|-----------|
+| Current price | DexScreener API | Every tick (15-300 seconds adaptive) |
+| Current market cap | DexScreener API | Every tick |
+| Current liquidity | DexScreener API | Every tick |
+| ATH price, ATH market cap | Computed from max price seen | Continuously updated |
+| Support/resistance | ChartAnalyzer (different from AI data collector's S/R) | At monitoring start + periodically |
+| Macro trend | ChartAnalyzer | Updated every ~15 minutes |
+| RSI | ChartAnalyzer | Every tick |
+| Volume data | DexScreener | Every tick |
+| Cluster risk (ongoing) | Not re-checked during monitoring | Fixed at entry |
+
+**Key distinction:** The exit system uses `ChartAnalyzer` (from `chart_analyzer.py`), which is a DIFFERENT analysis engine than `ai_data_collector.py`. They both compute S/R and trends, but using different methodologies:
+
+| Feature | ai_data_collector (AI input) | ChartAnalyzer (exit system) |
+|---------|-----------------------------|-----------------------------|
+| S/R detection | Simple fractal pivots (2-bar) | 25 sub-factors, multi-layer analysis |
+| Trend | Half-split pct_change comparison | Slope-based with regression |
+| RSI | Simple 14-period | Integrated with volume |
+| Complexity | Lightweight (~300 lines) | Heavy (~2000+ lines) |
+| Purpose | Quick snapshot for AI entry decision | Continuous monitoring with full context |
+
+#### 2.7.3 Data Used During WAIT Re-evaluation
+
+When a WAIT token is re-evaluated (trigger fired), `collect_token_data()` is called AGAIN with fresh data. The AI receives:
+- All the same fields as the initial evaluation (fresh market, candle, social, security data)
+- PLUS the `context` section with previous decision details (see Section 2.4)
+- Social data may be reused from previous eval if `partial=True` (optimization)
+
+---
+
+### 2.8 Normalization Rules {#28-normalization}
+
+#### 2.8.1 Current Normalization
+
+| Field | Format | Unit | Example |
+|-------|--------|------|---------|
+| `market_cap` | Raw float | USD | `125000.0` |
+| `liquidity` | Raw float | USD | `18750.0` |
+| `liquidity_mc_ratio` | **Percentage** | % | `15.0` (= 15%) |
+| `price` | Raw float | USD per token | `0.000234` |
+| `age_hours` | **Normalized** | Hours | `2.5` |
+| `volume_24h` | Raw float | USD | `45000.0` |
+| `volume_5m` | Raw float | USD | `3200.0` |
+| `volume_ratio` | **Ratio** | Dimensionless | `0.72` (= 72% of average) |
+| `support_distance_pct` | **Percentage** | % | `8.5` (= 8.5% above support) |
+| `resistance_distance_pct` | **Percentage** | % | `15.3` (= 15.3% below resistance) |
+| `rsi` | **Normalized** | 0-100 scale | `55.2` |
+| `confidence_penalty` | **Fraction** | 0.0-1.0 | `0.15` (= 15% penalty) |
+| `top10_concentration` | **Percentage** | % | `45.2` |
+| `social_score` | **Normalized** | 0-100 scale | `62.0` |
+| `pct_change` (per TF) | **Percentage** | % | `+5.2`, `-3.1` |
+
+#### 2.8.2 Normalization Assessment
+
+**Good (already normalized):**
+- Distance-to-support/resistance as percentages (not raw prices)
+- Volume ratio as dimensionless ratio
+- RSI as 0-100 scale
+- Age in hours (not seconds or unix timestamp)
+- Liquidity/MC as percentage ratio
+
+**Inconsistent:**
+- `confidence_penalty` is a fraction (0.0-1.0) while most other percentages use 0-100 scale
+- `market_cap`, `liquidity`, `volume_24h`, `volume_5m` are raw USD values with wildly different ranges (MC could be 50K or 5M)
+- Social fields mix raw counts (`tweet_count: 42`) with normalized scores (`social_score: 62`)
+
+**The AI handles this because:**
+1. The system prompt explains what each range means (e.g., "liquidity_mc_ratio 15-40% = healthy")
+2. GPT-4o-mini understands USD values contextually
+3. Mixing raw + normalized is common in LLM prompts and doesn't cause issues at the model level
+
+---
+
+### 2.9 Critical Self-Assessment of Current Input Layer {#29-input-self-assessment}
+
+**Honest evaluation of whether the current input data is sufficient for reliable TP mode selection:**
+
+#### 2.9.1 What IS Available for Mode Selection (Strengths)
+
+| Mode Criterion | Data Available? | Field(s) Used | Reliability |
+|---------------|----------------|---------------|-------------|
+| "Higher TFs bearish" → SCALP | YES | `timeframe_trends.1h.trend`, `timeframe_trends.4h.trend` | GOOD — directly provided as classified trend |
+| "Near resistance" → SCALP | YES | `technical.resistance_distance_pct` | GOOD — percentage distance, easy to interpret |
+| "Volume declining" → SCALP | YES | `candle_analysis.declining_volume_6_candles`, `candle_analysis.volume_ratio` | GOOD — boolean flag + ratio |
+| "Higher lows on 5m" → SWING | YES | `timeframe_trends.5m.higher_lows` | GOOD — pre-computed boolean |
+| "Volume moderate/steady" → SWING | YES | `candle_analysis.volume_ratio`, `timeframe_trends.5m.momentum` | GOOD — ratio + momentum classification |
+| "3+ TFs bullish" → RUNNER | YES | `timeframe_trends.*.trend` | GOOD — 4 classified trends, AI counts bullish ones |
+| "Volume expanding" → RUNNER | YES | `timeframe_trends.*.momentum` where value = "accelerating" | GOOD — pre-classified |
+| "Holder growth positive" → RUNNER | PARTIAL | `holders.holder_growth_trend` | WEAK — often null, not real-time |
+| "Strong social" → RUNNER | PARTIAL | `social.social_score`, `social.is_trending` | WEAK — often unavailable for new tokens |
+| "Breakout above resistance" → RUNNER | PARTIAL | `technical.resistance_distance_pct` | WEAK — tells distance but not whether a breakout occurred |
+
+#### 2.9.2 What IS NOT Available (Gaps)
+
+| Missing Signal | Why It Matters for Mode Selection | Current State |
+|---------------|----------------------------------|---------------|
+| **`breakout_detected`** (bool) | RUNNER requires a confirmed breakout. Currently AI must INFER breakout from resistance_distance (if negative = above resistance). But this is ambiguous — token could have always been above that level. | NOT COMPUTED |
+| **`near_support`** (bool) | SCALP often starts from a support bounce. AI has `support_distance_pct` but must decide what "near" means. If backend pre-computes `near_support: true` when distance < 5%, this removes ambiguity. | NOT COMPUTED (can be derived from support_distance_pct) |
+| **`near_resistance`** (bool) | SCALP criterion: "near resistance with no breakout volume." Same issue — AI must decide what "near" means from raw distance %. | NOT COMPUTED (can be derived from resistance_distance_pct) |
+| **`volume_trend_15m`** | Volume trend on the 15m timeframe specifically. Current `momentum` field on 15m covers this partially, but "accelerating" = 1.3x which might not capture "steady decline." | PARTIALLY COVERED by momentum field |
+| **`time_since_last_pump`** | Tokens that recently pumped 100% and are now pulling back look different from tokens building up. This context is missing. | NOT COMPUTED |
+| **`distance_from_ath_pct`** | How far is the token from its all-time high? A token at 50% of ATH is pulling back — likely SCALP. A token at ATH is breaking out — likely RUNNER. | NOT COMPUTED (ATH data not in data_packet) |
+| **`price_range_pct`** (5m session) | Total range of the session (high - low) / current price × 100. Wide range = volatile = more likely SCALP. Narrow range + breakout = RUNNER. | NOT COMPUTED (high/low in candle_analysis but ratio not computed) |
+| **`multi_tf_alignment_score`** | A single number (0-4) counting how many timeframes are bullish. Instead of making the AI count, give it the number. | NOT COMPUTED |
+
+#### 2.9.3 Is the AI Getting Too Much or Too Little?
+
+**Assessment: The AI gets a GOOD amount of raw context but INSUFFICIENT pre-processed signals for mode selection specifically.**
+
+The current data is designed for the general BUY/WAIT/SKIP decision. It works well for that. But mode selection requires COMPARATIVE signals:
+- "Is this token at a ceiling or a floor?" → needs `near_support`, `near_resistance`
+- "Is this token breaking out or bouncing?" → needs `breakout_detected`
+- "How many timeframes agree?" → needs `multi_tf_alignment_score`
+
+Without these pre-processed flags, the AI must INFER them from raw data. This introduces inconsistency because:
+1. GPT-4o-mini may apply different thresholds each time ("near" resistance might be <10% one eval and <20% the next)
+2. The AI might miss nuances (support_distance_pct = 2.1% should obviously be "near_support = true" but the AI might not flag it)
+
+---
+
+### 2.10 Proposed Input Improvements for TP Mode {#210-input-improvements}
+
+Based on the gap analysis in 2.9, here are the specific changes to the AI input layer:
+
+#### 2.10.1 New Derived Features to Add
+
+Add these fields to the `data_packet` under a new `"mode_signals"` section. These are computed by the backend, NOT by the AI.
+
+```json
+{
+    "mode_signals": {
+        "near_support": "bool — true if support_distance_pct < 5%",
+        "near_resistance": "bool — true if resistance_distance_pct < 15%",
+        "breakout_detected": "bool — true if current price > resistance AND volume_ratio > 1.5",
+        "multi_tf_alignment": "int (0-4) — count of timeframes with trend = 'bullish' or 'neutral'",
+        "multi_tf_bearish_count": "int (0-4) — count of timeframes with trend = 'bearish'",
+        "volume_trend_strength": "string — 'expanding' (ratio > 1.3), 'steady' (0.7-1.3), 'declining' (< 0.7), 'dead' (< 0.3)",
+        "distance_from_session_high_pct": "float — ((high - current) / high) × 100",
+        "price_range_pct": "float — ((high - low) / current) × 100",
+        "is_young_token": "bool — true if age_hours < 4",
+        "structure_type": "string — 'higher_lows' (bullish), 'lower_highs' (bearish), 'range' (both), 'no_structure' (neither)"
+    }
+}
+```
+
+#### 2.10.2 Computation Logic for Each New Field
+
+| Field | Computation | Source Data | Edge Case |
+|-------|------------|-------------|-----------|
+| `near_support` | `support_distance_pct is not None AND support_distance_pct < 5.0` | `technical.support_distance_pct` | If S/R detection failed (null), set to `null` |
+| `near_resistance` | `resistance_distance_pct is not None AND resistance_distance_pct < 15.0` | `technical.resistance_distance_pct` | If S/R detection failed, set to `null` |
+| `breakout_detected` | `resistance_distance_pct is not None AND resistance_distance_pct < 0 AND volume_ratio > 1.5` | `technical.resistance_distance_pct`, `candle_analysis.volume_ratio` | If either is null, set to `false` (conservative — don't claim breakout without evidence) |
+| `multi_tf_alignment` | Count of TFs where trend is 'bullish' or 'neutral' (exclude 'unknown') | `timeframe_trends.*.trend` | Unknown TFs are excluded from count AND from the divisor |
+| `multi_tf_bearish_count` | Count of TFs where trend is 'bearish' | `timeframe_trends.*.trend` | Unknown TFs excluded |
+| `volume_trend_strength` | Based on `volume_ratio`: >1.3 = "expanding", 0.7-1.3 = "steady", 0.3-0.7 = "declining", <0.3 = "dead" | `candle_analysis.volume_ratio` | If candle_analysis is null, set to `null` |
+| `distance_from_session_high_pct` | `((high - current_price) / high) × 100` | `candle_analysis.high`, `candle_analysis.current_price` | If candle_analysis is null, set to `null` |
+| `price_range_pct` | `((high - low) / current_price) × 100` | `candle_analysis.high/low/current_price` | If candle_analysis is null, set to `null` |
+| `is_young_token` | `age_hours < 4.0` | `market.age_hours` | Always available (from discovery) |
+| `structure_type` | If 5m `higher_lows=true` AND NOT `lower_highs`: "higher_lows". If `lower_highs=true` AND NOT `higher_lows`: "lower_highs". If both: "range". If neither: "no_structure". | `timeframe_trends.5m.higher_lows/lower_highs` | If 5m trend is unknown, set to "unknown" |
+
+#### 2.10.3 Updated System Prompt Section for Mode Selection
+
+The TP mode selection section in the system prompt should reference these pre-computed signals explicitly:
+
+```
+TAKE-PROFIT MODE SELECTION (required for BUY and WAIT decisions):
+
+Use the mode_signals section to classify the setup type:
+
+SCALP — Use when:
+- near_resistance = true AND breakout_detected = false
+- multi_tf_bearish_count >= 2
+- volume_trend_strength = "declining" or "dead"
+- structure_type = "lower_highs" or "no_structure"
+- distance_from_session_high_pct > 20% (token already pumped and retracing)
+
+SWING — Use when:
+- structure_type = "higher_lows"
+- multi_tf_alignment >= 2 AND multi_tf_bearish_count <= 1
+- volume_trend_strength = "steady" or "expanding"
+- near_support = true OR support_distance_pct between 5-15%
+
+RUNNER — Use when:
+- breakout_detected = true
+- multi_tf_alignment >= 3 AND multi_tf_bearish_count = 0
+- volume_trend_strength = "expanding"
+- NOT near_resistance (has room to run)
+- social.is_trending = true OR social.social_score > 60
+
+DEFAULT: If signals are mixed or unclear, default to SWING.
+```
+
+#### 2.10.4 Why This Improves Reliability
+
+| Problem Before | Solution After |
+|---------------|---------------|
+| AI interprets "near resistance" differently each time | `near_resistance` is a boolean with fixed 15% threshold |
+| AI might miss breakout pattern | `breakout_detected` is deterministic: above resistance + volume |
+| AI must count bullish timeframes manually | `multi_tf_alignment` is a pre-counted integer |
+| AI doesn't know if volume is "declining enough" | `volume_trend_strength` classifies into 4 clear categories |
+| AI has no sense of token context (young vs old) | `is_young_token` is explicitly flagged |
+| AI must infer structure from higher_lows + lower_highs | `structure_type` is pre-classified into 4 types |
+
+#### 2.10.5 What We're NOT Adding (And Why)
+
+| Rejected Feature | Why Not |
+|-----------------|---------|
+| `time_since_last_pump` | Requires tracking pump history, which we don't have in the data collector. Could add in Phase 2 using candle analysis to detect prior >50% moves. |
+| `distance_from_ath_pct` | ATH is not tracked in the data collector (only in monitoring). Would need new data source or computation from max candle high. Low priority — `distance_from_session_high_pct` covers most of this. |
+| `holder_velocity` (holders/hour growth rate) | Would require two snapshots of holder count at different times. Currently we only get one snapshot. Phase 2. |
+| `order_flow_imbalance` | Would require order book data which is not available for Pump.fun tokens. Not feasible. |
+| `whale_activity_flag` | Would need real-time large-transaction monitoring. Could be added via Helius websocket in Phase 2. |
+
+---
+
+## 3. CURRENT SYSTEM — EXACT STATE {#3-current-system}
+
+### 3.1 AI Output Schema (Current)
+
+_(Note: This section documents what EXISTS today. The proposed changes are in Section 4.)_
 
 ```json
 {
@@ -106,7 +696,7 @@ Our bot just says "BUY" and applies a one-size-fits-all TP ladder that's optimiz
 }
 ```
 
-### 2.2 AI Validation Layer (Current)
+### 3.2 AI Validation Layer (Current)
 
 When the AI returns a response, the following validation occurs:
 
@@ -129,7 +719,7 @@ When the AI returns a response, the following validation occurs:
 | WAIT without triggers | AI says WAIT but no triggers | Hard fail (return None) |
 | WAIT without invalidation_price | AI says WAIT but no exit condition | Hard fail (return None) |
 
-### 2.3 Post-AI Gates in start_bot.py (Current)
+### 3.3 Post-AI Gates in start_bot.py (Current)
 
 After the AI returns BUY and passes validation, these gates still apply:
 
@@ -140,7 +730,7 @@ After the AI returns BUY and passes validation, these gates still apply:
 | Stale price check | Price moved >15% since AI analysis | Block BUY |
 | Deduplication | Same token signaled recently | Block BUY |
 
-### 2.4 Position Sizing (Current)
+### 3.4 Position Sizing (Current)
 
 | AI Scores | Position Size | Confidence Tier |
 |-----------|--------------|-----------------|
@@ -148,7 +738,7 @@ After the AI returns BUY and passes validation, these gates still apply:
 | Quality ≥ 55 AND Timing ≥ 55 | HALF (0.5x) | MEDIUM |
 | Otherwise | QUARTER (0.25x) | LOW |
 
-### 2.5 Exit System Layers (Current Priority Order)
+### 3.5 Exit System Layers (Current Priority Order)
 
 ```
 1. Rug Detection           → FULL EXIT (liquidity drop 95%+, zero liquidity)
@@ -165,7 +755,7 @@ After the AI returns BUY and passes validation, these gates still apply:
 12. Hold Authority          → Final check: should token be held despite signals?
 ```
 
-### 2.6 Stop Mode Classification (Current — Reactive)
+### 3.6 Stop Mode Classification (Current — Reactive)
 
 Determined AFTER entry based on what happens to the token:
 
@@ -180,7 +770,7 @@ Determined AFTER entry based on what happens to the token:
 **MODE_B (Soft Stop) — default:**
 - No critical signals, <2 weakness signals
 
-### 2.7 What's Working vs What's Not
+### 3.7 What's Working vs What's Not
 
 **Working:**
 - Exit timing (sells at right structural moments)
@@ -196,11 +786,11 @@ Determined AFTER entry based on what happens to the token:
 
 ---
 
-## 3. PROPOSED SYSTEM — FULL SPECIFICATION {#3-proposed-system}
+## 4. PROPOSED SYSTEM — FULL SPECIFICATION {#4-proposed-system}
 
-### 3.1 AI Output Schema (Strict) {#31-ai-output-schema}
+### 4.1 AI Output Schema (Strict) {#41-ai-output-schema}
 
-#### 3.1.1 New Field: `tp_mode`
+#### 4.1.1 New Field: `tp_mode`
 
 Added to the existing schema (no other fields change):
 
@@ -214,7 +804,7 @@ Added to the existing schema (no other fields change):
 }
 ```
 
-#### 3.1.2 Validation Rules for `tp_mode`
+#### 4.1.2 Validation Rules for `tp_mode`
 
 | Scenario | AI Returns | Bot Action | Result |
 |----------|-----------|------------|--------|
@@ -228,7 +818,7 @@ Added to the existing schema (no other fields change):
 
 **Key principle:** `tp_mode` NEVER causes a rejection or failure. If invalid or missing, it silently defaults to SWING. This field can only CONSTRAIN (via RUNNER guardrail), never BLOCK.
 
-#### 3.1.3 AI → Bot → Exit System Mapping
+#### 4.1.3 AI → Bot → Exit System Mapping
 
 This is the exact data flow — no ambiguity:
 
@@ -257,7 +847,7 @@ layered_exit_system.py: evaluate()
     - Mode is read-only — never modified during monitoring
 ```
 
-#### 3.1.4 Full Schema With All Fields (For Reference)
+#### 4.1.4 Full Schema With All Fields (For Reference)
 
 ```json
 {
@@ -298,9 +888,9 @@ layered_exit_system.py: evaluate()
 
 ---
 
-### 3.2 Mode Definitions (Full Spec) {#32-mode-definitions}
+### 4.2 Mode Definitions (Full Spec) {#42-mode-definitions}
 
-#### 3.2.1 SCALP MODE
+#### 4.2.1 SCALP MODE
 
 **Definition:** A short-duration trade targeting 10-30% ROI where the token is expected to make a limited move and reverse.
 
@@ -327,7 +917,7 @@ layered_exit_system.py: evaluate()
 **Exit percentage modulation:**
 - SCALP uses FIXED exit percentages at each TP level. No momentum modulation.
 - Rationale: The entire point of SCALP is "take profit fast." If momentum is strong on a SCALP, that's good — sell the planned amount. Don't reduce.
-- CHALLENGE TO THIS DECISION: Is this correct? Or should strong momentum cause the bot to sell less, effectively "upgrading" the SCALP behavior? See Question Q2 in Section 7.
+- CHALLENGE TO THIS DECISION: Is this correct? Or should strong momentum cause the bot to sell less, effectively "upgrading" the SCALP behavior? See Question Q2 in Section 8.
 
 **Stop Logic:**
 - Hard stop at -12%. No cooldown, no behavior-based exit. Price hits -12% ROI → FULL EXIT immediately.
@@ -341,7 +931,7 @@ layered_exit_system.py: evaluate()
   - If ROI between 0% and -5%: sell 100% (dead money, move on).
   - If ROI < -5%: stop-loss logic handles it.
 - Rationale: SCALP is a quick play. If nothing happens in 2 hours, the thesis is dead.
-- CHALLENGE: Is 2 hours correct? Pump.fun tokens can consolidate for 3-4 hours before moving. See Question Q3 in Section 7.
+- CHALLENGE: Is 2 hours correct? Pump.fun tokens can consolidate for 3-4 hours before moving. See Question Q3 in Section 8.
 
 **Edge Cases:**
 
@@ -353,7 +943,7 @@ layered_exit_system.py: evaluate()
 | Token hits +10%, sells 30%, then reverses | Remaining 70% hits -12% stop. Net result: 30% × +10% = +3%, 70% × -12% = -8.4%. Total: -5.4%. Better than current -15% to -22% full loss. |
 | Support breaks 2% below entry | -12% stop catches it. If chart-based stops are added later (Phase 2), would exit at -2% instead. |
 
-#### 3.2.2 SWING MODE
+#### 4.2.2 SWING MODE
 
 **Definition:** A medium-duration trade targeting 20-60% ROI where the token has healthy trend structure with room to move.
 
@@ -400,9 +990,9 @@ layered_exit_system.py: evaluate()
 | Token pumps +100% (SWING was conservative) | TP1-4 capture most of the move. Moon bag (15%) rides to +100% with -12% trail. After TP4 at +80%, remaining 15% exits when price drops 12% from peak. Total captured: ~+50% weighted avg. |
 | Token drops to -18% immediately | Hard floor exit at -18%. Maximum loss: -18%. |
 | Token pumps +25%, takes TP1, then stalls | Momentum decay exit fires (volume -30%, price stall). Sells 50% of remaining 75% = 37.5%. Net: 25% sold at +20% + 37.5% sold at ~+15% (where stall detected) = still profitable. |
-| MODE_C promotion happens | If token hits +40% ROI (or TP1 taken + strong momentum), stop_mode promotes to MODE_C. TP mode (SWING) is still used for TP thresholds, but stop-loss switches to structural (MODE_C behavior). See conflict resolution in Section 3.7. |
+| MODE_C promotion happens | If token hits +40% ROI (or TP1 taken + strong momentum), stop_mode promotes to MODE_C. TP mode (SWING) is still used for TP thresholds, but stop-loss switches to structural (MODE_C behavior). See conflict resolution in Section 4.7. |
 
-#### 3.2.3 RUNNER MODE
+#### 4.2.3 RUNNER MODE
 
 **Definition:** A high-conviction breakout trade targeting 60-200%+ ROI where multi-timeframe alignment and volume expansion suggest a major move.
 
@@ -462,9 +1052,9 @@ layered_exit_system.py: evaluate()
 
 ---
 
-### 3.3 Execution Engine Logic {#33-execution-engine}
+### 4.3 Execution Engine Logic {#43-execution-engine}
 
-#### 3.3.1 Signal Processing Flow
+#### 4.3.1 Signal Processing Flow
 
 ```
 [Token passes security gate]
@@ -502,7 +1092,7 @@ layered_exit_system.py: evaluate()
     - EXIT or HOLD decision made
 ```
 
-#### 3.3.2 How `tp_mode` Integrates Into Exit Evaluation
+#### 4.3.2 How `tp_mode` Integrates Into Exit Evaluation
 
 The exit system's `evaluate()` function currently selects TP thresholds based on `stop_mode`. With tp_mode, the selection logic changes:
 
@@ -517,7 +1107,7 @@ PROPOSED:
         if stop_mode == MODE_C:
             # MODE_C still uses structural exit system for STOP behavior
             # BUT TP thresholds come from tp_mode (SCALP/SWING/RUNNER)
-            # This is the ONLY overlap — see Section 3.7 for conflict resolution
+            # This is the ONLY overlap — see Section 4.7 for conflict resolution
             use tp_mode thresholds for TP levels
             use MODE_C structural exit for stop behavior
         else:
@@ -526,7 +1116,7 @@ PROPOSED:
         fall back to current stop_mode-based thresholds (backwards compatible)
 ```
 
-#### 3.3.3 Position Sizing (Unchanged)
+#### 4.3.3 Position Sizing (Unchanged)
 
 Position sizing remains driven by quality + timing scores, NOT by tp_mode:
 
@@ -540,9 +1130,9 @@ SCALP tokens can be FULL size if scores are high. RUNNER tokens can be QUARTER s
 
 ---
 
-### 3.4 State Machine / Lifecycle {#34-state-machine}
+### 4.4 State Machine / Lifecycle {#44-state-machine}
 
-#### 3.4.1 Position Lifecycle States
+#### 4.4.1 Position Lifecycle States
 
 ```
 ┌─────────┐     TP or stop      ┌──────────┐
@@ -596,7 +1186,7 @@ SCALP tokens can be FULL size if scores are high. RUNNER tokens can be QUARTER s
 └──────────────┘
 ```
 
-#### 3.4.2 State Transition Rules
+#### 4.4.2 State Transition Rules
 
 | From | To | Trigger | Conditions |
 |------|----|---------|------------|
@@ -614,7 +1204,7 @@ SCALP tokens can be FULL size if scores are high. RUNNER tokens can be QUARTER s
 | ANY | EXITED | Rug detection | Liquidity drop >95% |
 | ANY | EXITED | Hard pain cap | ROI < -35% with no recovery |
 
-#### 3.4.3 State Tracking in TrackingState
+#### 4.4.3 State Tracking in TrackingState
 
 New fields needed:
 
@@ -634,9 +1224,9 @@ runner_breakeven_active: bool = False  # Set True after RUNNER TP1 fires
 
 ---
 
-### 3.5 Risk Management {#35-risk-management}
+### 4.5 Risk Management {#45-risk-management}
 
-#### 3.5.1 Maximum Loss Per Trade
+#### 4.5.1 Maximum Loss Per Trade
 
 | Mode | Pre-TP Max Loss | Post-TP1 Max Loss | Post-TP2 Max Loss |
 |------|----------------|-------------------|-------------------|
@@ -651,19 +1241,19 @@ runner_breakeven_active: bool = False  # Set True after RUNNER TP1 fires
 
 Compare to current system: -22% (MODE_B hard floor). All three modes are tighter.
 
-#### 3.5.2 Position Sizing (unchanged)
+#### 4.5.2 Position Sizing (unchanged)
 
 Stays based on quality + timing scores. Not affected by tp_mode.
 
-#### 3.5.3 Exposure Limits (unchanged)
+#### 4.5.3 Exposure Limits (unchanged)
 
 Maximum 5 concurrent positions (existing limit). Not affected by tp_mode.
 
 ---
 
-### 3.6 Event System {#36-event-system}
+### 4.6 Event System {#46-event-system}
 
-#### 3.6.1 Events and Their Actions
+#### 4.6.1 Events and Their Actions
 
 | Event | How Detected | Which Modes Affected | Action |
 |-------|-------------|---------------------|--------|
@@ -680,7 +1270,7 @@ Maximum 5 concurrent positions (existing limit). Not affected by tp_mode.
 | **STRUCTURAL_BREAKDOWN** | 2+ consecutive HL breaks (MODE_C) | SWING, RUNNER (in RUNNER PHASE) | FULL EXIT. |
 | **RETEST_DETECTED** | Declining volume + no lower-low + near support | ALL | BLOCK all exits until retest resolves (max 8 candles). |
 
-#### 3.6.2 Event Priority (Conflict Resolution — See Also 3.7)
+#### 4.6.2 Event Priority (Conflict Resolution — See Also 4.7)
 
 Events are evaluated in this exact order. First triggered event wins:
 
@@ -699,9 +1289,9 @@ Priority 10: TIME_LIMIT                → CONDITIONAL EXIT (evaluate ROI)
 
 ---
 
-### 3.7 Conflict Resolution (Priority Hierarchy) {#37-conflict-resolution}
+### 4.7 Conflict Resolution (Priority Hierarchy) {#47-conflict-resolution}
 
-#### 3.7.1 Core Rule: tp_mode Controls TP Targets, stop_mode Controls Stop Behavior
+#### 4.7.1 Core Rule: tp_mode Controls TP Targets, stop_mode Controls Stop Behavior
 
 These are SEPARATE concerns:
 - `tp_mode` (SCALP/SWING/RUNNER): Decides WHEN to take profit (at what ROI levels) and how much to sell
@@ -709,7 +1299,7 @@ These are SEPARATE concerns:
 
 They coexist. They do not replace each other.
 
-#### 3.7.2 Specific Conflicts and Resolutions
+#### 4.7.2 Specific Conflicts and Resolutions
 
 **Conflict 1: TP signal triggers BUT momentum is strong**
 
@@ -748,9 +1338,9 @@ Resolution: **TP fires first (higher priority).** TP_LEVEL_HIT (Priority 7) is h
 
 ---
 
-## 4. FAILURE HANDLING {#4-failure-handling}
+## 5. FAILURE HANDLING {#5-failure-handling}
 
-### 4.1 AI Failure Modes
+### 5.1 AI Failure Modes
 
 | Failure | Detection | Action | Fallback |
 |---------|-----------|--------|----------|
@@ -765,7 +1355,7 @@ Resolution: **TP fires first (higher priority).** TP_LEVEL_HIT (Priority 7) is h
 
 **Key principle:** tp_mode failure NEVER blocks a trade. It always silently defaults to SWING. This is by design — SWING is the safest middle ground and is essentially the current system's behavior, so defaulting to it is risk-neutral.
 
-### 4.2 Data Failure Modes
+### 5.2 Data Failure Modes
 
 | Failure | Detection | Action | Fallback |
 |---------|-----------|--------|----------|
@@ -775,7 +1365,7 @@ Resolution: **TP fires first (higher priority).** TP_LEVEL_HIT (Priority 7) is h
 | Liquidity data missing | API returns 0 or null | Rug detection uses price-only heuristic | 95% price drop in 1 tick → treat as rug |
 | Holder data unavailable | Helius API failure | 15% confidence penalty + continue | AI agent receives null for holder data (treated as neutral) |
 
-### 4.3 State Consistency Failures
+### 5.3 State Consistency Failures
 
 | Failure | Detection | Action |
 |---------|-----------|--------|
@@ -784,7 +1374,7 @@ Resolution: **TP fires first (higher priority).** TP_LEVEL_HIT (Priority 7) is h
 | runner_breakeven_active but not RUNNER | Flag set but mode is SCALP/SWING | Ignore flag (only checked when tp_mode == RUNNER) |
 | State file corrupt on restart | JSON decode fails | Re-initialize state from database signal_history record |
 
-### 4.4 Conflicting Signal Handling
+### 5.4 Conflicting Signal Handling
 
 | Conflict | Resolution |
 |----------|-----------|
@@ -795,9 +1385,9 @@ Resolution: **TP fires first (higher priority).** TP_LEVEL_HIT (Priority 7) is h
 
 ---
 
-## 5. DATA & FEEDBACK SYSTEM {#5-data-feedback}
+## 6. DATA & FEEDBACK SYSTEM {#6-data-feedback}
 
-### 5.1 Per-Trade Logging (New Fields)
+### 7.1 Per-Trade Logging (New Fields)
 
 Add to `ai_decisions` table:
 
@@ -820,7 +1410,7 @@ Add to signal_history / monitoring records:
 | `exit_reason` | String(50) | How position was closed |
 | `monitoring_duration_min` | Float | How long position was monitored |
 
-### 5.2 Daily Aggregate Metrics (New)
+### 7.2 Daily Aggregate Metrics (New)
 
 Add to `ai_system_metrics` table or new table:
 
@@ -838,7 +1428,7 @@ Add to `ai_system_metrics` table or new table:
 | `missed_profit_avg` | Average of (peak_roi - captured_roi) | Are we selling too early? |
 | `given_back_avg` | Average of (tp_roi_at_last_tp - final_roi) when final < last_tp | Are we holding too long after TPs? |
 
-### 5.3 Hourly Report Additions
+### 7.3 Hourly Report Additions
 
 Add to the AI Agent section of the hourly report:
 
@@ -854,7 +1444,7 @@ Add to the AI Agent section of the hourly report:
    Avg given-back: 8% (last TP vs final)
 ```
 
-### 5.4 Calibration Triggers
+### 7.4 Calibration Triggers
 
 | Condition | What It Means | Action |
 |-----------|--------------|--------|
@@ -865,7 +1455,7 @@ Add to the AI Agent section of the hourly report:
 | missed_profit_avg > 30% for SCALP | AI misclassifying runners as SCALP | Review SCALP criteria. Consider adding moon bag upgrade. |
 | given_back_avg > 20% for SWING | TPs too far apart or stops too loose | Tighten SWING TP spacing or trailing stop. |
 
-### 5.5 Evaluation Frequency
+### 7.5 Evaluation Frequency
 
 | What | Frequency | Who |
 |------|-----------|-----|
@@ -876,19 +1466,20 @@ Add to the AI Agent section of the hourly report:
 
 ---
 
-## 6. SELF-CRITICISM — WHAT COULD GO WRONG {#6-self-criticism}
+## 7. SELF-CRITICISM — WHAT COULD GO WRONG {#7-self-criticism}
 
-### 6.1 "Can the AI REALLY distinguish modes reliably?"
+### 7.1 "Can the AI REALLY distinguish modes reliably?"
 
-**Honest assessment: UNCERTAIN.**
+**Honest assessment: MUCH MORE LIKELY NOW — but not guaranteed.**
 
 Evidence FOR:
 - The anti-anchoring fix produces varied scores (67, 75, 60, 64 in latest batch). If scores can vary, modes can vary.
 - The criteria are based on objective data the AI receives: timeframe directions, volume numbers, holder counts, social scores. These are numbers, not subjective feelings.
+- **NEW (V2.0):** With the `mode_signals` section, the AI receives pre-computed boolean flags like `near_resistance`, `breakout_detected`, `multi_tf_alignment`. These are DETERMINISTIC — same data always produces same flags. The AI just needs to MAP flags to modes, which is much simpler than deriving patterns from raw data.
 
 Evidence AGAINST:
-- We JUST discovered the AI was copying example values for every token. Mode selection could suffer the same anchoring.
-- GPT-4o-mini is a small, fast model. It may not understand chart patterns well enough to distinguish "bounce off support" from "trend continuation."
+- We JUST discovered the AI was copying example values for every token. Mode selection could suffer the same anchoring — it might default to SWING every time.
+- GPT-4o-mini is a small, fast model. Even with pre-computed signals, it might still fail to combine them correctly.
 - The reasoning text is still generic ("strong liquidity and social engagement") — suggesting shallow analysis.
 
 **Risk mitigation:**
@@ -899,7 +1490,7 @@ Evidence AGAINST:
 
 **Worst case impact:** AI always picks SWING. We essentially just replace the current TP ladder with a slightly better one. No harm done, small improvement. System can only improve from here, never get worse.
 
-### 6.2 "Are we overfitting to 12 trades?"
+### 7.2 "Are we overfitting to 12 trades?"
 
 **Honest assessment: YES, probably.**
 
@@ -910,10 +1501,10 @@ Evidence AGAINST:
 
 **Risk mitigation:**
 1. The 3-mode system is flexible by design. It doesn't assume a distribution — the AI adapts to what it sees.
-2. Calibration triggers (Section 5.4) will alert us if mode accuracy is poor.
+2. Calibration triggers (Section 6.4) will alert us if mode accuracy is poor.
 3. We start with SWING as default (safest). SCALP and RUNNER are used only when the AI has clear evidence.
 
-### 6.3 "Are the thresholds arbitrary?"
+### 7.3 "Are the thresholds arbitrary?"
 
 **Honest assessment: PARTIALLY.**
 
@@ -926,9 +1517,9 @@ Evidence AGAINST:
 
 **What would be better:** Chart-based thresholds (stop below support, TP at resistance) instead of fixed percentages. But this adds significant complexity and depends on chart analysis accuracy. Recommended for Phase 2 after basic TP modes are validated.
 
-### 6.4 "What if the dynamic exit % modulation adds more harm than good?"
+### 7.4 "What if the dynamic exit % modulation adds more harm than good?"
 
-In the current code, when a TP level triggers, the exit percentage is modulated by momentum score. For SCALP, I initially proposed modulating, but Section 3.2.1 now specifies FIXED percentages for SCALP.
+In the current code, when a TP level triggers, the exit percentage is modulated by momentum score. For SCALP, I initially proposed modulating, but Section 4.2.1 now specifies FIXED percentages for SCALP.
 
 For SWING and RUNNER, modulation means:
 - Strong momentum → sell less at each TP level
@@ -940,9 +1531,9 @@ For SWING and RUNNER, modulation means:
 
 **Mitigation:** Momentum decay exit catches this specific pattern (volume dropping + price stalling = momentum dying).
 
-### 6.5 "What about the SCALP time-limit exit?"
+### 7.5 "What about the SCALP time-limit exit?"
 
-Section 3.2.1 proposes: exit SCALP positions after 2 hours if no TP hit.
+Section 4.2.1 proposes: exit SCALP positions after 2 hours if no TP hit.
 
 **Challenge:** This could force exits at -3% when the token is about to move. Pump.fun tokens can consolidate for hours before breaking out.
 
@@ -950,7 +1541,7 @@ Section 3.2.1 proposes: exit SCALP positions after 2 hours if no TP hit.
 
 **My position:** The time limit is correct for SCALP conceptually, but 2 hours might be too aggressive. Could be 3-4 hours instead. This needs expert input.
 
-### 6.6 "What if we build this and the AI's mode selection provides zero alpha?"
+### 7.6 "What if we build this and the AI's mode selection provides zero alpha?"
 
 This is the nuclear worst case: the AI's mode selection is random noise. SCALP/SWING/RUNNER are assigned with no correlation to actual token behavior.
 
@@ -964,11 +1555,11 @@ This is the nuclear worst case: the AI's mode selection is random noise. SCALP/S
 2. The RUNNER guardrail (quality ≥ 75) means low-quality tokens CAN'T get RUNNER. This alone provides useful filtering.
 3. Default SWING is better than current MODE_B thresholds. Even random assignment of 30% SCALP + 30% RUNNER around a SWING base should be roughly neutral.
 
-**But I could be wrong.** This is why the monitoring system (Section 5) is critical. After 30 trades, we will KNOW if modes add value.
+**But I could be wrong.** This is why the monitoring system (Section 6) is critical. After 30 trades, we will KNOW if modes add value.
 
 ---
 
-## 7. OPEN QUESTIONS FOR EXPERT {#7-open-questions}
+## 8. OPEN QUESTIONS FOR EXPERT {#8-open-questions}
 
 ### Q1: Should SCALP Use Fixed or Modulated Exit Percentages?
 
@@ -1028,6 +1619,23 @@ This is the nuclear worst case: the AI's mode selection is random noise. SCALP/S
 **Proposal:** Remove the Universal +20% TP when tp_mode is active. Each mode has its own first TP. The universal TP is only for legacy pipeline tokens (when USE_AI_AGENT is false).
 **Risk:** Legacy tokens lose the +20% safety net. But legacy pipeline is rarely used now.
 
+### Q9: Are the Proposed `mode_signals` Sufficient or Over-Engineered?
+
+**Context:** Section 2.10 proposes adding 10 pre-computed boolean/string fields to help the AI select modes.
+**Risk of too many:** The AI might get confused by redundant signals (e.g., `near_resistance` overlaps with `resistance_distance_pct` which is already in `technical`).
+**Risk of too few:** Without pre-computed signals, the AI must derive patterns from raw data, which is inconsistent.
+**Alternative 1:** Only add the 3 most impactful: `breakout_detected`, `multi_tf_alignment`, `structure_type`. Keep the rest as existing raw fields.
+**Alternative 2:** Add all 10 and let the AI weight them. Remove or simplify if distribution monitoring shows the AI ignores them.
+**My preference:** Start with all 10. They're cheap to compute (no new API calls), and removing unused ones later is trivial. Better to over-inform than under-inform the AI.
+
+### Q10: Should We Add `distance_from_ath_pct` Despite the Data Source Challenge?
+
+**Context:** Knowing how far a token is from its ATH is very useful for mode selection (50% off ATH = pullback/SCALP, at ATH = breakout/RUNNER). But ATH is not currently tracked in the data collector.
+**Option A:** Compute ATH from `candle_analysis.high` (session high from available 5m candles). This is NOT true ATH — just the high of the available candle window (up to 5 hours). Good enough?
+**Option B:** Add a dedicated ATH fetch (e.g., from DexScreener which sometimes reports ATH). Adds API dependency.
+**Option C:** Skip it. `distance_from_session_high_pct` covers most of the use case.
+**My preference:** Option A with renamed field `distance_from_session_high_pct` (already proposed). It's not ATH but it captures the useful signal of "how far from the recent high" which is what matters for fresh Pump.fun tokens.
+
 ---
 
-*End of specification document. Every decision, threshold, edge case, and failure mode defined above needs expert review before implementation begins.*
+*End of specification document. Every decision, threshold, edge case, failure mode, and input data field defined above needs expert review before implementation begins.*
