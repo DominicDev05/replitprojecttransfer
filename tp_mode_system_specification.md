@@ -1,19 +1,28 @@
 # TP MODE SYSTEM — FULL SPECIFICATION DOCUMENT
 
-**Version:** 2.0  
+**Version:** 3.0  
 **Date:** April 13, 2026  
 **Status:** SPECIFICATION — NOT YET APPROVED FOR IMPLEMENTATION  
 **Authors:** Development Team  
 **Audience:** Expert Advisor for critical review  
 
-**V2.0 Changes:** Added complete AI INPUT DATA SPECIFICATION (Section 2) per expert feedback. Defines exact fields, sources, transformations, derived features, normalization, and update timing.
+**V3.0 Changes:**
+- Added Semi-Deterministic Mode Decision Framework (Section 4.8) — hard guardrails + AI operates within bounds
+- Added Mode Transition Logic after entry (Section 4.9) — forced downgrades when AI is wrong
+- Added Explicit Priority System (Section 4.10) — single definitive hierarchy, no ambiguity
+- Simplified mode_signals from 10 to 6 core signals (Section 2.10 revised)
+- Added Trade Filtering Layer (Section 4.11) — when NOT to trade
+- Added Complete Signal Formats for Telegram (Section 9) — BUY/TP/SELL with mode context
+- Added Full Decision Traceability (Section 10) — input snapshot, derived signals, reasoning, logging
+
+**V2.0 Changes:** Added complete AI INPUT DATA SPECIFICATION (Section 2). Defines fields, sources, transformations, derived features, normalization, and update timing.
 
 ---
 
 ## TABLE OF CONTENTS
 
 1. [Problem Statement](#1-problem-statement)
-2. [AI Input Data — Full Specification](#2-ai-input-data) ← **NEW IN V2.0**
+2. [AI Input Data — Full Specification](#2-ai-input-data)
    - 2.1 [Three-Layer Data Architecture](#21-data-architecture)
    - 2.2 [Layer 1: Raw API Data (Sources)](#22-raw-api-data)
    - 2.3 [Layer 2: Processed Features (Backend Computations)](#23-processed-features)
@@ -23,7 +32,7 @@
    - 2.7 [Update Timing: Entry vs Monitoring](#27-update-timing)
    - 2.8 [Normalization Rules](#28-normalization)
    - 2.9 [Critical Self-Assessment of Current Input Layer](#29-input-self-assessment)
-   - 2.10 [Proposed Input Improvements for TP Mode](#210-input-improvements)
+   - 2.10 [Proposed Input Improvements for TP Mode (SIMPLIFIED)](#210-input-improvements)
 3. [Current System — Exact State](#3-current-system)
 4. [Proposed System — Full Specification](#4-proposed-system)
    - 4.1 [AI Output Schema (Strict)](#41-ai-output-schema)
@@ -33,10 +42,16 @@
    - 4.5 [Risk Management](#45-risk-management)
    - 4.6 [Event System](#46-event-system)
    - 4.7 [Conflict Resolution (Priority Hierarchy)](#47-conflict-resolution)
+   - 4.8 [Semi-Deterministic Mode Decision Framework](#48-mode-decision-framework) ← **NEW IN V3.0**
+   - 4.9 [Mode Transition Logic After Entry](#49-mode-transitions) ← **NEW IN V3.0**
+   - 4.10 [Explicit Priority System (Single Hierarchy)](#410-priority-system) ← **NEW IN V3.0**
+   - 4.11 [Trade Filtering Layer — When NOT to Trade](#411-trade-filtering) ← **NEW IN V3.0**
 5. [Failure Handling](#5-failure-handling)
 6. [Data & Feedback System](#6-data-feedback)
 7. [Self-Criticism — What Could Go Wrong](#7-self-criticism)
 8. [Open Questions for Expert](#8-open-questions)
+9. [Signal Formats (Telegram)](#9-signal-formats) ← **NEW IN V3.0**
+10. [Decision Traceability & Logging](#10-traceability) ← **NEW IN V3.0**
 
 ---
 
@@ -570,90 +585,45 @@ Without these pre-processed flags, the AI must INFER them from raw data. This in
 
 ---
 
-### 2.10 Proposed Input Improvements for TP Mode {#210-input-improvements}
+### 2.10 Proposed Input Improvements for TP Mode (SIMPLIFIED) {#210-input-improvements}
 
-Based on the gap analysis in 2.9, here are the specific changes to the AI input layer:
+**V3.0 SIMPLIFICATION:** Per expert feedback, reduced from 10 signals to 6 core signals. Focus on highest-impact features only. Expand later if needed.
 
-#### 2.10.1 New Derived Features to Add
+#### 2.10.1 Core Mode Signals (6 Fields Only)
 
-Add these fields to the `data_packet` under a new `"mode_signals"` section. These are computed by the backend, NOT by the AI.
+Add to `data_packet` under `"mode_signals"`. Backend-computed, NOT AI-computed.
 
 ```json
 {
     "mode_signals": {
-        "near_support": "bool — true if support_distance_pct < 5%",
-        "near_resistance": "bool — true if resistance_distance_pct < 15%",
-        "breakout_detected": "bool — true if current price > resistance AND volume_ratio > 1.5",
-        "multi_tf_alignment": "int (0-4) — count of timeframes with trend = 'bullish' or 'neutral'",
-        "multi_tf_bearish_count": "int (0-4) — count of timeframes with trend = 'bearish'",
-        "volume_trend_strength": "string — 'expanding' (ratio > 1.3), 'steady' (0.7-1.3), 'declining' (< 0.7), 'dead' (< 0.3)",
-        "distance_from_session_high_pct": "float — ((high - current) / high) × 100",
-        "price_range_pct": "float — ((high - low) / current) × 100",
-        "is_young_token": "bool — true if age_hours < 4",
-        "structure_type": "string — 'higher_lows' (bullish), 'lower_highs' (bearish), 'range' (both), 'no_structure' (neither)"
+        "breakout_detected": "bool — price above resistance WITH volume confirmation",
+        "near_resistance": "bool — within 15% of nearest resistance, no breakout",
+        "multi_tf_alignment": "int (0-4) — count of non-bearish timeframes",
+        "multi_tf_bearish_count": "int (0-4) — count of bearish timeframes",
+        "volume_trend": "string — 'expanding', 'steady', 'declining'",
+        "structure_type": "string — 'higher_lows', 'lower_highs', 'range', 'no_structure'"
     }
 }
 ```
 
-#### 2.10.2 Computation Logic for Each New Field
+**Why these 6 and not 10:**
+- `near_support`: REMOVED — already available as `support_distance_pct` in `technical` section. AI can interpret <5% easily.
+- `distance_from_session_high_pct`: REMOVED — can be derived from `candle_analysis.high` vs `candle_analysis.current_price`. Not critical for mode selection.
+- `price_range_pct`: REMOVED — secondary signal, not needed for core mode classification.
+- `is_young_token`: REMOVED — `age_hours` is already in `market` section. Adding a boolean is redundant.
 
-| Field | Computation | Source Data | Edge Case |
-|-------|------------|-------------|-----------|
-| `near_support` | `support_distance_pct is not None AND support_distance_pct < 5.0` | `technical.support_distance_pct` | If S/R detection failed (null), set to `null` |
-| `near_resistance` | `resistance_distance_pct is not None AND resistance_distance_pct < 15.0` | `technical.resistance_distance_pct` | If S/R detection failed, set to `null` |
-| `breakout_detected` | `resistance_distance_pct is not None AND resistance_distance_pct < 0 AND volume_ratio > 1.5` | `technical.resistance_distance_pct`, `candle_analysis.volume_ratio` | If either is null, set to `false` (conservative — don't claim breakout without evidence) |
-| `multi_tf_alignment` | Count of TFs where trend is 'bullish' or 'neutral' (exclude 'unknown') | `timeframe_trends.*.trend` | Unknown TFs are excluded from count AND from the divisor |
-| `multi_tf_bearish_count` | Count of TFs where trend is 'bearish' | `timeframe_trends.*.trend` | Unknown TFs excluded |
-| `volume_trend_strength` | Based on `volume_ratio`: >1.3 = "expanding", 0.7-1.3 = "steady", 0.3-0.7 = "declining", <0.3 = "dead" | `candle_analysis.volume_ratio` | If candle_analysis is null, set to `null` |
-| `distance_from_session_high_pct` | `((high - current_price) / high) × 100` | `candle_analysis.high`, `candle_analysis.current_price` | If candle_analysis is null, set to `null` |
-| `price_range_pct` | `((high - low) / current_price) × 100` | `candle_analysis.high/low/current_price` | If candle_analysis is null, set to `null` |
-| `is_young_token` | `age_hours < 4.0` | `market.age_hours` | Always available (from discovery) |
-| `structure_type` | If 5m `higher_lows=true` AND NOT `lower_highs`: "higher_lows". If `lower_highs=true` AND NOT `higher_lows`: "lower_highs". If both: "range". If neither: "no_structure". | `timeframe_trends.5m.higher_lows/lower_highs` | If 5m trend is unknown, set to "unknown" |
+#### 2.10.2 Computation Logic
 
-#### 2.10.3 Updated System Prompt Section for Mode Selection
+| Field | Computation | Edge Case |
+|-------|------------|-----------|
+| `breakout_detected` | `resistance_distance_pct < 0 AND volume_ratio > 1.5` | If either null → `false` |
+| `near_resistance` | `resistance_distance_pct > 0 AND resistance_distance_pct < 15` | If null → `null` |
+| `multi_tf_alignment` | Count TFs where trend = 'bullish' or 'neutral' (skip 'unknown') | Unknown TFs excluded |
+| `multi_tf_bearish_count` | Count TFs where trend = 'bearish' | Unknown TFs excluded |
+| `volume_trend` | volume_ratio > 1.3 → "expanding", 0.7-1.3 → "steady", < 0.7 → "declining" | If null → `null` |
+| `structure_type` | 5m higher_lows AND NOT lower_highs → "higher_lows", etc. | If unknown → `"unknown"` |
 
-The TP mode selection section in the system prompt should reference these pre-computed signals explicitly:
-
-```
-TAKE-PROFIT MODE SELECTION (required for BUY and WAIT decisions):
-
-Use the mode_signals section to classify the setup type:
-
-SCALP — Use when:
-- near_resistance = true AND breakout_detected = false
-- multi_tf_bearish_count >= 2
-- volume_trend_strength = "declining" or "dead"
-- structure_type = "lower_highs" or "no_structure"
-- distance_from_session_high_pct > 20% (token already pumped and retracing)
-
-SWING — Use when:
-- structure_type = "higher_lows"
-- multi_tf_alignment >= 2 AND multi_tf_bearish_count <= 1
-- volume_trend_strength = "steady" or "expanding"
-- near_support = true OR support_distance_pct between 5-15%
-
-RUNNER — Use when:
-- breakout_detected = true
-- multi_tf_alignment >= 3 AND multi_tf_bearish_count = 0
-- volume_trend_strength = "expanding"
-- NOT near_resistance (has room to run)
-- social.is_trending = true OR social.social_score > 60
-
-DEFAULT: If signals are mixed or unclear, default to SWING.
-```
-
-#### 2.10.4 Why This Improves Reliability
-
-| Problem Before | Solution After |
-|---------------|---------------|
-| AI interprets "near resistance" differently each time | `near_resistance` is a boolean with fixed 15% threshold |
-| AI might miss breakout pattern | `breakout_detected` is deterministic: above resistance + volume |
-| AI must count bullish timeframes manually | `multi_tf_alignment` is a pre-counted integer |
-| AI doesn't know if volume is "declining enough" | `volume_trend_strength` classifies into 4 clear categories |
-| AI has no sense of token context (young vs old) | `is_young_token` is explicitly flagged |
-| AI must infer structure from higher_lows + lower_highs | `structure_type` is pre-classified into 4 types |
-
-#### 2.10.5 What We're NOT Adding (And Why)
+#### 2.10.3 What We're NOT Adding (And Why)
 
 | Rejected Feature | Why Not |
 |-----------------|---------|
@@ -1338,6 +1308,257 @@ Resolution: **TP fires first (higher priority).** TP_LEVEL_HIT (Priority 7) is h
 
 ---
 
+### 4.8 Semi-Deterministic Mode Decision Framework {#48-mode-decision-framework}
+
+**Core principle:** The system defines hard boundaries. The AI operates WITHIN those boundaries. This is NOT "AI decides everything" — it's "system controls, AI interprets."
+
+#### 4.8.1 Hard Guardrails (Backend-Enforced, AI Cannot Override)
+
+These rules are checked AFTER the AI returns its decision. The AI can suggest any mode, but the backend enforces these constraints:
+
+| Rule | Condition | Action | Rationale |
+|------|-----------|--------|-----------|
+| RUNNER quality gate | quality_score < 75 | Force SWING | Weak tokens don't run. Period. |
+| RUNNER timing gate | timing_score < 65 | Force SWING | Bad timing = bad runner entry |
+| RUNNER volume gate | volume_trend = "declining" | Force SWING | No declining-volume runners |
+| RUNNER TF gate | multi_tf_bearish_count >= 2 | Force SWING | Runners need multi-TF alignment |
+| SCALP near-support gate | support_distance_pct > 20% AND NOT breakout_detected | Force SWING if AI said SCALP | SCALP = bounce play; if not near support and not a breakout, it's a SWING |
+| Mode distribution cap | Any mode > 70% of last 20 decisions | Flag in report + apply 10% SWING bias | Prevents anchoring on one mode |
+
+**How this works in code:**
+
+```
+AI returns: {decision: "BUY", tp_mode: "RUNNER", quality: 68, timing: 55}
+
+Backend check 1: RUNNER + quality < 75 → FORCE SWING
+Backend check 2: (now SWING) passes all SWING gates
+Result: tp_mode = "SWING", override_reason = "RUNNER_QUALITY_BELOW_75"
+```
+
+#### 4.8.2 Semi-Deterministic Mode Guidance (In AI Prompt)
+
+The AI prompt gives STRONG guidance using the `mode_signals` fields. This is not "figure it out" — it's "follow these rules with some interpretation room":
+
+```
+MODE DECISION RULES (follow strictly):
+
+STEP 1 — Check for RUNNER conditions:
+  IF breakout_detected = true
+  AND multi_tf_alignment >= 3
+  AND multi_tf_bearish_count = 0
+  AND volume_trend = "expanding"
+  THEN → RUNNER (subject to backend quality/timing gates)
+
+STEP 2 — Check for SCALP conditions:
+  IF multi_tf_bearish_count >= 2
+  OR (near_resistance = true AND breakout_detected = false)
+  OR (volume_trend = "declining" AND structure_type != "higher_lows")
+  THEN → SCALP
+
+STEP 3 — Default:
+  IF none of the above → SWING
+
+OVERRIDE RULE:
+  If you see mixed signals that don't fit cleanly, ALWAYS default to SWING.
+  SWING is the safest default — it captures moderate moves with moderate risk.
+```
+
+**What the AI CAN still decide:**
+1. Borderline cases where signals are mixed (e.g., 2 TFs bullish, 1 bearish, volume steady)
+2. Context-dependent interpretation (e.g., young token with bearish 1h = post-launch cooldown, not real downtrend)
+3. Reasoning about WHY a mode fits (this is logged and auditable)
+
+**What the AI CANNOT decide:**
+1. RUNNER without meeting all 4 RUNNER conditions (backend blocks it)
+2. Any mode when quality < 55 (token is SKIPPED, not traded)
+3. Breaking the Step 1 → Step 2 → Step 3 priority order
+
+#### 4.8.3 Mode Selection Audit Trail
+
+Every mode decision must be traceable. The AI prompt requires:
+
+```
+In your reasoning field, you MUST include ONE of these mode justification phrases:
+- "RUNNER: [specific signals that triggered RUNNER conditions]"
+- "SCALP: [specific signals that triggered SCALP conditions]"
+- "SWING: [why neither RUNNER nor SCALP conditions were met]"
+
+Example: "SCALP: 2 bearish TFs (1h, 4h), near resistance (8%), declining volume"
+Example: "RUNNER: breakout above $0.00032, 3/4 TFs bullish, expanding volume"
+Example: "SWING: structure shows higher lows, 2/4 TFs bullish but volume only steady"
+```
+
+---
+
+### 4.9 Mode Transition Logic After Entry {#49-mode-transitions}
+
+**Critical question from expert:** What happens when the AI is WRONG about the mode?
+
+**Answer:** The `tp_mode` assigned at entry is IMMUTABLE — it sets TP thresholds for the position's lifetime. BUT the `stop_mode` (MODE_A/B/C) transitions REACTIVELY based on what actually happens. This combination handles misclassification:
+
+#### 4.9.1 Forced Downgrade Scenarios
+
+| Scenario | AI Said | What Happens | System Response | Net Effect |
+|----------|---------|-------------|-----------------|------------|
+| No momentum materializes | RUNNER | Price stalls, no +10% in 30 min | stop_mode stays MODE_B → -15% hard stop | Maximum loss: -15%. Not breakeven (TP1 never fired). |
+| Quick reversal | RUNNER | Price drops immediately | -15% hard stop fires | Loss capped at -15%. Same as SWING pre-TP. |
+| Structure breaks down | SWING | Lower highs form, volume dies | MODE_A activates (critical weakness) → -15% hard stop, no cooldown | MODE_A overrides SWING's -18% floor with -15% hard. |
+| Token runs way further than expected | SCALP | Price hits +50% | SCALP TPs fire at +10/+20/+30. Moon bag (10%) rides with -10% trail from peak. | We captured most of the move via early TPs. Moon bag catches upside. |
+| Gradual bleed, no decisive move | Any mode | Price slowly declines 1-2% per tick | Momentum decay exit fires (volume -30% + stall) → sells 50% | Limits damage from slow bleed. |
+
+#### 4.9.2 Why tp_mode Is NOT Changed After Entry
+
+Changing the mode mid-trade would cause:
+1. TP thresholds to shift — a TP1 at +30% (RUNNER) suddenly becoming +10% (SCALP) would fire immediately at wrong timing
+2. Stop levels to shift — confusing for tracking and debugging
+3. State confusion — which mode's rules apply to TPs already taken?
+
+Instead, the existing stop_mode system handles adaptation:
+- **MODE_A** handles "things are going badly" (tighter stop, no cooldown)
+- **MODE_B** handles "normal behavior" (standard stop with recovery window)
+- **MODE_C** handles "things are going great" (structural exit, let it run)
+
+The tp_mode says "what did we EXPECT." The stop_mode says "what is HAPPENING." Both are needed.
+
+#### 4.9.3 Emergency Override: When MODE_A Fires on a RUNNER
+
+If a RUNNER token triggers MODE_A (critical weakness detected):
+1. MODE_A stop (-15%) is TIGHTER than RUNNER pre-TP1 stop (-15%) → same effect
+2. MODE_A is a HARD stop (no cooldown) → overrides RUNNER's normal behavior
+3. If TP1 was already taken and breakeven is active: breakeven (0%) is TIGHTER than MODE_A (-15%) → breakeven wins
+
+**Rule: Always use the tighter stop.** `effective_stop = min_loss(tp_mode_stop, stop_mode_stop)`
+
+---
+
+### 4.10 Explicit Priority System (Single Hierarchy) {#410-priority-system}
+
+**One definitive list. No ambiguity. This is the ONLY reference for what overrides what.**
+
+```
+╔══════════════════════════════════════════════════════════════╗
+║  MASTER PRIORITY HIERARCHY — EXIT DECISIONS                 ║
+║  Higher number = higher priority = fires first              ║
+╠══════════════════════════════════════════════════════════════╣
+║                                                              ║
+║  P10: RUG DETECTION                                          ║
+║       Liquidity drop >95% OR zero liquidity                  ║
+║       → FULL EXIT immediately, no exceptions                 ║
+║       → Overrides: EVERYTHING                                ║
+║                                                              ║
+║  P9:  HARD PAIN CAP                                          ║
+║       ROI < -35% with no recovery signs                      ║
+║       → FULL EXIT                                            ║
+║       → Overrides: all stops, all TPs, all holds             ║
+║                                                              ║
+║  P8:  STOP-LOSS (mode-specific)                              ║
+║       SCALP: -12% hard | SWING: -18% floor                  ║
+║       RUNNER pre-TP1: -15% | RUNNER post-TP1: 0% breakeven  ║
+║       MODE_A override: -15% hard (no cooldown)               ║
+║       → FULL EXIT                                            ║
+║       → Use TIGHTER of tp_mode stop vs stop_mode stop        ║
+║       → Overrides: TPs, holds, momentum decay                ║
+║                                                              ║
+║  P7:  RETEST IMMUNITY                                        ║
+║       Declining volume + no lower-low + near support         ║
+║       Max 8 candles duration                                 ║
+║       → BLOCKS all P1-P6 events while active                 ║
+║       → Does NOT block P8-P10 (stops still fire)             ║
+║                                                              ║
+║  P6:  STRUCTURAL BREAKDOWN (MODE_C only)                     ║
+║       2+ consecutive higher-low breaks                       ║
+║       → FULL EXIT of remaining position                      ║
+║                                                              ║
+║  P5:  SUPPORT BREAK (Layer 3 — Defensive)                    ║
+║       Price >5% below identified support                     ║
+║       Requires volume confirmation (1.5x avg)                ║
+║       → FULL EXIT                                            ║
+║                                                              ║
+║  P4:  TAKE PROFIT (TP ladder)                                ║
+║       ROI hits mode-specific TP threshold                    ║
+║       → PARTIAL EXIT (sell configured % of remaining)        ║
+║       → Does NOT stop monitoring (continues to next TP)      ║
+║                                                              ║
+║  P3:  MOMENTUM DECAY                                         ║
+║       Volume -30% + price range <3% over 3 candles           ║
+║       + peak ROI ≥10% + current drawdown ≥3% from peak      ║
+║       → PARTIAL EXIT (sell 50% of remaining)                 ║
+║       → Fires ONCE per position                              ║
+║                                                              ║
+║  P2:  ANTICIPATORY EXIT                                      ║
+║       ROI ≥80% with weakness signals appearing               ║
+║       → PARTIAL EXIT (sell into strength)                    ║
+║                                                              ║
+║  P1:  TIME LIMIT                                             ║
+║       SCALP: 2h | SWING: 6h | RUNNER: 12h                   ║
+║       → CONDITIONAL: evaluate ROI, then exit or continue     ║
+║                                                              ║
+║  P0:  HOLD                                                   ║
+║       Nothing triggered. Continue monitoring.                ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+```
+
+**How to read this:**
+- On each monitoring tick, evaluate from P10 down to P0
+- First event that triggers WINS
+- Exception: P7 (RETEST) blocks P1-P6 but not P8-P10
+- If TP (P4) and MOMENTUM_DECAY (P3) both trigger on same tick: TP fires first (higher priority)
+
+**Concrete conflict examples:**
+
+| Situation | TP says | Momentum says | Structure says | Stop says | Winner |
+|-----------|---------|--------------|----------------|-----------|--------|
+| ROI +25%, declining vol, above support | HOLD (no TP hit) | SELL 50% (vol -30%, stalling) | HOLD (structure intact) | HOLD (above stop) | **MOMENTUM DECAY WINS (P3)** — sells 50% |
+| ROI +22%, TP1 at +20% hit, vol declining | SELL 25% (TP1) | SELL 50% (decay) | HOLD | HOLD | **TP WINS (P4)** — sells 25%. Next tick: momentum decay can fire on remaining. |
+| ROI -14%, SCALP mode | N/A | N/A | HOLD | SELL (SCALP stop = -12%, already past) | **STOP WINS (P8)** — FULL EXIT |
+| ROI +5%, retest detected, TP1 = +10% nearby | TP not hit yet | Not triggered | BLOCKED (retest) | HOLD | **RETEST BLOCKS (P7)** — all exits paused |
+| Liquidity drops 96% | Irrelevant | Irrelevant | Irrelevant | Irrelevant | **RUG (P10)** — FULL EXIT immediately |
+
+---
+
+### 4.11 Trade Filtering Layer — When NOT to Trade {#411-trade-filtering}
+
+**Expert's point:** Not every token should be traded. The system needs explicit "minimum edge" requirements.
+
+#### 4.11.1 Pre-AI Filters (Already Exist — Documenting for Completeness)
+
+These gates fire BEFORE the AI is called. If they fail, the token never reaches the AI:
+
+| Filter | Condition | Action |
+|--------|-----------|--------|
+| Security gate | Honeypot, freeze authority, extreme clusters | Hard BLOCK — token rejected |
+| Market cap range | MC < $10K or MC > $5M | Hard BLOCK — outside target range |
+| Liquidity minimum | Liquidity < $5K | Hard BLOCK — not tradeable |
+| Duplicate check | Token already signaled in last 4 hours | Hard BLOCK — prevent re-entry |
+| Rate limit | Too many tokens in queue | DEFER — process later |
+
+#### 4.11.2 AI Decision Filters (Already Exist — Documenting for Completeness)
+
+| Filter | Condition | Action |
+|--------|-----------|--------|
+| Quality floor | quality_score < 55 | SKIP — token not good enough |
+| Timing floor | timing_score < 50 (for BUY) | WAIT or SKIP |
+| Confidence floor | confidence < 50 | SKIP |
+| Risk/reward | unfavorable R/R + quality < 70 | Should SKIP |
+
+#### 4.11.3 NEW: Minimum Edge Requirement (V3.0)
+
+**Added per expert feedback.** Even if AI says BUY, these additional filters catch "noise" trades:
+
+| Filter | Condition | Action | Rationale |
+|--------|-----------|--------|-----------|
+| Conflicting signals | multi_tf_bearish_count >= 2 AND volume_trend = "declining" AND quality_score < 65 | Force SKIP | Too many negatives — not enough edge |
+| No structure | structure_type = "no_structure" AND volume_trend != "expanding" | Force SKIP | Without structure OR volume, there's no trade thesis |
+| All-null data | candle_analysis = null AND holders.count = null AND social.social_score = null | Force SKIP | Insufficient data to make any decision |
+| Marginal quality + bad timing | quality_score 55-60 AND timing_score 50-55 AND confidence < 60 | Force SKIP | Barely passing all floors = no real conviction |
+
+**Implementation:** These checks run in `start_bot.py` AFTER the AI returns BUY and BEFORE the signal is sent. They are additional gates, not replacements for existing gates.
+
+**Key principle:** It's better to miss a trade than to take a bad one. The system should trade 8-12 tokens per day with conviction, not 20 tokens with noise.
+
+---
+
 ## 5. FAILURE HANDLING {#5-failure-handling}
 
 ### 5.1 AI Failure Modes
@@ -1387,7 +1608,7 @@ Resolution: **TP fires first (higher priority).** TP_LEVEL_HIT (Priority 7) is h
 
 ## 6. DATA & FEEDBACK SYSTEM {#6-data-feedback}
 
-### 7.1 Per-Trade Logging (New Fields)
+### 6.1 Per-Trade Logging (New Fields)
 
 Add to `ai_decisions` table:
 
@@ -1410,7 +1631,7 @@ Add to signal_history / monitoring records:
 | `exit_reason` | String(50) | How position was closed |
 | `monitoring_duration_min` | Float | How long position was monitored |
 
-### 7.2 Daily Aggregate Metrics (New)
+### 6.2 Daily Aggregate Metrics (New)
 
 Add to `ai_system_metrics` table or new table:
 
@@ -1428,7 +1649,7 @@ Add to `ai_system_metrics` table or new table:
 | `missed_profit_avg` | Average of (peak_roi - captured_roi) | Are we selling too early? |
 | `given_back_avg` | Average of (tp_roi_at_last_tp - final_roi) when final < last_tp | Are we holding too long after TPs? |
 
-### 7.3 Hourly Report Additions
+### 6.3 Hourly Report Additions
 
 Add to the AI Agent section of the hourly report:
 
@@ -1444,7 +1665,7 @@ Add to the AI Agent section of the hourly report:
    Avg given-back: 8% (last TP vs final)
 ```
 
-### 7.4 Calibration Triggers
+### 6.4 Calibration Triggers
 
 | Condition | What It Means | Action |
 |-----------|--------------|--------|
@@ -1455,7 +1676,7 @@ Add to the AI Agent section of the hourly report:
 | missed_profit_avg > 30% for SCALP | AI misclassifying runners as SCALP | Review SCALP criteria. Consider adding moon bag upgrade. |
 | given_back_avg > 20% for SWING | TPs too far apart or stops too loose | Tighten SWING TP spacing or trailing stop. |
 
-### 7.5 Evaluation Frequency
+### 6.5 Evaluation Frequency
 
 | What | Frequency | Who |
 |------|-----------|-----|
@@ -1619,23 +1840,365 @@ This is the nuclear worst case: the AI's mode selection is random noise. SCALP/S
 **Proposal:** Remove the Universal +20% TP when tp_mode is active. Each mode has its own first TP. The universal TP is only for legacy pipeline tokens (when USE_AI_AGENT is false).
 **Risk:** Legacy tokens lose the +20% safety net. But legacy pipeline is rarely used now.
 
-### Q9: Are the Proposed `mode_signals` Sufficient or Over-Engineered?
+### Q9: Are 6 Core `mode_signals` the Right Number?
 
-**Context:** Section 2.10 proposes adding 10 pre-computed boolean/string fields to help the AI select modes.
-**Risk of too many:** The AI might get confused by redundant signals (e.g., `near_resistance` overlaps with `resistance_distance_pct` which is already in `technical`).
-**Risk of too few:** Without pre-computed signals, the AI must derive patterns from raw data, which is inconsistent.
-**Alternative 1:** Only add the 3 most impactful: `breakout_detected`, `multi_tf_alignment`, `structure_type`. Keep the rest as existing raw fields.
-**Alternative 2:** Add all 10 and let the AI weight them. Remove or simplify if distribution monitoring shows the AI ignores them.
-**My preference:** Start with all 10. They're cheap to compute (no new API calls), and removing unused ones later is trivial. Better to over-inform than under-inform the AI.
+**V3.0 update:** Simplified from 10 to 6 core signals per expert feedback on over-engineering risk.
+**Current 6:** `breakout_detected`, `near_resistance`, `multi_tf_alignment`, `multi_tf_bearish_count`, `volume_trend`, `structure_type`.
+**Alternative:** Reduce further to 3 (only `breakout_detected`, `multi_tf_alignment`, `structure_type`).
+**My preference:** Keep 6. They directly map to the mode decision rules in Section 4.8.2. Each rule references at least 2 of these signals. Removing any would leave a rule without grounding.
 
-### Q10: Should We Add `distance_from_ath_pct` Despite the Data Source Challenge?
+### Q10: Should Mode Transitions Be Added in Phase 1?
 
-**Context:** Knowing how far a token is from its ATH is very useful for mode selection (50% off ATH = pullback/SCALP, at ATH = breakout/RUNNER). But ATH is not currently tracked in the data collector.
-**Option A:** Compute ATH from `candle_analysis.high` (session high from available 5m candles). This is NOT true ATH — just the high of the available candle window (up to 5 hours). Good enough?
-**Option B:** Add a dedicated ATH fetch (e.g., from DexScreener which sometimes reports ATH). Adds API dependency.
-**Option C:** Skip it. `distance_from_session_high_pct` covers most of the use case.
-**My preference:** Option A with renamed field `distance_from_session_high_pct` (already proposed). It's not ATH but it captures the useful signal of "how far from the recent high" which is what matters for fresh Pump.fun tokens.
+**Context:** Section 4.9 describes what happens when the AI is wrong about mode selection. The spec says tp_mode is IMMUTABLE and stop_mode handles adaptation.
+**Alternative:** Allow mode downgrade after entry (e.g., RUNNER → SWING if no +10% in 30 min).
+**Risk of transitions:** TP thresholds shift mid-trade, causing confusion about which levels are active.
+**My preference:** Keep tp_mode immutable in Phase 1. The stop_mode system already handles misclassification well (MODE_A for weakness, MODE_C for runners). Add transitions only if post-launch data shows misclassification causes >20% of losses.
 
 ---
 
-*End of specification document. Every decision, threshold, edge case, failure mode, and input data field defined above needs expert review before implementation begins.*
+## 9. SIGNAL FORMATS (TELEGRAM) {#9-signal-formats}
+
+All signals sent to the admin Telegram channel must be self-explanatory, debuggable, and traceable. Every signal includes mode context so we can audit decisions after the fact.
+
+### 9.1 BUY Signal Format
+
+```
+🚨 NEW MEMECOIN SIGNAL 🚨
+
+🪙 Baby Bull ($BBULL)
+📐 7xKXtg...pump
+
+💎 MC: $125K | 🕙 2.5h | 📈 Vol: $45K | 💧 Liq: $18.7K
+
+🎯 MODE: ⚡ SCALP
+📋 Mode Reason: 2 bearish TFs (1h, 4h), near resistance (8%), declining volume
+📊 Targets: +10% → +20% → +30% | Stop: -12%
+
+🧠 AI: Bounce off $0.000198 support with resistance at $0.000254. Counter-trend 
+   play with limited upside. Quality 68/B, Timing 62/B.
+📊 Quality: 68/100 (B) | Timing: 62/100 (B)
+💪 Size: HALF | Confidence: 65%
+
+🔑 Key Signals:
+   ✅ Near support (4.8% above)
+   ✅ Higher lows on 5m
+   ❌ 1h bearish, 4h bearish
+   ❌ Volume declining
+
+📈 Expected: Quick bounce play, 10-20% upside, tight stop
+
+💰 Buy on Raydium
+```
+
+**Field breakdown:**
+
+| Field | Source | Why Included |
+|-------|--------|-------------|
+| Token name + symbol | `token_data.name`, `token_data.symbol` | Identity |
+| Address | `token_data.address` | For buying |
+| MC / Age / Vol / Liq | `market.*` from data_packet | Market context |
+| MODE (with emoji) | `ai_result.tp_mode` | **NEW: Shows trade plan** |
+| Mode Reason | `ai_result.reasoning` (mode justification phrase) | **NEW: WHY this mode was selected** |
+| Targets + Stop | TP ladder for selected mode + stop level | **NEW: Exact exit plan** |
+| AI reasoning | `ai_result.reasoning` | AI's analysis |
+| Quality / Timing scores | `ai_result.token_quality.score`, `ai_result.entry_timing.score` | Score transparency |
+| Size / Confidence | `ai_result.position_size`, `ai_result.confidence` | Position sizing rationale |
+| Key Signals | Derived from `mode_signals` + `technical` | **NEW: Shows what signals drove the decision** |
+| Expected behavior | Derived from tp_mode | **NEW: Sets expectations** |
+
+**Mode emoji mapping:**
+- SCALP: ⚡ (lightning — quick in-and-out)
+- SWING: 🔄 (cycle — standard trend play)
+- RUNNER: 🚀 (rocket — let it fly)
+
+**Key Signals section rules:**
+- Show 4-6 of the most relevant signals
+- Use ✅ for positive signals and ❌ for negative/cautionary signals
+- Source from: support/resistance distance, TF trends, volume trend, structure type, social, holder data
+- Always include at least 1 negative signal (shows the system is honest about risks)
+
+**Expected behavior text by mode:**
+- SCALP: "Quick bounce play, 10-20% upside, tight stop"
+- SWING: "Trend continuation, 20-60% target range, standard stop"
+- RUNNER: "High-conviction breakout attempt, 60%+ target, breakeven stop after TP1"
+
+### 9.2 TAKE PROFIT Signal Format
+
+```
+🎯 TAKE PROFIT 1/3 🎯
+
+💰 Baby Bull ($BBULL)
+📈 ROI: +22.5% (1.23x)
+
+📤 Action: Sell 30% of position
+📊 Remaining: ~70% still open
+🎯 Mode: ⚡ SCALP — TP1 hit at +10% target
+
+📋 Reason: TP level reached — price hit first target at $0.000287
+📊 Next target: TP2 at +20% ($0.000281)
+🛡️ Stop: -12% (unchanged)
+
+🔄 Still monitoring remaining position
+
+🔗 Contract: 7xKXtg...pump
+📊 Current MC: $153K
+```
+
+**Field breakdown:**
+
+| Field | Source | Why Included |
+|-------|--------|-------------|
+| TP position (1/3, 2/3, etc.) | `state.tp_fires_count` / total TPs for mode | Shows progress through TP ladder |
+| Current ROI | `(current_price - entry_price) / entry_price * 100` | Performance tracking |
+| Action (sell %) | TP config for current mode + level | Clear instruction |
+| Remaining % | `100% - state.total_sold_pct` | Position awareness |
+| Mode + which TP | `state.ai_tp_mode` + TP level | **NEW: Links TP to trade plan** |
+| Reason | One of: "TP level reached", "Momentum slowing — taking partial", "Selling into strength" | **NEW: WHY this TP fired** |
+| Next target | Next TP threshold for this mode | Forward-looking |
+| Current stop level | Mode-specific, may tighten after TP | Shows updated risk |
+
+**TP Reason categories:**
+- "TP level reached" — Standard: ROI hit the next threshold in the mode's TP ladder
+- "Momentum slowing — taking partial" — Momentum decay exit triggered the sell
+- "Selling into strength" — Anticipatory exit (ROI ≥80% + weakness signals)
+- "Structure weakening — reducing exposure" — Contextual exit (descending resistance, failed higher highs)
+
+### 9.3 SELL / EXIT Signal Format
+
+```
+🚨 SELL SIGNAL 🚨
+
+📉 Baby Bull ($BBULL)
+📊 Final ROI: -11.5% (0.89x)
+⏱️ Monitored: 1.2 hours
+
+🔻 Reason: SCALP stop-loss hit at -12%
+🎯 Mode context: ⚡ SCALP — Expected quick bounce, bounce failed
+
+📋 Exit Analysis:
+   Entry: $0.000234 | Exit: $0.000207
+   Peak ROI: +8.2% (never hit TP1 at +10%)
+   Mode was: CORRECT (counter-trend bounce, but no follow-through)
+
+🔗 Contract: 7xKXtg...pump
+📈 Final MC: $107K
+
+⚠️ Exit position immediately!
+🛑 Monitoring stopped.
+```
+
+**For profitable exits (TP-driven full exit):**
+
+```
+💰 TAKE PROFIT SIGNAL 💰
+
+📈 Baby Bull ($BBULL)
+📊 Final ROI: +28.3% (1.28x)
+⏱️ Monitored: 45 minutes
+
+🔻 Reason: Moon bag trailing stop hit (-10% from peak)
+🎯 Mode context: ⚡ SCALP — Captured 3/3 TPs + moon bag
+
+📋 Exit Analysis:
+   Entry: $0.000234 | Exit: $0.000301
+   Peak ROI: +35.2%
+   TPs hit: 3/3 (+10%, +20%, +30%)
+   Mode was: CORRECT (quick bounce captured perfectly)
+
+🔗 Contract: 7xKXtg...pump
+📈 Final MC: $165K
+
+🛑 Monitoring stopped.
+```
+
+**Field breakdown:**
+
+| Field | Source | Why Included |
+|-------|--------|-------------|
+| Header (SELL vs TAKE PROFIT) | Final ROI > 0 = TAKE PROFIT, < 0 = SELL | Immediate visual signal |
+| Final ROI + multiplier | Calculated from entry/exit prices | Performance |
+| Monitoring duration | `entry_time` to `stop_time` | Time context |
+| Exit reason | `state.stop_reason` | **Critical for debugging** |
+| Mode context | `state.ai_tp_mode` + outcome assessment | **NEW: Links exit to original plan** |
+| Exit Analysis | Entry/exit prices, peak ROI, TPs hit | **NEW: Full trade summary** |
+| Mode correctness | Derived: was the mode's thesis validated? | **NEW: Learning signal** |
+
+**Exit reason categories:**
+
+| Exit Reason | Signal Text | Mode Context Addition |
+|-------------|------------|----------------------|
+| SCALP stop (-12%) | "SCALP stop-loss hit at -12%" | "Expected quick bounce, bounce failed" |
+| SWING stop (-18%) | "SWING hard floor hit at -18%" | "Trend continuation failed, structure broke" |
+| RUNNER stop (-15%) | "RUNNER stop-loss hit at -15%" | "Breakout attempt failed, no momentum" |
+| RUNNER breakeven | "RUNNER breakeven stop hit (0%)" | "Runner lost momentum after TP1" |
+| Momentum decay | "Momentum died — volume collapsed" | "Post-pump stall detected" |
+| Support break | "Support level broken ($0.000198)" | "Key level lost, thesis invalidated" |
+| Rug detection | "EMERGENCY: Liquidity removed" | "Rug pull detected — exit immediately" |
+| Time limit (SCALP) | "SCALP time limit (2h) — no movement" | "Dead money, trade thesis expired" |
+| Moon bag trail | "Moon bag trailing stop (-10% from peak)" | "Captured full TP ladder + moon bag" |
+| Structural breakdown | "Higher-low structure broken" | "Runner/trend failed structurally" |
+| MODE_A hard stop | "Critical weakness detected — hard exit" | "Distribution/cluster risk forced exit" |
+
+**Mode correctness assessment (for Exit Analysis):**
+- "CORRECT" — Mode's expected behavior matched reality (SCALP token bounced then reversed; RUNNER token actually ran)
+- "PARTIALLY CORRECT" — Mode was directionally right but magnitude was wrong (SCALP expected +10-30% but token only went +5%)
+- "WRONG — should have been [other mode]" — Mode was clearly wrong (SCALP assigned but token went +80%; RUNNER assigned but dropped immediately)
+
+This assessment is derived from: `peak_roi` vs mode's expected range. SCALP expects +10-30%, SWING expects +20-60%, RUNNER expects +60-200%+.
+
+---
+
+## 10. DECISION TRACEABILITY & LOGGING {#10-traceability}
+
+**Expert requirement:** We must be able to answer "WHY did the AI choose this mode?" for EVERY trade. Without this, debugging is impossible and improvement is slow.
+
+### 10.1 Current Logging Gaps
+
+What IS logged today:
+
+| Data | Where | Complete? |
+|------|-------|-----------|
+| AI decision (BUY/WAIT/SKIP) | `ai_decisions` table | YES |
+| Quality/timing scores | `ai_decisions` table | YES |
+| AI reasoning text | `ai_decisions` table | YES |
+| Market data at eval time | `ai_decisions` table (select fields) | PARTIAL — only MC, liq, vol, price, age |
+| TP mode selected | `ai_decisions` table | YES (added in v1.3) |
+| Full data_packet (what AI received) | **NOWHERE** | **NO — critical gap** |
+| Mode signals (breakout, alignment, etc.) | **NOWHERE** | **NO — not computed yet** |
+| Mode override reason | **NOWHERE** | **NO — not tracked yet** |
+| Monitoring outcome linked to AI decision | **NOWHERE** | **NO — ai_decisions and monitoring are separate** |
+
+### 10.2 Required Logging Additions
+
+#### 10.2.1 Full Input Snapshot (New)
+
+Store the COMPLETE data_packet as a JSON blob for every BUY decision. This allows perfect replay:
+
+| Field | Table | Type | Content |
+|-------|-------|------|---------|
+| `input_snapshot_json` | `ai_decisions` | TEXT | Full `json.dumps(data_packet)` — everything the AI saw |
+| `mode_signals_json` | `ai_decisions` | TEXT | The 6 computed mode_signals values |
+| `tp_mode_raw` | `ai_decisions` | VARCHAR(10) | What the AI originally returned (before backend override) |
+| `tp_mode_final` | `ai_decisions` | VARCHAR(10) | What was actually used (after guardrails) |
+| `tp_mode_override_reason` | `ai_decisions` | VARCHAR(100) | Why it changed (null if no override) |
+
+**Storage concern:** `input_snapshot_json` could be ~2-3 KB per record. At 85 evals/day = ~250 KB/day = ~7.5 MB/month. Trivial.
+
+#### 10.2.2 Decision Chain (New)
+
+Link AI decision → signal → monitoring → exit in one queryable chain:
+
+| Field | Table | Type | Content |
+|-------|-------|------|---------|
+| `ai_decision_id` | `signal_history` | INTEGER (FK) | Links signal to the AI decision that created it |
+| `ai_decision_id` | monitoring records | INTEGER (FK) | Links monitoring session to the AI decision |
+| `peak_roi_pct` | monitoring exit record | FLOAT | Highest ROI seen during position |
+| `exit_roi_pct` | monitoring exit record | FLOAT | ROI at final exit |
+| `exit_reason_code` | monitoring exit record | VARCHAR(50) | Machine-readable exit reason |
+| `mode_correct` | monitoring exit record | VARCHAR(20) | CORRECT, PARTIALLY_CORRECT, WRONG |
+
+**This enables queries like:**
+```sql
+-- What % of SCALP trades were correctly classified?
+SELECT tp_mode_final, mode_correct, COUNT(*) 
+FROM ai_decisions d 
+JOIN monitoring_exits e ON d.id = e.ai_decision_id
+WHERE tp_mode_final = 'SCALP'
+GROUP BY mode_correct;
+
+-- What did the AI see for all RUNNER trades that failed?
+SELECT input_snapshot_json, mode_signals_json, reasoning
+FROM ai_decisions d
+JOIN monitoring_exits e ON d.id = e.ai_decision_id
+WHERE tp_mode_final = 'RUNNER' AND exit_roi_pct < 0;
+```
+
+### 10.3 Logging Flow (Complete)
+
+```
+[Token discovered]
+    ↓
+[Security gate] → logs: security_passed, penalties, cluster_profiles
+    ↓
+[collect_token_data()] → builds data_packet
+    ↓
+[compute_mode_signals()] → adds mode_signals to data_packet
+    ↓
+[AI evaluates] → returns decision, tp_mode, scores, reasoning
+    ↓
+[log_decision()] → STORES to ai_decisions:
+    - Full data_packet as input_snapshot_json   ← NEW
+    - mode_signals as mode_signals_json          ← NEW
+    - tp_mode_raw = AI's original selection      ← NEW
+    - All existing fields (scores, reasoning, etc.)
+    ↓
+[Backend guardrails] → may override tp_mode
+    ↓
+[Update ai_decisions record]:
+    - tp_mode_final = after guardrails           ← NEW
+    - tp_mode_override_reason = if changed        ← NEW
+    ↓
+[Signal sent] → signal_history record created with ai_decision_id FK  ← NEW
+    ↓
+[Monitoring starts] → monitoring session linked to ai_decision_id     ← NEW
+    ↓
+[Position exits] → monitoring exit record:
+    - peak_roi_pct, exit_roi_pct, exit_reason_code  ← NEW
+    - mode_correct assessment                         ← NEW
+```
+
+### 10.4 Human-Readable Audit Trail
+
+For each trade, we can reconstruct the FULL story:
+
+```
+TRADE AUDIT: Baby Bull ($BBULL)
+═══════════════════════════════
+Decision ID: 1247
+Time: 2026-04-13 14:32:15 UTC
+
+INPUT SNAPSHOT:
+  Market: MC=$125K, Liq=$18.7K (15.0%), Vol5m=$3.2K, Age=2.5h
+  Technical: RSI=45.2, Support=$0.000198 (4.8% below), Resistance=$0.000254 (8.5% above)
+  TF Trends: 5m=bullish, 15m=neutral, 1h=bearish, 4h=bearish
+  Holders: 342 (top10=38.2%), Growth=growing
+  Social: Score=null (unavailable)
+  Security: Penalty=0.05, Clusters=1 medium (35% share)
+
+MODE SIGNALS:
+  breakout_detected=false, near_resistance=true, multi_tf_alignment=2,
+  multi_tf_bearish_count=2, volume_trend="steady", structure_type="higher_lows"
+
+AI DECISION:
+  Decision: BUY | Quality: 68/B | Timing: 62/B | Confidence: 65%
+  tp_mode_raw: SCALP
+  Reasoning: "SCALP: 2 bearish TFs (1h, 4h), near resistance (8.5%), steady volume.
+              Bounce off support with limited upside."
+
+BACKEND GUARDRAILS:
+  tp_mode_final: SCALP (no override)
+  Position size: HALF
+
+MONITORING:
+  Entry: $0.000234 at 14:32:20
+  Peak ROI: +8.2% at 14:48:30 (16 min)
+  TP1 (+10%): NOT hit
+  Exit: -11.5% at 15:45:00 (SCALP stop at -12%)
+  Duration: 1.2 hours
+  mode_correct: CORRECT (bounce play, bounce failed to reach target)
+```
+
+### 10.5 What This Enables
+
+| Capability | How | Value |
+|-----------|-----|-------|
+| Debug any trade | Query ai_decisions by decision_id | Understand exactly why entry/mode/exit happened |
+| Find mode misclassification patterns | Query WHERE mode_correct = 'WRONG' | Improve AI prompt / guardrails |
+| Validate mode_signals usefulness | Compare signal values vs outcomes | Remove useless signals, add better ones |
+| Cost/benefit per mode | GROUP BY tp_mode_final, aggregate ROI | Know which mode is profitable |
+| Replay any AI call | Use input_snapshot_json to re-run AI with same data | Perfect reproducibility |
+| Build training data | Export decision records with outcomes | Future: fine-tune AI on good/bad decisions |
+
+---
+
+*End of specification document. Every decision, threshold, edge case, failure mode, signal format, and traceability requirement defined above needs expert review before implementation begins.*
