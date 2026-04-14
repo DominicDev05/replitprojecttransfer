@@ -108,3 +108,9 @@ id = "VTQn0UX3l-wFzuSUEoHun"
 uri = "file://expert_reply_email.md"
 type = "text"
 title = "Reply Email — Concerns About Capping Upside + Phased Implementation Plan"
+
+[[outputs]]
+id = "P66-IcspnlDiev96t0BPy"
+uri = "file://tp_mode_live_analysis_apr13.md"
+type = "text"
+title = "TP Mode System Live Analysis — Apr 13, 2026"
