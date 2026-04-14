@@ -132,7 +132,7 @@ def _parse_and_validate(response_text, mode_signals=None):
     tq['score'] = int(tq.get('score', 0))
     et['score'] = int(et.get('score', 0))
 
-    ANCHORED_SCORES = {72, 65, 70}
+    ANCHORED_SCORES = {72, 65, 70, 75, 68}
     if tq['score'] in ANCHORED_SCORES or et['score'] in ANCHORED_SCORES or data.get('confidence') in ANCHORED_SCORES:
         anchored_fields = []
         if tq['score'] in ANCHORED_SCORES:
@@ -198,6 +198,28 @@ def _parse_and_validate(response_text, mode_signals=None):
             logger.warning(f"TP_MODE_OVERRIDE: RUNNER → SWING ({override_reason})")
             data['tp_mode'] = 'SWING'
             data['tp_mode_override_reason'] = override_reason
+
+    if data['decision'] == 'BUY':
+        ms = mode_signals or {}
+        entry_block_reason = None
+        nr = ms.get('near_resistance')
+        bo = ms.get('breakout_detected', False)
+        sup_dist = ms.get('support_distance_pct')
+
+        if nr is True and not bo:
+            entry_block_reason = 'NEAR_RESISTANCE_NO_BREAKOUT'
+        elif sup_dist is not None and sup_dist > 15 and not bo:
+            entry_block_reason = 'EXTENDED_FROM_SUPPORT'
+
+        if entry_block_reason:
+            logger.warning(f"ENTRY_VALIDATION_BLOCK: AI said BUY but {entry_block_reason} (near_resistance={nr}, breakout={bo}, support_dist={sup_dist})")
+            data['decision'] = 'WAIT'
+            data['_override_reason'] = entry_block_reason
+            if not data.get('watch_details'):
+                data['watch_details'] = {
+                    'triggers': [{'type': 'pullback_to', 'price': None, 'volume_req': ''}],
+                    'invalidation_price': None,
+                }
 
     if data['decision'] == 'WAIT':
         wd = data.get('watch_details')

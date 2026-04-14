@@ -1519,7 +1519,8 @@ class AIExitDecisionEngine:
                 current_roi=current_roi,
                 time_in_trade_hours=time_in_trade_hours,
                 token_name=token_data.get('name', 'Unknown'),
-                pattern_analysis=pattern_analysis
+                pattern_analysis=pattern_analysis,
+                tracking_state=tracking_state
             )
             
             if peak_protection_result:
@@ -1532,7 +1533,8 @@ class AIExitDecisionEngine:
                 max_roi=max_roi,
                 current_roi=current_roi,
                 token_name=token_data.get('name', 'Unknown'),
-                pattern_analysis=pattern_analysis
+                pattern_analysis=pattern_analysis,
+                tracking_state=tracking_state
             )
             
             if hard_floor_result:
@@ -2549,7 +2551,8 @@ class AIExitDecisionEngine:
         current_roi: float,
         time_in_trade_hours: float,
         token_name: str,
-        pattern_analysis: Optional[Dict[str, Any]] = None
+        pattern_analysis: Optional[Dict[str, Any]] = None,
+        tracking_state=None
     ) -> Optional[ExitDecision]:
         """
         🔥 PHASE 1: PEAK PROFIT PROTECTION (Jan 3, 2026)
@@ -2557,13 +2560,11 @@ class AIExitDecisionEngine:
         Expert diagnosis: System allows 668% → 3.6% drawdown without forced TP.
         This layer tracks peak ROI and forces partial exits when too much profit is being lost.
         
-        Key insight: The system "forgets" it was ever at +668% and treats +3.6% as neutral.
-        This function adds MEMORY to protect gains before they're completely lost.
-        
-        Thresholds (tunable):
-        - max_roi >= 200% AND lost 30%+ of peak → Force 75% TP
-        - max_roi >= 100% AND lost 40%+ of peak → Force 50% TP
-        - max_roi >= 50% AND lost 50%+ of peak → Force 25% TP
+        🔥 Apr 14, 2026: MODE-AWARE THRESHOLDS
+        Different TP modes get different drawdown tolerances:
+        - RUNNER: very wide (expected to swing hard) — 60/55/65% loss tolerance
+        - SCALP: tight (quick in/out) — 25/35/40% loss tolerance
+        - SWING/default: standard — 30/40/50% loss tolerance
         
         Returns:
             ExitDecision if protection triggered, None otherwise
@@ -2571,9 +2572,6 @@ class AIExitDecisionEngine:
         if max_roi <= 0:
             return None
         
-        # 🔥 SAFEGUARD (Jan 3, 2026): Only protect REMAINING PROFITS
-        # If current_roi is negative, we've lost ALL profits - no protection needed
-        # (regular exit logic will handle negative ROI exits)
         if current_roi < 0:
             logger.info(f"🛡️ PEAK PROTECTION [{token_name}]: Skipped - current ROI {current_roi:.1f}% is negative (no profits to protect)")
             return None
@@ -2583,9 +2581,31 @@ class AIExitDecisionEngine:
         
         time_in_trade_minutes = time_in_trade_hours * 60
         
-        logger.info(f"🛡️ PEAK PROTECTION CHECK [{token_name}]: max_roi={max_roi:.1f}%, current={current_roi:.1f}%, lost={profit_lost:.1f}% ({profit_lost_pct:.0f}% of peak)")
+        tp_mode = getattr(tracking_state, 'ai_tp_mode', None) if tracking_state else None
         
-        if max_roi >= 200 and profit_lost_pct >= 30:
+        if tp_mode == 'RUNNER':
+            tiers = [
+                (200, 60, 75, 'TIER_1_200PCT'),
+                (100, 55, 50, 'TIER_2_100PCT'),
+                (50, 65, 25, 'TIER_3_50PCT'),
+            ]
+        elif tp_mode == 'SCALP':
+            tiers = [
+                (200, 25, 75, 'TIER_1_200PCT'),
+                (100, 35, 50, 'TIER_2_100PCT'),
+                (50, 40, 25, 'TIER_3_50PCT'),
+            ]
+        else:
+            tiers = [
+                (200, 30, 75, 'TIER_1_200PCT'),
+                (100, 40, 50, 'TIER_2_100PCT'),
+                (50, 50, 25, 'TIER_3_50PCT'),
+            ]
+        
+        mode_label = tp_mode or 'DEFAULT'
+        logger.info(f"🛡️ PEAK PROTECTION CHECK [{token_name}] mode={mode_label}: max_roi={max_roi:.1f}%, current={current_roi:.1f}%, lost={profit_lost:.1f}% ({profit_lost_pct:.0f}% of peak)")
+        
+        if max_roi >= 200 and profit_lost_pct >= tiers[0][1]:
             logger.warning(f"🚨 PEAK PROTECTION TRIGGERED [{token_name}]: Lost {profit_lost_pct:.0f}% of {max_roi:.0f}% peak!")
             logger.warning(f"🚨 ACTION: Force 75% TP to protect remaining gains")
             
@@ -2621,7 +2641,7 @@ class AIExitDecisionEngine:
                 exit_score_result=None
             )
         
-        if max_roi >= 100 and profit_lost_pct >= 40:
+        if max_roi >= 100 and profit_lost_pct >= tiers[1][1]:
             logger.warning(f"⚠️ PEAK PROTECTION TRIGGERED [{token_name}]: Lost {profit_lost_pct:.0f}% of {max_roi:.0f}% peak!")
             logger.warning(f"⚠️ ACTION: Force 50% TP to protect remaining gains")
             
@@ -2656,7 +2676,7 @@ class AIExitDecisionEngine:
                 exit_score_result=None
             )
         
-        if max_roi >= 50 and profit_lost_pct >= 50:
+        if max_roi >= 50 and profit_lost_pct >= tiers[2][1]:
             logger.warning(f"⚠️ PEAK PROTECTION TRIGGERED [{token_name}]: Lost {profit_lost_pct:.0f}% of {max_roi:.0f}% peak!")
             logger.warning(f"⚠️ ACTION: Force 25% TP to protect remaining gains")
             
@@ -2699,7 +2719,8 @@ class AIExitDecisionEngine:
         max_roi: float,
         current_roi: float,
         token_name: str,
-        pattern_analysis: Optional[Dict[str, Any]] = None
+        pattern_analysis: Optional[Dict[str, Any]] = None,
+        tracking_state=None
     ) -> Optional[ExitDecision]:
         """
         🔥 EXPERT SUGGESTION #1: Hard Trailing Floor (Safety Net)
@@ -2707,29 +2728,43 @@ class AIExitDecisionEngine:
         After +100% ROI, NEVER allow more than 40% giveback.
         This is UNCONDITIONAL survival logic - a seatbelt, not a strategy.
         
-        Unlike peak protection which has conditional tiers, this is an 
-        ABSOLUTE RULE that protects against edge cases, bugs, and timing gaps.
-        
-        Rules:
-        - max_roi >= 100%: min_allowed_roi = max_roi * 0.6 (40% max drawdown)
-        - max_roi >= 50%: min_allowed_roi = max_roi * 0.5 (50% max drawdown)
+        🔥 Apr 14, 2026: MODE-AWARE FLOOR
+        - RUNNER: wider floor (keep 40% of gains at 100+, 35% at 50+) — let it swing
+        - SCALP: tighter floor (keep 70% at 100+, 60% at 50+) — lock profits fast
+        - SWING/default: standard (keep 60% at 100+, 50% at 50+)
         
         Returns:
             ExitDecision if floor breached, None otherwise
         """
         if max_roi < 50:
-            return None  # No floor for small gains
+            return None
         
         if current_roi < 0:
-            return None  # Handled by other logic
+            return None
         
-        # Calculate minimum allowed ROI based on peak
-        if max_roi >= 100:
-            min_allowed_roi = max_roi * 0.60  # Keep at least 60% of gains
-            max_drawdown_pct = 40
-        else:  # max_roi >= 50
-            min_allowed_roi = max_roi * 0.50  # Keep at least 50% of gains
-            max_drawdown_pct = 50
+        tp_mode = getattr(tracking_state, 'ai_tp_mode', None) if tracking_state else None
+        
+        if tp_mode == 'RUNNER':
+            if max_roi >= 100:
+                min_allowed_roi = max_roi * 0.40
+                max_drawdown_pct = 60
+            else:
+                min_allowed_roi = max_roi * 0.35
+                max_drawdown_pct = 65
+        elif tp_mode == 'SCALP':
+            if max_roi >= 100:
+                min_allowed_roi = max_roi * 0.70
+                max_drawdown_pct = 30
+            else:
+                min_allowed_roi = max_roi * 0.60
+                max_drawdown_pct = 40
+        else:
+            if max_roi >= 100:
+                min_allowed_roi = max_roi * 0.60
+                max_drawdown_pct = 40
+            else:
+                min_allowed_roi = max_roi * 0.50
+                max_drawdown_pct = 50
         
         if current_roi < min_allowed_roi:
             actual_drawdown_pct = ((max_roi - current_roi) / max_roi * 100) if max_roi > 0 else 0

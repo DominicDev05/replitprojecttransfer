@@ -2371,16 +2371,18 @@ class LayeredExitSystem:
 
         # ─────────────────────────────────────────────────────────────────────────
         # 🔥 Mar 2026 (Task #8): UNIVERSAL +20% PARTIAL TP
-        # Fires a 30% exit for ALL modes (A, B, and C) once ROI reaches +20%.
-        # This is a guaranteed floor that locks in meaningful gains before the
-        # support-break exit can erase them (e.g. Aliens.GOV: +25% → -2.3%).
-        # Placed BEFORE mode-specific logic so it covers MODE_C tokens too.
+        # Fires a 30% exit for tokens WITHOUT an AI-assigned TP mode.
+        # 🔥 Apr 14, 2026: SKIPPED when ai_tp_mode is set (SCALP/SWING/RUNNER)
+        # so the mode-specific TP ladder in _evaluate_layer0_autopilot actually
+        # controls execution. Without this gate, Universal TP fires at +20%
+        # before SWING TP1 at +20% ever runs, making mode TPs dead code.
         # Guard: self.universal_tp20_fired set — fires ONCE per position.
-        # Does NOT touch tp_fires_count so the 5-TP ladder is fully unaffected.
         # ─────────────────────────────────────────────────────────────────────────
+        _has_ai_tp_mode = getattr(tracking_state, 'ai_tp_mode', None) if tracking_state else None
         if (current_roi >= 20.0
                 and token_address
-                and token_address not in self.universal_tp20_fired):
+                and token_address not in self.universal_tp20_fired
+                and not _has_ai_tp_mode):
             self.universal_tp20_fired.add(token_address)
             logger.info(
                 f"🎯 [AUTOPILOT/UNIVERSAL] {token_name}: Universal +20% partial TP fired "
