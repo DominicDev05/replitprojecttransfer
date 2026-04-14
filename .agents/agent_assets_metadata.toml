@@ -120,3 +120,9 @@ id = "82BsnICxlp9DeFxZFHfQn"
 uri = "file://expert_response_apr14.md"
 type = "text"
 title = "Expert Response — Deep Architecture Analysis (Apr 14)"
+
+[[outputs]]
+id = "ucfcHjS3uE23WB0NeSZqU"
+uri = "file://layer1_decision_quality_plan.md"
+type = "text"
+title = "Layer 1 Decision Quality Plan — For Expert Approval"

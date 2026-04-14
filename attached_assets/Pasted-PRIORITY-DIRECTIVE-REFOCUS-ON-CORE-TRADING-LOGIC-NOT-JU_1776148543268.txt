@@ -1,0 +1,239 @@
+PRIORITY DIRECTIVE — REFOCUS ON CORE TRADING LOGIC (NOT JUST PROMPT/OUTPUT)
+
+We are pausing all low-level optimizations and refocusing on the core issue:
+
+👉 The system does NOT fail because of formatting or prompt wording
+👉 The system fails because of DECISION QUALITY and CONTROL FLOW
+
+Your next task is to FIX the trading logic at the root level.
+
+---
+
+# 🎯 OBJECTIVE
+
+Improve REAL trading performance by fixing:
+
+1. Entry decisions
+2. Mode classification
+3. Execution consistency
+
+NOT just AI output quality.
+
+---
+
+# 🔴 TASK 1 — ENTRY VALIDATION SYSTEM (HIGHEST PRIORITY)
+
+Implement strict entry rules:
+
+A token can ONLY be bought if:
+
+* Near support (distance ≤ defined threshold)
+  OR
+* Clean breakout with strong momentum
+
+Otherwise:
+→ FORCE SKIP
+
+---
+
+### Add explicit checks:
+
+* distance_to_support (%)
+* distance_to_resistance (%)
+* breakout_detected (true/false)
+
+---
+
+### Hard rule:
+
+IF:
+
+* price is mid-range (not near support, not breakout)
+  → DO NOT BUY
+
+---
+
+# 🔴 TASK 2 — MODE CLASSIFICATION FIX (CRITICAL)
+
+Mode selection must be based on REAL signals, not generic reasoning.
+
+Implement deterministic guardrails:
+
+### RUNNER only if:
+
+* breakout_detected = true
+* volume_trend = increasing
+* NOT near resistance
+
+### SCALP only if:
+
+* near resistance
+* weak momentum
+
+### SWING:
+
+* fallback if neither condition is met
+
+---
+
+### Add enforcement:
+
+* AI suggestion = initial
+* SYSTEM validates and can OVERRIDE mode
+
+---
+
+# 🔴 TASK 3 — MODE MUST CONTROL EXECUTION (ARCHITECTURAL FIX)
+
+Currently broken:
+
+* Mode is selected
+* But execution ignores it
+
+---
+
+### Fix:
+
+Each mode MUST have exclusive behavior:
+
+SCALP:
+
+* fast TP
+* aggressive exits
+
+SWING:
+
+* structured TP ladder
+
+RUNNER:
+
+* allow upside
+* minimal early selling
+* runner bag REQUIRED
+
+---
+
+### Critical rule:
+
+Fallback systems (universal TP, peak protection)
+→ MUST NOT override mode logic completely
+
+---
+
+# 🔴 TASK 4 — REMOVE LOGIC CONFLICTS
+
+Audit full system:
+
+For every decision point:
+
+* TP
+* stop
+* momentum
+* structure
+
+---
+
+Define CLEAR priority:
+
+1. Emergency exit (rug)
+2. Structure break
+3. Momentum decay
+4. TP logic (mode-based)
+
+---
+
+NO overlapping logic allowed.
+
+---
+
+# 🔴 TASK 5 — SECURITY HARDENING
+
+Current system allows obvious cluster tokens.
+
+---
+
+Implement:
+
+IF:
+
+* cluster concentration > threshold
+* OR clear wallet grouping pattern
+
+→ HARD BLOCK
+
+---
+
+No exceptions.
+
+---
+
+# 🔴 TASK 6 — AI REASONING (SECONDARY, AFTER ABOVE)
+
+After core logic is fixed:
+
+* Remove 1-sentence limit
+* Enforce mode justification (RUNNER:/SCALP:/SWING:)
+* Fix confidence anchoring
+
+---
+
+⚠️ IMPORTANT:
+
+This is NOT the priority.
+
+---
+
+# 🧠 MINDSET
+
+Stop thinking:
+
+→ “How do we make the AI explain better?”
+
+Start thinking:
+
+→ “How do we make the system make better decisions?”
+
+---
+
+# 🚀 EXPECTED RESULT
+
+After these changes:
+
+* fewer trades
+* better entries
+* correct mode usage
+* TP logic actually used
+* improved PnL consistency
+
+---
+
+# 📦 DELIVERABLE
+
+Provide:
+
+1. Updated decision logic (code + explanation)
+2. Before/after comparison (how CATZILLA & BLOCKADE would behave now)
+3. Clear description of:
+
+   * entry rules
+   * mode rules
+   * execution rules
+
+---
+
+# ⚠️ FINAL NOTE
+
+Challenge everything.
+
+If a rule is unclear → define it
+If logic conflicts → resolve it
+If decision is ambiguous → remove ambiguity
+
+We are optimizing for:
+👉 CORRECT DECISIONS
+NOT:
+👉 nicer output
+
+---
+
+START NOW.
