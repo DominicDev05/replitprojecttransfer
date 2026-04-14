@@ -1,0 +1,235 @@
+
+⏱️ NEXT: 23:00
+📊 HOURLY REPORT
+⏰ 23:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+267 → 63 → 5 → 4 AI → 0 signals
+Security pass: 5/63 (7%) | AI→Signal: 0/4 (0%)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  3 (0 re-evals)
+  BUY: 0 | WAIT: 2 | SKIP: 1
+Avg scores:   Q=65 T=43 Conf=75
+Avg latency:  8530ms | Cost: $0.0020
+
+Recent decisions:
+  🟡 Rudi Q=72 T=55 — The token shows strong liquidity and social engagement, but 
+  🟡 Rudi Q=68 T=45 — While the token shows strong liquidity and social engagement
+  🔴 Rudi Q=55 T=30 — The token shows bearish trends across all timeframes and unf
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 00:00
+📊 HOURLY REPORT
+⏰ 00:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+275 → 70 → 7 → 5 AI → 0 signals
+Security pass: 7/70 (10%) | AI→Signal: 0/5 (0%)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  10 (5 re-evals)
+  BUY: 0 | WAIT: 10 | SKIP: 0
+Avg scores:   Q=67 T=44 Conf=75
+Avg latency:  8092ms | Cost: $0.0068
+  WAIT resolved: →SKIP: 2 | Expired: 1 | Invalid: 2
+
+Recent decisions:
+  🟡 Goku Q=68 T=45 — The token shows decent quality but entry timing is unfavorab
+  🟡 BabyBull [RE] Q=66 T=45 — The token has decent quality but entry timing is unfavorable
+  🟡 Rudi [RE] Q=60 T=40 — The token has decent quality but unfavorable entry timing du
+  🟡 BabyBull [RE] Q=66 T=45 — The token has decent quality but entry timing is unfavorable
+  🟡 Rudi [RE] Q=62 T=40 — The token has decent quality but unfavorable entry timing du
+  🟡 BabyBull Q=68 T=45 — The token has decent quality but entry timing is unfavorable
+  🟡 Rudi Q=73 T=40 — The token shows decent quality but unfavorable entry timing 
+  🟡 Goku Q=68 T=45 — The token has decent quality but entry timing is unfavorable
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 01:00
+📊 HOURLY REPORT
+⏰ 01:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+312 → 74 → 13 → 8 AI → 0 signals
+Security pass: 13/74 (17%) | AI→Signal: 0/8 (0%)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  10 (3 re-evals)
+  BUY: 0 | WAIT: 10 | SKIP: 0
+Avg scores:   Q=68 T=43 Conf=75
+Avg latency:  10214ms | Cost: $0.0068
+  WAIT resolved: →SKIP: 1 | Invalid: 4
+
+Recent decisions:
+  🟡 CATZILLA [RE] Q=72 T=55 — While the token shows decent quality and favorable risk/rewa
+  🟡 DANGER Q=63 T=40 — The token shows potential with healthy liquidity and social 
+  🟡 CATZILLA [RE] Q=68 T=45 — The token has decent quality but entry timing is unfavorable
+  🟡 UNCMOJI Q=67 T=40 — The token shows potential with healthy liquidity and strong 
+  🟡 Rudi [RE] Q=66 T=40 — The token has decent quality but entry timing is unfavorable
+  🟡 UNCMOJI Q=73 T=40 — The token shows potential with healthy liquidity and strong 
+  🟡 CATZILLA Q=73 T=40 — The token has decent quality but entry timing is unfavorable
+  🟡 Rudi Q=62 T=40 — The token shows potential with healthy liquidity and strong 
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 02:00
+📊 HOURLY REPORT
+⏰ 02:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+317 → 98 → 26 → 11 AI → 2 signals
+Security pass: 26/98 (26%) | AI→Signal: 2/11 (18%)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  15 (4 re-evals)
+  BUY: 4 | WAIT: 11 | SKIP: 0
+  Position sizes: HALF: 4
+Avg scores:   Q=69 T=52 Conf=75
+BUY avg:      Q=74 T=65 Conf=75
+Avg latency:  10047ms | Cost: $0.0099
+  WAIT resolved: →SKIP: 2 | Expired: 3 | Invalid: 4
+
+Recent decisions:
+  🟡 Goku [RE] Q=63 T=45 — The token has decent quality but entry timing is unfavorable
+  🟡 CATZILLA Q=69 T=50 — The token shows decent quality but entry timing is neutral; 
+  🟡 Goku [RE] Q=62 T=45 — The token has decent quality but entry timing is unfavorable
+  🟢 CATZILLA Q=75 T=64 — The token shows strong quality signals with healthy liquidit
+  🟢 BLOCKADE Q=73 T=67 — The token shows strong liquidity and bullish momentum, makin
+  🟡 Maxwell Q=72 T=45 — The token shows strong liquidity and social engagement, but 
+  🟢 CATZILLA Q=75 T=63 — The token shows strong liquidity and social engagement, with
+  🟢 CATZILLA Q=75 T=67 — The token shows strong liquidity and social engagement, with
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 1 positions | TP: 6 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 03:00
+📊 HOURLY REPORT
+⏰ 03:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+221 → 102 → 19 → 8 AI → 2 signals
+Security pass: 19/102 (18%) | AI→Signal: 2/8 (25%)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  12 (4 re-evals)
+  BUY: 2 | WAIT: 9 | SKIP: 1
+  Position sizes: HALF: 2
+Avg scores:   Q=68 T=49 Conf=75
+BUY avg:      Q=72 T=66 Conf=75
+Avg latency:  10173ms | Cost: $0.0080
+  WAIT resolved: →SKIP: 2 | Invalid: 3
+
+Recent decisions:
+  🟢 CATZILLA Q=75 T=67 — The token shows strong quality signals with healthy liquidit
+  🟡 UNC67 Q=64 T=55 — While the token shows strong liquidity and volume, the weak 
+  🟢 UNC67 Q=69 T=64 — The token shows strong liquidity and volume trends, with a f
+  🟡 CATZILLA [RE] Q=68 T=45 — The token shows decent quality signals but the bearish 5min 
+  🟡 CATZILLA [RE] Q=68 T=45 — The token has decent quality signals but the bearish 5min tr
+  🟡 CATZILLA Q=67 T=45 — The token has decent quality signals but the bearish 5min tr
+  🟡 CATZILLA [RE] Q=62 T=45 — The token has decent liquidity and volume, but the bearish 5
+  🟡 CATZILLA [RE] Q=68 T=45 — The token has decent liquidity and volume, but the bearish 5
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 1 positions | TP: 2 | Sell: 2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 04:00
