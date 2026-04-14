@@ -1982,14 +1982,35 @@ class HolderConcentrationAnalyzer:
             total_cluster_sum = sum(sorted_clusters) / 100.0
             cluster_count = len(sorted_clusters)
 
+            from collections import Counter as _Counter
+            cluster_wallet_counts = _Counter()
+            for node in nodes:
+                cid = node.get('cluster_id') or node.get('clusterId') or node.get('color') or node.get('group')
+                if cid is not None:
+                    cluster_wallet_counts[cid] += 1
+            total_connected_wallets = sum(cluster_wallet_counts.values())
+
             logger.info(
                 f"🔍 [BUBBLEMAPS] {token_address[:8]}: {cluster_count} clusters, "
-                f"top3={top3_sum:.1%}, total={total_cluster_sum:.1%}"
+                f"top3={top3_sum:.1%}, total={total_cluster_sum:.1%}, "
+                f"connected_wallets={total_connected_wallets}"
             )
 
-            # Rule 1: top 3 clusters — graduated response (Apr 2026)
-            # ≥50%: hard BLOCK (extreme, undeniable coordinated control)
-            # 25-49%: confidence penalty scaled by severity (let AI decide)
+            if total_connected_wallets >= 10 and total_cluster_sum >= 0.30:
+                result = SecurityCheckResponse(
+                    result=CheckResult.BLOCK,
+                    reason=f"BUBBLEMAPS_DENSE_GRAPH: {total_connected_wallets} connected wallets "
+                           f"controlling {total_cluster_sum:.1%} (≥30%) — hub-spoke manipulation pattern",
+                    details={
+                        'connected_wallets': total_connected_wallets,
+                        'total_cluster_pct': round(total_cluster_sum, 4),
+                        'cluster_count': cluster_count,
+                        'top3_cluster_pct': round(top3_sum, 4),
+                    }
+                )
+                self._bubblemaps_cache[token_address] = (result, time.time() + cache_ttl)
+                return result
+
             if top3_sum >= 0.50:
                 result = SecurityCheckResponse(
                     result=CheckResult.BLOCK,

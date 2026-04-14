@@ -67,6 +67,32 @@ def is_fallback_mode():
     return _fallback_mode
 
 
+def _system_classify_mode(ai_mode, mode_signals, quality, timing):
+    ms = mode_signals or {}
+    bo = ms.get('breakout_detected', False)
+    vol = ms.get('volume_trend')
+    alignment = ms.get('multi_tf_alignment', 0)
+    bearish = ms.get('multi_tf_bearish_count', 0)
+    nr = ms.get('near_resistance')
+    structure = ms.get('structure_type', 'unknown')
+
+    if ai_mode == 'SWING':
+        if (bo and vol == 'expanding' and alignment >= 3
+                and bearish == 0 and quality >= 70 and timing >= 65):
+            return 'RUNNER', 'SYSTEM_UPGRADE_RUNNER_SIGNALS_MET'
+
+    if ai_mode in ('SWING', 'RUNNER'):
+        if (nr is True and not bo and vol in ('declining', 'steady')
+                and structure != 'higher_lows'):
+            return 'SCALP', 'SYSTEM_DOWNGRADE_WEAK_NEAR_RESISTANCE'
+
+    if ai_mode == 'SWING':
+        if bearish >= 3 and vol == 'declining':
+            return 'SCALP', 'SYSTEM_DOWNGRADE_BEARISH_DECLINING'
+
+    return ai_mode, None
+
+
 def _parse_and_validate(response_text, mode_signals=None):
     from ai_prompt_templates import VALID_TRIGGER_TYPES
 
@@ -186,8 +212,10 @@ def _parse_and_validate(response_text, mode_signals=None):
     if data['tp_mode'] == 'RUNNER':
         ms = mode_signals or {}
         override_reason = None
-        if tq['score'] < 75:
-            override_reason = 'RUNNER_QUALITY_BELOW_75'
+        has_breakout_combo = (ms.get('breakout_detected') and ms.get('volume_trend') == 'expanding')
+        runner_quality_gate = 70 if has_breakout_combo else 75
+        if tq['score'] < runner_quality_gate:
+            override_reason = f'RUNNER_QUALITY_BELOW_{runner_quality_gate}'
         elif et['score'] < 65:
             override_reason = 'RUNNER_TIMING_BELOW_65'
         elif ms.get('volume_trend') == 'declining':
@@ -199,27 +227,53 @@ def _parse_and_validate(response_text, mode_signals=None):
             data['tp_mode'] = 'SWING'
             data['tp_mode_override_reason'] = override_reason
 
+    system_mode, system_override = _system_classify_mode(
+        data['tp_mode'], mode_signals, tq['score'], et['score']
+    )
+    if system_override:
+        logger.warning(f"SYSTEM_MODE_OVERRIDE: {data['tp_mode']} → {system_mode} ({system_override})")
+        data['tp_mode_override_reason'] = system_override
+        data['tp_mode'] = system_mode
+
+    ms_conf = mode_signals or {}
+    _mc_bo = ms_conf.get('breakout_detected', False)
+    _mc_vol = ms_conf.get('volume_trend')
+    _mc_align = ms_conf.get('multi_tf_alignment', 0)
+    _mc_bearish = ms_conf.get('multi_tf_bearish_count', 0)
+    if data['tp_mode'] == 'RUNNER' and _mc_bo and _mc_vol == 'expanding' and _mc_align >= 3 and _mc_bearish == 0:
+        data['mode_confidence'] = 'high'
+    elif data['tp_mode'] == 'SCALP' and (_mc_bearish >= 2 or _mc_vol == 'declining'):
+        data['mode_confidence'] = 'high'
+    elif data['tp_mode'] == 'SWING':
+        data['mode_confidence'] = 'medium'
+    else:
+        data['mode_confidence'] = 'low'
+
     if data['decision'] == 'BUY':
         ms = mode_signals or {}
         entry_block_reason = None
         nr = ms.get('near_resistance')
         bo = ms.get('breakout_detected', False)
         sup_dist = ms.get('support_distance_pct')
+        res_dist = ms.get('resistance_distance_pct')
 
         if nr is True and not bo:
             entry_block_reason = 'NEAR_RESISTANCE_NO_BREAKOUT'
         elif sup_dist is not None and sup_dist > 15 and not bo:
             entry_block_reason = 'EXTENDED_FROM_SUPPORT'
+        elif (sup_dist is not None and res_dist is not None
+              and sup_dist > 8 and res_dist > 8 and not bo):
+            entry_block_reason = 'MID_RANGE_NO_EDGE'
+        elif (sup_dist is not None and res_dist is not None
+              and sup_dist > 0 and res_dist > 0):
+            rr_ratio = res_dist / sup_dist
+            if rr_ratio < 1.5:
+                entry_block_reason = f'BAD_RR_RATIO_{rr_ratio:.1f}'
 
         if entry_block_reason:
-            logger.warning(f"ENTRY_VALIDATION_BLOCK: AI said BUY but {entry_block_reason} (near_resistance={nr}, breakout={bo}, support_dist={sup_dist})")
-            data['decision'] = 'WAIT'
+            logger.warning(f"ENTRY_VALIDATION_BLOCK: BUY → SKIP | {entry_block_reason} (nr={nr}, bo={bo}, sup={sup_dist}, res={res_dist})")
+            data['decision'] = 'SKIP'
             data['_override_reason'] = entry_block_reason
-            if not data.get('watch_details'):
-                data['watch_details'] = {
-                    'triggers': [{'type': 'pullback_to', 'price': None, 'volume_req': ''}],
-                    'invalidation_price': None,
-                }
 
     if data['decision'] == 'WAIT':
         wd = data.get('watch_details')

@@ -1,0 +1,147 @@
+Hey,
+
+I went through the Layer 1 Decision Quality Plan carefully — this is a very strong step forward.
+
+The structure is exactly what we needed:
+
+* Correct prioritization (entry → mode → execution)
+* Clean phase separation (Phase 1 → Phase 2 → Phase 3)
+* Focus on decision quality instead of surface-level fixes 
+
+This is the right direction.
+
+---
+
+# 🟢 Overall Feedback
+
+The plan is solid and I agree with the implementation order.
+
+Especially Phase 1:
+
+→ Entry validation
+→ Mode enforcement
+→ Security
+
+These are the highest impact areas and should absolutely be done first.
+
+---
+
+# 🎯 Answers to Your Questions
+
+## 1. RUNNER Quality Gate (75 → 70)
+
+I agree with lowering it to ~70.
+
+BLOCKADE scored 73 and was clearly a runner-type move.
+
+However, to control false positives:
+
+→ combine with volume + breakout conditions
+→ not just score-based
+
+---
+
+## 2. Entry SKIP vs WAIT
+
+Strong YES to SKIP.
+
+WAIT caused CATZILLA — re-evaluation pushed it into a bad entry.
+
+We should accept missing some trades in exchange for higher quality entries.
+
+---
+
+## 3. Security — API Failure Handling
+
+I would NOT hard block all young tokens on API failure.
+
+That’s too aggressive and could eliminate too many opportunities.
+
+Better approach:
+
+IF:
+
+* API fails
+  AND
+* other risk signals are present
+
+→ block
+
+ELSE:
+→ allow but reduce confidence / apply penalty
+
+---
+
+## 4. Regime Guard vs TP1
+
+Agree with allowing TP1 to pass through.
+
+TP1 is risk-off behavior — blocking it increases exposure unnecessarily.
+
+This exception makes sense.
+
+---
+
+## 5. Connected Wallet Threshold
+
+Best solution is a combination:
+
+→ 10+ connected wallets AND >30% combined supply
+
+This avoids false positives while still catching manipulation patterns.
+
+---
+
+# 🔴 Important Additions
+
+## 1. Entry Positioning Rule (Critical)
+
+We need to explicitly enforce:
+
+→ Only buy near support OR on breakout
+
+Mid-range entries must be blocked.
+
+Without this, we will continue seeing CATZILLA-type trades.
+
+---
+
+## 2. Mode Confidence
+
+Consider adding:
+
+→ mode_confidence (low / medium / high)
+
+This will help us:
+
+* understand AI certainty
+* adjust risk in the future
+
+---
+
+## 3. Keep Phase 1 Lean
+
+The plan is strong, but we should ensure Phase 1 remains simple and focused.
+
+Avoid adding too many extra conditions at this stage.
+
+Goal:
+
+→ fast implementation
+→ fast validation
+
+---
+
+# ⚠️ Final Thought
+
+This is the first plan that clearly focuses on the real issue:
+
+→ decision quality, not just output quality
+
+We’re aligned on direction now.
+
+Let’s implement Phase 1 cleanly and validate it before moving further.
+
+Also, please challenge my answers — I want us to stress-test these decisions from both sides.
+
+Looking forward to the next step.

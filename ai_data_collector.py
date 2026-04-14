@@ -250,6 +250,7 @@ def _compute_mode_signals(tf_trends, candle_analysis, sr_data):
             structure_type = "no_structure"
 
         support_dist_pct = sr_data.get('support_distance_pct')
+        resistance_dist_pct = sr_data.get('resistance_distance_pct')
 
         return {
             'breakout_detected': breakout_detected,
@@ -259,6 +260,7 @@ def _compute_mode_signals(tf_trends, candle_analysis, sr_data):
             'volume_trend': volume_trend,
             'structure_type': structure_type,
             'support_distance_pct': support_dist_pct,
+            'resistance_distance_pct': resistance_dist_pct,
         }
     except Exception as e:
         logger.warning(f"Mode signals computation failed: {e}")
@@ -270,6 +272,7 @@ def _compute_mode_signals(tf_trends, candle_analysis, sr_data):
             'volume_trend': None,
             'structure_type': "unknown",
             'support_distance_pct': None,
+            'resistance_distance_pct': None,
         }
 
 

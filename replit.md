@@ -16,11 +16,33 @@ NO SAFETY FILTERS FOR ACTIVE POSITIONS - Once monitoring starts, decisions are O
 ## System Architecture
 
 ### GPT-4o-mini AI Decision Agent
-The system primarily utilizes a GPT-4o-mini AI Decision Agent for entry decisions, replacing a rule-based entry pipeline. This agent integrates with various modules for data collection, decision logging, and queue management. It includes a sophisticated decision matrix for BUY/WAIT/SKIP signals, dynamic position sizing, and a TP Mode System (SCALP/SWING/RUNNER) assigned at entry. Anti-anchoring mechanisms and multi-timeframe rules enhance decision quality.
+The system primarily utilizes a GPT-4o-mini AI Decision Agent for entry decisions, replacing a rule-based entry pipeline. This agent integrates with various modules for data collection, decision logging, and queue management. It includes a sophisticated decision matrix for BUY/WAIT/SKIP signals, dynamic position sizing, and a TP Mode System (SCALP/SWING/RUNNER) assigned at entry. Anti-anchoring mechanisms (blocking scores 65/68/70/72/75) and multi-timeframe rules enhance decision quality.
+
+### Entry Validation System (Apr 2026)
+Hard rules that override AI BUY decisions to SKIP:
+- **Near resistance without breakout** → SKIP
+- **Extended from support (>15%)** without breakout → SKIP
+- **Mid-range** (>8% from both support and resistance, no breakout) → SKIP
+- **Bad R/R ratio** (<1.5:1 upside/downside) → SKIP
+Only two entry types allowed: near support OR clean breakout.
+
+### System Mode Classifier (Apr 2026)
+After AI suggests tp_mode, the system independently validates and can override:
+- **RUNNER upgrade**: AI says SWING but breakout + expanding vol + 3TF alignment + 0 bearish → system upgrades to RUNNER (quality gate lowered to 70 when breakout+volume combo present)
+- **SCALP downgrade**: near resistance + weak momentum + no structure → system forces SCALP
+- **SCALP downgrade**: 3+ bearish TFs + declining volume → system forces SCALP
+- Adds `mode_confidence` field (high/medium/low) based on signal alignment
+
+### Mode-Aware Exit Architecture (Apr 2026)
+Peak Profit Protection and Hard Trailing Floor use mode-specific thresholds:
+- **RUNNER**: wide tolerance (60/55/65% drawdown from peak allowed — expected to swing)
+- **SCALP**: tight tolerance (25/35/40% — lock profits fast)
+- **SWING**: standard tolerance (30/40/50%)
+Universal +20% TP is SKIPPED for mode-enabled tokens — mode TP ladder controls execution.
 
 ### Legacy Pipeline Architecture (bypassed when `USE_AI_AGENT=true`)
 The legacy pipeline, active when the AI agent is not in use, focuses on QUALITY, SAFETY, and TIMING.
-- **Security Layer**: Features advanced cluster detection, Pump.fun origin checks, multi-layer holder density analysis, holder concentration checks, and Bubblemaps cluster integration. It also includes comprehensive wallet cluster detection, coordinated buy detection, and mint/freeze authority checks.
+- **Security Layer**: Features advanced cluster detection, Pump.fun origin checks, multi-layer holder density analysis, holder concentration checks, and Bubblemaps cluster integration (with hub-spoke dense graph detection: 10+ connected wallets AND >30% supply → HARD BLOCK). Also includes comprehensive wallet cluster detection, coordinated buy detection, and mint/freeze authority checks.
 - **Momentum/Lifecycle**: Classifies token lifecycle and blocks distribution/dead rebound stages.
 - **Structure/Pattern**: Evaluates token structure (e.g., higher lows, trendlines) using a Structure Score.
 - **Entry Timing**: Filters out entries with unfavorable risk/reward ratios or weak breakouts.
