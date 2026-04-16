@@ -1,0 +1,148 @@
+Hey,
+
+I reviewed the full AI prompt and the visibility report — thanks for putting this together, this gives us much better clarity into how the system is actually operating.
+
+Overall, the prompt is solid:
+
+* The scoring framework is well structured
+* Handling of missing data is correct (neutral instead of penalizing)
+* The focus on liquidity, volume, and holder behavior makes sense for this market
+
+So from a fundamental perspective, this is a good base.
+
+---
+
+# 🔴 However — I see a critical limitation
+
+The prompt is heavily focused on **fundamental evaluation**, but our actual problem is **trade execution and entry timing**.
+
+Right now, the AI is being asked to infer:
+
+* support / resistance
+* structure
+* trend shifts
+
+purely from raw data.
+
+This is likely the root cause behind cases like zoomer:
+
+* AI identified “support”
+* but missed the broken trend and continuation down
+
+---
+
+# 🧠 Key Insight
+
+From the report:
+
+> The AI receives only the system prompt + raw data packet 
+
+This means:
+
+→ structure is not explicitly defined
+→ AI must interpret it on its own
+
+That introduces inconsistency.
+
+---
+
+# 🎯 What I Think We Should Adjust
+
+Instead of relying on AI to fully interpret structure, we should shift more responsibility to the backend.
+
+---
+
+## 1. Strengthen System-Level Structure Signals
+
+We already added downtrend detection, but we should verify:
+
+* how often it triggers
+* how strongly it influences decisions
+
+The system should clearly define:
+
+* trend state
+* structure validity
+
+And pass that explicitly to the AI.
+
+---
+
+## 2. Reduce AI Freedom in Entry Decisions
+
+Right now, AI can still approve setups that are technically weak.
+
+We should enforce:
+
+* stronger backend validation for entry positioning
+* especially for support-based entries
+
+---
+
+## 3. Validate AI Interpretation vs Reality
+
+I’d like to verify:
+
+* how AI interprets “near support”
+* how that compares to actual chart behavior
+
+---
+
+# 🔍 Additional Request
+
+To better understand this, please provide:
+
+---
+
+## 1. Full Data Packet (AI Input)
+
+For 2–3 recent trades (including zoomer):
+
+* raw input data
+* computed mode_signals
+* structure flags
+
+---
+
+## 2. AI Output
+
+* raw response
+* reasoning
+* final decision
+
+---
+
+## 3. Structure Signal Debug
+
+For the same tokens:
+
+* downtrend flag
+* breakout flag
+* support/resistance distances
+
+---
+
+Goal:
+
+→ confirm whether the issue is:
+
+* incorrect data
+* or incorrect AI interpretation
+
+---
+
+# ⚠️ Final Thought
+
+The current prompt is good for evaluating “token quality,” but trading performance depends much more on:
+
+→ structure
+→ timing
+→ entry positioning
+
+We need to make sure those are driven more deterministically by the system, not inferred loosely by the AI.
+
+---
+
+Let’s run the current version for 12–24h, collect data, and then refine based on real behavior.
+
+Looking forward to your findings.
