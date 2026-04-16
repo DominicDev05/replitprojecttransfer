@@ -196,7 +196,37 @@ async def _fetch_social_data(token_data):
         return None
 
 
-def _compute_mode_signals(tf_trends, candle_analysis, sr_data):
+def _detect_downtrend(candles_15m, candles_5m):
+    if not candles_15m or len(candles_15m) < 10:
+        return False, None
+
+    highs = [c.get('high', c.get('h', 0)) for c in candles_15m]
+    closes = [c.get('close', c.get('c', 0)) for c in candles_15m]
+
+    swing_highs = []
+    for i in range(2, len(highs) - 2):
+        if highs[i] > highs[i-1] and highs[i] > highs[i-2] and highs[i] > highs[i+1] and highs[i] > highs[i+2]:
+            swing_highs.append(highs[i])
+
+    if len(swing_highs) >= 3:
+        last_3 = swing_highs[-3:]
+        if last_3[2] < last_3[1] < last_3[0]:
+            return True, 'LOWER_SWING_HIGHS'
+
+    if len(closes) >= 10:
+        ma_15m = sum(closes[-10:]) / 10
+        current = closes[-1]
+        recent_highs = highs[-6:]
+        lower_highs_forming = len(recent_highs) >= 3 and all(
+            recent_highs[i] <= recent_highs[i-1] * 1.01 for i in range(1, len(recent_highs))
+        )
+        if current < ma_15m and lower_highs_forming:
+            return True, 'BELOW_MA_LOWER_HIGHS'
+
+    return False, None
+
+
+def _compute_mode_signals(tf_trends, candle_analysis, sr_data, multi_tf_candles=None):
     try:
         resistance_dist = sr_data.get('resistance_distance_pct')
         volume_ratio = candle_analysis.get('volume_ratio') if candle_analysis else None
@@ -206,7 +236,7 @@ def _compute_mode_signals(tf_trends, candle_analysis, sr_data):
         else:
             breakout_detected = False
 
-        if resistance_dist is not None and resistance_dist > 0 and resistance_dist < 15:
+        if resistance_dist is not None and resistance_dist > 0 and resistance_dist < 5:
             near_resistance = True
         else:
             near_resistance = None if resistance_dist is None else False
@@ -252,6 +282,15 @@ def _compute_mode_signals(tf_trends, candle_analysis, sr_data):
         support_dist_pct = sr_data.get('support_distance_pct')
         resistance_dist_pct = sr_data.get('resistance_distance_pct')
 
+        downtrend_detected = False
+        downtrend_reason = None
+        if multi_tf_candles and isinstance(multi_tf_candles, dict):
+            candles_15m = multi_tf_candles.get('15m')
+            candles_5m = multi_tf_candles.get('5m')
+            downtrend_detected, downtrend_reason = _detect_downtrend(candles_15m, candles_5m)
+            if downtrend_detected:
+                logger.info(f"DOWNTREND_DETECTED: {downtrend_reason}")
+
         return {
             'breakout_detected': breakout_detected,
             'near_resistance': near_resistance,
@@ -261,6 +300,8 @@ def _compute_mode_signals(tf_trends, candle_analysis, sr_data):
             'structure_type': structure_type,
             'support_distance_pct': support_dist_pct,
             'resistance_distance_pct': resistance_dist_pct,
+            'downtrend_detected': downtrend_detected,
+            'downtrend_reason': downtrend_reason,
         }
     except Exception as e:
         logger.warning(f"Mode signals computation failed: {e}")
@@ -273,6 +314,8 @@ def _compute_mode_signals(tf_trends, candle_analysis, sr_data):
             'structure_type': "unknown",
             'support_distance_pct': None,
             'resistance_distance_pct': None,
+            'downtrend_detected': False,
+            'downtrend_reason': None,
         }
 
 
@@ -310,7 +353,7 @@ async def collect_token_data(token_address, token_data, partial=False):
     closes_5m = [c.get('close', c.get('c', 0)) for c in candles_5m] if candles_5m else []
     rsi = _calculate_rsi_simple(closes_5m)
 
-    mode_signals = _compute_mode_signals(tf_trends, candle_analysis, sr_data)
+    mode_signals = _compute_mode_signals(tf_trends, candle_analysis, sr_data, multi_tf_candles=multi_tf_candles if isinstance(multi_tf_candles, dict) else None)
 
     data_packet = {
         'token': {

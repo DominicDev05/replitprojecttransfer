@@ -183,18 +183,18 @@ def _parse_and_validate(response_text, mode_signals=None):
         et['grade'] = _score_to_grade(et['score'])
 
     if data['decision'] == 'BUY':
-        if tq['score'] < 60:
-            logger.warning(f"VALIDATION_OVERRIDE: AI said BUY but quality={tq['score']} < 60")
+        if tq['score'] < 55:
+            logger.warning(f"VALIDATION_OVERRIDE: AI said BUY but quality={tq['score']} < 55 | timing={et['score']} conf={data['confidence']} → SKIP")
             data['decision'] = 'SKIP'
-            data['_override_reason'] = 'QUALITY_BELOW_B'
-        elif et['score'] < 60:
-            logger.warning(f"VALIDATION_OVERRIDE: AI said BUY but timing={et['score']} < 60")
+            data['_override_reason'] = 'QUALITY_BELOW_55'
+        elif et['score'] < 50:
+            logger.warning(f"VALIDATION_OVERRIDE: AI said BUY but timing={et['score']} < 50 | quality={tq['score']} conf={data['confidence']} → SKIP")
             data['decision'] = 'SKIP'
-            data['_override_reason'] = 'TIMING_BELOW_B'
-        elif data['confidence'] < 60:
-            logger.warning(f"VALIDATION_OVERRIDE: AI said BUY but confidence={data['confidence']} < 60")
+            data['_override_reason'] = 'TIMING_BELOW_50'
+        elif data['confidence'] < 50:
+            logger.warning(f"VALIDATION_OVERRIDE: AI said BUY but confidence={data['confidence']} < 50 | quality={tq['score']} timing={et['score']} → SKIP")
             data['decision'] = 'SKIP'
-            data['_override_reason'] = 'CONFIDENCE_BELOW_60'
+            data['_override_reason'] = 'CONFIDENCE_BELOW_50'
 
     if data['decision'] == 'BUY' and not data.get('position_size'):
         data['position_size'] = 'QUARTER'
@@ -256,8 +256,12 @@ def _parse_and_validate(response_text, mode_signals=None):
         bo = ms.get('breakout_detected', False)
         sup_dist = ms.get('support_distance_pct')
         res_dist = ms.get('resistance_distance_pct')
+        downtrend = ms.get('downtrend_detected', False)
+        downtrend_rsn = ms.get('downtrend_reason')
 
-        if nr is True and not bo:
+        if downtrend and not bo and sup_dist is not None and sup_dist < 8:
+            entry_block_reason = f'DOWNTREND_SUPPORT_BOUNCE_{downtrend_rsn}'
+        elif nr is True and not bo:
             entry_block_reason = 'NEAR_RESISTANCE_NO_BREAKOUT'
         elif sup_dist is not None and sup_dist > 15 and not bo:
             entry_block_reason = 'EXTENDED_FROM_SUPPORT'
@@ -271,7 +275,7 @@ def _parse_and_validate(response_text, mode_signals=None):
                 entry_block_reason = f'BAD_RR_RATIO_{rr_ratio:.1f}'
 
         if entry_block_reason:
-            logger.warning(f"ENTRY_VALIDATION_BLOCK: BUY → SKIP | {entry_block_reason} (nr={nr}, bo={bo}, sup={sup_dist}, res={res_dist})")
+            logger.warning(f"ENTRY_VALIDATION_BLOCK: BUY → SKIP | {entry_block_reason} (nr={nr}, bo={bo}, sup={sup_dist}, res={res_dist}, downtrend={downtrend})")
             data['decision'] = 'SKIP'
             data['_override_reason'] = entry_block_reason
 
@@ -338,8 +342,8 @@ def check_minimum_edge(ai_result, mode_signals):
     if bearish >= 2 and vol == 'declining' and quality < 65:
         return False, 'CONFLICTING_SIGNALS'
 
-    if structure in ('no_structure', 'unknown') and vol != 'expanding':
-        return False, 'NO_STRUCTURE_NO_VOLUME'
+    if structure in ('no_structure', 'unknown') and vol == 'declining':
+        return False, 'NO_STRUCTURE_DECLINING_VOLUME'
 
     if 55 <= quality <= 59 and 50 <= timing <= 54 and confidence < 60:
         return False, 'MARGINAL_ALL_SCORES'

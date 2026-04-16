@@ -36,18 +36,28 @@ Make two separate judgments:
 MULTI-TIMEFRAME RULES:
 You are given trend data for 4 timeframes: 5min, 15min, 1h, 4h.
 
-IMPORTANT AGE CONTEXT: For tokens younger than 4 hours, the 1h and 4h data may only reflect the initial launch candle. A "bearish" 1h trend on a 2-hour-old token often just reflects the normal post-launch cooldown, not a real downtrend. Weight 5min and 15min trends MORE heavily for young tokens.
+IMPORTANT AGE CONTEXT: For tokens younger than 4 hours, the 1h and 4h data may only reflect the initial launch candle. Weight 5min and 15min trends MORE heavily for young tokens.
 
-Apply these rules:
-- If 1h is "bearish" AND 5min is "bullish" AND token age < 4 hours: This may be normal post-launch recovery. Score timing up to 55-65 if 5min structure is strong.
-- If 1h is "bearish" AND 5min is "bullish" AND token age >= 4 hours: Likely a bounce in a downtrend. Score timing no higher than 50.
-  Exception: if 15min is also "bullish" with higher_lows=true, this may be a real reversal. Score timing up to 65.
-- If 4h is "bearish" AND 1h is "bearish" AND 5min is "bearish": Confirmed downtrend. Score timing no higher than 30.
-- If ALL timeframes are "bullish" or "neutral": Full alignment, no penalty.
-- If 5min is "choppy": Unclear entry. Score timing no higher than 45.
-- If momentum is "decelerating" on BOTH 5min AND 15min: Exhausting. Score timing no higher than 50.
-- If momentum is "reversing" on 5min: Danger. Score timing no higher than 30.
+TIMING SCORE CALCULATION — use a weighted approach:
+- 5min trend & momentum: 40% weight (most important for entry timing)
+- 15min trend & structure: 30% weight
+- Volume confirmation (price + volume alignment): 20% weight
+- Proximity to key level (near support = bonus, near resistance = penalty): 10% weight
+
+Apply these guidelines:
+- If ALL timeframes are "bullish" or "neutral": Full alignment, score timing 70-85.
+- If 5min and 15min are both bullish with volume confirmation: Score timing 65-80.
+- If 5min is bullish but 1h/4h are bearish: Score timing 50-65 (short-term setup, higher TF risk).
+- If 5min is "choppy" with no clear structure: Score timing 40-55.
+- If momentum is "reversing" on 5min: Score timing 25-40.
+- If ALL timeframes are bearish: Score timing 15-30.
 - If 4h or 1h data shows "unknown" trend: IGNORE that timeframe — do not penalize for missing higher-timeframe data.
+
+DOWNTREND DETECTION:
+You may receive a "downtrend_detected" flag in mode_signals. If downtrend_detected = true:
+- The token has confirmed lower swing highs OR price is below the 15min moving average with lower highs forming.
+- Do NOT treat horizontal support as a valid entry in a downtrend. Support bounces in downtrends fail frequently.
+- If downtrend_detected = true AND the entry would be a support bounce → SKIP or score timing very low (20-35).
 
 SECURITY / CLUSTER RISK RULES:
 You may receive a "security" section with cluster_profiles — these show wallet clusters detected during security screening.

@@ -1,0 +1,236 @@
+IMPLEMENTATION SPEC — ROOT CAUSE FIXES (STRICT, NO INTERPRETATION)
+
+This is a controlled patch phase.
+
+You are NOT redesigning the system.
+You are implementing EXACT fixes to resolve:
+
+1. Zero signal output
+2. Invalid entry decisions
+
+All changes must be minimal, isolated, and testable.
+
+---
+
+# 🔴 FIX 1 — TIMING SCORE CORRECTION
+
+## CURRENT ISSUE:
+
+Timing is capped at ~50 when:
+
+* token age > 4h
+* AND 1h candle bearish
+
+This blocks BUY decisions.
+
+---
+
+## REQUIRED CHANGE:
+
+REMOVE this rule completely:
+
+Any logic that caps timing score based on:
+
+* 1h bearish candle
+* token age
+
+---
+
+## REPLACE WITH:
+
+Timing = weighted average of:
+
+* short-term momentum (1–5 min)
+* volume trend
+* proximity to key level
+
+---
+
+## CONSTRAINT:
+
+* Timing must be able to reach ≥70 in normal conditions
+* Do NOT introduce new caps
+
+---
+
+## VALIDATION:
+
+After change:
+
+* At least 20–40% of evaluated tokens should have Timing ≥60
+
+---
+
+# 🔴 FIX 2 — REMOVE SILENT SKIP (CRITICAL)
+
+## CURRENT ISSUE:
+
+Tokens are converted to SKIP without logging (ai_decision_agent.py ~186–197)
+
+---
+
+## REQUIRED CHANGE:
+
+FOR EVERY SKIP:
+
+Log:
+
+* exact condition triggered
+* relevant values (scores, structure, volume)
+
+---
+
+## CONSTRAINT:
+
+NO silent filtering allowed anywhere in pipeline.
+
+---
+
+## VALIDATION:
+
+* 100% of skipped tokens must have visible reason in logs
+
+---
+
+# 🔴 FIX 3 — STRUCTURE / TREND DETECTION (MINIMAL VERSION)
+
+## CURRENT ISSUE:
+
+System only detects horizontal support
+
+---
+
+## REQUIRED IMPLEMENTATION:
+
+Add simple downtrend detection:
+
+Define downtrend as:
+
+* last 3 swing highs decreasing
+  OR
+* price below 15min moving average AND lower highs forming
+
+---
+
+## ENTRY RULE:
+
+IF:
+
+* downtrend == TRUE
+  AND
+* entry type == support bounce
+
+→ BLOCK BUY
+
+---
+
+## CONSTRAINT:
+
+* DO NOT implement complex trendlines
+* Keep logic simple and deterministic
+
+---
+
+## VALIDATION:
+
+* zoomer-type setups must be blocked
+* manually verify on 3 charts
+
+---
+
+# 🔴 FIX 4 — TRADE FILTER RELAXATION
+
+## CURRENT ISSUE:
+
+Blocks tokens when:
+
+* structure = "no_structure"
+* volume != "expanding"
+
+---
+
+## REQUIRED CHANGE:
+
+Modify check_minimum_edge:
+
+ALLOW BUY if:
+
+* structure == "no_structure"
+  AND
+* volume == "steady"
+
+---
+
+## CONSTRAINT:
+
+* still block if:
+
+  * volume = declining
+  * AND no structure
+
+---
+
+## VALIDATION:
+
+* increase AI → BUY rate to >10%
+
+---
+
+# 🔴 FIX 5 — PIPELINE METRICS
+
+## ADD LOGGING:
+
+For each hour:
+
+* tokens discovered
+* tokens passed security
+* tokens analyzed by AI
+* BUY / WAIT / SKIP count
+
+---
+
+## GOAL:
+
+Clear visibility of filtering stages.
+
+---
+
+# 🔴 TEST PHASE (MANDATORY)
+
+Run system for 24 hours.
+
+---
+
+## REPORT MUST INCLUDE:
+
+1. Signals per hour (target: >1/hour average)
+2. Distribution:
+
+   * BUY / WAIT / SKIP %
+3. 3 trade examples:
+
+   * entry reasoning
+   * chart validation (manual)
+
+---
+
+# ⚠️ GLOBAL CONSTRAINTS
+
+* DO NOT touch TP logic
+* DO NOT modify mode system
+* DO NOT refactor unrelated code
+* DO NOT add new features
+
+---
+
+# 🎯 SUCCESS CRITERIA
+
+System is considered fixed if:
+
+* signals are generated consistently
+* no obvious invalid entries (downtrend support buys)
+* pipeline behavior is fully transparent
+
+---
+
+IMPLEMENT EXACTLY AS SPECIFIED.
