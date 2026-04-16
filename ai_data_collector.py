@@ -236,7 +236,7 @@ def _compute_mode_signals(tf_trends, candle_analysis, sr_data, multi_tf_candles=
         else:
             breakout_detected = False
 
-        if resistance_dist is not None and resistance_dist > 0 and resistance_dist < 5:
+        if resistance_dist is not None and resistance_dist > 0 and resistance_dist < 3:
             near_resistance = True
         else:
             near_resistance = None if resistance_dist is None else False

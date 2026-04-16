@@ -21,12 +21,19 @@ The system primarily utilizes a GPT-4o-mini AI Decision Agent for entry decision
 ### Entry Validation System (Apr 2026)
 Hard rules that override AI BUY decisions to SKIP:
 - **Downtrend + support bounce** (lower swing highs OR below 15m MA with lower highs) → SKIP
-- **Near resistance without breakout** (within 5% of resistance) → SKIP
+- **Near resistance without breakout** (within 3% of resistance) → SKIP
 - **Extended from support (>15%)** without breakout → SKIP
 - **Mid-range** (>8% from both support and resistance, no breakout) → SKIP
 - **Bad R/R ratio** (<1.5:1 upside/downside) → SKIP
 Only two entry types allowed: near support (in uptrend/neutral) OR clean breakout.
 Backend validation thresholds aligned with prompt: Q>=55, T>=50, Conf>=50.
+
+### WAIT→BUY Upgrade System (Apr 2026)
+Backend deterministic override when AI says WAIT but scores qualify:
+- **Trigger**: Q>=60 AND T>=50 AND no downtrend detected → convert WAIT to BUY
+- Position sizing auto-assigned: FULL (both>=75), HALF (both>=55), QUARTER (marginal)
+- Entry validation gates still apply after conversion (downtrend, resistance, R/R checks)
+- Prompt v1.4 reinforces BUY bias: "MUST choose BUY when thresholds met"
 
 ### System Mode Classifier (Apr 2026)
 After AI suggests tp_mode, the system independently validates and can override:

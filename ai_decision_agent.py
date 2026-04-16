@@ -182,6 +182,24 @@ def _parse_and_validate(response_text, mode_signals=None):
     if 'grade' not in et:
         et['grade'] = _score_to_grade(et['score'])
 
+    if data['decision'] == 'WAIT' and tq['score'] >= 60 and et['score'] >= 50:
+        ms_check = mode_signals or {}
+        downtrend = ms_check.get('downtrend_detected', False)
+        if not downtrend:
+            logger.info(
+                f"WAIT_TO_BUY_UPGRADE: Q={tq['score']} T={et['score']} "
+                f"qualify for BUY — converting WAIT→BUY"
+            )
+            data['decision'] = 'BUY'
+            data['_override_reason'] = 'WAIT_UPGRADED_SCORES_QUALIFY'
+            if not data.get('position_size'):
+                if tq['score'] >= 75 and et['score'] >= 75:
+                    data['position_size'] = 'FULL'
+                elif tq['score'] >= 55 and et['score'] >= 55:
+                    data['position_size'] = 'HALF'
+                else:
+                    data['position_size'] = 'QUARTER'
+
     if data['decision'] == 'BUY':
         if tq['score'] < 55:
             logger.warning(f"VALIDATION_OVERRIDE: AI said BUY but quality={tq['score']} < 55 | timing={et['score']} conf={data['confidence']} → SKIP")

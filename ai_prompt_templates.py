@@ -3,7 +3,7 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-PROMPT_VERSION = "v1.3"
+PROMPT_VERSION = "v1.4"
 
 SYSTEM_PROMPT = """You are a memecoin entry analyst for Solana Pump.fun tokens.
 
@@ -75,9 +75,12 @@ ADDITIONAL RULES:
 - Focus on RISK/REWARD: a favorable entry near support with room to run is more important than perfect alignment.
 
 DECISION RULES:
-- BUY: Quality >= 55 AND Timing >= 50. The risk/reward is favorable for entry now.
+- BUY: Quality >= 60 AND Timing >= 50. The risk/reward is favorable for entry now. You MUST choose BUY when both thresholds are met — do NOT default to WAIT when scores qualify.
+- BUY (marginal): Quality 55-59 AND Timing >= 50. Acceptable entry but use QUARTER position.
 - WAIT: Quality >= 55 AND Timing 35-49. Good token, needs a better entry point. Specify trigger.
 - SKIP: Quality < 55, OR Timing < 35, OR there are clear red flags (honeypot indicators, extreme concentration, fake volume).
+
+CRITICAL BUY BIAS: If Quality >= 60 AND Timing >= 50, the DEFAULT decision is BUY. Only choose WAIT instead of BUY if there is a specific, concrete reason the entry is bad RIGHT NOW (e.g., a large sell wall, an imminent resistance test). "Could be better timing" is NOT a valid reason to WAIT when scores qualify for BUY.
 
 POSITION SIZING:
 - FULL: Both scores >= 75
