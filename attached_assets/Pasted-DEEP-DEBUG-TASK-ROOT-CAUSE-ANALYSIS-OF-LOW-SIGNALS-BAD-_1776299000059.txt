@@ -1,0 +1,192 @@
+DEEP DEBUG TASK — ROOT CAUSE ANALYSIS OF LOW SIGNALS & BAD ENTRIES
+
+We are seeing two critical issues in live data:
+
+1. Extremely low signal volume (0 signals across many hours)
+2. Poor entry quality when signals do occur (buying mid-trend, not near support)
+
+Your task is to perform a FULL SYSTEM TRACE and identify EXACTLY where the logic is breaking.
+
+This is NOT about assumptions — this is about tracing real data through the code.
+
+---
+
+# 🎯 OBJECTIVE
+
+Trace the complete pipeline:
+
+DATA → FEATURES → AI INPUT → AI OUTPUT → DECISION → SIGNAL
+
+And identify where:
+
+* good tokens are being filtered out
+* bad entries are being allowed
+
+---
+
+# 🔍 TASK 1 — TRACE AI INPUT VS REAL CHART
+
+For at least 3 tokens (including zoomer):
+
+1. Extract FULL AI input data (data_packet)
+
+2. Compare:
+
+   * distance_to_support
+   * distance_to_resistance
+   * structure_type
+   * breakout_detected
+
+3. Compare this with the ACTUAL chart
+
+---
+
+### Goal:
+
+Verify:
+
+👉 Is the data WRONG?
+OR
+👉 Is the AI misinterpreting correct data?
+
+---
+
+# 🔍 TASK 2 — TRACE DECISION FLOW
+
+For multiple tokens that resulted in WAIT:
+
+1. Show:
+
+   * Quality score
+   * Timing score
+   * Mode selection
+   * Final decision (WAIT/SKIP)
+
+2. Identify EXACT condition that blocked BUY
+
+---
+
+### Example:
+
+IF:
+Timing < X → WAIT
+
+We need to KNOW the exact threshold.
+
+---
+
+# 🔍 TASK 3 — FIND FILTER BOTTLENECKS
+
+From pipeline:
+
+Discovery → Security → AI → Signal
+
+For last 12 hours:
+
+* % dropped at each stage
+* Exact reasons for rejection
+
+---
+
+### Goal:
+
+Identify:
+
+👉 Where are we losing the most tokens?
+
+---
+
+# 🔍 TASK 4 — VERIFY ENTRY VALIDATION
+
+Check:
+
+Is there ANY code that enforces:
+
+* “near support”
+* “breakout”
+
+OR
+
+Is the system blindly trusting AI?
+
+---
+
+### Goal:
+
+Confirm:
+
+👉 Do we have REAL entry rules or not?
+
+---
+
+# 🔍 TASK 5 — ANALYZE TIMING SCORE BEHAVIOR
+
+From logs:
+
+* Timing scores ~40–55 lead to WAIT almost always
+
+---
+
+Find:
+
+* exact thresholds
+* distribution of timing scores
+* % of tokens failing due to timing
+
+---
+
+### Goal:
+
+Is timing too strict?
+
+---
+
+# 🔍 TASK 6 — AI PROMPT ANALYSIS
+
+Analyze prompt:
+
+* how does AI define “near support”?
+* is it vague?
+* is it forced to guess?
+
+---
+
+### Goal:
+
+👉 Identify if prompt causes hallucination
+
+---
+
+# 📦 DELIVERABLE
+
+Provide a CLEAR report with:
+
+1. Root cause of low signal volume
+2. Root cause of bad entries
+3. Exact code locations causing issues
+4. Data vs AI vs logic — where the failure occurs
+5. Concrete fixes (not ideas — actual changes)
+
+---
+
+# ⚠️ IMPORTANT
+
+Do NOT:
+
+* guess
+* generalize
+* give high-level explanations
+
+We need:
+
+👉 exact trace
+👉 exact conditions
+👉 exact failures
+
+---
+
+This is a debugging task, not a design task.
+
+---
+
+START NOW.

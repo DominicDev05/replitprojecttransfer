@@ -1,0 +1,374 @@
+📊 HOURLY REPORT
+⏰ 19:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+328 → 136 → 4 → 4 AI → 0 signals
+Security pass: 4/136 (2%) | AI→Signal: 0/4 (0%)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  3 (0 re-evals)
+  BUY: 0 | WAIT: 1 | SKIP: 2
+Avg scores:   Q=70 T=49 Conf=75
+Avg latency:  7625ms | Cost: $0.0020
+
+Recent decisions:
+  🔴 Namduong Q=68 T=30 — The token shows some positive quality signals but the entry 
+  🟡 Oto Q=68 T=55 — The token shows strong liquidity and social engagement, but 
+  🔴 M2M Q=74 T=62 — The token shows strong quality signals with healthy liquidit
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 20:00
+📊 HOURLY REPORT
+⏰ 20:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+413 → 140 → 16 → 14 AI → 0 signals
+Security pass: 16/140 (11%) | AI→Signal: 0/14 (0%)
+
+⚠️ OVERFILTER ALERT: 0 signals from 14 AI-analyzed tokens — check gate thresholds!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  17 (4 re-evals)
+  BUY: 0 | WAIT: 12 | SKIP: 5
+Avg scores:   Q=67 T=47 Conf=70
+Avg latency:  7994ms | Cost: $0.0113
+  WAIT resolved: →SKIP: 1 | Expired: 2 | Invalid: 3
+
+Recent decisions:
+  🟡 uncsheikh [RE] Q=69 T=45 — The token has strong liquidity but the declining volume and 
+  🟡 hentai Q=74 T=55 — The token shows strong quality signals but is near resistanc
+  🟡 uncsheikh Q=69 T=55 — The token shows strong liquidity and social engagement, but 
+  🟡 hentai [RE] Q=69 T=55 — The token has strong quality signals but is near resistance,
+  🟡 hentai Q=76 T=55 — The token shows strong quality signals but is near resistanc
+  🔴 hentai Q=0 T=0 — AI parse failure: WAIT_WITHOUT_TRIGGERS
+  🔴 Namduong Q=60 T=30 — The token shows bearish trends across all timeframes and unf
+  🔴 Namduong Q=60 T=30 — The token shows bearish trends across all timeframes and unf
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 21:00
+📊 HOURLY REPORT
+⏰ 21:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+338 → 110 → 12 → 7 AI → 0 signals
+Security pass: 12/110 (10%) | AI→Signal: 0/7 (0%)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  8 (1 re-evals)
+  BUY: 0 | WAIT: 5 | SKIP: 3
+Avg scores:   Q=70 T=49 Conf=56
+Avg latency:  13732ms | Cost: $0.0052
+  WAIT resolved: →SKIP: 1 | Expired: 1
+
+Recent decisions:
+  🟡 hentai Q=73 T=45 — The token has decent quality but the entry timing is unfavor
+  🟡 Namduong Q=69 T=45 — The token shows decent quality but entry timing is unfavorab
+  🔴 BULLCOIN Q=0 T=0 — AI parse failure: WAIT_WITHOUT_TRIGGERS
+  🟡 hentai Q=77 T=55 — The token shows strong quality signals but is near resistanc
+  🔴 hentai Q=72 T=66 — The token shows strong quality signals with healthy liquidit
+  🔴 uncsheikh Q=0 T=0 — AI parse failure: WAIT_WITHOUT_TRIGGERS
+  🟡 Namduong Q=69 T=45 — The token shows decent quality but lacks clear entry timing 
+  🟡 uncsheikh [RE] Q=60 T=40 — While the token has decent liquidity, the lack of holder gro
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 22:00
+📊 HOURLY REPORT
+⏰ 22:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+382 → 140 → 22 → 8 AI → 0 signals
+Security pass: 22/140 (15%) | AI→Signal: 0/8 (0%)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  12 (4 re-evals)
+  BUY: 0 | WAIT: 9 | SKIP: 3
+Avg scores:   Q=66 T=44 Conf=69
+Avg latency:  8818ms | Cost: $0.0080
+  WAIT resolved: →SKIP: 2 | Expired: 1 | Invalid: 4
+
+Recent decisions:
+  🔴 NORMIE Q=67 T=66 — The token shows strong liquidity and volume signals, with a 
+  🔴 Namduong Q=66 T=30 — The token shows strong social engagement but has a bearish p
+  🟡 Namduong Q=72 T=40 — The token has decent quality but unfavorable entry timing du
+  🟡 CHSN [RE] Q=62 T=40 — The token shows decent quality but unfavorable entry timing 
+  🟡 CHSN [RE] Q=60 T=35 — The token has decent quality but unfavorable entry timing du
+  🟡 Namduong Q=67 T=45 — The token shows decent quality but entry timing is uncertain
+  🟡 CHSN Q=63 T=40 — The token has decent quality but unfavorable entry timing du
+  🟡 Namduong Q=68 T=55 — The token shows strong liquidity and social engagement, but 
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 23:00
+📊 HOURLY REPORT
+⏰ 23:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+348 → 145 → 16 → 11 AI → 0 signals
+Security pass: 16/145 (11%) | AI→Signal: 0/11 (0%)
+
+⚠️ OVERFILTER ALERT: 0 signals from 11 AI-analyzed tokens — check gate thresholds!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  15 (4 re-evals)
+  BUY: 0 | WAIT: 11 | SKIP: 4
+Avg scores:   Q=66 T=44 Conf=74
+Avg latency:  9426ms | Cost: $0.0100
+  WAIT resolved: →SKIP: 1 | Invalid: 3
+
+Recent decisions:
+  🟡 chud Q=71 T=55 — The token shows strong liquidity and social engagement, but 
+  🟡 CHSN [RE] Q=62 T=40 — The token has decent quality signals but entry timing is unf
+  🟡 CHSN [RE] Q=67 T=40 — The token shows decent quality signals but entry timing is u
+  🟡 CHSN Q=67 T=45 — The token shows strong quality signals but the entry timing 
+  🟡 yn Q=67 T=40 — The token has decent quality but entry timing is unfavorable
+  🔴 CHSN [RE] Q=55 T=30 — The token shows bearish trends and reversing momentum, makin
+  🟡 Namduong Q=72 T=45 — The token shows decent quality but entry timing is unfavorab
+  🔴 Namduong Q=60 T=30 — The token shows strong social engagement but has bearish tre
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 00:00
+📊 HOURLY REPORT
+⏰ 00:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+352 → 158 → 13 → 9 AI → 0 signals
+Security pass: 13/158 (8%) | AI→Signal: 0/9 (0%)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  18 (9 re-evals)
+  BUY: 0 | WAIT: 15 | SKIP: 3
+Avg scores:   Q=68 T=49 Conf=75
+Avg latency:  8286ms | Cost: $0.0121
+  WAIT resolved: →SKIP: 3 | Expired: 1 | Invalid: 2
+
+Recent decisions:
+  🟡 Namduong [RE] Q=68 T=45 — The token shows strong quality signals but is currently near
+  🟡 CHSN Q=72 T=45 — The token shows strong social engagement and liquidity, but 
+  🟡 Namduong [RE] Q=71 T=45 — The token has strong quality signals but is currently near r
+  🟡 Namduong Q=73 T=55 — The token shows strong quality signals but is currently near
+  🟡 chud Q=68 T=40 — The token shows potential with strong social engagement and 
+  🔴 chud Q=68 T=30 — The token shows strong social engagement but has declining v
+  🟡 yn [RE] Q=67 T=40 — The token has decent quality signals but is currently near r
+  🟡 yn [RE] Q=73 T=45 — The token shows strong quality signals but is near resistanc
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 01:00
+📊 HOURLY REPORT
+⏰ 01:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+294 → 166 → 28 → 14 AI → 0 signals
+Security pass: 28/166 (16%) | AI→Signal: 0/14 (0%)
+
+⚠️ OVERFILTER ALERT: 0 signals from 14 AI-analyzed tokens — check gate thresholds!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  17 (3 re-evals)
+  BUY: 0 | WAIT: 10 | SKIP: 7
+Avg scores:   Q=69 T=49 Conf=71
+Avg latency:  7317ms | Cost: $0.0112
+  WAIT resolved: →SKIP: 1 | Expired: 2 | Invalid: 2
+
+Recent decisions:
+  🔴 TROOMER Q=67 T=68 — The token shows strong liquidity and social engagement, with
+  🟡 NORMIE Q=72 T=45 — The token shows potential with strong liquidity and social e
+  🔴 TROOMER Q=72 T=67 — The token shows strong liquidity and social engagement, with
+  🟡 NORMIE Q=68 T=40 — The token has decent quality but entry timing is unfavorable
+  🟡 NORMIE Q=72 T=40 — The token shows decent quality but entry timing is unfavorab
+  🟡 Namduong Q=72 T=45 — The token shows strong quality signals but the entry timing 
+  🔴 Namduong Q=0 T=0 — AI parse failure: WAIT_WITHOUT_TRIGGERS
+  🟡 TROOMER Q=66 T=55 — The token shows decent quality with healthy liquidity and vo
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 02:00
+📊 HOURLY REPORT
+⏰ 02:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+278 → 170 → 25 → 12 AI → 0 signals
+Security pass: 25/170 (14%) | AI→Signal: 0/12 (0%)
+
+⚠️ OVERFILTER ALERT: 0 signals from 12 AI-analyzed tokens — check gate thresholds!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  25 (13 re-evals)
+  BUY: 0 | WAIT: 23 | SKIP: 2
+Avg scores:   Q=68 T=44 Conf=72
+Avg latency:  8026ms | Cost: $0.0170
+  WAIT resolved: →SKIP: 5 | Expired: 1 | Invalid: 3
+
+Recent decisions:
+  🟡 Namduong [RE] Q=73 T=45 — The token has decent quality but entry timing is unfavorable
+  🟡 NORMIE Q=60 T=40 — The token has decent quality but entry timing is unfavorable
+  🟡 Namduong [RE] Q=68 T=40 — The token has decent quality but entry timing is unfavorable
+  🟡 Anubis [RE] Q=68 T=45 — The token has strong quality signals but the timing is neutr
+  🟡 NORMIE Q=72 T=45 — The token shows potential with healthy liquidity and social 
+  🟡 TROOMER [RE] Q=73 T=45 — The token shows strong quality signals but is near resistanc
+  🟡 NORMIE [RE] Q=62 T=40 — The token has decent quality but entry timing is unfavorable
+  🟡 Anubis Q=74 T=50 — The token has strong quality signals but the timing is neutr
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 03:00
