@@ -1,0 +1,241 @@
+Hey,
+
+I’ve reviewed both reports in detail, along with the full trade analysis and system behavior. I want to align on direction before we move into implementation, because this is a critical architectural decision.
+
+---
+
+# 🧠 1. Core Alignment — What We Now Understand
+
+There are three key conclusions:
+
+---
+
+## (A) The current TP system is fundamentally flawed
+
+The fixed ROI ladder is not aligned with how memecoins move.
+
+It ignores:
+
+* structure
+* resistance levels
+* real market reactions
+
+This is confirmed by multiple trades where:
+
+* price hit resistance and reversed
+* but we continued holding due to fixed TP logic
+
+---
+
+## (B) The “old ladder system” was not actually chart-based
+
+From your investigation:
+
+> the old ladder systems were adaptive, but not truly chart-driven 
+
+So we are not “returning” to a perfect system — we need to build a new one properly.
+
+---
+
+## (C) AI is not capable of reliably classifying RUNNER vs SWING at entry
+
+This is the most important insight.
+
+As stated:
+
+> AI decisions are ~95% determined by upstream signals, not true reasoning 
+
+This confirms:
+
+→ we cannot rely on AI to predict runners pre-entry
+
+---
+
+# 🎯 2. Final Decision on Runner Strategy
+
+I agree with the conclusion:
+
+## ✅ Option B (mid-trade promotion) must be the primary system
+
+* All trades start as SWING
+* After TP1, if continuation signals appear → upgrade to RUNNER
+
+This aligns with actual market behavior:
+
+→ real runners only reveal themselves after the first leg
+
+---
+
+## ⚠️ Important Clarification
+
+This does NOT mean we miss runners.
+
+It means:
+
+* we capture them AFTER confirmation
+* instead of guessing early
+
+---
+
+## ❗ What we should NOT do
+
+* Do NOT rely on AI to assign RUNNER at entry
+* Do NOT aggressively loosen RUNNER entry gates
+
+That would introduce misclassification risk and degrade performance.
+
+---
+
+# 🚀 3. TP System Rebuild — Direction
+
+I strongly support the proposed structure-anchored ladder:
+
+---
+
+## Proposed Model (refined)
+
+### TP1 — First Resistance
+
+* Sell 40–50%
+* Objective: de-risk early
+
+---
+
+### TP2 — Major Resistance / Rejection Zone
+
+* Sell 30–40%
+
+---
+
+### TP3 — Remaining Position
+
+* Trail with -10% to -15% from peak
+
+---
+
+### Failsafe
+
+* If no TP1 triggered by +30–35% ROI → force partial exit
+
+---
+
+## Key Principle
+
+We are no longer trading “percentages” — we are trading:
+
+→ reactions at structure
+
+---
+
+# ⚠️ Critical Adjustment
+
+We should NOT hardcode “sell 75% at resistance.”
+
+Instead:
+
+* sell INTO resistance
+* adjust based on rejection strength
+
+---
+
+# 🧠 4. On SCALP Mode
+
+We need to be honest here:
+
+## ❌ SCALP is not necessary right now
+
+Why:
+
+* adds complexity
+* overlaps with weak SWING setups
+* does not solve current problems
+
+---
+
+## ✅ Recommendation
+
+* Focus on SWING + RUNNER only
+* Remove or disable SCALP for now
+
+---
+
+# 🔍 5. What’s Still Missing (Important)
+
+Before implementation, we need to define:
+
+---
+
+## (A) How resistance is computed
+
+We must clearly define:
+
+* how levels are detected
+* what qualifies as “major resistance”
+
+---
+
+## (B) Promotion conditions (SWING → RUNNER)
+
+We need strict rules:
+
+* higher high formation
+* volume expansion
+* holding above key levels
+
+---
+
+## (C) Integration with existing exit system
+
+We must ensure:
+
+* new TP logic overrides fixed ladder
+* monitoring system respects dynamic levels
+
+---
+
+# 🎯 6. Final Direction
+
+We proceed as follows:
+
+---
+
+## Phase 1 — TP System Rebuild
+
+* Replace fixed ladder with structure-based ladder
+* Implement TP1/TP2/trailing logic
+* Add ROI fallback
+
+---
+
+## Phase 2 — Runner Promotion
+
+* Implement SWING → RUNNER upgrade logic
+* Define strict continuation signals
+
+---
+
+## Phase 3 — Validation
+
+* Run live
+* evaluate:
+
+  * profit capture
+  * missed upside
+  * drawdowns
+
+---
+
+# ⚠️ Final Note
+
+We are not optimizing small details anymore — we are defining the core trading engine.
+
+The priority is:
+
+→ correct structure-based exits
+→ controlled runner capture
+
+Everything else is secondary.
+
+---
+
+Let’s align on this direction before moving into implementation.
