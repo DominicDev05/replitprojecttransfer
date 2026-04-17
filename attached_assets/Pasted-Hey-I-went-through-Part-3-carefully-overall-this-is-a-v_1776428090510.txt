@@ -1,0 +1,156 @@
+Hey,
+
+I went through Part 3 carefully — overall this is a very strong report and I agree with the direction almost completely.
+
+The discipline of locking down definitions before writing code is exactly what we need at this stage, and I fully support that approach.
+
+---
+
+# 🟢 Alignment
+
+We are clearly aligned on the core points:
+
+* Fixed TP system is fundamentally flawed
+* Structure-based TP (TP1/TP2/trailing) is the correct direction
+* AI cannot reliably classify RUNNER at entry
+* Option B (mid-trade promotion) is the correct primary approach
+* Resistance computation is the #1 critical dependency
+
+This is the right foundation.
+
+---
+
+# 🔴 Key Clarifications / Additions
+
+## 1. SCALP Mode
+
+I want to clarify how we treat SCALP.
+
+From a trading perspective:
+
+* SCALP and SWING are highly overlapping in memecoin markets
+* SCALP setups are often just low-quality or noisy versions of SWING setups
+
+---
+
+### Recommendation:
+
+* Do NOT keep SCALP as an execution mode
+* Instead, treat SCALP logic as a **filter layer**
+
+Meaning:
+
+→ SCALP signals should NOT be sent
+→ they should act as a “shield” to block low-quality trades
+
+---
+
+## 2. Runner Promotion vs TP System
+
+Important question:
+
+If the TP system is structure-based and reactive, do we still need SWING → RUNNER promotion?
+
+---
+
+### My conclusion:
+
+Yes — we still need it.
+
+Reason:
+
+* TP system reacts to price
+* Runner mode controls **position management and behavior**
+
+Without runner promotion:
+
+* we will sell too aggressively early
+* we will under-capture large moves
+
+---
+
+### So:
+
+* TP system ≠ runner detection
+* Runner mode still required for sizing + trailing logic
+
+---
+
+## 3. Confidence in Event-Based TP System
+
+I want to be very explicit here.
+
+The system will only be as good as:
+
+* how we define resistance
+* how we handle edge cases
+* how consistent the rules are
+
+---
+
+This is NOT a “smart” system automatically — it is rule-driven.
+
+So I want your honest assessment:
+
+→ How confident are you that the structure-based TP system will:
+
+* capture more upside
+* avoid major mistakes
+* outperform the current system
+
+And where do you see the biggest risks?
+
+---
+
+## 4. Resistance Definition (Critical)
+
+You correctly identified this as the #1 unknown.
+
+Before implementation, I want us to explicitly define:
+
+* how resistance levels are detected
+* what qualifies as “major resistance”
+* how we handle tokens with no clear structure
+
+---
+
+## 5. Additional Definitions to Confirm
+
+From the checklist, I want to ensure we explicitly define:
+
+* TP1 / TP2 detection logic
+* runner promotion conditions
+* trailing stop behavior
+* fallback behavior when structure is unclear
+* interaction between TP system and stop-loss
+
+---
+
+# 🎯 Next Step
+
+I agree with your approach:
+
+→ no code until definitions are locked
+
+Let’s finalize:
+
+1. Resistance computation
+2. TP structure rules
+3. Runner promotion logic
+4. SCALP handling (as filter, not mode)
+
+Then move to implementation.
+
+---
+
+# ⚠️ Final Note
+
+We are now defining the core trading engine.
+
+The goal is not just to improve slightly, but to:
+
+→ make the system consistent, predictable, and aligned with real market behavior
+
+---
+
+Looking forward to your thoughts — especially on resistance detection and system confidence.
