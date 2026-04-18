@@ -49,6 +49,12 @@ Peak Profit Protection and Hard Trailing Floor use mode-specific thresholds:
 - **SWING**: standard tolerance (30/40/50%)
 Universal +20% TP is SKIPPED for mode-enabled tokens — mode TP ladder controls execution.
 
+### Security Gate Calibration (Apr 18, 2026)
+After deterministic LP detection (`lp_address_resolver`) was deployed, the holder concentration check correctly stopped silently absorbing the top holder as "probable LP". This exposed two over-blocking patterns:
+- **LAYER 1 holder-density blocks** (`density_extreme_sub100k/250k/500k`) now require BOTH high density AND `avg_hold_size < $50`. Density alone over-blocked retail-distributed memecoins; pairing with avg-hold preserves uncpope-style rug detection (density=384 AND $20 avg) while letting legitimate $30-50/wallet retail launches pass.
+- **`max_top_holder_pct` raised 25% → 30%**. Pre-graduation Pump.fun bonding curve PDAs are not deterministically excluded by the LP resolver (only AMM owners are), so legit pre-grad tokens routinely show top1=25-32% from the curve itself. Cluster gates + top3/top5/top10 thresholds (unchanged) still catch concentration risk.
+- LAYER 0 airdrop_signature (holders>1000 AND avg<$30), all cluster gates, ADV_CLUSTER, partial-pass refusal, and Bubblemaps hub-spoke detection are unchanged — they continue to catch uncpope, CHILLASTER, and equivalent rug patterns.
+
 ### Legacy Pipeline Architecture (bypassed when `USE_AI_AGENT=true`)
 The legacy pipeline, active when the AI agent is not in use, focuses on QUALITY, SAFETY, and TIMING.
 - **Security Layer**: Features advanced cluster detection, Pump.fun origin checks, multi-layer holder density analysis, holder concentration checks, and Bubblemaps cluster integration (with hub-spoke dense graph detection: 10+ connected wallets AND >30% supply → HARD BLOCK). Also includes comprehensive wallet cluster detection, coordinated buy detection, and mint/freeze authority checks.

@@ -212,7 +212,26 @@ class GoPlusAdapter:
                 logger.warning(f"⚠️ LOW HOLDER COUNT: {token_address[:8]} - {holder_count} holders (suspicious)")
                 # Don't block here - let HolderConcentrationAnalyzer do detailed analysis
                 # This is just a warning flag
-            
+
+            # ── PASS PATH (Apr 18, 2026 fix) ─────────────────────────────────
+            # All four critical BLOCK checks above (mint/freeze/honeypot) return early
+            # when they fire. Reaching here means the token cleared every BLOCK gate,
+            # so we must explicitly construct the PASS result before unified logging.
+            # Previously `result` was undefined on this path, raising UnboundLocalError
+            # which the broad except clause silently converted to UNKNOWN — degrading
+            # every clean GoPlus check and contributing to false-positive partial-pass
+            # refusals downstream.
+            result = SecurityCheckResponse(
+                result=CheckResult.PASS,
+                reason="goplus_checks_passed",
+                details={
+                    'mint_revoked': True,
+                    'freeze_revoked': True,
+                    'is_honeypot': False,
+                    'holder_count': holder_count,
+                }
+            )
+
             # 🔥 UNIFIED LOGGING
             token_symbol = getattr(self, 'last_symbol', 'UNK') # Fallback if not injected
             status_text = DecisionResult.PASS if result.result == CheckResult.PASS else (DecisionResult.BLOCK if result.result == CheckResult.BLOCK else DecisionResult.WARNING)
@@ -490,7 +509,7 @@ class HolderConcentrationAnalyzer:
         
         # Legacy thresholds (kept for backward compatibility with existing code paths)
         # 🔥 Mar 2026: All tightened after BONER/LUMI/CULTURE rug analysis
-        self.max_top_holder_pct = 0.25        # Mar 2026 REVERTED: 15% was too tight — early Pump.fun buyers routinely hold 15-25%
+        self.max_top_holder_pct = 0.30        # Apr 18, 2026: Raised 25%→30%. Pre-graduation bonding curve PDAs are not deterministically excluded by lp_address_resolver (only AMM owners are), so legitimate pre-grad tokens routinely show top1=25-32% from the curve itself. Cluster gates + top3/top5/top10 still catch concentration risk; this just stops blocking the curve as a "whale".
         self.max_top3_combined_pct = 0.45     # Mar 2026 REVERTED: 25% blocked every token — reverted to original 45%
         self.max_top5_combined_pct = 0.55     # Mar 2026 REVERTED: 35% too strict for new tokens — reverted to original 55%
         self.max_top10_combined_pct = 0.60    # Mar 2026 REVERTED: 50% too strict — reverted to original 60%
@@ -3754,24 +3773,33 @@ class PumpFunSecurityGate:
                 )
                 density_details['flags'].append('deep_pullback_layer1_skipped')
             else:
-                if market_cap < 100_000 and holder_density > density_limit_sub100k:
-                    reason = f"HOLDER_DENSITY_EXTREME: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f}/1K > {density_limit_sub100k:.0f}) — airdrop pattern"
+                # Apr 18, 2026: LAYER 1 density blocks now require BOTH high density AND
+                # low avg hold size (<$50). Density alone over-blocks legitimate retail-
+                # distributed memecoins (a $100K MC token with 3000 organic $33 holders
+                # sits at density=30 but is NOT an airdrop). Real airdrop/sybil rugs
+                # always pair high density with tiny avg holds (uncpope: density=384 AND
+                # $20 avg). Pairing the two conditions preserves rug detection while
+                # eliminating the false-positive sweep we observed in production.
+                _airdrop_avg_threshold = 50.0  # below this avg/wallet → real airdrop/sybil signature
+
+                if market_cap < 100_000 and holder_density > density_limit_sub100k and avg_hold_size < _airdrop_avg_threshold:
+                    reason = f"HOLDER_DENSITY_EXTREME: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f}/1K > {density_limit_sub100k:.0f}, avg=${avg_hold_size:.0f}/wallet) — airdrop pattern"
                     if is_pullback:
                         reason += f" [drawdown-adjusted limit from {8}/1K, ATH ~${ath_mc_estimate/1000:.0f}K]"
                     logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
                     density_details['flags'].append('density_extreme_sub100k')
                     return SecurityCheckResponse(result=CheckResult.BLOCK, reason="holder_density_extreme", details=density_details)
 
-                if market_cap < 250_000 and holder_density > density_limit_sub250k:
-                    reason = f"HOLDER_DENSITY_EXTREME: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f}/1K > {density_limit_sub250k:.0f}) — airdrop pattern"
+                if market_cap < 250_000 and holder_density > density_limit_sub250k and avg_hold_size < _airdrop_avg_threshold:
+                    reason = f"HOLDER_DENSITY_EXTREME: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f}/1K > {density_limit_sub250k:.0f}, avg=${avg_hold_size:.0f}/wallet) — airdrop pattern"
                     if is_pullback:
                         reason += f" [drawdown-adjusted limit from {6}/1K, ATH ~${ath_mc_estimate/1000:.0f}K]"
                     logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
                     density_details['flags'].append('density_extreme_sub250k')
                     return SecurityCheckResponse(result=CheckResult.BLOCK, reason="holder_density_extreme", details=density_details)
 
-                if market_cap < 500_000 and holder_density > density_limit_sub500k:
-                    reason = f"HOLDER_DENSITY_SUSPICIOUS: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f}/1K > {density_limit_sub500k:.0f}) — likely fake distribution"
+                if market_cap < 500_000 and holder_density > density_limit_sub500k and avg_hold_size < _airdrop_avg_threshold:
+                    reason = f"HOLDER_DENSITY_SUSPICIOUS: {holders} holders at ${market_cap/1000:.0f}K MC (density={holder_density:.1f}/1K > {density_limit_sub500k:.0f}, avg=${avg_hold_size:.0f}/wallet) — likely fake distribution"
                     if is_pullback:
                         reason += f" [drawdown-adjusted limit from {5}/1K, ATH ~${ath_mc_estimate/1000:.0f}K]"
                     logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
