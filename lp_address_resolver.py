@@ -104,48 +104,140 @@ def _build_lp_owner_set(dexscreener_data: Optional[Dict[str, Any]]) -> Set[str]:
 def _resolve_owners_batch(
     token_account_atas: List[str],
     helius_api_key: str,
-    timeout: float = 4.0,
+    timeout: float = 8.0,
+    max_attempts: int = 2,
 ) -> Dict[str, str]:
     """
     Returns {ata_address: owner_wallet_address} for as many of the input
     ATAs as the RPC can resolve. Empty dict on failure.
+
+    Apr 18, 2026: failure-mode improvements
+      - Timeout bumped from 4s -> 8s (production was hitting timeouts under load).
+      - One retry on transient failures (timeout, 5xx, 429).
+      - Failure logging promoted to INFO level (was DEBUG and invisible in prod).
+      - Logs HTTP status + short body snippet so we can diagnose live.
+      - Verifies the jsonParsed response shape and logs which extraction step
+        dropped each value so we can spot Helius response format drift.
     """
-    if not token_account_atas or not helius_api_key:
+    if not token_account_atas:
         return {}
-    try:
-        url = f"https://rpc.helius.xyz/?api-key={helius_api_key}"
-        payload = {
-            "jsonrpc": "2.0",
-            "id": "lp-owner-resolve",
-            "method": "getMultipleAccounts",
-            "params": [
-                token_account_atas,
-                {"encoding": "jsonParsed"},
-            ],
-        }
-        r = requests.post(url, json=payload, timeout=timeout)
-        if r.status_code != 200:
-            logger.debug(f"   [LP_RESOLVER] getMultipleAccounts HTTP {r.status_code}")
+    if not helius_api_key:
+        logger.info("   [LP_RESOLVER] no Helius API key — skipping owner resolution")
+        return {}
+
+    url = f"https://rpc.helius.xyz/?api-key={helius_api_key}"
+    payload = {
+        "jsonrpc": "2.0",
+        "id": "lp-owner-resolve",
+        "method": "getMultipleAccounts",
+        "params": [
+            token_account_atas,
+            {"encoding": "jsonParsed"},
+        ],
+    }
+
+    last_err: str = ""
+    response = None
+    for attempt in range(1, max_attempts + 1):
+        try:
+            r = requests.post(url, json=payload, timeout=timeout)
+            if r.status_code == 200:
+                response = r
+                break
+            # Retry transient failures (rate limit / server error).
+            body_snip = (r.text or "")[:200].replace("\n", " ")
+            last_err = f"HTTP {r.status_code} body={body_snip!r}"
+            if r.status_code in (429, 500, 502, 503, 504) and attempt < max_attempts:
+                logger.info(
+                    f"   [LP_RESOLVER] transient failure (attempt {attempt}/{max_attempts}): {last_err} — retrying"
+                )
+                time.sleep(0.4 * attempt)
+                continue
+            logger.info(f"   [LP_RESOLVER] non-retryable failure: {last_err}")
             return {}
-        data = r.json() or {}
-        values = ((data.get("result") or {}).get("value")) or []
-        out: Dict[str, str] = {}
-        for ata, val in zip(token_account_atas, values):
-            if not val:
+        except requests.Timeout:
+            last_err = f"timeout after {timeout}s"
+            if attempt < max_attempts:
+                logger.info(
+                    f"   [LP_RESOLVER] {last_err} (attempt {attempt}/{max_attempts}) — retrying"
+                )
                 continue
-            try:
-                parsed = ((val.get("data") or {}).get("parsed") or {})
-                if parsed.get("type") != "account":
-                    continue
-                owner = ((parsed.get("info") or {}).get("owner"))
-                if owner:
-                    out[ata] = owner
-            except Exception:
+            logger.info(f"   [LP_RESOLVER] giving up: {last_err}")
+            return {}
+        except Exception as e:
+            last_err = f"{type(e).__name__}: {e}"
+            if attempt < max_attempts:
+                logger.info(
+                    f"   [LP_RESOLVER] request error (attempt {attempt}/{max_attempts}): {last_err} — retrying"
+                )
                 continue
-        return out
-    except Exception as e:
-        logger.debug(f"   [LP_RESOLVER] batch owner lookup failed: {type(e).__name__}: {e}")
+            logger.info(f"   [LP_RESOLVER] giving up: {last_err}")
+            return {}
+
+    if response is None:
         return {}
+
+    try:
+        data = response.json() or {}
+    except Exception as e:
+        logger.info(f"   [LP_RESOLVER] JSON decode failed: {type(e).__name__}: {e}")
+        return {}
+
+    if "error" in data:
+        logger.info(f"   [LP_RESOLVER] RPC error response: {str(data.get('error'))[:200]!r}")
+        return {}
+
+    result = data.get("result") or {}
+    values = result.get("value") or []
+    if not isinstance(values, list):
+        logger.info(f"   [LP_RESOLVER] unexpected response shape: result.value is {type(values).__name__}")
+        return {}
+
+    out: Dict[str, str] = {}
+    skipped_null = 0
+    skipped_no_parsed = 0
+    skipped_wrong_type = 0
+    skipped_no_owner = 0
+    seen_types: Set[str] = set()
+
+    for ata, val in zip(token_account_atas, values):
+        if not val:
+            skipped_null += 1
+            continue
+        try:
+            data_field = val.get("data")
+            # data can come back as either a dict (jsonParsed) or a list
+            # (raw base64) depending on whether parsing succeeded.
+            if not isinstance(data_field, dict):
+                skipped_no_parsed += 1
+                continue
+            parsed = data_field.get("parsed")
+            if not isinstance(parsed, dict):
+                skipped_no_parsed += 1
+                continue
+            ptype = parsed.get("type")
+            seen_types.add(str(ptype))
+            # SPL token accounts parse as type="account" under program="spl-token".
+            if ptype != "account":
+                skipped_wrong_type += 1
+                continue
+            owner = (parsed.get("info") or {}).get("owner")
+            if owner:
+                out[ata] = owner
+            else:
+                skipped_no_owner += 1
+        except Exception as e:
+            logger.debug(f"   [LP_RESOLVER] per-ATA parse error: {type(e).__name__}: {e}")
+            continue
+
+    if not out:
+        logger.info(
+            f"   [LP_RESOLVER] parsed 0 owners from {len(values)} accounts "
+            f"(null={skipped_null}, no_parsed={skipped_no_parsed}, "
+            f"wrong_type={skipped_wrong_type}, no_owner={skipped_no_owner}, "
+            f"seen_types={sorted(seen_types) if seen_types else 'none'})"
+        )
+    return out
 
 
 def resolve_lp_atas(
