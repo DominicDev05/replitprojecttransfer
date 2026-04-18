@@ -560,14 +560,29 @@ class HolderConcentrationAnalyzer:
         
         return False
     
-    def _filter_lp_addresses(self, accounts: List[Dict], total_supply: float) -> tuple:
+    def _filter_lp_addresses(
+        self,
+        accounts: List[Dict],
+        total_supply: float,
+        token_address: Optional[str] = None,
+        dexscreener_data: Optional[Dict[str, Any]] = None,
+    ) -> tuple:
         """
         Filter out LP/pool addresses from holder list and return filtered accounts.
-        
+
+        Apr 18, 2026: Now uses deterministic LP detection via lp_address_resolver
+        when token_address + dexscreener_data are provided. Resolves the OWNER of
+        each top-20 token-account ATA via a single getMultipleAccounts RPC call
+        and matches against the DexScreener pair address (the AMM pool) plus
+        known protocol authorities. Falls back to the static address list only.
+        NEVER falls back to blind position-skip — that heuristic caused CHILLASTER.
+
         Args:
             accounts: List of account dicts with 'address' and 'amount' keys
             total_supply: Total token supply for percentage calculations
-            
+            token_address: Mint address (enables deterministic LP detection)
+            dexscreener_data: DexScreener payload (enables pair-address matching)
+
         Returns:
             Tuple of (filtered_accounts, excluded_lp_info)
         """
@@ -575,27 +590,42 @@ class HolderConcentrationAnalyzer:
         excluded_lp_pct = 0.0
         excluded_lp_count = 0
         excluded_lp_addresses = []
-        
+
+        # Build deterministic LP-ATA set (empty if resolver unavailable)
+        deterministic_lp_atas: set = set()
+        if token_address and dexscreener_data:
+            try:
+                from lp_address_resolver import resolve_lp_atas
+                holder_atas = [a.get('address', '') for a in accounts]
+                deterministic_lp_atas = resolve_lp_atas(
+                    token_address=token_address,
+                    holder_atas=holder_atas,
+                    dexscreener_data=dexscreener_data,
+                    helius_api_key=self.helius_api_key,
+                )
+            except Exception as _e:
+                logger.debug(f"   [LP_FILTER] resolver error: {_e} (falling back to static list)")
+
         for account in accounts:
             address = account.get('address', '')
             amount = float(account.get('amount', 0))
-            
-            if self._is_lp_or_pool_address(address):
-                # This is an LP - exclude from concentration calculation
+
+            is_lp = (address in deterministic_lp_atas) or self._is_lp_or_pool_address(address)
+            if is_lp:
                 pct = amount / total_supply if total_supply > 0 else 0
                 excluded_lp_pct += pct
                 excluded_lp_count += 1
                 excluded_lp_addresses.append(f"{address[:8]}...({pct:.1%})")
             else:
-                # This is a real holder - include in calculation
                 filtered_accounts.append(account)
-        
+
         excluded_info = {
             'excluded_count': excluded_lp_count,
             'excluded_pct': excluded_lp_pct,
-            'excluded_addresses': excluded_lp_addresses
+            'excluded_addresses': excluded_lp_addresses,
+            'deterministic_count': len(deterministic_lp_atas),
         }
-        
+
         return filtered_accounts, excluded_info
     
     def _send_helius_disable_alert(self):
@@ -1183,7 +1213,23 @@ class HolderConcentrationAnalyzer:
                     logger.warning(f"🚨 CLUSTER DETECTED: {token_address[:8]} - {cluster_result.reason}")
                     self._add_to_cache(token_address, cluster_result)
                     return cluster_result
-                
+
+                # Apr 18, 2026: Capture cluster soft-pass penalty so downstream
+                # gates (e.g. NON-PUMPFUN PARTIAL PASS) can act on it. Previously
+                # this signal was dropped on the floor here, leaving high-severity
+                # soft clusters silently passed.
+                if cluster_result.result == CheckResult.UNKNOWN and (cluster_result.confidence_penalty or 0) > 0:
+                    cluster_soft_penalty = float(cluster_result.confidence_penalty or 0)
+                    cluster_soft_reason = cluster_result.reason or "cluster_penalty"
+                    cluster_soft_details = cluster_result.details or {}
+                    logger.warning(
+                        f"   📌 Cluster soft penalty captured: {cluster_soft_penalty:.0%} ({cluster_soft_reason})"
+                    )
+                else:
+                    cluster_soft_penalty = 0.0
+                    cluster_soft_reason = ""
+                    cluster_soft_details = {}
+
                 cluster_check_status = "completed"
                 logger.info(f"✅ Cluster check passed: {token_address[:8]} (DEX={dex_id or 'unknown'})")
                 
@@ -1219,30 +1265,36 @@ class HolderConcentrationAnalyzer:
             # Calculate RAW concentration first (for comparison logging)
             raw_top10_combined = sum(float(acc.get('amount', 0)) for acc in largest_accounts[:10]) / total_supply
             
-            # 🔥 FIX Dec 12 v2: Use ACTUAL LP detection, not blind position skip
-            # First try to use the LP address filter, then fall back to position heuristic
-            # if we can't match any known LP addresses (Helius returns ATAs not owners)
-            filtered_accounts, excluded_info = self._filter_lp_addresses(largest_accounts, total_supply)
+            # 🔥 Apr 18, 2026: Deterministic LP detection — no more blind position skip.
+            # Resolves owner of each top-20 ATA via getMultipleAccounts and matches
+            # against DexScreener pair address + known protocol authorities.
+            # If the resolver fails, we DO NOT skip any holders — it's safer to
+            # over-count concentration (false positive risk) than to silently delete
+            # the visible whale (CHILLASTER pathology).
+            filtered_accounts, excluded_info = self._filter_lp_addresses(
+                largest_accounts,
+                total_supply,
+                token_address=token_address,
+                dexscreener_data=dexscreener_data,
+            )
             lp_excluded_count = excluded_info['excluded_count']
             lp_excluded_pct = excluded_info['excluded_pct']
-            
-            # If LP detection found nothing, apply position heuristic as FALLBACK
-            # (Helius returns token account addresses, not owner addresses)
-            if lp_excluded_count == 0:
-                # Fall back to position-based heuristic
-                if is_pumpfun_origin:
-                    # Skip top 2 for Pump.fun (bonding curve + LP)
-                    skip_count = 2
-                else:
-                    # Skip top 1 for Raydium (LP pool)
-                    skip_count = 1
-                
-                lp_excluded_count = min(skip_count, len(largest_accounts))
-                lp_excluded_pct = sum(float(acc.get('amount', 0)) for acc in largest_accounts[:skip_count]) / total_supply
-                filtered_accounts = largest_accounts[skip_count:]
-                logger.info(f"💧 LP EXCLUDED (heuristic): {token_address[:8]} - Skipped top {skip_count} holders ({lp_excluded_pct:.1%}) as likely LP/bonding curve")
+            deterministic_count = excluded_info.get('deterministic_count', 0)
+
+            if lp_excluded_count > 0:
+                detail = "deterministic+static" if deterministic_count else "static-list"
+                logger.info(
+                    f"💧 LP EXCLUDED ({detail}): {token_address[:8]} - "
+                    f"Excluded {lp_excluded_count} LP/curve accounts ({lp_excluded_pct:.1%})"
+                )
             else:
-                logger.info(f"💧 LP EXCLUDED (detected): {token_address[:8]} - Excluded {lp_excluded_count} LP addresses ({lp_excluded_pct:.1%})")
+                # No LP identified at all. Fail SAFE — analyze ALL holders.
+                # The previous blind position-skip is intentionally NOT applied here.
+                logger.warning(
+                    f"💧 LP NOT IDENTIFIED: {token_address[:8]} - "
+                    f"Treating all top holders as real (no blind skip). "
+                    f"Concentration check will run on full holder list."
+                )
             
             # Calculate concentration from FILTERED (real holders only)
             if len(filtered_accounts) > 0:
@@ -1420,6 +1472,15 @@ class HolderConcentrationAnalyzer:
             logger.warning(f"   📊 Token will PASS with penalty instead of HARD BLOCK")
             logger.warning(f"=" * 60)
         
+        # Apr 18, 2026: Ensure cluster_soft_* defaults exist even when cluster
+        # check was skipped or failed (then they were never assigned above).
+        try:
+            cluster_soft_penalty
+        except NameError:
+            cluster_soft_penalty = 0.0
+            cluster_soft_reason = ""
+            cluster_soft_details = {}
+
         result = SecurityCheckResponse(
             result=CheckResult.PASS,
             reason="holder_check_passed",
@@ -1428,6 +1489,13 @@ class HolderConcentrationAnalyzer:
                 'cluster_check': cluster_check_status,
                 'cluster_detection_failed': cluster_detection_failed,  # 🆕 Dec 28: For downstream penalty
                 'cluster_confidence_penalty': cluster_confidence_penalty,
+                # Apr 18, 2026: distinct from cluster_confidence_penalty (which
+                # signals infrastructure failure). cluster_soft_penalty carries
+                # the actual cluster severity from _detect_wallet_clusters when
+                # it returned UNKNOWN with a soft penalty (not hard block).
+                'cluster_soft_penalty': cluster_soft_penalty,
+                'cluster_soft_reason': cluster_soft_reason,
+                'cluster_soft_details': cluster_soft_details,
                 'bubblemaps_confidence_penalty': bubblemaps_confidence_penalty,  # Task #26
                 'pump_fun_protected': True,
                 'top_holder_pct': top_holder_pct,
@@ -1435,7 +1503,10 @@ class HolderConcentrationAnalyzer:
                 'top5_combined_pct': top5_combined,
                 'whale_activity_tier': whale_activity_tier,
                 'whale_buy_ratio': whale_buy_ratio
-            }
+            },
+            # Propagate the higher of infra penalty vs cluster soft penalty so
+            # that AI confidence is also penalized appropriately.
+            confidence_penalty=max(cluster_confidence_penalty, cluster_soft_penalty),
         )
         
         # Only cache if cluster check completed successfully
@@ -2777,6 +2848,55 @@ class HolderConcentrationAnalyzer:
                             'clustered_wallets': wallets,
                             'cluster_profile': cluster_profile,
                             'risk': f'EXTREME: Single cluster controls {cluster_pct:.1%} - instant rug risk'
+                        }
+                    )
+
+                # ── Apr 18, 2026: Tightened cluster hard-block thresholds ─────────
+                # Per expert review (CHILLASTER incident): a single shared-funder
+                # cluster of 5+ wallets controlling ≥40% of supply is a definitive
+                # rug pattern, regardless of whether the cluster has started selling
+                # yet. By the time selling is detected, retail has already entered.
+                # The funder being shared is implicit — we're inside source_clusters
+                # and the source is not in pumpfun_whitelisted_sources.
+                if len(wallets) >= 5 and cluster_pct >= 0.50:
+                    cluster_profile['cluster_type'] = 'coordinated_majority'
+                    cluster_profile['severity'] = 'critical'
+                    logger.error(
+                        f"🚨 COORDINATED MAJORITY: {token_address[:8]} - "
+                        f"{len(wallets)} wallets from {source[:8]}... control {cluster_pct:.1%} (≥50%)"
+                    )
+                    logger.error(f"🚨 HARD BLOCK — 5+ coordinated wallets hold majority of supply")
+                    return SecurityCheckResponse(
+                        result=CheckResult.BLOCK,
+                        reason="coordinated_majority_cluster",
+                        details={
+                            'cluster_size': len(wallets),
+                            'cluster_percentage': cluster_pct,
+                            'source_wallet': source,
+                            'clustered_wallets': wallets,
+                            'cluster_profile': cluster_profile,
+                            'risk': f'{len(wallets)} co-funded wallets control {cluster_pct:.1%} - rug-ready'
+                        }
+                    )
+
+                if len(wallets) >= 5 and cluster_pct >= 0.40:
+                    cluster_profile['cluster_type'] = 'coordinated_high_concentration'
+                    cluster_profile['severity'] = 'critical'
+                    logger.error(
+                        f"🚨 COORDINATED HIGH-CONCENTRATION: {token_address[:8]} - "
+                        f"{len(wallets)} wallets from {source[:8]}... control {cluster_pct:.1%} (≥40%)"
+                    )
+                    logger.error(f"🚨 HARD BLOCK — 5+ co-funded wallets ≥40% supply")
+                    return SecurityCheckResponse(
+                        result=CheckResult.BLOCK,
+                        reason="coordinated_high_concentration",
+                        details={
+                            'cluster_size': len(wallets),
+                            'cluster_percentage': cluster_pct,
+                            'source_wallet': source,
+                            'clustered_wallets': wallets,
+                            'cluster_profile': cluster_profile,
+                            'risk': f'{len(wallets)} co-funded wallets hold {cluster_pct:.1%} - dump risk'
                         }
                     )
 
@@ -4170,7 +4290,50 @@ class PumpFunSecurityGate:
             if not is_pumpfun:
                 # Check if critical checks PASSED (on-chain + holders)
                 critical_passed = 'on_chain' in passed_checks or 'holders' in passed_checks
-                
+
+                # ── Apr 18, 2026: Tightened partial-pass gate ────────────────
+                # If the cluster check returned a HIGH-SEVERITY soft penalty
+                # (>=0.30 — i.e. a real cluster risk that wasn't quite hard-block
+                # worthy), do NOT accept the partial pass. We read
+                # `cluster_soft_penalty` (the actual cluster severity), not
+                # `cluster_confidence_penalty` (which signals infrastructure
+                # degradation only). This closes the CHILLASTER loophole where
+                # a 9-wallet/60% cluster soft-passed and slipped through.
+                holders_check = next((c[1] for c in all_checks if c[0] == 'holders'), None)
+                cluster_soft_penalty_val = 0.0
+                cluster_soft_reason_val = ""
+                if holders_check and getattr(holders_check, 'details', None):
+                    cluster_soft_penalty_val = float(
+                        holders_check.details.get('cluster_soft_penalty', 0) or 0
+                    )
+                    cluster_soft_reason_val = str(
+                        holders_check.details.get('cluster_soft_reason', '') or ''
+                    )
+
+                if critical_passed and cluster_soft_penalty_val >= 0.30:
+                    logger.error(
+                        f"🚨 NON-PUMPFUN PARTIAL PASS REFUSED: {token_address[:8]} - "
+                        f"cluster_soft_penalty={cluster_soft_penalty_val:.2f} "
+                        f"({cluster_soft_reason_val}) — high-severity cluster "
+                        f"downgraded to soft penalty. Treating as BLOCK."
+                    )
+                    block_result = SecurityCheckResponse(
+                        result=CheckResult.BLOCK,
+                        reason="high_severity_cluster_partial_pass_refused",
+                        details={
+                            'cluster_soft_penalty': cluster_soft_penalty_val,
+                            'cluster_soft_reason': cluster_soft_reason_val,
+                            'unknown_checks': unknown_checks,
+                            'passed_checks': passed_checks,
+                            'dex': dex_id or 'unknown',
+                        },
+                    )
+                    all_checks.append(('partial_pass_gate', block_result))
+                    return await self._compile_rejection(
+                        token_address, all_checks,
+                        "high_severity_cluster_partial_pass_refused", start_time,
+                    )
+
                 if critical_passed:
                     # ✅ ALLOW: GoPlus UNKNOWN but critical security checks PASSED
                     logger.info(f"✅ NON-PUMPFUN PASS (PARTIAL): {token_address[:8]} - UNKNOWN APIs allowed (critical checks passed)")
@@ -4179,9 +4342,26 @@ class PumpFunSecurityGate:
                     logger.info(f"   📊 Unknown APIs: {', '.join(unknown_checks)} (non-blocking since critical checks passed)")
                 else:
                     # ❌ BLOCK: Neither on-chain nor holders passed AND GoPlus unknown
-                    logger.warning(f"⚠️ NON-PUMPFUN CAUTION: {token_address[:8]} - No critical checks passed")
-                    logger.info(f"   📍 DEX: {dex_id or 'unknown'}")
-                    logger.info(f"   📊 Unknown APIs: {', '.join(unknown_checks)} (allowing with warning)")
+                    # Apr 18, 2026: This case used to merely "log warning and allow".
+                    # Now it actually blocks — fail safe.
+                    logger.error(
+                        f"🚨 NON-PUMPFUN BLOCK: {token_address[:8]} - "
+                        f"No critical security check passed (DEX={dex_id or 'unknown'})"
+                    )
+                    block_result = SecurityCheckResponse(
+                        result=CheckResult.BLOCK,
+                        reason="non_pumpfun_no_critical_check_passed",
+                        details={
+                            'unknown_checks': unknown_checks,
+                            'passed_checks': passed_checks,
+                            'dex': dex_id or 'unknown',
+                        },
+                    )
+                    all_checks.append(('partial_pass_gate', block_result))
+                    return await self._compile_rejection(
+                        token_address, all_checks,
+                        "non_pumpfun_no_critical_check_passed", start_time,
+                    )
             else:
                 # Pump.fun tokens: UNKNOWN is OK (locked liquidity protects us)
                 logger.info(f"✅ PUMP.FUN PASS (PARTIAL): {token_address[:8]} - UNKNOWN APIs allowed")
