@@ -1,0 +1,121 @@
+Hey,
+
+I reviewed Part 6 and Part 7 in detail. This is a very strong blueprint — we’re clearly close to implementation.
+
+The architecture, file-level planning, rollback strategy, and integration points are all well defined. I agree that we’re extending existing resistance detection rather than building something entirely new, which significantly reduces implementation risk.
+
+---
+
+# 🟢 What I Agree With
+
+* Structure-based TP system direction is correct
+* SWING → RUNNER promotion is correctly placed as Phase 2
+* Removing SCALP as an execution mode is the right call
+* The engineering plan is detailed and buildable
+
+---
+
+# 🔴 However — We Are NOT Fully Ready to Build Yet
+
+There are still critical definition gaps that will cause inconsistent behavior if not resolved first.
+
+---
+
+## 1. Resistance Selection Logic
+
+We need to define exactly:
+
+* how multiple resistance levels are ranked
+* how TP1 vs TP2 is chosen when several candidates exist
+* how we handle weak vs strong resistance
+
+Right now this is implied, but not deterministic.
+
+---
+
+## 2. Resistance Strength Scoring
+
+We should define a scoring system for resistance levels based on:
+
+* number of touches
+* rejection strength
+* volume at level
+
+Without this, TP placement will be inconsistent.
+
+---
+
+## 3. Breakout vs Rejection Rules
+
+We need exact conditions for:
+
+* when to sell at resistance
+* when to hold for continuation
+
+Currently this is conceptual, not precise enough for implementation.
+
+---
+
+## 4. Runner Promotion Conditions
+
+We need to define:
+
+* what qualifies as a higher high (percentage / timeframe)
+* what counts as volume expansion
+* how long continuation must persist
+
+---
+
+## 5. Fallback Interaction
+
+We need to define priority between:
+
+* structure-based TP
+* ROI fallback (+35%)
+
+Which one overrides the other in conflicting scenarios?
+
+---
+
+## 6. Timeframe Consistency
+
+We need to define:
+
+* which timeframe is used for resistance detection
+* how multi-timeframe conflicts are resolved
+
+---
+
+## 7. Low-Structure Cases
+
+We need explicit handling for:
+
+* tokens with no clear resistance
+* choppy or noisy charts
+
+---
+
+# 🎯 Recommendation
+
+We are very close.
+
+Before implementation, I suggest:
+
+→ Add one final “definition layer” document
+→ Lock all rules into deterministic logic
+
+Once that is done, I fully agree we can proceed to build.
+
+---
+
+# ⚠️ Final Thought
+
+The architecture is strong.
+
+The remaining risk is not engineering — it is **ambiguity in trading logic**.
+
+If we remove that ambiguity now, we avoid bugs and inconsistent behavior later.
+
+---
+
+Let’s finalize these definitions, then proceed.
