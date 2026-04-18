@@ -3426,10 +3426,30 @@ class PumpFunSecurityGate:
     
     def _fetch_holder_count(self, token_address: str) -> int:
         """
-        Fetch total holder count via Helius getTokenLargestAccounts RPC method.
-        Returns holder count, or 0 on failure.
-        Uses the same proven Helius endpoint as cluster detection.
+        Fetch total holder count via the multi-source resolver (Apr 18, 2026).
+        Order: DexScreener GraphQL → Solana Tracker → SolScan → Helius getProgramAccounts.
+
+        The legacy Helius getTokenLargestAccounts path (top-20 only, returned bogus
+        small counts for high-distribution tokens) is kept as a final fallback only
+        when the resolver is unavailable.
         """
+        # Primary: multi-source resolver
+        try:
+            from holder_count_resolver import resolve_holder_count
+            count, source = resolve_holder_count(token_address, allow_heavy_fallback=True)
+            if count > 0:
+                # Backfill the legacy cache entry shape so downstream code doesn't refetch
+                if hasattr(self, 'helius_cluster_cache'):
+                    existing = self.helius_cluster_cache.get(token_address) or {}
+                    existing['holder_count'] = count
+                    existing['holder_count_source'] = source
+                    existing.setdefault('timestamp', time_module.time())
+                    self.helius_cluster_cache[token_address] = existing
+                return count
+        except Exception as _e:
+            logger.warning(f"   ⚠️ Holder count resolver error for {token_address[:8]}: {_e} — falling back to legacy")
+
+        # Legacy fallback: Helius getTokenLargestAccounts (top 20 only — undercounts)
         try:
             if hasattr(self, 'holders') and getattr(self.holders, 'helius_permanently_disabled', False):
                 logger.debug(f"   ℹ️ Holder count: Helius disabled, skipping for {token_address[:8]}")
@@ -3440,7 +3460,7 @@ class PumpFunSecurityGate:
                 if time_module.time() - cached.get('timestamp', 0) < 120:
                     count = len(cached.get('accounts', []))
                     if count > 0:
-                        logger.info(f"   📊 [HOLDER_COUNT] {token_address[:8]}: {count} holders (cached)")
+                        logger.info(f"   📊 [HOLDER_COUNT] {token_address[:8]}: {count} holders (cached, legacy top-20)")
                     return count
 
             payload = {
@@ -3583,6 +3603,25 @@ class PumpFunSecurityGate:
                 'flags': []
             }
             
+            # ── LAYER 0: AIRDROP / SYBIL FARM HARD BLOCK (Apr 18, 2026) ─────
+            # Triggers when the holder distribution is definitively a mass airdrop:
+            #   - >1,000 holders AND avg hold size < $30
+            # This catches "10K wallets at $20 each" rugs that pre-dump after
+            # token grabs. Skipped only for genuine deep pullbacks where high
+            # holder counts are organic residue from a real prior pump.
+            # Per-tier safety:
+            #   * uncpope (7541 holders, $20 avg) → BLOCK here
+            #   * Legitimate $1M MC token w/ 5000 holders ($200 avg) → passes
+            #   * Real token with 200 organic holders → passes (count gate)
+            if not is_deep_pullback and holders > 1000 and avg_hold_size < 30:
+                reason = (
+                    f"AIRDROP_SIGNATURE: {holders} holders at ${market_cap/1000:.0f}K MC "
+                    f"(avg ${avg_hold_size:.0f}/wallet — mass distribution rug pattern)"
+                )
+                logger.warning(f"   🚨 [HOLDER_DENSITY | BLOCK] {token_address[:8]}: {reason}")
+                density_details['flags'].append('airdrop_signature')
+                return SecurityCheckResponse(result=CheckResult.BLOCK, reason="airdrop_signature", details=density_details)
+
             # ── LAYER 1: Count + Density hard blocks ─────────────────────────
             # Apr 2026: Deep pullback tokens (>90% off ATH) skip density Layer 1
             # entirely — their high holder counts are organic from the prior pump.
