@@ -1889,7 +1889,8 @@ async def main():
                                                     ai_confidence=final_confidence,
                                                     position_confidence=_position_confidence,
                                                     ai_tp_mode=token_data.get('ai_tp_mode', 'SWING'),
-                                                    breakout_entry_resistance=float(data_packet.get('indicators', {}).get('resistance', 0) or 0)
+                                                    breakout_entry_resistance=float(data_packet.get('indicators', {}).get('resistance', 0) or 0),
+                                                    tp_zones=ai_result.get('tp_zones')  # 🆕 Apr 17, 2026 chart-anchored TP
                                                 )
                                                 if monitoring_started:
                                                     logger.info(f"✅ AI monitoring ACTIVE for {token_name}")

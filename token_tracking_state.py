@@ -121,6 +121,23 @@ class TrackingState:
     stagnation_checked: bool = False  # Apr 2026: True after stagnation exit fires (single-fire)
     peak_roi_pct: float = 0.0  # Apr 2026: Highest ROI seen during position (for stagnation check)
     time_pressure_partial_taken: bool = False  # Apr 2026: True after 90min time pressure partial fires
+
+    # ============================================================
+    # CHART-ANCHORED TP SYSTEM (Apr 17, 2026)
+    # See expert_review_apr17_part7 + part8.
+    # Gated by env var USE_CHART_ANCHORED_TP — when off, all fields stay default.
+    # tp_zones is the flat dict from chart_resistance_detector.tp_selection_to_state_dict()
+    # ============================================================
+    tp_zones: Optional[Dict[str, Any]] = None     # {tp1_price, tp1_strength, tp2_price, ..., use_failsafe, ...}
+    tp1_fired: bool = False                       # Chart-anchored TP1 has fired
+    tp1_fire_roi: float = 0.0                     # ROI at TP1 fire (for trail floor)
+    tp1_fire_time: float = 0.0                    # Unix timestamp at TP1 fire
+    tp2_fired: bool = False                       # Chart-anchored TP2 has fired
+    tp2_fire_time: float = 0.0                    # Unix timestamp at TP2 fire
+    runner_promoted: bool = False                 # Phase 2: SWING→RUNNER promotion fired
+    runner_promotion_time: float = 0.0            # Unix timestamp at promotion
+    runner_promotion_signals: Optional[Dict[str, Any]] = None  # Audit dict for promotion trigger
+    recent_5m_candles: Optional[List[Dict[str, Any]]] = None   # Ring buffer (last ~30 candles) for reaction analysis
     
     # 🔧 Jan 21, 2026: FAILSAFE ordering guard - MODE must evaluate before FAILSAFE can fire
     mode_evaluated_this_tick: bool = False  # Reset at start of each monitoring cycle

@@ -1821,7 +1821,41 @@ def format_enhanced_signal_message(token_data: Dict, signal_type: str, convictio
             _rr_part = f" | R/R: {_rr}" if _rr else ""
             _tp_mode = token_data.get('ai_tp_mode', '')
             _tp_mode_display = ''
-            if _tp_mode:
+            # 🆕 Apr 17, 2026: Chart-anchored TP display takes priority when present
+            _tp_zones = token_data.get('tp_zones')
+            if _tp_zones and isinstance(_tp_zones, dict):
+                _use_failsafe = bool(_tp_zones.get('use_failsafe'))
+                if _use_failsafe:
+                    _fs_reason = _tp_zones.get('failsafe_reason') or 'unclear'
+                    _tp_mode_display = (
+                        f"\n⚠️ Chart unclear ({_fs_reason}) — ROI failsafe"
+                        f"\n🎯 TP1: +35% (50% sell) | TP2: +70% (30% sell)"
+                        f"\n📉 Trail rest -12% from peak"
+                    )
+                else:
+                    _tp1 = _tp_zones.get('tp1_price')
+                    _tp2 = _tp_zones.get('tp2_price')
+                    _tp1_t = _tp_zones.get('tp1_touches') or 0
+                    _tp1_strength = _tp_zones.get('tp1_strength') or 0
+                    _merged = bool(_tp_zones.get('tp1_merged'))
+                    _tp1_sell = "70%" if _merged else "50%"
+                    _lines = []
+                    if _tp1:
+                        _lines.append(
+                            f"\n🎯 TP1: ${_tp1:.6g} ({_tp1_sell} sell) — "
+                            f"{int(_tp1_t)} touch{'es' if _tp1_t != 1 else ''}, strength {int(_tp1_strength)}"
+                        )
+                    if _tp2 and not _merged:
+                        _tp2_strength = _tp_zones.get('tp2_strength') or 0
+                        _lines.append(
+                            f"\n🎯 TP2: ${_tp2:.6g} (30% sell) — strength {int(_tp2_strength)}"
+                        )
+                    elif not _merged:
+                        _lines.append(f"\n🎯 TP2: trailing from TP1+10% (no clear major above)")
+                    _lines.append(f"\n📉 Trail rest -12% from peak")
+                    _lines.append(f"\n🛡️ Failsafe: +35% if structure invalidates")
+                    _tp_mode_display = ''.join(_lines)
+            elif _tp_mode:
                 _tp_emoji = {'SCALP': '⚡', 'SWING': '📈', 'RUNNER': '🚀'}.get(_tp_mode, '📊')
                 _tp_targets = {'SCALP': '+10/+20/+30%', 'SWING': '+20/+40/+60/+80%', 'RUNNER': '+30/+60/+100/+150/+200%'}.get(_tp_mode, '')
                 _tp_stop = {'SCALP': '-12%', 'SWING': '-18%', 'RUNNER': '-15%→BE'}.get(_tp_mode, '')

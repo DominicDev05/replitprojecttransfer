@@ -2641,7 +2641,8 @@ class TokenMonitoringManager:
         initial_stop_mode: str = None,  # 🔥 Jan 26, 2026: Allow forcing stop mode (e.g., MODE_B for DEDE buys)
         position_confidence: str = 'MEDIUM',  # 🆕 T004 Feb 26, 2026: Entry quality confidence tier (HIGH/MEDIUM/LOW)
         ai_tp_mode: str = 'SWING',
-        breakout_entry_resistance: float = 0
+        breakout_entry_resistance: float = 0,
+        tp_zones: dict = None,  # 🆕 Apr 17, 2026: Chart-anchored TP zones from AI agent
     ) -> bool:
         """Start monitoring a new token after buy signal"""
         try:
@@ -2690,6 +2691,15 @@ class TokenMonitoringManager:
             if breakout_entry_resistance and breakout_entry_resistance > 0:
                 state.breakout_entry_resistance = breakout_entry_resistance
                 logger.info(f"📐 [TP MODE] {symbol}: Breakout entry resistance = {breakout_entry_resistance:.8f}")
+
+            # 🆕 Apr 17, 2026: Attach chart-anchored TP zones (gated by feature flag at use-site)
+            if tp_zones and isinstance(tp_zones, dict):
+                state.tp_zones = tp_zones
+                logger.info(
+                    f"🎯 [CHART_TP] {symbol}: tp_zones attached "
+                    f"(tp1={tp_zones.get('tp1_price')}, tp2={tp_zones.get('tp2_price')}, "
+                    f"failsafe={tp_zones.get('use_failsafe')})"
+                )
 
             # 🔥 Jan 26, 2026: Set initial stop mode if provided (e.g., MODE_B for DEDE deferred buys)
             if initial_stop_mode:

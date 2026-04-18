@@ -1,4 +1,5 @@
 import asyncio
+import os
 import time
 import logging
 from datetime import datetime
@@ -350,6 +351,23 @@ async def collect_token_data(token_address, token_data, partial=False):
 
     sr_data = _get_support_resistance(candles_5m) if candles_5m else {'support': None, 'resistance': None}
 
+    # 🆕 Apr 17, 2026: Chart-anchored detector (Phase 1, behind feature flag)
+    # When USE_CHART_ANCHORED_TP=true, compute zones for chart-anchored TP system.
+    # Always runs as ADDITIVE — does not modify sr_data; legacy support/resistance
+    # from _get_support_resistance is preserved for all existing consumers.
+    zones_result = None
+    if os.environ.get('USE_CHART_ANCHORED_TP', 'false').lower() == 'true' and candles_5m:
+        try:
+            from chart_resistance_detector import detect_zones
+            current_price = token_data.get('price', 0) or (
+                candles_5m[-1].get('close', candles_5m[-1].get('c', 0)) if candles_5m else 0
+            )
+            candles_15m_for_detector = multi_tf_candles.get('15m') if isinstance(multi_tf_candles, dict) else None
+            zones_result = detect_zones(candles_5m, candles_15m_for_detector, current_price)
+        except Exception as e:
+            logger.warning(f"chart_resistance_detector failed (fallback to legacy SR): {e}")
+            zones_result = None
+
     closes_5m = [c.get('close', c.get('c', 0)) for c in candles_5m] if candles_5m else []
     rsi = _calculate_rsi_simple(closes_5m)
 
@@ -402,6 +420,11 @@ async def collect_token_data(token_address, token_data, partial=False):
         'candle_analysis': candle_analysis,
         'timeframe_trends': tf_trends,
         'mode_signals': mode_signals,
+        # 🆕 Apr 17, 2026: chart-anchored detector output (None when feature flag off)
+        'chart_data': {
+            'zones_result': zones_result,
+            'detection_quality': zones_result.detection_quality if zones_result else None,
+        },
         '_collection_ms': int((time.time() - start_time) * 1000),
     }
 

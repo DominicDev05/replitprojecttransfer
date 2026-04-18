@@ -33,6 +33,7 @@ When this system returns an action, legacy HOLD boosts are IGNORED.
 """
 
 import logging
+import os
 import time
 from typing import Dict, Any, Optional, Tuple, List
 from dataclasses import dataclass, field
@@ -1945,6 +1946,119 @@ class LayeredExitSystem:
         
         return None
     
+    def _check_chart_anchored_tp(
+        self,
+        token_address: str,
+        token_name: str,
+        current_price: float,
+        current_roi: float,
+        peak_roi: float,
+        tracking_state,
+    ):
+        """
+        🆕 Apr 17, 2026: Chart-anchored TP execution (Phase 1, gated).
+
+        Logic (per Part 8 §3):
+          - TP1: when price >= tp1_price → 50% sell (70% if tp1_merged); set tp1_fired
+          - TP2: when tp1_fired AND price >= tp2_price → 30% sell; set tp2_fired
+          - Failsafe: if use_failsafe (no zones) → ROI-based TPs (+35% / +70%)
+          - Hard trail floor after TP1: if drawdown_from_peak > 12% → exit remainder
+          - Returns LayerDecision or None.
+        """
+        try:
+            zones = getattr(tracking_state, 'tp_zones', None) or {}
+            use_failsafe = bool(zones.get('use_failsafe'))
+            tp1_fired = bool(getattr(tracking_state, 'tp1_fired', False))
+            tp2_fired = bool(getattr(tracking_state, 'tp2_fired', False))
+
+            # Hard trail floor after TP1 fires (locks profits)
+            if tp1_fired and not tp2_fired:
+                drawdown_from_peak = peak_roi - current_roi if peak_roi > current_roi else 0
+                if drawdown_from_peak >= 12.0:
+                    return LayerDecision(
+                        layer=ExitLayer.LAYER0_AUTOPILOT,
+                        action=ExitAction.SELL_FULL,
+                        triggered=True,
+                        signals_fired=[
+                            f"CHART_TP_TRAIL_FLOOR: peak={peak_roi:.1f}% roi={current_roi:.1f}% dd={drawdown_from_peak:.1f}%"
+                        ],
+                        reason=f"CHART-ANCHORED TRAIL FLOOR: -12% drawdown from peak after TP1",
+                        bypass_hold=True,
+                        exit_percent=100.0,
+                    )
+
+            # Failsafe path: pure ROI ladder
+            if use_failsafe:
+                fs_tp1 = float(zones.get('failsafe_tp1_roi', 35.0))
+                fs_tp2 = float(zones.get('failsafe_tp2_roi', 70.0))
+                if not tp1_fired and current_roi >= fs_tp1:
+                    tracking_state.tp1_fired = True
+                    tracking_state.tp1_fire_roi = current_roi
+                    tracking_state.tp1_fire_time = time.time()
+                    return LayerDecision(
+                        layer=ExitLayer.LAYER0_AUTOPILOT,
+                        action=ExitAction.TP_DYNAMIC,
+                        triggered=True,
+                        signals_fired=[f"CHART_TP_FAILSAFE_TP1: roi={current_roi:.1f}% >= {fs_tp1:.1f}%"],
+                        reason=f"CHART FAILSAFE TP1: +{current_roi:.1f}% → 50% exit",
+                        bypass_hold=True,
+                        exit_percent=50.0,
+                    )
+                if tp1_fired and not tp2_fired and current_roi >= fs_tp2:
+                    tracking_state.tp2_fired = True
+                    tracking_state.tp2_fire_time = time.time()
+                    return LayerDecision(
+                        layer=ExitLayer.LAYER0_AUTOPILOT,
+                        action=ExitAction.TP_DYNAMIC,
+                        triggered=True,
+                        signals_fired=[f"CHART_TP_FAILSAFE_TP2: roi={current_roi:.1f}% >= {fs_tp2:.1f}%"],
+                        reason=f"CHART FAILSAFE TP2: +{current_roi:.1f}% → 30% exit",
+                        bypass_hold=True,
+                        exit_percent=30.0,
+                    )
+                return None
+
+            # Structure-anchored path
+            tp1_price = zones.get('tp1_price')
+            tp2_price = zones.get('tp2_price')
+            tp1_merged = bool(zones.get('tp1_merged'))
+
+            if not tp1_fired and tp1_price and current_price >= float(tp1_price):
+                tracking_state.tp1_fired = True
+                tracking_state.tp1_fire_roi = current_roi
+                tracking_state.tp1_fire_time = time.time()
+                exit_pct = 70.0 if tp1_merged else 50.0
+                return LayerDecision(
+                    layer=ExitLayer.LAYER0_AUTOPILOT,
+                    action=ExitAction.TP_DYNAMIC,
+                    triggered=True,
+                    signals_fired=[
+                        f"CHART_TP1: price={current_price:.8f} >= tp1={float(tp1_price):.8f} merged={tp1_merged}"
+                    ],
+                    reason=f"CHART TP1 hit (+{current_roi:.1f}%) → {exit_pct:.0f}% exit",
+                    bypass_hold=True,
+                    exit_percent=exit_pct,
+                )
+
+            if tp1_fired and not tp2_fired and tp2_price and current_price >= float(tp2_price):
+                tracking_state.tp2_fired = True
+                tracking_state.tp2_fire_time = time.time()
+                return LayerDecision(
+                    layer=ExitLayer.LAYER0_AUTOPILOT,
+                    action=ExitAction.TP_DYNAMIC,
+                    triggered=True,
+                    signals_fired=[
+                        f"CHART_TP2: price={current_price:.8f} >= tp2={float(tp2_price):.8f}"
+                    ],
+                    reason=f"CHART TP2 hit (+{current_roi:.1f}%) → 30% exit",
+                    bypass_hold=True,
+                    exit_percent=30.0,
+                )
+            return None
+        except Exception as e:
+            logger.warning(f"_check_chart_anchored_tp failed for {token_name}: {e}")
+            return None
+
     def _check_stagnation_exit(
         self,
         token_address: str,
@@ -2378,7 +2492,29 @@ class LayeredExitSystem:
         # before SWING TP1 at +20% ever runs, making mode TPs dead code.
         # Guard: self.universal_tp20_fired set — fires ONCE per position.
         # ─────────────────────────────────────────────────────────────────────────
+        # 🆕 Apr 17, 2026: CHART-ANCHORED TP (Phase 1, gated)
+        # Owns TP execution when state.tp_zones is set. Suppresses Universal TP20
+        # and the mode TP ladder paths below.
+        _ch_tp_enabled = os.environ.get('USE_CHART_ANCHORED_TP', 'false').lower() == 'true'
+        _ch_tp_zones = getattr(tracking_state, 'tp_zones', None) if tracking_state else None
+        _has_chart_tp = _ch_tp_enabled and _ch_tp_zones and isinstance(_ch_tp_zones, dict)
+
+        if _has_chart_tp:
+            ch_decision = self._check_chart_anchored_tp(
+                token_address, token_name, current_price, current_roi,
+                peak_roi, tracking_state
+            )
+            if ch_decision is not None:
+                layer_decisions.append(ch_decision)
+                if ch_decision.triggered:
+                    return self._create_result(
+                        ch_decision, layer_decisions, token_address, current_roi, chart_analysis
+                    )
+
         _has_ai_tp_mode = getattr(tracking_state, 'ai_tp_mode', None) if tracking_state else None
+        # Suppress Universal TP20 entirely when chart-anchored TP owns execution
+        if _has_chart_tp:
+            _has_ai_tp_mode = _has_ai_tp_mode or 'CHART_ANCHORED'
         if (current_roi >= 20.0
                 and token_address
                 and token_address not in self.universal_tp20_fired

@@ -375,6 +375,29 @@ def _estimate_cost(input_tokens, output_tokens):
     return round(input_cost + output_cost, 6)
 
 
+def _check_scalp_filter(mode_signals: dict):
+    """
+    SCALP-as-filter pre-BUY block (Part 4 §3.4).
+    Returns (should_block: bool, reason: Optional[str]).
+
+    Trigger A: 2+ bearish TFs AND near resistance
+    Trigger B: near resistance AND no breakout AND volume declining
+    Trigger C: 3+ bearish TFs AND volume declining
+    """
+    bearish = mode_signals.get('multi_tf_bearish_count', 0) or 0
+    near_res = bool(mode_signals.get('near_resistance', False))
+    breakout = bool(mode_signals.get('breakout_detected', False))
+    vol_trend = mode_signals.get('volume_trend')
+
+    if bearish >= 2 and near_res:
+        return True, 'SCALP_FILTER_A_BEARISH_NEAR_RES'
+    if near_res and (not breakout) and vol_trend == 'declining':
+        return True, 'SCALP_FILTER_B_NEAR_RES_NO_BREAKOUT_DECLINING'
+    if bearish >= 3 and vol_trend == 'declining':
+        return True, 'SCALP_FILTER_C_HEAVY_BEARISH_DECLINING'
+    return False, None
+
+
 def evaluate_token(data_packet, previous_eval=None, trigger_info=None):
     from ai_prompt_templates import SYSTEM_PROMPT, PROMPT_VERSION, build_evaluation_prompt, build_reeval_prompt
 
@@ -450,6 +473,50 @@ def evaluate_token(data_packet, previous_eval=None, trigger_info=None):
                 parsed['_ai_call_ms'] = call_ms
                 parsed['_input_tokens'] = input_tokens
                 parsed['_output_tokens'] = output_tokens
+
+                # 🆕 Apr 17, 2026: Chart-anchored TP system (Phase 1, behind feature flag)
+                # 1) SCALP-as-filter pre-BUY block (Part 4 §3.4 + Part 8 GAP #4 alignment)
+                # 2) Attach tp_zones to BUY result so monitoring can use chart-anchored exits
+                if os.environ.get('USE_CHART_ANCHORED_TP', 'false').lower() == 'true':
+                    if parsed.get('decision') == 'BUY':
+                        ms = data_packet.get('mode_signals', {}) or {}
+                        scalp_blocked, scalp_reason = _check_scalp_filter(ms)
+                        if scalp_blocked:
+                            parsed['original_decision'] = 'BUY'
+                            parsed['decision'] = 'SKIP'
+                            parsed['skip_reason'] = scalp_reason
+                            parsed.setdefault('reasoning', '')
+                            parsed['reasoning'] = (
+                                f"[BLOCKED_BY_SCALP_FILTER:{scalp_reason}] " + str(parsed['reasoning'])
+                            )
+                            logger.info(f"SCALP_FILTER_BLOCK: {scalp_reason}")
+
+                    if parsed.get('decision') == 'BUY':
+                        try:
+                            from chart_resistance_detector import select_tp_zones, tp_selection_to_state_dict
+                            zones_result = data_packet.get('chart_data', {}).get('zones_result')
+                            entry_price = (
+                                data_packet.get('market', {}).get('price', 0) or 0
+                            )
+                            if zones_result and entry_price > 0:
+                                tp_sel = select_tp_zones(zones_result, entry_price)
+                                parsed['tp_zones'] = tp_selection_to_state_dict(tp_sel)
+                                logger.info(
+                                    f"CHART_TP_ZONES: tp1={parsed['tp_zones']['tp1_price']} "
+                                    f"tp2={parsed['tp_zones']['tp2_price']} "
+                                    f"failsafe={parsed['tp_zones']['use_failsafe']}"
+                                )
+                            else:
+                                # No zones available; mark explicit failsafe so downstream knows
+                                parsed['tp_zones'] = {
+                                    'tp1_price': None, 'tp2_price': None,
+                                    'use_failsafe': True,
+                                    'failsafe_reason': 'NO_ZONES_RESULT_AT_AGENT',
+                                    'failsafe_tp1_roi': 35.0, 'failsafe_tp2_roi': 70.0,
+                                    'tp1_merged': False,
+                                }
+                        except Exception as _e:
+                            logger.warning(f"tp_zones attachment failed (non-fatal): {_e}")
 
                 token_name = data_packet.get('token', {}).get('symbol', 'unknown')
                 logger.info(
