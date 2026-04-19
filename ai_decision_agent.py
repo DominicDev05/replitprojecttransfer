@@ -277,25 +277,89 @@ def _parse_and_validate(response_text, mode_signals=None):
         downtrend = ms.get('downtrend_detected', False)
         downtrend_rsn = ms.get('downtrend_reason')
 
+        # Continuation entry signals (per continuation_entry_spec.md §5.1, §12.1)
+        ce_valid = bool(ms.get('continuation_entry_valid', False))
+        ce_pattern = ms.get('continuation_pattern')
+        ce_strength = ms.get('continuation_strength')
+        near_support_flag = (sup_dist is not None and sup_dist < 8) and not downtrend
+
+        # §12.1 entry priority: breakout > near_support > continuation
+        if bo:
+            entry_type_chosen = 'breakout'
+        elif near_support_flag:
+            entry_type_chosen = 'near_support'
+        elif ce_valid:
+            entry_type_chosen = 'continuation'
+        else:
+            entry_type_chosen = 'unknown'
+        data['entry_type_chosen'] = entry_type_chosen
+        data['entry_flags'] = {
+            'near_support': near_support_flag,
+            'breakout': bool(bo),
+            'continuation': ce_valid,
+        }
+
+        # Feature flag — when off, behavior must be identical to legacy validator
+        ce_feature_on = os.environ.get('USE_CONTINUATION_ENTRY', 'false').lower() == 'true'
+        ext_threshold = 25 if ce_feature_on else 15
+        ce_exempt = ce_feature_on and ce_valid
+
+        # Hard blocks (continuation does NOT exempt these per §5.1)
         if downtrend and not bo and sup_dist is not None and sup_dist < 8:
             entry_block_reason = f'DOWNTREND_SUPPORT_BOUNCE_{downtrend_rsn}'
         elif nr is True and not bo:
             entry_block_reason = 'NEAR_RESISTANCE_NO_BREAKOUT'
-        elif sup_dist is not None and sup_dist > 15 and not bo:
+        # Continuation-exempt blocks: EXTENDED_FROM_SUPPORT, MID_RANGE_NO_EDGE, BAD_RR_RATIO
+        # Threshold loosened 15→25 only when feature flag is ON
+        elif sup_dist is not None and sup_dist > ext_threshold and not bo and not ce_exempt:
             entry_block_reason = 'EXTENDED_FROM_SUPPORT'
         elif (sup_dist is not None and res_dist is not None
-              and sup_dist > 8 and res_dist > 8 and not bo):
+              and sup_dist > 8 and res_dist > 8 and not bo and not ce_exempt):
             entry_block_reason = 'MID_RANGE_NO_EDGE'
         elif (sup_dist is not None and res_dist is not None
-              and sup_dist > 0 and res_dist > 0):
+              and sup_dist > 0 and res_dist > 0 and not ce_exempt):
             rr_ratio = res_dist / sup_dist
             if rr_ratio < 1.5:
                 entry_block_reason = f'BAD_RR_RATIO_{rr_ratio:.1f}'
 
+        # §12.6 WEAK tier elevated Q/T threshold check — ONLY when continuation is the chosen entry
+        if (not entry_block_reason and ce_valid and ce_strength == 'WEAK'
+                and entry_type_chosen == 'continuation'):
+            try:
+                from continuation_entry_detector import passes_weak_tier_score_threshold
+                q_score = tq.get('score') if isinstance(tq, dict) else None
+                t_score = et.get('score') if isinstance(et, dict) else None
+                if q_score is None or t_score is None or not passes_weak_tier_score_threshold(q_score, t_score):
+                    entry_block_reason = 'WEAK_CONTINUATION_INSUFFICIENT_SCORE'
+            except Exception as _ce_e:
+                logger.debug(f"WEAK tier threshold check error: {_ce_e}")
+
+        # §12.6 position size cap for continuation tiers
+        if not entry_block_reason and ce_valid and entry_type_chosen == 'continuation':
+            existing_size = data.get('position_size', 'FULL')
+            cap_reason = 'none'
+            if ce_strength == 'WEAK':
+                data['position_size'] = 'QUARTER'
+                cap_reason = 'tier_weak_cap'
+            elif ce_strength == 'MEDIUM' and existing_size == 'FULL':
+                data['position_size'] = 'HALF'
+                cap_reason = 'tier_medium_cap'
+            data['position_size_cap_reason'] = cap_reason
+
         if entry_block_reason:
-            logger.warning(f"ENTRY_VALIDATION_BLOCK: BUY → SKIP | {entry_block_reason} (nr={nr}, bo={bo}, sup={sup_dist}, res={res_dist}, downtrend={downtrend})")
+            logger.warning(
+                f"ENTRY_VALIDATION_BLOCK: BUY → SKIP | {entry_block_reason} "
+                f"(nr={nr}, bo={bo}, sup={sup_dist}, res={res_dist}, downtrend={downtrend}, "
+                f"ce_valid={ce_valid}, ce_pattern={ce_pattern}, ce_strength={ce_strength})"
+            )
             data['decision'] = 'SKIP'
             data['_override_reason'] = entry_block_reason
+        elif ce_valid and entry_type_chosen == 'continuation':
+            logger.info(
+                f"ENTRY_VALIDATION_PASS via CONTINUATION: pattern={ce_pattern} "
+                f"tier={ce_strength} sup_dist={sup_dist} res_dist={res_dist} "
+                f"size={data.get('position_size')}"
+            )
 
     if data['decision'] == 'WAIT':
         wd = data.get('watch_details')

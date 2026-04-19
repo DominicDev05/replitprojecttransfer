@@ -18,6 +18,16 @@ NO SAFETY FILTERS FOR ACTIVE POSITIONS - Once monitoring starts, decisions are O
 ### GPT-4o-mini AI Decision Agent
 The system primarily utilizes a GPT-4o-mini AI Decision Agent for entry decisions, replacing a rule-based entry pipeline. This agent integrates with various modules for data collection, decision logging, and queue management. It includes a sophisticated decision matrix for BUY/WAIT/SKIP signals, dynamic position sizing, and a TP Mode System (SCALP/SWING/RUNNER) assigned at entry. Anti-anchoring mechanisms (blocking scores 65/68/70/72/75) and multi-timeframe rules enhance decision quality.
 
+### Continuation Entry System (Apr 2026, OFF by default)
+A third entry type implemented in `continuation_entry_detector.py`, gated by env var `USE_CONTINUATION_ENTRY` (default false). When enabled, exempts BUY decisions from EXTENDED_FROM_SUPPORT, MID_RANGE_NO_EDGE, and BAD_RR_RATIO blocks if a confirmed continuation pattern is matched.
+- **Three patterns**: A) Breakout Retest, B) HH/HL Pullback, C) Consolidation/Flag
+- **Mandatory uptrend filter**: HH/HL structure AND 10-EMA alignment (with fresh-trend fallback)
+- **Three tiers**: STRONG / MEDIUM / WEAK with tier-aware R/R floors (1.3 / 1.5 / 1.8) and position-size caps (FULL / HALF / QUARTER)
+- **Stricter risk controls**: parabolic block at >20% in ≤3 candles, volume-collapse hard block at <0.50 ratio, WEAK tier requires Q≥72/T≥67
+- **Entry priority**: breakout > near_support > continuation (when multiple flags True)
+- **Threshold change**: EXTENDED_FROM_SUPPORT loosened 15%→25% to match continuation logic
+- Full spec: `continuation_entry_spec.md`
+
 ### Entry Validation System (Apr 2026)
 Hard rules that override AI BUY decisions to SKIP:
 - **Downtrend + support bounce** (lower swing highs OR below 15m MA with lower highs) → SKIP

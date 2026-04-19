@@ -227,6 +227,27 @@ def _detect_downtrend(candles_15m, candles_5m):
     return False, None
 
 
+_USE_CONTINUATION_ENTRY = os.environ.get('USE_CONTINUATION_ENTRY', 'false').lower() == 'true'
+
+def _continuation_default_fields():
+    return {
+        'continuation_entry_valid': False,
+        'continuation_pattern': None,
+        'continuation_strength': None,
+        'continuation_block_reason': None,
+        'continuation_patterns_matched': [],
+        'continuation_uptrend_confirmed': False,
+        'continuation_uptrend_source': None,
+        'continuation_volume_state': None,
+        'continuation_volume_ratio': None,
+        'continuation_extension_pct': None,
+        'continuation_rr_ratio': None,
+        'continuation_pullback_depth_pct': None,
+        'continuation_range_position_pct': None,
+        'continuation_candles_since_breakout': None,
+    }
+
+
 def _compute_mode_signals(tf_trends, candle_analysis, sr_data, multi_tf_candles=None):
     try:
         resistance_dist = sr_data.get('resistance_distance_pct')
@@ -292,7 +313,7 @@ def _compute_mode_signals(tf_trends, candle_analysis, sr_data, multi_tf_candles=
             if downtrend_detected:
                 logger.info(f"DOWNTREND_DETECTED: {downtrend_reason}")
 
-        return {
+        result = {
             'breakout_detected': breakout_detected,
             'near_resistance': near_resistance,
             'multi_tf_alignment': alignment,
@@ -304,9 +325,53 @@ def _compute_mode_signals(tf_trends, candle_analysis, sr_data, multi_tf_candles=
             'downtrend_detected': downtrend_detected,
             'downtrend_reason': downtrend_reason,
         }
+        result.update(_continuation_default_fields())
+
+        if _USE_CONTINUATION_ENTRY and multi_tf_candles:
+            try:
+                from continuation_entry_detector import evaluate_continuation
+                c5 = multi_tf_candles.get('5m') or []
+                c15 = multi_tf_candles.get('15m') or []
+                c1h = multi_tf_candles.get('1h') or []
+                current_price = None
+                if c5:
+                    last = c5[-1]
+                    current_price = float(last.get('close', last.get('c', 0)) or 0)
+                ce = evaluate_continuation(c5, c15, c1h, sr_data, current_price)
+                result['continuation_entry_valid'] = ce.get('continuation_entry_valid', False)
+                result['continuation_pattern'] = ce.get('continuation_pattern')
+                result['continuation_strength'] = ce.get('continuation_strength')
+                result['continuation_block_reason'] = ce.get('continuation_block_reason')
+                result['continuation_patterns_matched'] = ce.get('continuation_patterns_matched', [])
+                result['continuation_uptrend_confirmed'] = ce.get('uptrend_confirmed', False)
+                result['continuation_uptrend_source'] = ce.get('uptrend_source')
+                result['continuation_volume_state'] = ce.get('volume_state')
+                result['continuation_volume_ratio'] = ce.get('volume_ratio')
+                result['continuation_extension_pct'] = ce.get('extension_pct')
+                result['continuation_rr_ratio'] = ce.get('rr_ratio')
+                result['continuation_pullback_depth_pct'] = ce.get('pullback_depth_pct')
+                result['continuation_range_position_pct'] = ce.get('range_position_pct')
+                result['continuation_candles_since_breakout'] = ce.get('candles_since_breakout')
+                if result['continuation_entry_valid']:
+                    logger.info(
+                        f"CONTINUATION_ENTRY_VALID: pattern={result['continuation_pattern']} "
+                        f"tier={result['continuation_strength']} "
+                        f"matched={result['continuation_patterns_matched']} "
+                        f"vol={result['continuation_volume_state']} "
+                        f"ext={result['continuation_extension_pct']} "
+                        f"rr={result['continuation_rr_ratio']}"
+                    )
+                elif result['continuation_block_reason']:
+                    logger.debug(
+                        f"continuation_block: {result['continuation_block_reason']}"
+                    )
+            except Exception as ce_err:
+                logger.warning(f"Continuation detector failed: {ce_err}")
+
+        return result
     except Exception as e:
         logger.warning(f"Mode signals computation failed: {e}")
-        return {
+        fallback = {
             'breakout_detected': False,
             'near_resistance': None,
             'multi_tf_alignment': 0,
@@ -318,6 +383,8 @@ def _compute_mode_signals(tf_trends, candle_analysis, sr_data, multi_tf_candles=
             'downtrend_detected': False,
             'downtrend_reason': None,
         }
+        fallback.update(_continuation_default_fields())
+        return fallback
 
 
 async def collect_token_data(token_address, token_data, partial=False):
