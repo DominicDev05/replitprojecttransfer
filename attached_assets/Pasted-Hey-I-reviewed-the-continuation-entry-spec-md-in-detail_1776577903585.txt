@@ -1,0 +1,115 @@
+Hey,
+
+I reviewed the continuation_entry_spec.md in detail — this is a strong specification and a big step forward.
+
+You’ve clearly solved the main problem:
+
+→ bridging the gap between mid-phase discovery and early-stage entry logic
+
+The structure is solid, and the use of deterministic thresholds is exactly what we need.
+
+---
+
+# 🟢 What’s Strong
+
+* Clear definition of continuation entry (uptrend + pattern + volume + no risk violation)
+* Correct pattern selection:
+
+  * breakout retest
+  * HH/HL pullback
+  * consolidation / flag
+* Explicit thresholds (candles, %, volume behavior)
+* Mandatory uptrend filter (HH/HL + EMA/VWAP)
+
+This is the right foundation.
+
+---
+
+# 🔴 Gaps to Address Before Implementation
+
+There are a few critical areas we should define to avoid inconsistent behavior:
+
+---
+
+## 1. Entry Priority / Conflict Resolution
+
+We now have three entry types:
+
+* support
+* breakout
+* continuation
+
+We need to define:
+
+→ what happens if multiple are true at the same time
+→ which one takes priority
+
+---
+
+## 2. Continuation Strength / Quality
+
+Not all continuation setups are equal.
+
+We should define tiers, for example:
+
+* strong continuation (clean trend, strong volume)
+* weak continuation (borderline structure)
+
+This can later tie into position sizing or filtering.
+
+---
+
+## 3. Rejection / Invalidation Conditions
+
+We need explicit rules for when continuation is NOT valid:
+
+* lower high formation
+* breakdown below key level
+* volume collapse
+
+---
+
+## 4. Overextension Cap
+
+We should define a maximum extension rule:
+
+→ e.g. block continuation if token is already >X% above recent base
+
+This prevents chasing exhausted moves.
+
+---
+
+## 5. R/R Integration
+
+Continuation entries often have tighter upside.
+
+We should ensure:
+
+→ they still pass minimum risk/reward requirements
+→ or define adjusted thresholds
+
+---
+
+## 6. Position Sizing
+
+Continuation entries should not be treated the same as support entries.
+
+We should define:
+
+→ reduced size or adjusted risk profile
+
+---
+
+# 🎯 Next Step
+
+I think we’re very close.
+
+If we close these gaps, the spec becomes fully production-ready and safe to implement.
+
+---
+
+Let me know once these additions are included — then we can do a final pass before build.
+
+---
+
+Great work on this, this is exactly the level of precision we need.

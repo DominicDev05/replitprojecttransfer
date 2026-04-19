@@ -447,16 +447,220 @@ This section is the blueprint for the eventual implementation task. Listed here 
 
 Before implementation, please confirm or override the following decisions:
 
-1. **Threshold tuning:** the 30% distance-from-peak cap (Section 6.1) is a guess. Should this be tighter (25%) or looser (35%)?
+1. **Threshold tuning:** the 30% distance-from-peak cap (Section 6.1, restated in §12.4) is a guess. Should this be tighter (25%) or looser (35%)?
 2. **Pullback depth (B.4):** 5-15% range. Some Pump.fun winners show shallower (3-5%) or deeper (15-25%) pullbacks. Adjust?
-3. **Position-size cap (8.3):** is HALF appropriate for Pattern B/C or should it be QUARTER initially?
-4. **Pattern C strictness:** the consolidation requirement (5-12 candles, < 15% wide) may be too strict for fast Pump.fun timeframes. Loosen to 3-15 candles?
-5. **Should continuation entries respect a separate cooldown** (e.g., no continuation entry within 10 min of a previous SKIP/SELL on same token)?
-6. **Mode classifier interaction:** should a confirmed Pattern A automatically allow RUNNER promotion (it's the strongest continuation signal) or stay at SWING?
-7. **Optional bonus check:** should the AI prompt itself be informed when `continuation_entry_valid = True` so it can factor this into its own confidence? Or keep it as a backend-only post-hoc gate (current proposal)?
+3. **Pattern C strictness:** the consolidation requirement (5-12 candles, < 15% wide) may be too strict for fast Pump.fun timeframes. Loosen to 3-15 candles?
+4. **Should continuation entries respect a separate cooldown** (e.g., no continuation entry within 10 min of a previous SKIP/SELL on same token)?
+5. **Mode classifier interaction:** should a confirmed Pattern A automatically allow RUNNER promotion (it's the strongest continuation signal) or stay at SWING?
+6. **Optional bonus check:** should the AI prompt itself be informed when `continuation_entry_valid = True` so it can factor this into its own confidence? Or keep it as a backend-only post-hoc gate (current proposal)?
+
+---
+
+## 12. Reviewer Gap Closures (Apr 19, 2026)
+
+This section directly addresses the six gaps raised in the reviewer feedback. Each item is fully defined here — no remaining ambiguity.
+
+### 12.1 Entry Priority / Conflict Resolution
+
+The system has three independent boolean flags that may all be True for the same token in the same evaluation cycle:
+- `near_support` (existing — `support_distance_pct < 8` AND not in downtrend)
+- `breakout_detected` (existing — current cycle range expansion above resistance with volume)
+- `continuation_entry_valid` (new — Section 1)
+
+**Decision rule when ≥ 2 flags are True simultaneously:**
+
+| Combination | Effective entry type used | Rationale |
+|---|---|---|
+| breakout + continuation | `breakout` | Active breakout is the most recent/precise signal; continuation is implicitly captured |
+| breakout + near_support | `breakout` | Breakout from a basing support pattern — strongest setup; treat as breakout |
+| near_support + continuation | `near_support` | Trade nearest the structural floor; tightest stop placement |
+| all three | `breakout` | Same logic as breakout + continuation |
+
+**Why breakout always wins:**
+1. Provides the most precise stop level (just below the broken resistance, now support).
+2. Provides the cleanest TP reference (next swing high above).
+3. Indicates an active, real-time directional commitment, not an inferred trend state.
+
+**Why near_support beats continuation when only those two apply:**
+1. Smaller absolute risk (stop is closer to entry).
+2. R/R is mathematically better when entering at a structural floor.
+3. The continuation premise is less necessary — we already have a structural reason.
+
+**Logging:** when multiple flags are True, log all matched flags AND the chosen one:
+```
+entry_type_chosen = breakout
+entry_flags = {near_support: false, breakout: true, continuation: true}
+continuation_pattern = A   (only if continuation flag was True)
+```
+
+### 12.2 Continuation Strength / Quality Tiers
+
+Not all continuation matches are equal. We define **three tiers** that downstream logic (Section 12.6) uses for sizing and filtering.
+
+**Tier definitions** (evaluated only when continuation_entry_valid = True):
+
+| Tier | Required conditions (ALL must be true) |
+|---|---|
+| **STRONG** | Pattern A matched, OR (Pattern B with all of: HH count ≥ 3, HL count ≥ 3, pullback depth 5-10%, last candle green with body ≥ 50% of range, volume state = expanding on last 2 candles) |
+| **MEDIUM** | Pattern B with HH count ≥ 2, HL count ≥ 2, pullback depth 5-15%, volume condition met but not "strong"; OR Pattern C with all C.1-C.6 satisfied AND volume expanding on last 2 candles |
+| **WEAK** | Continuation valid (passes Sections 1-6) but does not meet STRONG or MEDIUM criteria. Examples: Pattern B with pullback at the deeper end (12-15%), or Pattern C with marginal volume return (1.0-1.2× ratio instead of ≥ 1.2×) |
+
+**Disambiguation rule:** if a setup qualifies for multiple tiers (e.g., Pattern A is also a STRONG by definition; Pattern B might qualify both MEDIUM and STRONG), use the highest tier.
+
+**Output field:** `continuation_strength = STRONG | MEDIUM | WEAK`
+
+**Tier inputs to other systems:**
+- Position sizing (Section 12.6) — caps differ per tier
+- Filtering (Section 12.6) — WEAK tier requires additional Q+T score floor
+- Logging — `continuation_strength` always emitted
+
+### 12.3 Rejection / Invalidation Conditions (consolidated)
+
+This section consolidates ALL conditions under which `continuation_entry_valid` MUST be set to False. Some appear elsewhere in the spec; this is the single authoritative list.
+
+**Hard invalidators (any single one fires → False):**
+
+| # | Condition | Source section |
+|---|---|---|
+| INV.1 | A confirmed lower high (LH) printed in last 5 candles | §3.2 |
+| INV.2 | A confirmed lower low (LL) printed in last 15 candles | §3.2 |
+| INV.3 | 3+ consecutive red 5m candles with descending lows | §3.2 |
+| INV.4 | Current price below the most recent confirmed HL | §3.2 |
+| INV.5 | 15m timeframe shows `downtrend_detected = True` | §3.2 / §6.6 |
+| INV.6 | 1h timeframe shows close < open with dominant lower wick | §3.2 / §6.6 |
+| INV.7 | Volume on last 3 candles' avg falls > 50% below prior 7 candles' avg (volume collapse) | NEW — §12.3 |
+| INV.8 | A 5m close below the most recent breakout level (Pattern A only) | §2.1 / §7.1 |
+| INV.9 | Current 5m close below the lower bound of the consolidation range (Pattern C only) | §7.3 |
+| INV.10 | Pullback exceeds 15% from peak (Pattern B only) | §2.2 |
+| INV.11 | Pullback duration > 8 candles (Pattern B — pattern stale) | §2.2 |
+| INV.12 | Consolidation duration > 12 candles (Pattern C — momentum stale) | §2.3 |
+| INV.13 | Consolidation range width > 15% (Pattern C — too wide, not a flag) | §2.3 |
+| INV.14 | More than 1 missing candle in evaluation window | §7.7 |
+| INV.15 | Volume floor < $5K per 5m candle on last 3 candles' avg | §4.3 |
+
+**INV.7 is new** — it formalizes the reviewer's "volume collapse" requirement explicitly. Definition:
+
+```
+vol_recent_3 = avg volume over last 3 5m candles
+vol_prior_7  = avg volume over the 7 candles before that
+volume_collapse = (vol_recent_3 / vol_prior_7) < 0.50
+```
+
+If `volume_collapse = True`, INV.7 fires regardless of pattern. Distinct from declining state (which is 0.50-0.80 range) — collapse is a hard kill, declining is allowed during pullback.
+
+**Soft invalidators (set tier to WEAK or block by Section 6 risk control, but don't necessarily zero the flag):**
+- Distance from peak 25-30% → forces tier WEAK
+- R/R between 1.2 and 1.5 → forces tier WEAK
+- Structure score 50-60 → forces tier WEAK
+
+### 12.4 Overextension Cap (formalized)
+
+This consolidates Section 6.1 with explicit reference points and tier interaction.
+
+**Definition:** `extension_pct = (current_price - reference_base) / reference_base × 100`
+
+Where `reference_base` is selected per pattern:
+- **Pattern A:** the broken resistance level (the level being retested)
+- **Pattern B:** the most recent confirmed HL price
+- **Pattern C:** the consolidation range low
+
+**Cap rules:**
+
+| extension_pct value | Action | Tier impact |
+|---|---|---|
+| ≤ 20% | Pass | No change |
+| 20-25% | Pass | No change |
+| 25-30% | Pass | Force tier = WEAK |
+| > 30% | **BLOCK** continuation entry | N/A — flag = False |
+
+**Special case — fast pumps:** if extension_pct > 20% AND the move occurred in ≤ 3 candles (parabolic), force tier = WEAK regardless of value. Rationale: vertical moves have higher reversal probability even when within the cap.
+
+**Why a separate base per pattern instead of "recent low":** using the pattern-specific base aligns the cap with the pattern's premise. A breakout retest at +10% from the broken level is meaningfully different from a flag breakout at +10% from the range low — both are healthy. Using a single "absolute support" reference would penalize Pattern A unfairly because its reference is structurally higher than the original launch base.
+
+### 12.5 R/R Integration (formalized)
+
+The current system requires `rr_ratio ≥ 1.5` for support entries. Continuation entries get an exemption from `BAD_RR_RATIO` (Section 5.1) but must still meet a continuation-specific R/R floor.
+
+**Definitions:**
+```
+rr_ratio = res_dist_pct / sup_dist_pct
+```
+Where:
+- `res_dist_pct` = distance from current price to nearest valid resistance above
+- `sup_dist_pct` = distance from current price to the pattern-specific stop level (NOT the absolute structural support)
+
+**Pattern-specific stop reference for R/R calculation:**
+
+| Pattern | Stop reference for R/R denominator |
+|---|---|
+| A | Just below the retested level (broken resistance acting as support), buffer 1% |
+| B | Just below the most recent HL, buffer 1% |
+| C | Just below the consolidation range low, buffer 1% |
+
+**Required R/R floors:**
+
+| Tier | Minimum R/R | Rationale |
+|---|---|---|
+| STRONG | ≥ 1.3 | Cleanest setup, can accept tighter R/R because conviction is highest |
+| MEDIUM | ≥ 1.5 | Standard floor matching support entries |
+| WEAK | ≥ 1.8 | Tightest requirement — needs explicit upside compensation for thinner setup |
+
+**If R/R fails the tier-specific floor:** continuation_entry_valid = False (treat as INV-class hard invalidator).
+
+**Why tier-aware floors instead of a single 1.2 (originally proposed in §6.3):** §6.3 was a placeholder. Tier-aware enforcement gives the reviewer the safety they want (WEAK setups must clear a higher bar) without overly penalizing high-conviction Pattern A retests where the stop is naturally tight.
+
+**This supersedes the §6.3 single-floor rule.** The new rule above is authoritative.
+
+### 12.6 Position Sizing (formalized)
+
+This supersedes Section 8.3. The new rule integrates tier (§12.2) directly with the existing FULL/HALF/QUARTER framework.
+
+**Existing framework recap** (from `replit.md` WAIT→BUY Upgrade System):
+- FULL: both Q ≥ 75 AND T ≥ 75
+- HALF: both Q ≥ 55 AND T ≥ 55
+- QUARTER: marginal cases below HALF threshold
+
+**Continuation-aware sizing matrix:**
+
+| Continuation tier | Sizing rule |
+|---|---|
+| STRONG | Use existing Q+T sizing without modification (FULL/HALF/QUARTER as scored) |
+| MEDIUM | Cap at HALF — even if Q+T qualifies for FULL, downsize to HALF |
+| WEAK | Cap at QUARTER — regardless of Q+T |
+
+**Additional filter for WEAK tier:** WEAK continuation entries require Q ≥ 65 AND T ≥ 60 (above the standard Q ≥ 55, T ≥ 50 thresholds). If WEAK tier fails this elevated threshold, the BUY is downgraded to SKIP with reason `WEAK_CONTINUATION_INSUFFICIENT_SCORE`.
+
+**Combined block-or-pass decision tree for a WEAK match:**
+
+```
+1. Continuation valid? → if False, no continuation rescue, fall through to legacy gates
+2. Tier = WEAK? → check elevated Q/T thresholds
+3. If Q ≥ 65 AND T ≥ 60 → PASS at QUARTER size
+4. Else → SKIP with WEAK_CONTINUATION_INSUFFICIENT_SCORE
+```
+
+**Risk-adjusted sizing rationale:**
+- STRONG: high enough conviction that we trust the AI's full-size scoring
+- MEDIUM: cap at HALF as a safety margin; the pattern is real but not pristine
+- QUARTER for WEAK: limits maximum loss on the riskiest tier of the new entry type
+
+**Logging additions:**
+- `position_size_chosen = FULL | HALF | QUARTER`
+- `position_size_cap_reason = none | tier_medium_cap | tier_weak_cap`
+- `weak_tier_threshold_check = passed | failed`
+
+### 12.7 Summary table — combined effect of §12.2 + §12.5 + §12.6
+
+| Tier | Min R/R | Min Q | Min T | Max position size |
+|---|---|---|---|---|
+| STRONG | 1.3 | 55 (existing) | 50 (existing) | FULL |
+| MEDIUM | 1.5 | 55 (existing) | 50 (existing) | HALF |
+| WEAK | 1.8 | 65 (elevated) | 60 (elevated) | QUARTER |
+
+This single table is the operational guide for what continuation entries can and cannot do.
 
 ---
 
 ## End of Specification
 
-This document is purely analytical. No code has been changed. Awaiting reviewer feedback before producing implementation tasks.
+This document is purely analytical. No code has been changed. Awaiting reviewer feedback on the §12 closures before producing implementation tasks.
