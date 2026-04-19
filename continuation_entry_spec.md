@@ -538,15 +538,24 @@ This section consolidates ALL conditions under which `continuation_entry_valid` 
 | INV.14 | More than 1 missing candle in evaluation window | §7.7 |
 | INV.15 | Volume floor < $5K per 5m candle on last 3 candles' avg | §4.3 |
 
-**INV.7 is new** — it formalizes the reviewer's "volume collapse" requirement explicitly. Definition:
+**INV.7 is new** — it formalizes the reviewer's "volume collapse" requirement with a two-tier structure. Definition:
 
 ```
 vol_recent_3 = avg volume over last 3 5m candles
 vol_prior_7  = avg volume over the 7 candles before that
-volume_collapse = (vol_recent_3 / vol_prior_7) < 0.50
+ratio        = vol_recent_3 / vol_prior_7
 ```
 
-If `volume_collapse = True`, INV.7 fires regardless of pattern. Distinct from declining state (which is 0.50-0.80 range) — collapse is a hard kill, declining is allowed during pullback.
+| Ratio range | Action |
+|---|---|
+| < 0.50 | **Hard block** — INV.7 fires, continuation_entry_valid = False |
+| 0.50 - 0.65 | **Force tier = WEAK** (soft invalidator) |
+| 0.65 - 0.80 | "declining" state — allowed during pullback (Pattern B) |
+| ≥ 0.80 | "steady" or "expanding" — pass |
+
+**Strictness note:** the hard-block threshold is intentionally kept at < 0.50 (not loosened to < 0.40) because the user prefers stricter filtering. The 0.50-0.65 zone catches near-collapse cases that would have previously passed; they survive but are downgraded to the most conservative position-size tier.
+
+Distinct from "declining" state during pullback — collapse is a hard kill, deep declining is a soft kill, normal declining is allowed.
 
 **Soft invalidators (set tier to WEAK or block by Section 6 risk control, but don't necessarily zero the flag):**
 - Distance from peak 25-30% → forces tier WEAK
@@ -573,7 +582,19 @@ Where `reference_base` is selected per pattern:
 | 25-30% | Pass | Force tier = WEAK |
 | > 30% | **BLOCK** continuation entry | N/A — flag = False |
 
-**Special case — fast pumps:** if extension_pct > 20% AND the move occurred in ≤ 3 candles (parabolic), force tier = WEAK regardless of value. Rationale: vertical moves have higher reversal probability even when within the cap.
+**Special case — parabolic / fast pump clause** (revised, stricter):
+
+If the move occurred in ≤ 3 candles, apply this stricter overlay:
+
+| Move size in ≤ 3 candles | Action |
+|---|---|
+| > 20% | **Hard block** — continuation_entry_valid = False |
+| 12 - 20% | **Force tier = WEAK** regardless of pattern strength |
+| < 12% | No special handling — pattern evaluated normally |
+
+**Strictness note:** the user's suggestion was ">25% block, 15-25% WEAK." This spec uses stricter values (>20% block, 12-20% WEAK) per explicit preference for tighter exhaustion-move filtering. Vertical moves of 20%+ in ≤15 minutes have very high reversal probability and rarely produce sustainable continuation; the WEAK band is widened down to 12% to also catch shallower-but-still-fast pumps.
+
+This clause overrides the standard extension_pct table above when the in-3-candle condition is met.
 
 **Why a separate base per pattern instead of "recent low":** using the pattern-specific base aligns the cap with the pattern's premise. A breakout retest at +10% from the broken level is meaningfully different from a flag breakout at +10% from the range low — both are healthy. Using a single "absolute support" reference would penalize Pattern A unfairly because its reference is structurally higher than the original launch base.
 
@@ -628,14 +649,16 @@ This supersedes Section 8.3. The new rule integrates tier (§12.2) directly with
 | MEDIUM | Cap at HALF — even if Q+T qualifies for FULL, downsize to HALF |
 | WEAK | Cap at QUARTER — regardless of Q+T |
 
-**Additional filter for WEAK tier:** WEAK continuation entries require Q ≥ 65 AND T ≥ 60 (above the standard Q ≥ 55, T ≥ 50 thresholds). If WEAK tier fails this elevated threshold, the BUY is downgraded to SKIP with reason `WEAK_CONTINUATION_INSUFFICIENT_SCORE`.
+**Additional filter for WEAK tier (revised, stricter):** WEAK continuation entries require **Q ≥ 72 AND T ≥ 67** (well above the standard Q ≥ 55, T ≥ 50 thresholds, and stricter than the reviewer's suggested Q ≥ 70, T ≥ 65). If WEAK tier fails this elevated threshold, the BUY is downgraded to SKIP with reason `WEAK_CONTINUATION_INSUFFICIENT_SCORE`.
+
+**Strictness note:** these thresholds are intentionally tighter than the reviewer's suggested Q≥70/T≥65. The user prefers WEAK setups remain rare. With Q≥72/T≥67, a token that lands in WEAK tier must score in roughly the top quartile of AI evaluations to survive — ensuring WEAK never becomes a "loophole" tier that dilutes overall signal quality.
 
 **Combined block-or-pass decision tree for a WEAK match:**
 
 ```
 1. Continuation valid? → if False, no continuation rescue, fall through to legacy gates
 2. Tier = WEAK? → check elevated Q/T thresholds
-3. If Q ≥ 65 AND T ≥ 60 → PASS at QUARTER size
+3. If Q ≥ 72 AND T ≥ 67 → PASS at QUARTER size
 4. Else → SKIP with WEAK_CONTINUATION_INSUFFICIENT_SCORE
 ```
 
@@ -655,9 +678,16 @@ This supersedes Section 8.3. The new rule integrates tier (§12.2) directly with
 |---|---|---|---|---|
 | STRONG | 1.3 | 55 (existing) | 50 (existing) | FULL |
 | MEDIUM | 1.5 | 55 (existing) | 50 (existing) | HALF |
-| WEAK | 1.8 | 65 (elevated) | 60 (elevated) | QUARTER |
+| WEAK | 1.8 | **72** (elevated, strict) | **67** (elevated, strict) | QUARTER |
 
 This single table is the operational guide for what continuation entries can and cannot do.
+
+**Final adjustments applied (Apr 19, 2026):**
+- INV.7 volume collapse: kept hard block at < 0.50 (not loosened to < 0.40), added soft-tier zone 0.50-0.65 → WEAK
+- Parabolic clause: tightened to >20% in ≤3 candles = hard block, 12-20% = WEAK (stricter than reviewer's >25/15-25 suggestion)
+- WEAK Q/T thresholds: tightened to Q≥72/T≥67 (stricter than reviewer's Q≥70/T≥65 suggestion)
+
+All adjustments err on the strict side per explicit user preference.
 
 ---
 
