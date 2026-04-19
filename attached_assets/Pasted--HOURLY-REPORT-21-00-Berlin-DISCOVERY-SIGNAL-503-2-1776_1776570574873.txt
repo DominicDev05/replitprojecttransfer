@@ -1,0 +1,359 @@
+📊 HOURLY REPORT
+⏰ 21:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+503 → 253 → 9 → 8 AI → 0 signals
+Security pass: 9/253 (3%) | AI→Signal: 0/8 (0%)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  7 (0 re-evals)
+  BUY: 0 | WAIT: 0 | SKIP: 7
+Avg scores:   Q=53 T=32 Conf=51
+Avg latency:  7715ms | Cost: $0.0047
+
+Recent decisions:
+  🔴 QAT Q=50 T=25 — The token is in a downtrend with declining volume and no cle
+  🔴 QAT Q=45 T=20 — The token is in a confirmed downtrend with bearish momentum 
+  🔴 QAT Q=50 T=25 — The token is in a downtrend with bearish momentum and declin
+  🔴 QAT Q=40 T=25 — The token shows significant bearish momentum and a downtrend
+  🔴 QAT Q=55 T=30 — The token is in a downtrend with bearish momentum and unfavo
+  🔴 QAT Q=64 T=50 — The token shows potential but the bearish 5min trend and dec
+  🔴 QAT Q=66 T=50 — The token shows potential but the bearish 5min trend and dec
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 22:00
+📊 HOURLY REPORT
+⏰ 22:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+442 → 210 → 4 → 4 AI → 0 signals
+Security pass: 4/210 (1%) | AI→Signal: 0/4 (0%)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  3 (0 re-evals)
+  BUY: 0 | WAIT: 0 | SKIP: 3
+Avg scores:   Q=50 T=25 Conf=55
+Avg latency:  6783ms | Cost: $0.0020
+
+Recent decisions:
+  🔴 QAT Q=50 T=25 — The token shows signs of a downtrend and weak momentum, maki
+  🔴 QAT Q=45 T=25 — The token is in a downtrend with declining volume and no cle
+  🔴 QAT Q=55 T=25 — The token is in a downtrend with declining volume and choppy
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 23:00
+📊 HOURLY REPORT
+⏰ 23:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+357 → 178 → 1 → 1 AI → 0 signals
+Security pass: 1/178 (0%) | AI→Signal: 0/1 (0%)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  1 (0 re-evals)
+  BUY: 0 | WAIT: 0 | SKIP: 1
+Avg scores:   Q=73 T=55 Conf=55
+Avg latency:  8209ms | Cost: $0.0007
+
+Recent decisions:
+  🔴 Sob Q=73 T=55 — While the token shows strong quality signals, the decelerati
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 00:00
+📊 HOURLY REPORT
+⏰ 00:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+349 → 179 → 26 → 24 AI → 0 signals
+Security pass: 26/179 (14%) | AI→Signal: 0/24 (0%)
+
+⚠️ OVERFILTER ALERT: 0 signals from 24 AI-analyzed tokens — check gate thresholds!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  23 (0 re-evals)
+  BUY: 0 | WAIT: 1 | SKIP: 22
+Avg scores:   Q=56 T=39 Conf=52
+Avg latency:  7555ms | Cost: $0.0154
+
+Recent decisions:
+  🟡 QAT Q=60 T=40 — The token shows some positive signals but is currently in a 
+  🔴 Sob Q=73 T=60 — While the token shows strong quality and favorable risk/rewa
+  🔴 QAT Q=40 T=20 — The token is in a downtrend with bearish momentum and unfavo
+  🔴 Sob Q=74 T=72 — The token shows strong quality signals with healthy liquidit
+  🔴 QAT Q=40 T=20 — The token is in a confirmed downtrend with bearish momentum 
+  🔴 WINNINGUNC Q=77 T=67 — The token has strong quality signals and favorable entry tim
+  🔴 Sob Q=71 T=50 — The token shows potential with healthy liquidity and social 
+  🔴 QAT Q=40 T=20 — The token is in a confirmed downtrend with bearish momentum 
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 01:00
+📊 HOURLY REPORT
+⏰ 01:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+354 → 177 → 12 → 10 AI → 0 signals
+Security pass: 12/177 (6%) | AI→Signal: 0/10 (0%)
+
+⚠️ OVERFILTER ALERT: 0 signals from 10 AI-analyzed tokens — check gate thresholds!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  9 (0 re-evals)
+  BUY: 0 | WAIT: 0 | SKIP: 9
+Avg scores:   Q=69 T=55 Conf=64
+Avg latency:  5709ms | Cost: $0.0060
+
+Recent decisions:
+  🔴 QAT Q=55 T=35 — The token shows bearish momentum and declining volume, makin
+  🔴 Sob Q=74 T=69 — The token shows strong quality signals with favorable entry 
+  🔴 QAT Q=55 T=30 — The token shows bearish momentum and declining volume, makin
+  🔴 Sob Q=73 T=73 — The token shows strong quality and favorable timing for entr
+  🔴 QAT Q=55 T=25 — The token shows bearish momentum and declining volume, makin
+  🔴 Sob Q=80 T=69 — The token shows strong quality and favorable timing with a h
+  🔴 Sob Q=68 T=68 — The token shows strong quality and favorable timing for entr
+  🔴 Sob Q=77 T=64 — The token shows strong quality signals with healthy liquidit
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 02:00
+📊 HOURLY REPORT
+⏰ 02:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+468 → 213 → 22 → 22 AI → 2 signals
+Security pass: 22/213 (10%) | AI→Signal: 2/22 (9%)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  22 (0 re-evals)
+  BUY: 1 | WAIT: 1 | SKIP: 20
+  Position sizes: null: 1
+Avg scores:   Q=68 T=54 Conf=60
+BUY avg:      Q=67 T=50 Conf=68
+Avg latency:  6494ms | Cost: $0.0149
+  WAIT resolved: Expired: 2
+
+Recent decisions:
+  🔴 WINNINGUNC Q=67 T=66 — The token shows strong liquidity and social engagement, with
+  🔴 WINNINGUNC Q=72 T=67 — The token shows strong liquidity and volume, with a favorabl
+  🔴 WINNINGUNC Q=62 T=60 — The token shows strong liquidity and holder growth, with fav
+  🟡 QAT Q=69 T=45 — The token shows strong quality signals but unfavorable timin
+  🔴 WINNINGUNC Q=72 T=68 — The token shows strong liquidity and social engagement, with
+  🟢 Sob Q=67 T=50 — The token shows potential with decent quality but the bearis
+  🔴 WINNINGUNC Q=77 T=72 — The token shows strong quality and favorable entry timing wi
+  🔴 Sob Q=68 T=50 — The token shows potential with strong social engagement and 
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 03:00
+📊 HOURLY REPORT
+⏰ 03:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+727 → 305 → 17 → 17 AI → 0 signals
+Security pass: 17/305 (5%) | AI→Signal: 0/17 (0%)
+
+⚠️ OVERFILTER ALERT: 0 signals from 17 AI-analyzed tokens — check gate thresholds!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  15 (0 re-evals)
+  BUY: 0 | WAIT: 1 | SKIP: 14
+Avg scores:   Q=57 T=36 Conf=47
+Avg latency:  6978ms | Cost: $0.0100
+  WAIT resolved: Expired: 1
+
+Recent decisions:
+  🔴 QAT Q=55 T=25 — The token is in a confirmed downtrend with bearish momentum,
+  🔴 QAT Q=45 T=20 — The token is in a confirmed downtrend with bearish momentum,
+  🔴 QAT Q=55 T=30 — The token is in a downtrend with bearish momentum, making it
+  🔴 QAT Q=55 T=30 — The token is in a downtrend with bearish momentum and unfavo
+  🔴 QAT Q=50 T=25 — The token is in a confirmed downtrend with bearish momentum,
+  🔴 QAT Q=45 T=20 — The token is in a confirmed downtrend with bearish momentum 
+  🔴 QAT Q=55 T=25 — The token is in a confirmed downtrend with bearish momentum,
+  🔴 QAT Q=55 T=25 — The token is in a confirmed downtrend with bearish momentum,
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 04:00
+📊 HOURLY REPORT
+⏰ 04:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+448 → 166 → 22 → 22 AI → 0 signals
+Security pass: 22/166 (13%) | AI→Signal: 0/22 (0%)
+
+⚠️ OVERFILTER ALERT: 0 signals from 22 AI-analyzed tokens — check gate thresholds!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  20 (0 re-evals)
+  BUY: 0 | WAIT: 0 | SKIP: 20
+Avg scores:   Q=50 T=37 Conf=57
+Avg latency:  5884ms | Cost: $0.0135
+
+Recent decisions:
+  🔴 QAT Q=30 T=20 — The token is in a confirmed downtrend with bearish momentum 
+  🔴 QAT Q=30 T=20 — The token is in a confirmed downtrend with bearish momentum 
+  🔴 agent Q=62 T=60 — The token shows strong social engagement and bullish momentu
+  🔴 agent Q=67 T=55 — While the token shows strong liquidity and social engagement
+  🔴 agent Q=78 T=60 — The token shows strong liquidity and social engagement, with
+  🔴 agent Q=73 T=55 — While the token shows strong liquidity and social engagement
+  🔴 QAT Q=30 T=20 — The token is in a confirmed downtrend with bearish momentum 
+  🔴 agent Q=67 T=55 — While the token shows strong liquidity and social engagement
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 05:00
