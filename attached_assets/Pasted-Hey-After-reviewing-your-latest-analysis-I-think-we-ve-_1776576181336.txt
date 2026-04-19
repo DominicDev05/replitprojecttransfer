@@ -1,0 +1,162 @@
+Hey,
+
+After reviewing your latest analysis, I think we’ve clearly identified the core issue:
+
+→ The system is structurally blocking continuation entries, which is why high-quality tokens are getting rejected.
+
+I agree with your conclusion that this is not a threshold problem, but a missing trading concept.
+
+---
+
+# 🎯 Request
+
+Before we implement anything, I want you to create a **fully detailed specification file for continuation entry** — at the same level of precision as our TP system blueprint.
+
+The goal is:
+
+→ Zero ambiguity
+→ Fully deterministic logic
+→ Easy to review for edge cases and bugs
+
+---
+
+# 🧠 What the File Should Cover
+
+Please structure it clearly and include **exact rules, not just concepts**:
+
+---
+
+## 1. Definition of Continuation Entry
+
+* What exactly qualifies as a continuation setup?
+* How it differs from:
+
+  * support entry
+  * breakout entry
+
+---
+
+## 2. Pattern Types (explicitly separated)
+
+Define each with **clear detection logic**:
+
+### A) Breakout Retest
+
+* How many candles after breakout is still valid?
+* Distance from broken level (%)
+* What invalidates the retest?
+
+### B) HH/HL Pullback
+
+* How many swing points required?
+* What qualifies as a “higher high / higher low”?
+* Acceptable pullback depth (% from peak)
+
+### C) Consolidation / Flag
+
+* Candle count range
+* Max range width (%)
+* Volume behavior requirement
+
+---
+
+## 3. Uptrend Confirmation (mandatory filter)
+
+Define EXACTLY:
+
+* How trend is determined (HH/HL? moving average? both?)
+* Minimum requirements to classify as uptrend
+* What disqualifies it (e.g. lower high formation)
+
+---
+
+## 4. Volume Conditions
+
+* What counts as:
+
+  * expanding
+  * steady
+  * declining
+* Required condition for continuation validity
+
+---
+
+## 5. Entry Validation Integration
+
+Define how continuation interacts with existing logic:
+
+* Updated rule:
+  → near_support OR breakout OR continuation
+
+* Priority between them (if multiple apply)
+
+---
+
+## 6. Risk Controls
+
+* Conditions where continuation must be blocked:
+
+  * too extended (% from peak)
+  * resistance too close
+  * weak structure
+
+---
+
+## 7. Edge Cases (VERY IMPORTANT)
+
+Please explicitly define behavior for:
+
+* fake breakouts
+* failed retests
+* choppy / sideways markets
+* low-volume continuations
+* fast pumps (large candles)
+
+---
+
+## 8. Interaction with Scoring System
+
+* Should continuation require higher/lower timing score?
+* Any adjustments to Quality/Timing interpretation?
+
+---
+
+## 9. Expected Impact
+
+* Estimated increase in signals/day
+* Expected effect on win rate
+
+---
+
+# ⚠️ Important
+
+Do NOT implement yet.
+
+This file should be:
+
+→ purely analytical
+→ fully defined
+→ ready for review
+
+Once done, I’ll go through it in detail to identify:
+
+* logical gaps
+* potential bugs
+* unintended behaviors
+
+---
+
+# 🎯 Goal
+
+We want to make sure this addition:
+
+→ increases signal flow
+→ without breaking the system’s current safety and quality
+
+---
+
+Let me know once the file is ready.
+
+---
+
+Good work on the investigation — this is a key step forward.
