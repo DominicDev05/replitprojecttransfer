@@ -805,6 +805,20 @@ def evaluate_continuation(candles_5m, candles_15m, candles_1h, sr_data, current_
         logger.warning(f"continuation_entry evaluation failed: {e}", exc_info=True)
         result['continuation_block_reason'] = f'EXCEPTION:{type(e).__name__}'
         return result
+    finally:
+        try:
+            logger.info(
+                f"CE_EVAL: valid={result['continuation_entry_valid']} "
+                f"pattern={result['continuation_pattern']} "
+                f"tier={result['continuation_strength']} "
+                f"block={result['continuation_block_reason']} "
+                f"uptrend={result['uptrend_confirmed']}/{result['uptrend_source']} "
+                f"vol_state={result['volume_state']} vol_ratio={result['volume_ratio']} "
+                f"ext_pct={result['extension_pct']} rr={result['rr_ratio']} "
+                f"patterns_matched={result['continuation_patterns_matched']}"
+            )
+        except Exception:
+            pass
 
 
 def passes_weak_tier_score_threshold(quality, timing):

@@ -347,10 +347,12 @@ def _parse_and_validate(response_text, mode_signals=None):
             data['position_size_cap_reason'] = cap_reason
 
         if entry_block_reason:
+            ce_block = ms.get('continuation_block_reason')
             logger.warning(
                 f"ENTRY_VALIDATION_BLOCK: BUY → SKIP | {entry_block_reason} "
                 f"(nr={nr}, bo={bo}, sup={sup_dist}, res={res_dist}, downtrend={downtrend}, "
-                f"ce_valid={ce_valid}, ce_pattern={ce_pattern}, ce_strength={ce_strength})"
+                f"ce_valid={ce_valid}, ce_pattern={ce_pattern}, ce_strength={ce_strength}, "
+                f"ce_block={ce_block})"
             )
             data['decision'] = 'SKIP'
             data['_override_reason'] = entry_block_reason
