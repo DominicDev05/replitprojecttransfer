@@ -507,21 +507,26 @@ class HolderConcentrationAnalyzer:
         self.type_d_top5_block = 0.55         # 🔥 Mar 2026: Tightened from 65% to 55% - Top 5 ≥55% → AUTO BLOCK
         self.type_d_deployer_linked = 0.15    # 🔥 Tightened from 20% to 15% - Deployer-linked wallets ≥15% → AUTO BLOCK
         
-        # Legacy thresholds (kept for backward compatibility with existing code paths)
-        # 🔥 Mar 2026: All tightened after BONER/LUMI/CULTURE rug analysis
-        self.max_top_holder_pct = 0.30        # Apr 18, 2026: Raised 25%→30%. Pre-graduation bonding curve PDAs are not deterministically excluded by lp_address_resolver (only AMM owners are), so legitimate pre-grad tokens routinely show top1=25-32% from the curve itself. Cluster gates + top3/top5/top10 still catch concentration risk; this just stops blocking the curve as a "whale".
-        self.max_top3_combined_pct = 0.45     # Mar 2026 REVERTED: 25% blocked every token — reverted to original 45%
-        self.max_top5_combined_pct = 0.55     # Mar 2026 REVERTED: 35% too strict for new tokens — reverted to original 55%
-        self.max_top10_combined_pct = 0.60    # Mar 2026 REVERTED: 50% too strict — reverted to original 60%
-        
-        # 🆕 Wallet cluster detection - THE ONLY holder check that matters
-        self.cluster_min_wallets = 3  # Min wallets sharing same source to flag cluster
-        
-        # 🔥 DEX-AWARE CLUSTER THRESHOLDS (Updated Jan 9, 2026):
-        # TIGHTENED per expert recommendation - MEMEMIND had visible clusters that should have been blocked
-        self.cluster_max_allowed_pct_pumpfun = 0.20  # 🔥 Tightened from 30% to 20% - expert recommends strict blocking
-        self.cluster_max_allowed_pct_raydium = 0.20  # 🔥 Tightened from 25% to 20% - strict uniform threshold
-        self.cluster_max_allowed_pct = 0.20          # 🔥 Tightened from 30% to 20% - Default fallback (per expert: any cluster >20% = BLOCK)
+        # Apr 20, 2026 (S4): SIMPLIFIED holder gate thresholds against REAL mint supply
+        # Per Bug #5 fix (S1), total_supply is now the actual mint supply (not sum-of-top-20).
+        # These thresholds apply to REAL holders after LP/curve exclusion.
+        # Hard rule: any of top1/top5/top10 over its threshold → BLOCK. No penalty path.
+        self.max_top_holder_pct = 0.15        # top1 < 15% of real supply
+        self.max_top3_combined_pct = 0.20     # top3 < 20% (secondary check)
+        self.max_top5_combined_pct = 0.25     # top5 < 25%
+        self.max_top10_combined_pct = 0.40    # top10 < 40%
+
+        # Apr 20, 2026 (S3): SIMPLIFIED cluster rule
+        # Any merged cluster >40% of real supply with >=3 wallets → BLOCK.
+        # No composite scoring, no DEX-aware split, no sell-aware branches.
+        self.cluster_min_wallets = 3
+        self.cluster_block_pct = 0.40         # cluster < 40% of real supply
+
+        # DEPRECATED Apr 20, 2026 — retained for backward compat with code paths
+        # not yet migrated. New code should use cluster_block_pct.
+        self.cluster_max_allowed_pct_pumpfun = 0.40
+        self.cluster_max_allowed_pct_raydium = 0.40
+        self.cluster_max_allowed_pct = 0.40
         
         # 🆕 Known pump.fun distributor addresses (whitelisted from cluster detection)
         # These addresses legitimately distribute tokens during graduation
@@ -672,6 +677,34 @@ class HolderConcentrationAnalyzer:
         except Exception as _ae:
             logger.debug(f"[HELIUS_ALERT] Could not send Telegram alert: {_ae}")
 
+    def _call_helius_token_supply(self, token_address: str) -> Optional[float]:
+        """Apr 20, 2026 (S1): Fetch the REAL mint supply via getTokenSupply.
+
+        Returns the raw base-unit supply as a float (matches the units of
+        `amount` in getTokenLargestAccounts so we can divide directly).
+        Returns None on RPC failure — caller treats that as fail-safe defer.
+        """
+        try:
+            payload = {
+                "jsonrpc": "2.0",
+                "id": "real-supply",
+                "method": "getTokenSupply",
+                "params": [token_address],
+            }
+            r = requests.post(self.rpc_url, json=payload, timeout=4)
+            if r.status_code != 200:
+                logger.debug(f"[REAL_SUPPLY] HTTP {r.status_code} for {token_address[:8]}")
+                return None
+            data = r.json() or {}
+            value = (data.get('result') or {}).get('value') or {}
+            amount_str = value.get('amount')
+            if not amount_str:
+                return None
+            return float(amount_str)
+        except Exception as e:
+            logger.debug(f"[REAL_SUPPLY] Error for {token_address[:8]}: {e}")
+            return None
+
     def _call_helius_with_rate_limit(self, token_address: str) -> dict:
         """
         🔥 JAN 16, 2026: Rate-limited Helius API call with caching and backoff
@@ -743,23 +776,41 @@ class HolderConcentrationAnalyzer:
                     data = response.json()
                     if 'result' in data and 'value' in data['result']:
                         accounts = data['result']['value']
-                        total_supply = sum(float(acc.get('amount', 0)) for acc in accounts) if accounts else 0
-                        
+
+                        # Apr 20, 2026 (S1): total_supply is now the REAL mint
+                        # supply via getTokenSupply, NOT sum-of-top-20. Without
+                        # this, every concentration % was inflated 1.4x-3x for
+                        # graduated tokens (Bug #5).
+                        real_mint_supply = self._call_helius_token_supply(token_address)
+                        if not real_mint_supply or real_mint_supply <= 0:
+                            logger.warning(
+                                f"⚠️ Helius getTokenSupply failed for {token_address[:8]} — "
+                                f"returning total_supply=0 to trigger fail-safe defer downstream"
+                            )
+                            real_mint_supply = 0.0
+                        else:
+                            top20_sum = sum(float(acc.get('amount', 0)) for acc in accounts) if accounts else 0
+                            top20_share = (top20_sum / real_mint_supply) if real_mint_supply > 0 else 0
+                            logger.info(
+                                f"📐 Real supply for {token_address[:8]}: {real_mint_supply:.0f} | "
+                                f"top20={top20_sum:.0f} ({top20_share:.1%} of supply)"
+                            )
+
                         # Cache successful result
                         self.helius_cluster_cache[token_address] = {
                             'accounts': accounts,
-                            'total_supply': total_supply,
+                            'total_supply': real_mint_supply,
                             'timestamp': time_module.time()
                         }
-                        
+
                         # Reset consecutive 429 count on success
                         self.helius_429_consecutive_count = 0
-                        
+
                         logger.info(f"✅ Helius API success for {token_address[:8]}: {len(accounts)} accounts")
                         return {
                             'success': True,
                             'accounts': accounts,
-                            'total_supply': total_supply,
+                            'total_supply': real_mint_supply,
                             'rate_limited': False,
                             'cached': False
                         }
@@ -1062,16 +1113,10 @@ class HolderConcentrationAnalyzer:
                      for h in (dexscreener_data or {}).get('topHolders', [])]
                     if dexscreener_data else []
                 )
-                if _sg_holders:
-                    _sg_result = self._detect_sybil_grid(_sg_holders)
-                    if _sg_result and _sg_result.result == CheckResult.BLOCK:
-                        _chk['sybil_grid'] = f"BLOCK: {_sg_result.reason}"
-                        _log_security_summary('sybil_grid', token_address)
-                        self._add_to_cache(token_address, _sg_result)
-                        return _sg_result
-                    _chk['sybil_grid'] = 'pass'
-                else:
-                    _chk['sybil_grid'] = 'no_data'
+                # Apr 20, 2026 (S5): UNWIRED — subsumed by simplified holder gate
+                # (top1<15%/top5<25%/top10<40% against real supply). Function
+                # definition retained at line ~1886 for archival reference.
+                _chk['sybil_grid'] = 'disabled_apr2026'
             except Exception as _sg_err:
                 _chk['sybil_grid'] = 'error'
                 logger.debug(f"[SYBIL_GRID] Non-fatal: {_sg_err}")
@@ -1089,11 +1134,13 @@ class HolderConcentrationAnalyzer:
                 _token_age = (time.time() - _pair_created) if _pair_created > 0 else 86400
                 _bm_result = self._check_bubblemaps_clusters(token_address, _token_age)
                 if _bm_result:
+                    # Apr 20, 2026 (S5): DEMOTED to penalty-only — no hard block.
                     if _bm_result.result == CheckResult.BLOCK:
-                        _chk['bubblemaps_cluster'] = f"BLOCK: {_bm_result.reason}"
-                        _log_security_summary('bubblemaps_cluster', token_address)
-                        self._add_to_cache(token_address, _bm_result)
-                        return _bm_result
+                        logger.info(
+                            f"   ℹ️ [BUBBLEMAPS] Would-block downgraded to soft signal: "
+                            f"{token_address[:8]}: {_bm_result.reason}"
+                        )
+                        _chk['bubblemaps_cluster'] = f"soft: {_bm_result.reason}"
                     _bm_details = _bm_result.details or {}
                     _bm_infra_penalty = float(_bm_details.get('bubblemaps_penalty', 0.0))
                     _bm_security_penalty = float(_bm_details.get('bubblemaps_security_penalty', 0.0))
@@ -1120,11 +1167,13 @@ class HolderConcentrationAnalyzer:
                     _fw_result = await asyncio.get_event_loop().run_in_executor(
                         None, self._detect_fresh_wallet_cluster, _fw_holders, token_address
                     )
+                    # Apr 20, 2026 (S5): DEMOTED to penalty-only — no hard block.
                     if _fw_result and _fw_result.result == CheckResult.BLOCK:
-                        _chk['fresh_wallet'] = f"BLOCK: {_fw_result.reason}"
-                        _log_security_summary('fresh_wallet', token_address)
-                        self._add_to_cache(token_address, _fw_result)
-                        return _fw_result
+                        logger.info(
+                            f"   ℹ️ [FRESH_WALLETS] Would-block downgraded to soft signal: "
+                            f"{token_address[:8]}: {_fw_result.reason}"
+                        )
+                        _chk['fresh_wallet'] = f"soft: {_fw_result.reason}"
                     if _fw_result and _fw_result.details and _fw_result.details.get('fresh_wallet_penalty'):
                         _ratio = _fw_result.details.get('fresh_ratio', 0)
                         _chk['fresh_wallet'] = f"penalty: {_fw_result.details['fresh_wallet_penalty']:.0%} ({_ratio:.0%} fresh)"
@@ -1158,7 +1207,9 @@ class HolderConcentrationAnalyzer:
             # ─────────────────────────────────────────────────────────────────
             try:
                 _sf_holders = locals().get('_rc_holders', None) or []
-                if _sf_holders and len(_sf_holders) >= 3:
+                # Apr 20, 2026 (S5): UNWIRED — subsumed by advanced_cluster_detector
+                # which does multi-hop funding tracing with the popular-funder guard.
+                if False and _sf_holders and len(_sf_holders) >= 3:
                     _sf_result = await asyncio.get_event_loop().run_in_executor(
                         None, self._detect_shared_funder_clusters, _sf_holders, token_address
                     )
@@ -1336,39 +1387,22 @@ class HolderConcentrationAnalyzer:
         else:
             top3_combined = top_holder_pct  # Fallback to top1 if not enough holders
         
-        # Age-aware concentration thresholds (Apr 2026)
-        # Very young tokens (< 2h) naturally have high concentration — not enough
-        # buyers yet. Using hard blocks at standard thresholds kills legit tokens
-        # in their growth phase. Solution: relax thresholds for young tokens and
-        # convert marginal violations to confidence penalties instead of blocks.
-        _is_young_token = token_age_hours < 2.0
-        if _is_young_token:
-            _eff_top1 = 0.35
-            _eff_top3 = 0.60
-            _eff_top5 = 0.70
-            _eff_top10 = 0.75
-            logger.info(f"   📅 [HOLDER_GATE] Young token ({token_age_hours:.1f}h) — relaxed thresholds: top1≤35%, top3≤60%, top5≤70%, top10≤75%")
-        else:
-            _eff_top1 = self.max_top_holder_pct
-            _eff_top3 = self.max_top3_combined_pct
-            _eff_top5 = self.max_top5_combined_pct
-            _eff_top10 = self.max_top10_combined_pct
+        # Apr 20, 2026 (S4): Single hard rule against REAL mint supply.
+        # No age-relax, no penalty path. Pass or block.
+        _eff_top1 = self.max_top_holder_pct
+        _eff_top3 = self.max_top3_combined_pct
+        _eff_top5 = self.max_top5_combined_pct
+        _eff_top10 = self.max_top10_combined_pct
 
-        # Check each threshold
         block_reason = None
         block_threshold = None
         block_value = None
-        
+
         if top_holder_pct > _eff_top1:
             block_reason = "top1_holder_too_high"
             block_threshold = _eff_top1
             block_value = top_holder_pct
             logger.error(f"🚨 [HOLDER_GATE | BLOCK] Top 1 REAL holder: {top_holder_pct:.1%} > {_eff_top1:.0%} threshold")
-        elif top3_combined > _eff_top3:
-            block_reason = "top3_holders_too_high"
-            block_threshold = _eff_top3
-            block_value = top3_combined
-            logger.error(f"🚨 [HOLDER_GATE | BLOCK] Top 3 REAL holders: {top3_combined:.1%} > {_eff_top3:.0%} threshold")
         elif top5_combined > _eff_top5:
             block_reason = "top5_holders_too_high"
             block_threshold = _eff_top5
@@ -1379,24 +1413,8 @@ class HolderConcentrationAnalyzer:
             block_threshold = _eff_top10
             block_value = top10_combined
             logger.error(f"🚨 [HOLDER_GATE | BLOCK] Top 10 REAL holders: {top10_combined:.1%} > {_eff_top10:.0%} threshold")
-        
-        # For young tokens: marginal violations (exceeds standard but within relaxed)
-        # get a confidence penalty instead of a pass — the AI sees the risk signal
-        _holder_gate_penalty = 0.0
-        if _is_young_token and not block_reason:
-            if top10_combined > self.max_top10_combined_pct:
-                _holder_gate_penalty = 0.10 + (top10_combined - self.max_top10_combined_pct) * 0.50
-                _holder_gate_penalty = min(0.25, round(_holder_gate_penalty, 2))
-                logger.warning(
-                    f"⚠️ [HOLDER_GATE] Young token {token_address[:8]}: top10={top10_combined:.1%} "
-                    f"exceeds standard {self.max_top10_combined_pct:.0%} — penalty {_holder_gate_penalty:.0%} (age-relaxed pass)"
-                )
-            elif top_holder_pct > self.max_top_holder_pct:
-                _holder_gate_penalty = 0.10
-                logger.warning(
-                    f"⚠️ [HOLDER_GATE] Young token {token_address[:8]}: top1={top_holder_pct:.1%} "
-                    f"exceeds standard {self.max_top_holder_pct:.0%} — penalty {_holder_gate_penalty:.0%} (age-relaxed pass)"
-                )
+
+        _holder_gate_penalty = 0.0  # Penalty path removed Apr 20, 2026
 
         if block_reason:
             logger.error(f"🚨 [HOLDER_GATE | BLOCK] Too few wallets control too much supply - insider rug risk")
@@ -1451,7 +1469,8 @@ class HolderConcentrationAnalyzer:
                     for acc in _filtered_accounts_local[:10]
                     if acc.get('address')
                 ]
-            if _sf_holders:
+            # Apr 20, 2026 (S5): UNWIRED — subsumed by advanced_cluster_detector.
+            if False and _sf_holders:
                 _sf_result = await asyncio.get_event_loop().run_in_executor(
                     None, self._detect_shared_funder_clusters, _sf_holders, token_address
                 )
@@ -2807,9 +2826,16 @@ class HolderConcentrationAnalyzer:
                 logger.debug(f"[ADV_CLUSTER] Enhancement error (non-fatal): {_adv_err}")
             # ═══════════════════════════════════════════════════════════════
             
+            # ═══════════════════════════════════════════════════════════════
+            # Apr 20, 2026 (S3): SIMPLE CLUSTER RULE
+            # Replaces 6 overlapping branches (extreme/coordinated_majority/
+            # coordinated_high/large_with_sells/medium_with_sells/penalty-ladder).
+            # New rule: any cluster with >=3 wallets controlling >40% of REAL
+            # mint supply → BLOCK. That's it. No composite scoring. No
+            # sell-aware branches. No DEX-specific thresholds. No penalty path.
+            # total_supply here is the real mint supply (per S1).
+            # ═══════════════════════════════════════════════════════════════
             all_cluster_profiles = []
-            worst_cluster_penalty = 0.0
-            worst_cluster_details = None
 
             for source, wallets in source_clusters.items():
                 if len(wallets) < self.cluster_min_wallets:
@@ -2821,253 +2847,51 @@ class HolderConcentrationAnalyzer:
                 cluster_amount = sum(holder_amounts.get(w, 0) for w in wallets)
                 cluster_pct = cluster_amount / total_supply if total_supply > 0 else 0
 
-                _adv_risk_score = 0
-                _multi_hop_depth = 1
-                if enhanced_analysis and enhanced_analysis.get('cluster_risks'):
-                    _risk = enhanced_analysis.get('cluster_risks', {}).get(source, {})
-                    _adv_risk_score = _risk.get('risk_score', 0)
-                if enhanced_analysis:
-                    _h2 = enhanced_analysis.get('hop2_traced', 0)
-                    _h3 = enhanced_analysis.get('hop3_traced', 0)
-                    if _h3 > 0:
-                        _multi_hop_depth = 3
-                    elif _h2 > 0:
-                        _multi_hop_depth = 2
-
                 cluster_profile = {
-                    'cluster_score': min(100, int(_adv_risk_score + cluster_pct * 80 + len(wallets) * 3)),
-                    'cluster_type': 'unknown',
                     'wallets_involved': len(wallets),
-                    'max_cluster_share': round(cluster_pct * 100, 1),
-                    'multi_hop_depth': _multi_hop_depth,
+                    'cluster_pct_of_supply': round(cluster_pct * 100, 1),
                     'source_wallet': source,
-                    'advanced_risk_score': _adv_risk_score,
-                    'severity': 'low',
                 }
+                all_cluster_profiles.append(cluster_profile)
 
-                is_extreme = cluster_pct >= 0.70
-                is_large_coordinated = len(wallets) >= 8 and cluster_pct >= 0.40
-                cluster_has_sold = False
-
-                if is_extreme or is_large_coordinated:
-                    cluster_has_sold = await self._check_cluster_has_sold(token_address, wallets)
-
-                if is_extreme:
-                    cluster_profile['cluster_type'] = 'extreme_concentration'
-                    cluster_profile['severity'] = 'critical'
-                    logger.error(f"🚨 EXTREME CLUSTER: {token_address[:8]} - {len(wallets)} wallets control {cluster_pct:.1%} (≥70%)")
-                    logger.error(f"🚨 HARD BLOCK — extreme single-source concentration")
-                    return SecurityCheckResponse(
-                        result=CheckResult.BLOCK,
-                        reason="extreme_cluster_concentration",
-                        details={
-                            'cluster_size': len(wallets),
-                            'cluster_percentage': cluster_pct,
-                            'source_wallet': source,
-                            'clustered_wallets': wallets,
-                            'cluster_profile': cluster_profile,
-                            'risk': f'EXTREME: Single cluster controls {cluster_pct:.1%} - instant rug risk'
-                        }
-                    )
-
-                # ── Apr 18, 2026: Tightened cluster hard-block thresholds ─────────
-                # Per expert review (CHILLASTER incident): a single shared-funder
-                # cluster of 5+ wallets controlling ≥40% of supply is a definitive
-                # rug pattern, regardless of whether the cluster has started selling
-                # yet. By the time selling is detected, retail has already entered.
-                # The funder being shared is implicit — we're inside source_clusters
-                # and the source is not in pumpfun_whitelisted_sources.
-                if len(wallets) >= 5 and cluster_pct >= 0.50:
-                    cluster_profile['cluster_type'] = 'coordinated_majority'
-                    cluster_profile['severity'] = 'critical'
+                if cluster_pct > self.cluster_block_pct:
                     logger.error(
-                        f"🚨 COORDINATED MAJORITY: {token_address[:8]} - "
-                        f"{len(wallets)} wallets from {source[:8]}... control {cluster_pct:.1%} (≥50%)"
+                        f"🚨 [CLUSTER_BLOCK] {token_address[:8]}: {len(wallets)} wallets from "
+                        f"{source[:8]}... control {cluster_pct:.1%} of REAL supply "
+                        f"(>{self.cluster_block_pct:.0%} threshold)"
                     )
-                    logger.error(f"🚨 HARD BLOCK — 5+ coordinated wallets hold majority of supply")
                     return SecurityCheckResponse(
                         result=CheckResult.BLOCK,
-                        reason="coordinated_majority_cluster",
+                        reason="cluster_majority_concentration",
                         details={
                             'cluster_size': len(wallets),
                             'cluster_percentage': cluster_pct,
                             'source_wallet': source,
                             'clustered_wallets': wallets,
                             'cluster_profile': cluster_profile,
-                            'risk': f'{len(wallets)} co-funded wallets control {cluster_pct:.1%} - rug-ready'
+                            'risk': f'{len(wallets)} co-funded wallets control {cluster_pct:.1%} of supply'
                         }
                     )
-
-                if len(wallets) >= 5 and cluster_pct >= 0.40:
-                    cluster_profile['cluster_type'] = 'coordinated_high_concentration'
-                    cluster_profile['severity'] = 'critical'
-                    logger.error(
-                        f"🚨 COORDINATED HIGH-CONCENTRATION: {token_address[:8]} - "
-                        f"{len(wallets)} wallets from {source[:8]}... control {cluster_pct:.1%} (≥40%)"
-                    )
-                    logger.error(f"🚨 HARD BLOCK — 5+ co-funded wallets ≥40% supply")
-                    return SecurityCheckResponse(
-                        result=CheckResult.BLOCK,
-                        reason="coordinated_high_concentration",
-                        details={
-                            'cluster_size': len(wallets),
-                            'cluster_percentage': cluster_pct,
-                            'source_wallet': source,
-                            'clustered_wallets': wallets,
-                            'cluster_profile': cluster_profile,
-                            'risk': f'{len(wallets)} co-funded wallets hold {cluster_pct:.1%} - dump risk'
-                        }
+                else:
+                    logger.info(
+                        f"   📊 Cluster from {source[:8]}: {len(wallets)} wallets, "
+                        f"{cluster_pct:.1%} of supply (under {self.cluster_block_pct:.0%} threshold)"
                     )
 
-                if is_large_coordinated and cluster_has_sold:
-                    cluster_profile['cluster_type'] = 'large_coordinated_selling'
-                    cluster_profile['severity'] = 'critical'
-                    logger.error(f"🚨 LARGE CLUSTER + SELLS: {token_address[:8]} - {len(wallets)} wallets, {cluster_pct:.1%}, selling detected")
-                    logger.error(f"🚨 HARD BLOCK — 8+ coordinated wallets actively dumping")
-                    return SecurityCheckResponse(
-                        result=CheckResult.BLOCK,
-                        reason="large_cluster_with_sells",
-                        details={
-                            'cluster_size': len(wallets),
-                            'cluster_percentage': cluster_pct,
-                            'source_wallet': source,
-                            'clustered_wallets': wallets,
-                            'cluster_has_sold': True,
-                            'cluster_profile': cluster_profile,
-                            'risk': f'{len(wallets)} coordinated wallets dumping {cluster_pct:.1%} of supply'
-                        }
-                    )
-
-                is_medium_cluster_selling = False
-                if not is_extreme and not (is_large_coordinated and cluster_has_sold):
-                    if cluster_pct >= 0.40 and not cluster_has_sold:
-                        cluster_has_sold = await self._check_cluster_has_sold(token_address, wallets)
-                    if cluster_pct >= 0.40 and cluster_has_sold and len(wallets) >= 2:
-                        is_medium_cluster_selling = True
-                        cluster_profile['cluster_type'] = 'medium_cluster_selling'
-                        cluster_profile['severity'] = 'critical'
-                        logger.error(f"🚨 MEDIUM CLUSTER + SELLS: {token_address[:8]} - {len(wallets)} wallets, {cluster_pct:.1%}, 2+ wallets selling")
-                        logger.error(f"🚨 HARD BLOCK — medium cluster (≥40%) with active selling detected")
-                        return SecurityCheckResponse(
-                            result=CheckResult.BLOCK,
-                            reason="medium_cluster_with_sells",
-                            details={
-                                'cluster_size': len(wallets),
-                                'cluster_percentage': cluster_pct,
-                                'source_wallet': source,
-                                'clustered_wallets': wallets,
-                                'cluster_has_sold': True,
-                                'cluster_profile': cluster_profile,
-                                'risk': f'{len(wallets)} wallets holding {cluster_pct:.1%} with active selling'
-                            }
-                        )
-
-                if not is_extreme and not (is_large_coordinated and cluster_has_sold) and not is_medium_cluster_selling:
-                    if cluster_pct >= 0.50:
-                        if len(wallets) >= 8:
-                            _penalty = 0.40
-                            cluster_profile['cluster_type'] = 'large_coordinated'
-                            cluster_profile['severity'] = 'high'
-                        else:
-                            _penalty = 0.30
-                            cluster_profile['cluster_type'] = 'high_concentration'
-                            cluster_profile['severity'] = 'high'
-                    elif cluster_pct >= 0.30:
-                        _penalty = 0.20
-                        cluster_profile['cluster_type'] = 'moderate_concentration'
-                        cluster_profile['severity'] = 'medium'
-                    elif cluster_pct >= 0.15:
-                        _penalty = 0.10
-                        cluster_profile['cluster_type'] = 'low_concentration'
-                        cluster_profile['severity'] = 'low'
-                    else:
-                        _penalty = 0.05
-                        cluster_profile['cluster_type'] = 'minor'
-                        cluster_profile['severity'] = 'low'
-
-                    if _adv_risk_score >= 50:
-                        _penalty = min(0.45, _penalty + 0.10)
-                        cluster_profile['severity'] = 'high'
-
-                    cluster_profile['confidence_penalty'] = _penalty
-                    all_cluster_profiles.append(cluster_profile)
-
-                    if _penalty > worst_cluster_penalty:
-                        worst_cluster_penalty = _penalty
-                        worst_cluster_details = {
-                            'cluster_size': len(wallets),
-                            'cluster_percentage': cluster_pct,
-                            'source_wallet': source,
-                            'cluster_profile': cluster_profile,
-                        }
-
-                    logger.warning(f"⚠️ CLUSTER PENALTY: {token_address[:8]} - {len(wallets)} wallets from {source[:8]}... hold {cluster_pct:.1%} → {_penalty:.0%} penalty ({cluster_profile['severity']})")
-
-            suspicious_clusters = [(src, wlts) for src, wlts in source_clusters.items() if len(wlts) >= 3 and src not in self.pumpfun_whitelisted_sources]
-            if suspicious_clusters and len(suspicious_clusters) >= 2:
-                all_suspicious_wallet_list = [w for _, wlts in suspicious_clusters for w in wlts]
-                combined_cluster_amount = sum(holder_amounts.get(w, 0) for w in all_suspicious_wallet_list)
-                combined_cluster_pct = combined_cluster_amount / total_supply if total_supply > 0 else 0
-
-                if combined_cluster_pct >= 0.70 and len(suspicious_clusters) >= 3:
-                    cluster_has_sold = await self._check_cluster_has_sold(token_address, all_suspicious_wallet_list[:10])
-                    if cluster_has_sold:
-                        logger.error(f"🚨 MEGA-CLUSTER + SELLS: {len(suspicious_clusters)} clusters, {combined_cluster_pct:.1%} combined, selling")
-                        return SecurityCheckResponse(
-                            result=CheckResult.BLOCK,
-                            reason="mega_cluster_with_sells",
-                            details={
-                                'cluster_count': len(suspicious_clusters),
-                                'total_wallets': len(all_suspicious_wallet_list),
-                                'combined_percentage': combined_cluster_pct,
-                                'cluster_has_sold': True,
-                                'cluster_profiles': all_cluster_profiles,
-                                'risk': f'{len(suspicious_clusters)} connected clusters control {combined_cluster_pct:.1%} + selling'
-                            }
-                        )
-
-                if combined_cluster_pct >= 0.50 and len(suspicious_clusters) >= 2:
-                    _combined_penalty = min(0.45, worst_cluster_penalty + 0.10)
-                    logger.warning(f"⚠️ MULTI-CLUSTER: {len(suspicious_clusters)} clusters combined {combined_cluster_pct:.1%} → {_combined_penalty:.0%} penalty")
-                    worst_cluster_penalty = max(worst_cluster_penalty, _combined_penalty)
-
-            _adv_details = {
-                'clusters_found': len([c for c in source_clusters.values() if len(c) >= 2]),
-                'largest_cluster': max(len(c) for c in source_clusters.values()) if source_clusters else 0,
-                'traced_wallets': len(funding_sources),
-                'cluster_profiles': all_cluster_profiles,
-            }
-            if enhanced_analysis:
-                _adv_details['advanced_analysis'] = True
-                _adv_details['hop2_traced'] = enhanced_analysis.get('hop2_traced', 0)
-                _adv_details['hop3_traced'] = enhanced_analysis.get('hop3_traced', 0)
-                _adv_details['highest_risk_score'] = enhanced_analysis.get('highest_risk_score', 0)
-                _adv_details['structure_flags'] = [f['type'] for f in enhanced_analysis.get('structure_flags', [])]
-                _adv_details['timing_flags'] = [f['type'] for f in enhanced_analysis.get('timing_flags', [])]
-
-            total_penalty = max(worst_cluster_penalty, advanced_confidence_penalty)
-
-            if total_penalty >= 0.10:
-                _severity = 'high' if total_penalty >= 0.30 else ('medium' if total_penalty >= 0.15 else 'low')
-                logger.warning(
-                    f"⚠️ Cluster Detection: {token_address[:8]} PASSED with {total_penalty:.0%} penalty "
-                    f"({len(all_cluster_profiles)} clusters, severity={_severity})"
-                )
-                if worst_cluster_details:
-                    _adv_details.update(worst_cluster_details)
-                return SecurityCheckResponse(
-                    result=CheckResult.UNKNOWN,
-                    reason=f"cluster_penalty_{_severity}",
-                    details=_adv_details,
-                    confidence_penalty=total_penalty,
-                )
-
-            logger.info(f"✅ Cluster Detection: {token_address[:8]} PASSED (no dangerous clusters found)")
+            logger.info(
+                f"✅ Cluster Detection: {token_address[:8]} PASSED "
+                f"({len(all_cluster_profiles)} clusters analyzed, none > {self.cluster_block_pct:.0%})"
+            )
             return SecurityCheckResponse(
                 result=CheckResult.PASS,
-                reason="no_dangerous_clusters",
-                details=_adv_details,
+                reason="no_majority_clusters",
+                details={
+                    'clusters_found': len(all_cluster_profiles),
+                    'cluster_profiles': all_cluster_profiles,
+                    'traced_wallets': len(funding_sources),
+                }
             )
+
             
         except Exception as e:
             logger.error(f"❌ Cluster detection error for {token_address[:8]}: {e}")

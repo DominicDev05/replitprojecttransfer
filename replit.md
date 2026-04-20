@@ -59,6 +59,16 @@ Peak Profit Protection and Hard Trailing Floor use mode-specific thresholds:
 - **SWING**: standard tolerance (30/40/50%)
 Universal +20% TP is SKIPPED for mode-enabled tokens — mode TP ladder controls execution.
 
+### Security Cluster Redesign (Apr 20, 2026)
+Replaced the 6-overlapping-cluster-checks system with a simple 2-check system based on REAL mint supply:
+- **Real-supply denominator (S1)**: Added `_call_helius_token_supply` calling `getTokenSupply` RPC. The `total_supply` field returned by `_call_helius_with_rate_limit` is now the **actual mint supply**, not the broken `sum(top20 amounts)`. If RPC fails → `total_supply=0` → existing fail-safe defer fires. Eliminates the 1.4–3x percentage inflation bug for graduated tokens.
+- **Per-token bonding-curve PDA exclusion (S2)**: `lp_address_resolver._build_lp_owner_set` now derives the Pump.fun bonding-curve PDA via `find_program_address([b"bonding-curve", mint], 6EF8rr…)` and adds it to the per-token LP owner set. This stops misclassifying the curve as a "whale top-1" on pre-graduation tokens. Requires `solders` (installed).
+- **Check A — Concentration**: top1<15%, top5<25%, top10<40% of real supply. No top3 hard rule, no age-relaxation, no penalty path. Pass or block.
+- **Check B — Cluster**: any merged cluster with ≥3 wallets controlling >40% of real supply → BLOCK with reason `cluster_majority_concentration`. The composite ADV_CLUSTER risk score, sell-aware branches (`large_cluster_with_sells`, `medium_cluster_with_sells`), and penalty ladder are gone.
+- **Unwired (S5)**: `_detect_sybil_grid` and `_detect_shared_funder_clusters` (both call sites) are no longer in the call chain — function definitions retained for archival reference. `_detect_fresh_wallet_cluster` and `_check_bubblemaps_clusters` demoted to penalty-only (any BLOCK they would issue is logged and downgraded).
+- **Unchanged**: density / LAYER 0 airdrop heuristics, mint/freeze/liquidity-lock checks, coordinated-buy detection, popular-funder guard in `advanced_cluster_detector.merge_clusters`, deterministic source ordering, `token_rejections` DB instrumentation, Apr 18 calibration text below.
+- **Backtest harness**: `tools/cluster_audit_backtest.py` replays Check A live against a list of audit token mints with a deployment gate that requires KICAU + HOLD to pass. (Audit mints in the script are placeholders — supply real ones to run a meaningful backtest.)
+
 ### Security Gate Calibration (Apr 18, 2026)
 After deterministic LP detection (`lp_address_resolver`) was deployed, the holder concentration check correctly stopped silently absorbing the top holder as "probable LP". This exposed two over-blocking patterns:
 - **LAYER 1 holder-density blocks** (`density_extreme_sub100k/250k/500k`) now require BOTH high density AND `avg_hold_size < $50`. Density alone over-blocked retail-distributed memecoins; pairing with avg-hold preserves uncpope-style rug detection (density=384 AND $20 avg) while letting legitimate $30-50/wallet retail launches pass.

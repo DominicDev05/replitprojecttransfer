@@ -34,11 +34,12 @@ Conservative design
   Caller is responsible for deciding whether to fall back to the legacy
   heuristic or to treat all top holders as real (preferred — fail safe,
   not fail open).
-- Pre-graduation Pump.fun bonding curve detection is NOT included here
-  yet (would require PDA derivation via solders/base58, neither of
-  which is installed). For active-bonding-curve tokens the bonding
-  curve account reliably sits at top-1 and is owned by the Pump program
-  authority — which IS in the hardcoded set.
+- Apr 20, 2026: Pre-graduation Pump.fun bonding curve PDA is now
+  deterministically derived per-token using solders, and added to the
+  per-token LP-owner set in `_build_lp_owner_set`. This eliminates the
+  "top1 routinely 25-32% from the curve" false-positive observed in
+  production when the curve PDA was not in the static program-authority
+  list (the curve PDA is a per-mint PDA, not the program itself).
 """
 from __future__ import annotations
 
@@ -50,6 +51,30 @@ from typing import Iterable, Set, Dict, List, Optional, Any
 import requests
 
 logger = logging.getLogger(__name__)
+
+# Pump.fun bonding-curve program — the PDA derivation seed/owner.
+# Per-token curve PDA = findProgramAddress([b"bonding-curve", mint], PUMP_BC_PROGRAM)
+PUMP_BC_PROGRAM = "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
+
+
+def _derive_pumpfun_curve_owner(mint_address: str) -> Optional[str]:
+    """Derive the Pump.fun bonding-curve PDA for a given mint.
+
+    The bonding-curve PDA is the OWNER of the curve's token account ATA.
+    Returning this PDA lets us match the top-1 ATA owner against it and
+    correctly classify the curve as LP rather than as a whale holder.
+
+    Returns None if solders is unavailable or derivation fails.
+    """
+    try:
+        from solders.pubkey import Pubkey  # type: ignore
+        mint_pk = Pubkey.from_string(mint_address)
+        prog_pk = Pubkey.from_string(PUMP_BC_PROGRAM)
+        pda, _bump = Pubkey.find_program_address([b"bonding-curve", bytes(mint_pk)], prog_pk)
+        return str(pda)
+    except Exception as e:
+        logger.debug(f"   [LP_RESOLVER] curve PDA derivation failed for {mint_address[:8]}: {e}")
+        return None
 
 # Hardcoded LP/curve OWNER addresses (program authorities, not vaults).
 # Anything owned by these is liquidity, not a human holder.
@@ -94,10 +119,21 @@ def _extract_pair_addresses(dexscreener_data: Optional[Dict[str, Any]]) -> List[
     return out
 
 
-def _build_lp_owner_set(dexscreener_data: Optional[Dict[str, Any]]) -> Set[str]:
+def _build_lp_owner_set(
+    dexscreener_data: Optional[Dict[str, Any]],
+    token_address: Optional[str] = None,
+) -> Set[str]:
     owners = set(KNOWN_LP_OWNERS)
     for pa in _extract_pair_addresses(dexscreener_data):
         owners.add(pa)
+    # Apr 20, 2026: Per-token Pump.fun bonding curve PDA. The curve's token
+    # account ATA is owned by this PDA (a per-mint PDA), not by the program
+    # itself — so without this derivation pre-grad tokens reliably show
+    # top1=25-32% from the curve being misclassified as a whale holder.
+    if token_address:
+        curve_pda = _derive_pumpfun_curve_owner(token_address)
+        if curve_pda:
+            owners.add(curve_pda)
     return owners
 
 
@@ -264,7 +300,7 @@ def resolve_lp_atas(
         return cached[0]
 
     api_key = helius_api_key or os.environ.get("HELIUS_API_KEY", "")
-    lp_owners = _build_lp_owner_set(dexscreener_data)
+    lp_owners = _build_lp_owner_set(dexscreener_data, token_address=token_address)
 
     owner_map = _resolve_owners_batch(holder_atas, api_key)
     if not owner_map:
