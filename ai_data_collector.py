@@ -327,6 +327,19 @@ def _compute_mode_signals(tf_trends, candle_analysis, sr_data, multi_tf_candles=
         }
         result.update(_continuation_default_fields())
 
+        try:
+            _c5_len = len((multi_tf_candles or {}).get('5m') or []) if multi_tf_candles else 0
+            _c15_len = len((multi_tf_candles or {}).get('15m') or []) if multi_tf_candles else 0
+            _c1h_len = len((multi_tf_candles or {}).get('1h') or []) if multi_tf_candles else 0
+            logger.info(
+                f"CE_GATE: flag={_USE_CONTINUATION_ENTRY} "
+                f"mtf_present={bool(multi_tf_candles)} "
+                f"5m={_c5_len} 15m={_c15_len} 1h={_c1h_len} "
+                f"will_run={bool(_USE_CONTINUATION_ENTRY and multi_tf_candles)}"
+            )
+        except Exception:
+            pass
+
         if _USE_CONTINUATION_ENTRY and multi_tf_candles:
             try:
                 from continuation_entry_detector import evaluate_continuation
