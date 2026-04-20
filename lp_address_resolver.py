@@ -276,6 +276,56 @@ def _resolve_owners_batch(
     return out
 
 
+def _resolve_owners_program_batch(
+    wallet_addresses: List[str],
+    helius_api_key: str,
+    timeout: float = 8.0,
+    max_attempts: int = 2,
+) -> Dict[str, str]:
+    """
+    For a list of wallet addresses, returns {wallet: program_owner} via
+    getMultipleAccounts (raw encoding — we just need the top-level `owner`
+    field, not parsed data). Used to detect AMM pool PDAs whose program
+    owner is a known LP program (PumpSwap, Raydium, etc.).
+    Empty dict on failure.
+    """
+    if not wallet_addresses or not helius_api_key:
+        return {}
+    url = f"https://rpc.helius.xyz/?api-key={helius_api_key}"
+    payload = {
+        "jsonrpc": "2.0",
+        "id": "lp-program-resolve",
+        "method": "getMultipleAccounts",
+        "params": [wallet_addresses, {"encoding": "base64"}],
+    }
+    for attempt in range(1, max_attempts + 1):
+        try:
+            r = requests.post(url, json=payload, timeout=timeout)
+            if r.status_code == 200:
+                data = r.json() or {}
+                if "error" in data:
+                    return {}
+                values = (data.get("result") or {}).get("value") or []
+                out: Dict[str, str] = {}
+                for wallet, val in zip(wallet_addresses, values):
+                    if val and isinstance(val, dict):
+                        prog = val.get("owner")
+                        if prog:
+                            out[wallet] = prog
+                return out
+            if r.status_code in (429, 500, 502, 503, 504) and attempt < max_attempts:
+                time.sleep(0.4 * attempt)
+                continue
+            return {}
+        except requests.Timeout:
+            if attempt < max_attempts:
+                continue
+            return {}
+        except Exception:
+            return {}
+    return {}
+
+
 def resolve_lp_atas(
     token_address: str,
     holder_atas: Iterable[str],
@@ -315,6 +365,46 @@ def resolve_lp_atas(
     for ata, owner in owner_map.items():
         if owner in lp_owners:
             lp_atas.add(ata)
+
+    # Apr 20, 2026 (S2 follow-up): Second-hop program-owner check.
+    # Each PumpSwap/Raydium pool is its own per-token PDA — the WALLET owner
+    # of the pool's ATA is a unique address, but that wallet itself is owned
+    # by a known AMM PROGRAM (e.g. pAMMBay... for PumpSwap). Without this
+    # 2nd hop, graduated tokens routinely show top1=50-90% from the pool
+    # being misclassified as a whale.
+    # CRITICAL: only match against AMM PROGRAMS, not burn/dead addresses
+    # (System Program "11111..." is the program-owner of EVERY regular wallet,
+    # so matching it would falsely flag every holder as LP).
+    AMM_PROGRAMS_FOR_2ND_HOP = {
+        "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",   # Pump.fun bonding curve program
+        "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",   # PumpSwap AMM program
+        "PSwapMdSai8tjrEXcxFeQth87xC4rRsa4VA5mhGhXkP",   # PumpSwap (legacy)
+        "675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8",  # Raydium AMM v4 program
+        "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C",  # Raydium CPMM program
+        "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",  # Raydium CLMM program
+    }
+    unresolved_owners = sorted({
+        owner for ata, owner in owner_map.items()
+        if ata not in lp_atas and owner
+    })
+    if unresolved_owners and api_key:
+        try:
+            program_map = _resolve_owners_program_batch(unresolved_owners, api_key)
+            second_hop_hits = 0
+            for ata, owner in owner_map.items():
+                if ata in lp_atas:
+                    continue
+                program_owner = program_map.get(owner)
+                if program_owner and program_owner in AMM_PROGRAMS_FOR_2ND_HOP:
+                    lp_atas.add(ata)
+                    second_hop_hits += 1
+            if second_hop_hits:
+                logger.info(
+                    f"   💧 [LP_RESOLVER] {token_address[:8]}: 2nd-hop matched "
+                    f"{second_hop_hits} pool PDA(s) (post-graduation AMM)"
+                )
+        except Exception as e:
+            logger.info(f"   [LP_RESOLVER] 2nd-hop program check failed: {type(e).__name__}: {e}")
 
     if lp_atas:
         logger.info(
