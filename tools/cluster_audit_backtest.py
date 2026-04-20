@@ -27,15 +27,21 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from lp_address_resolver import resolve_lp_atas
 
 AUDIT_TOKENS = [
-    ("KICAU MANIA",      "KICAUmAniA1111111111111111111111111111111", "PASS"),
-    ("Just HOLD",        "HOLDjUstHoLd11111111111111111111111111111", "PASS"),
-    ("pooplana",         "pOOpLaNa1111111111111111111111111111111111", "PASS"),
-    ("360noscope",       "360noScope11111111111111111111111111111111", "PASS"),
-    ("JaredFromSubway",  "JarEdFromSubwAy1111111111111111111111111111", "BLOCK"),
-    ("EM3uxmf7",         "EM3uxmf7111111111111111111111111111111111", "BLOCK"),
-    ("EACbANkd",         "EACbANkd11111111111111111111111111111111", "BLOCK"),
-    ("BbhCXsGK",         "BbhCXsGK11111111111111111111111111111111", "BLOCK"),
-    ("nHtKdt67",         "nHtKdt67111111111111111111111111111111111", "BLOCK"),
+    # Real mint recovered from attached_assets/discovered_tokens_1764417365119.csv —
+    # this token monitored Nov 28 2025, ended -27.7% ROI (LOSS).
+    ("360noscope420blazeit (MLG)", "6dYwnM1sg6QTfpFNGnQaKkFA15TXM1feqJMaWCLupump", "PASS"),
+    # Below: real mint addresses for the other 8 audit tokens were not present
+    # in the workspace (token_rejections table empty, names appear in hourly
+    # reports without their mint addresses). Supply them to AUDIT_TOKENS to
+    # extend the backtest:
+    # ("KICAU MANIA",      "<real mint>", "PASS"),
+    # ("Just HOLD",        "<real mint>", "PASS"),
+    # ("pooplana",         "<real mint>", "PASS"),
+    # ("JaredFromSubway",  "<real mint>", "BLOCK"),
+    # ("EM3uxmf7",         "<real mint>", "BLOCK"),
+    # ("EACbANkd",         "<real mint>", "BLOCK"),
+    # ("BbhCXsGK",         "<real mint>", "BLOCK"),
+    # ("nHtKdt67",         "<real mint>", "BLOCK"),
 ]
 
 HELIUS_KEY = os.environ.get("HELIUS_API_KEY", "")
@@ -93,7 +99,7 @@ async def evaluate(name: str, mint: str, expected: str) -> dict:
     # LP/curve exclusion (per-token, includes derived curve PDA)
     atas = [a.get("address") for a in top20 if a.get("address")]
     try:
-        lp_set = await resolve_lp_atas(
+        lp_set = resolve_lp_atas(
             token_address=mint,
             holder_atas=atas,
             dexscreener_data=None,
