@@ -4660,5 +4660,29 @@ class PumpFunSecurityGate:
             )
         except Exception:
             pass
-        
+
+        # Apr 20, 2026: Persist security rejections to token_rejections table so we
+        # can run real confusion-matrix audits against post-block token outcomes.
+        # Wrapped in try/except — must never affect the rejection flow itself.
+        try:
+            from app import app as _flask_app, db as _db
+            from models import TokenRejection
+            _blocking_details = blocking_check[1].details if blocking_check else {}
+            _rec = TokenRejection(
+                token_address=token_address,
+                token_name=f"Pump.fun_{token_address[:8]}",
+                token_symbol=(_blocking_details.get('symbol') or '')[:50] or None,
+                rejection_stage='SECURITY_GATE',
+                rejection_reason=reason[:500],
+                market_cap=float(_blocking_details.get('market_cap') or 0) or None,
+                liquidity=float(_blocking_details.get('liquidity') or 0) or None,
+                volume_24h=float(_blocking_details.get('volume_24h') or 0) or None,
+                token_age_hours=float(_blocking_details.get('token_age_hours') or 0) or None,
+            )
+            with _flask_app.app_context():
+                _db.session.add(_rec)
+                _db.session.commit()
+        except Exception as _persist_err:
+            logger.debug(f"[REJECT_PERSIST] Non-fatal: {_persist_err}")
+
         return False, security_details

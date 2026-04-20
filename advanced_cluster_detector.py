@@ -37,6 +37,14 @@ PUMPFUN_WHITELISTED = {
     '675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8',
     'CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK',
     'JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4',
+    # Apr 20, 2026: SPL infrastructure that frequently surfaces as a false
+    # "shared funder" via the SOL-funding heuristic. These are programs/mints,
+    # never coordinated actors, so they should never trigger union-find merges.
+    'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA',  # SPL Token Program
+    'ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL',  # Associated Token Account Program
+    'So11111111111111111111111111111111111111112',   # Wrapped SOL mint
+    '11111111111111111111111111111111',              # System Program
+    'ComputeBudget111111111111111111111111111111',   # Compute Budget Program
 }
 
 
@@ -279,11 +287,14 @@ class AdvancedClusterDetector:
             all_links.append((wallet, source))
 
         traced_set = set(funding_sources_hop1.keys()) | set(holder_addresses)
-        unique_sources = [
+        # Apr 20, 2026: deterministic order so two runs on the same token pick
+        # the same hop2 targets. Previously set-iteration order was hash-randomised,
+        # which made the gate non-reproducible (token could pass once and fail next).
+        unique_sources = sorted([
             s
             for s in set(funding_sources_hop1.values()) - traced_set - PUMPFUN_WHITELISTED
             if s and len(s) > 20
-        ]
+        ])
 
         hop2_token_targets = unique_sources[:12]
         hop2_sol_targets = unique_sources[:8]
@@ -393,12 +404,48 @@ class AdvancedClusterDetector:
         for addr in holder_addresses:
             uf.find(addr)
 
+        # Apr 20, 2026: POPULAR-FUNDER GUARD.
+        # The SOL-funder heuristic frequently returns shared infrastructure
+        # (retail trading bots like Trojan/BullX/Photon, swap routers, etc.)
+        # as the "funder" for many holders. If a single source was traced as
+        # the parent for >=30% of holders OR for 4+ holders in absolute terms,
+        # treat it as shared infrastructure and refuse to union from it.
+        # This is dynamic — no need to hardcode bot addresses that change.
+        all_links = list(multi_hop_data.get("all_links", []))
+        source_holder_counts: Dict[str, set] = defaultdict(set)
         for wallet, source in funding_sources_hop1.items():
-            if source not in PUMPFUN_WHITELISTED:
+            if wallet in holder_addresses:
+                source_holder_counts[source].add(wallet)
+        # walk hop2 links too: if a hop1 source S ultimately resolves to parent P
+        # for many holders, P is also shared infrastructure.
+        wallet_to_source = dict(funding_sources_hop1)
+        for a, b in all_links:
+            # a was funded by b; if a is itself a hop1 source, then b funds
+            # all the holders that a funds.
+            for wallet, source in wallet_to_source.items():
+                if source == a and wallet in holder_addresses:
+                    source_holder_counts[b].add(wallet)
+
+        holder_count = max(1, len(holder_addresses))
+        popular_threshold = max(4, int(0.30 * holder_count))
+        shared_infra: set = {
+            src for src, holders in source_holder_counts.items()
+            if len(holders) >= popular_threshold
+        }
+        if shared_infra:
+            logger.info(
+                f"[ADV_CLUSTER] Popular-funder guard: skipping {len(shared_infra)} "
+                f"shared-infra source(s) appearing as parent for >={popular_threshold} holders"
+            )
+
+        skip_set = PUMPFUN_WHITELISTED | shared_infra
+
+        for wallet, source in funding_sources_hop1.items():
+            if source not in skip_set:
                 uf.union(wallet, source)
 
-        for a, b in multi_hop_data.get("all_links", []):
-            if a not in PUMPFUN_WHITELISTED and b not in PUMPFUN_WHITELISTED:
+        for a, b in all_links:
+            if a not in skip_set and b not in skip_set:
                 uf.union(a, b)
 
         groups = defaultdict(list)
