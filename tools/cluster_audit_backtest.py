@@ -27,21 +27,22 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from lp_address_resolver import resolve_lp_atas
 
 AUDIT_TOKENS = [
-    # Real mint recovered from attached_assets/discovered_tokens_1764417365119.csv —
-    # this token monitored Nov 28 2025, ended -27.7% ROI (LOSS).
-    ("360noscope420blazeit (MLG)", "6dYwnM1sg6QTfpFNGnQaKkFA15TXM1feqJMaWCLupump", "PASS"),
-    # Below: real mint addresses for the other 8 audit tokens were not present
-    # in the workspace (token_rejections table empty, names appear in hourly
-    # reports without their mint addresses). Supply them to AUDIT_TOKENS to
-    # extend the backtest:
-    # ("KICAU MANIA",      "<real mint>", "PASS"),
-    # ("Just HOLD",        "<real mint>", "PASS"),
-    # ("pooplana",         "<real mint>", "PASS"),
-    # ("JaredFromSubway",  "<real mint>", "BLOCK"),
-    # ("EM3uxmf7",         "<real mint>", "BLOCK"),
-    # ("EACbANkd",         "<real mint>", "BLOCK"),
-    # ("BbhCXsGK",         "<real mint>", "BLOCK"),
-    # ("nHtKdt67",         "<real mint>", "BLOCK"),
+    # Apr 21, 2026 expansion: TROLL2/GROVE follow-up calibration.
+    # Rugs that slipped through Apr 20 — Check A SHOULD catch concentration ones.
+    ("Sob",         "6HWCFjAHKszFhmK4NuMtg4zUXYqzjNyvEvWHF8Kopump",  "BLOCK"),
+    ("GROVE",       "5ozUbPb1VbpqocghmwccFZpvjLXDC4CkKg3mmYvYpump",  "BLOCK"),
+    ("TROLL2",      "BYjzkhNBf5vSVNgeJtoe2ysJBsvJ4XGfnSUoHg1Fpump",  "BLOCK"),
+    ("TUNDE",       "3rwkHaAZ4fY8Y4EwDhUG4YCN3GrmxFkt7RWVCqqsLq4A",  "BLOCK"),
+    # Clean tokens that were correctly NOT blocked.
+    ("KICAU MANIA", "GqfH94prwfx5xSPXLqGTPEcUn94G2Zm65s2Xh2khpump",  "PASS"),
+    ("Just HOLD",   "5vRKL81u2DfjEWoN5Z5hyiVtKCvijRxAGqShNKXTpump",  "PASS"),
+    # Already-blocked controls (cluster_majority).
+    ("Blocked-1",   "D9muND34Gwwv1Rmrpb7BwUg6whLfEHx4JqtWXpKbz4mc",  "BLOCK"),
+    ("Blocked-2",   "5d9sY6DX2bYN8obkdF73ph1KdP2d4tCNigAHzd4iMHXP",  "BLOCK"),
+    ("Blocked-3",   "HJpJaaVMHHQSib8v4aW1NEbwsrFpFMD1hgaq4sKwZqR",   "BLOCK"),
+    ("Blocked-4",   "CcyBm6MDAxAuThtAw6KChaYVE213LZ6FsXyELN1e8xou",  "BLOCK"),
+    # Original audit token (LOSS).
+    ("360noscope420blazeit", "6dYwnM1sg6QTfpFNGnQaKkFA15TXM1feqJMaWCLupump", "PASS"),
 ]
 
 HELIUS_KEY = os.environ.get("HELIUS_API_KEY", "")
