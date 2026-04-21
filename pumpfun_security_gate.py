@@ -1159,6 +1159,42 @@ class HolderConcentrationAnalyzer:
                 _chk['bubblemaps_cluster'] = 'error'
                 logger.debug(f"[BUBBLEMAPS] Non-fatal: {_bm_err}")
 
+            # Step 1.7b (Apr 21, 2026): SYBIL UNIFORM GRID CHECK
+            # ─────────────────────────────────────────────────────────────────
+            # Catches "factory-distributed" wallet splits where many wallets
+            # each hold a near-identical % (σ<0.4%) AND combined ≥35%.
+            # Validated against TUNDE (true positive: 18 wallets ~2.3%, σ=0.337%,
+            # combined 42.2%) and Just HOLD (no false positive: combined 29.2%).
+            # Gated by env flag — defaults OFF for safety.
+            try:
+                _sg_holders = locals().get('_rc_holders', None) or []
+                if _sg_holders and len(_sg_holders) >= 4:
+                    _sg_result = await asyncio.get_event_loop().run_in_executor(
+                        None, self._detect_sybil_grid, _sg_holders
+                    )
+                    if _sg_result and _sg_result.result == CheckResult.BLOCK:
+                        if os.environ.get('USE_SYBIL_GRID_BLOCK', 'false').lower() == 'true':
+                            logger.warning(
+                                f"🚨 [SYBIL_GRID_BLOCK] {token_address[:8]}: {_sg_result.reason}"
+                            )
+                            _chk['sybil_grid'] = f"BLOCK: {_sg_result.reason}"
+                            _log_security_summary('sybil_grid', token_address)
+                            self._add_to_cache(token_address, _sg_result)
+                            return _sg_result
+                        else:
+                            logger.info(
+                                f"   ℹ️ [SYBIL_GRID] Would-block (flag off): "
+                                f"{token_address[:8]}: {_sg_result.reason}"
+                            )
+                            _chk['sybil_grid'] = f"would_block (flag off): {_sg_result.reason}"
+                    else:
+                        _chk['sybil_grid'] = 'pass'
+                else:
+                    _chk['sybil_grid'] = 'no_data'
+            except Exception as _sg_err:
+                _chk['sybil_grid'] = 'error'
+                logger.debug(f"[SYBIL_GRID] Non-fatal: {_sg_err}")
+
             # Step 1.8 (Task #26): FRESH WALLET CLUSTER CHECK
             # ─────────────────────────────────────────────────────────────────
             try:
@@ -1889,29 +1925,50 @@ class HolderConcentrationAnalyzer:
 
         Two sub-checks (zero extra API calls):
         A. UNIFORM_GRID  — 5+ holders each 0.5–9% AND std-dev of their % < 0.4%
+           AND combined ≥ 35% (Apr 21, 2026: combined floor added to eliminate
+           false positives like Just HOLD where 18 wallets at ~1.6% cluster
+           tightly but only sum to 29%)
            → pre-coordinated equal distribution (factory wallets)
         B. COORDINATED_MID_TIER — 4+ holders each 2–8% AND combined ≥ 25%
            → many moderate wallets controlling a large block together
+
+        Apr 21, 2026: percentage normalization fix. The old per-wallet heuristic
+        `p/100 if p>1 else p` mis-classified sub-1% holders (e.g. 0.99% became
+        0.99 = treated as 99%, falling out of the 0.5-9% band). For TROLL2,
+        which has 19 wallets at 0.99-1.65%, this dropped ~10 wallets from the
+        analysis and the function returned PASS. Now we detect scale once at
+        the LIST level: if max(pcts) > 1, treat all as 0-100 scale.
         """
         if not holders_list or len(holders_list) < 4:
             return None
         try:
             import statistics as _stats
 
-            # Normalize percentages to decimal (0-1 scale)
-            normed: List[float] = []
+            # Pull raw percentages
+            raw_pcts: List[float] = []
             for h in holders_list[:20]:
                 pct_raw = float(h.get('pct', h.get('percent', 0)) or 0)
-                pct_dec = pct_raw / 100.0 if pct_raw > 1.0 else pct_raw
-                normed.append(pct_dec)
+                raw_pcts.append(pct_raw)
+
+            if not raw_pcts:
+                return None
+
+            # Detect scale at the LIST level (Apr 21, 2026 fix).
+            # If any value is > 1, the source is using 0-100 percentage scale.
+            is_pct_scale = max(raw_pcts) > 1.0
+            normed: List[float] = [(p / 100.0) if is_pct_scale else p for p in raw_pcts]
 
             # Sub-check A: Uniform grid detection
             grid_holders = [p for p in normed if 0.005 <= p <= 0.09]
             if len(grid_holders) >= 5:
                 stdev = _stats.stdev(grid_holders) if len(grid_holders) >= 2 else 1.0
                 mean_pct = _stats.mean(grid_holders)
-                if stdev < 0.004:  # σ < 0.4% in decimal → extremely uniform
-                    combined = sum(grid_holders)
+                combined = sum(grid_holders)
+                # Apr 21, 2026: require BOTH σ<0.4% AND combined≥35% to BLOCK.
+                # σ alone is razor-thin near the boundary (TUNDE σ=0.337% blocks,
+                # Just HOLD σ=0.366% would false-positive); combined is the
+                # robust discriminator (TUNDE 42.2% vs HOLD 29.2%).
+                if stdev < 0.004 and combined >= 0.35:
                     logger.warning(
                         f"🚨 [SYBIL_GRID] {len(grid_holders)} wallets each ~{mean_pct:.1%} "
                         f"(σ={stdev:.4f}) combined={combined:.1%}"
@@ -1919,7 +1976,8 @@ class HolderConcentrationAnalyzer:
                     return SecurityCheckResponse(
                         result=CheckResult.BLOCK,
                         reason=f"SYBIL_UNIFORM_GRID: {len(grid_holders)} wallets each holding "
-                               f"~{mean_pct:.1%} (σ={stdev*100:.2f}%) — factory-distributed Sybil wallets",
+                               f"~{mean_pct:.1%} (σ={stdev*100:.2f}%) combined {combined:.1%} "
+                               f"— factory-distributed Sybil wallets",
                         details={
                             'grid_wallet_count': len(grid_holders),
                             'mean_pct': round(mean_pct, 4),
@@ -2026,17 +2084,25 @@ class HolderConcentrationAnalyzer:
     def _check_bubblemaps_clusters(
         self, token_address: str, token_age_seconds: float = 86400
     ) -> Optional[SecurityCheckResponse]:
-        """Query Bubblemaps public API for cluster data.
+        """DEPRECATED Apr 21, 2026 — Bubblemaps V1 has been sunset.
 
-        Block rule: sum of TOP 3 clusters ≥ 25% (catches split-cluster rugs like 3×12%)
-        Also block if 4+ distinct clusters AND total cluster share > 35% (dense cluster map).
+        The free `api-legacy.bubblemaps.io/map-data` endpoint now returns
+        HTTP 400 with `{"message":"Bubblemaps V1 has been sunset."}` for
+        every request. V2 (api.bubblemaps.io) is invite-only and requires
+        a hand-picked partner API key (no public pricing). We are not
+        pursuing V2 for now.
 
-        Cache TTL: 5 min for tokens <1h old (fast-moving), 30 min for older tokens.
-        Fail behaviour: return None (fail-open) BUT set a -20% confidence penalty flag
-                        in the returned SecurityCheckResponse details so the caller can
-                        apply it even on pass.
+        Returning None here means the caller treats bubblemaps as not-applicable
+        (no pass/fail/penalty) — same effect as a token with no cluster data.
+        Network call removed to avoid a wasted HTTP per token.
+
+        Function signature kept for archival reference and backward compat
+        with the existing call site.
         """
-        cache_ttl = 300 if token_age_seconds < 3600 else 1800
+        return None
+
+        # Original V1 implementation kept below for reference. Unreachable.
+        cache_ttl = 300 if token_age_seconds < 3600 else 1800  # type: ignore[unreachable]
         cached = self._bubblemaps_cache.get(token_address)
         if cached and time.time() < cached[1]:
             return cached[0]
