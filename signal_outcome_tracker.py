@@ -47,14 +47,29 @@ class SignalOutcomeTracker:
             )
             name = token_data.get("name", "Unknown") or "Unknown"
 
+            # Apr 21, 2026: Added `price_at_signal` to the candidate field list.
+            # The AI-agent BUY path (active since Apr 6) populates `price_at_signal`
+            # in the unified_sender token_data payload but does NOT set the legacy
+            # `price` / `price_usd` / `priceUsd` keys. As a result `price` resolved
+            # to 0.0 and every BUY since Apr 6 silently skipped the write,
+            # producing the empty signal_outcomes table observed on Apr 21.
+            # Also upgraded the price<=0 log from debug→warning so future
+            # field-name drift is visible in production INFO logs.
             price = float(
                 token_data.get("price")
                 or token_data.get("price_usd")
                 or token_data.get("priceUsd")
+                or token_data.get("price_at_signal")
+                or token_data.get("entry_price")
+                or token_data.get("current_price")
                 or 0.0
             )
             if price <= 0:
-                logger.debug("[SignalOutcome] Skipping %s — zero entry price", name)
+                logger.warning(
+                    "[SignalOutcome] Skipping %s — no usable entry price in "
+                    "token_data (keys=%s)",
+                    name, sorted(list(token_data.keys()))[:25]
+                )
                 return
 
             record = SignalOutcome(

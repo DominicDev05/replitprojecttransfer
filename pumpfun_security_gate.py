@@ -2794,22 +2794,23 @@ class HolderConcentrationAnalyzer:
                     timeout=40.0,
                 )
                 
+                # Apr 21, 2026: Composite ADV_CLUSTER_RISK block path REMOVED
+                # per Security Cluster Redesign (S3). The simple cluster-pct rule
+                # below (>40% of real supply, ≥3 wallets) is now the only block
+                # signal from the cluster layer. Old composite scoring (factors,
+                # EVEN_DISTRIBUTION, SYMMETRIC_AMOUNTS, etc.) over-blocked at
+                # cluster percentages well under the 40% threshold (e.g. one
+                # production block at cluster=21.6%). `should_block_any` and
+                # `block_reason` are still computed by enhance_cluster_analysis
+                # for diagnostic logging but no longer cause a BLOCK here.
                 if enhanced_analysis.get('should_block_any'):
                     _adv_reason = enhanced_analysis.get('block_reason', 'advanced_cluster_block')
-                    logger.error(f"🚨 [ADV_CLUSTER] BLOCK {token_address[:8]}: {_adv_reason}")
-                    return SecurityCheckResponse(
-                        result=CheckResult.BLOCK,
-                        reason=_adv_reason,
-                        details={
-                            'advanced_analysis': True,
-                            'risk_score': enhanced_analysis.get('highest_risk_score', 0),
-                            'merged_clusters': len(enhanced_analysis.get('merged_clusters', {})),
-                            'structure_flags': [f['type'] for f in enhanced_analysis.get('structure_flags', [])],
-                            'timing_flags': [f['type'] for f in enhanced_analysis.get('timing_flags', [])],
-                            'hops_traced': f"h2={enhanced_analysis.get('hop2_traced', 0)}, h3={enhanced_analysis.get('hop3_traced', 0)}",
-                        }
+                    logger.info(
+                        f"   ℹ️ [ADV_CLUSTER] composite-score would have blocked "
+                        f"{token_address[:8]} ({_adv_reason}) — IGNORED, simple "
+                        f"cluster-pct rule is authoritative now"
                     )
-                
+
                 advanced_confidence_penalty = enhanced_analysis.get('total_confidence_penalty', 0.0)
                 
                 if enhanced_analysis.get('merged_clusters'):
