@@ -1,0 +1,58 @@
+It's been 8+ hours since the Apr 20 security redesign deployed
+(S1 real-supply RPC, S2 bonding curve PDA, S2 follow-up 2nd-hop AMM
+pool exclusion, Check A 15/25/40, Check B cluster >40%).
+
+Do a full data-driven audit of how the new security gate is
+performing in production. Specifically:
+
+1. DEPLOYMENT LOGS
+   - Pull the last 8 hours of deployment logs.
+   - Count occurrences of: `💧 [LP_RESOLVER] ... 2nd-hop matched`,
+     `real_supply_unavailable`, `top1_too_high`, `top5_too_high`,
+     `top10_too_high`, `cluster_majority_concentration`,
+     `HOLDER_DATA_UNAVAILABLE`, and any Helius rate-limit warnings.
+   - Flag any Python tracebacks or unhandled exceptions involving
+     `lp_address_resolver`, `_resolve_owners_program_batch`,
+     `_call_helius_token_supply`, or `_detect_wallet_clusters`.
+
+2. TOKEN_REJECTIONS TABLE (production DB)
+   - Query the `token_rejections` table for the last 8 hours.
+   - Break down by `reason`. Show counts and percentages.
+   - Specifically isolate rejections with reason prefix
+     `top1_too_high`, `top5_too_high`, `top10_too_high`,
+     `cluster_majority_concentration`, `real_supply_unavailable`.
+   - For each of those, show the top1/top5/top10 % or cluster %
+     actually recorded.
+
+3. PASS RATE + SIGNALS
+   - How many tokens were evaluated by the security gate?
+   - How many passed vs blocked?
+   - How many BUY signals fired? (target was ~10/day, so ~3–4 in 8h.)
+   - Pull the mint addresses of any tokens that passed security.
+
+4. SANITY CHECKS ON PASSED TOKENS
+   - For up to 5 passed tokens, live-query Helius `getTokenSupply`
+     and `getTokenLargestAccounts` right now, re-run the resolver,
+     and report: real_supply, # LP ATAs excluded (and whether via
+     1st or 2nd hop), actual top1/top5/top10 %. Flag any that look
+     like they should have been blocked.
+
+5. FAILURE MODES TO WATCH
+   - If `real_supply_unavailable` rate > 10% → Helius reliability
+     issue, recommend action.
+   - If 2nd-hop matched 0 times → either no graduated tokens seen
+     OR the 2nd-hop isn't firing correctly; distinguish which.
+   - If zero tokens passed Check A → thresholds may be too tight.
+     Compare actual top1/5/10 distributions against the 15/25/40
+     thresholds and recommend a data-driven adjustment if needed.
+
+6. BOTTOM LINE
+   - Is the gate working as designed?
+   - Are there any regressions from the legacy system?
+   - What, if anything, needs to be tuned or fixed before the next
+     24 hours?
+
+Use the deployment logs tool for logs and the production DB
+(read-only) for the rejections table. Don't modify any code — this
+is an audit, not a fix. If you find issues, report them with
+evidence, then ask me whether to fix.
