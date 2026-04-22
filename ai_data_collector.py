@@ -229,6 +229,70 @@ def _detect_downtrend(candles_15m, candles_5m):
 
 _USE_CONTINUATION_ENTRY = os.environ.get('USE_CONTINUATION_ENTRY', 'false').lower() == 'true'
 
+def _compute_lifecycle_data(token_data):
+    """v1.6 lifecycle inputs for the AI prompt.
+
+    Reads directly from token_data keys when present (so any upstream pipeline
+    that populates these flows through transparently). Returns explicit nulls
+    where data is unavailable — the prompt's PART 5 classification logic
+    handles unknown values by falling back to MC/liquidity/age proxies.
+
+    Schema:
+      bonded: bool | None — True when bonding curve graduation is confirmed
+      seconds_since_migration: int | None — seconds since Raydium/PumpSwap pair
+        creation; only computed when bonded is known True
+      bonding_curve_pct_complete: float | None — 0.0–100.0; pre-graduation only
+      recent_curve_buy_volume_10m: float | None — USD buy volume on bonding
+        curve over last 10m (pre-graduation only)
+      prior_curve_buy_volume_10m: float | None — USD buy volume on bonding
+        curve over the 10m window prior to that
+    """
+    bonded_raw = token_data.get('bonded')
+    if bonded_raw is None:
+        bcc = token_data.get('bonding_curve_complete')
+        bonded = bool(bcc) if bcc is not None else None
+    else:
+        bonded = bool(bonded_raw)
+
+    # v1.6: do NOT fall back to age_hours — token age != migration age, and
+    # the AI's JUST_BONDED vs POST_BOND_MATURE phase classification depends on
+    # accurate post-migration timing. Surface unknown as null so the AI sees
+    # the gap explicitly rather than acting on a misleading inference.
+    raw_ssm = token_data.get('seconds_since_migration')
+    seconds_since_migration = None
+    if raw_ssm is not None:
+        try:
+            ssm_val = int(float(raw_ssm))
+            if ssm_val >= 0:
+                seconds_since_migration = ssm_val
+        except (TypeError, ValueError):
+            seconds_since_migration = None
+
+    def _to_float_or_none(v):
+        if v is None:
+            return None
+        try:
+            return float(v)
+        except (TypeError, ValueError):
+            return None
+
+    return {
+        'bonded': bonded,
+        'seconds_since_migration': (
+            int(seconds_since_migration) if seconds_since_migration is not None else None
+        ),
+        'bonding_curve_pct_complete': _to_float_or_none(
+            token_data.get('bonding_curve_pct_complete')
+        ),
+        'recent_curve_buy_volume_10m': _to_float_or_none(
+            token_data.get('recent_curve_buy_volume_10m')
+        ),
+        'prior_curve_buy_volume_10m': _to_float_or_none(
+            token_data.get('prior_curve_buy_volume_10m')
+        ),
+    }
+
+
 def _continuation_default_fields():
     return {
         'continuation_entry_valid': False,
@@ -453,6 +517,8 @@ async def collect_token_data(token_address, token_data, partial=False):
 
     mode_signals = _compute_mode_signals(tf_trends, candle_analysis, sr_data, multi_tf_candles=multi_tf_candles if isinstance(multi_tf_candles, dict) else None)
 
+    lifecycle = _compute_lifecycle_data(token_data)
+
     data_packet = {
         'token': {
             'address': token_address,
@@ -500,6 +566,8 @@ async def collect_token_data(token_address, token_data, partial=False):
         'candle_analysis': candle_analysis,
         'timeframe_trends': tf_trends,
         'mode_signals': mode_signals,
+        # 🆕 Apr 22, 2026 (v1.6): lifecycle phase inputs for prompt PART 5
+        'lifecycle': lifecycle,
         # 🆕 Apr 17, 2026: chart-anchored detector output (None when feature flag off)
         'chart_data': {
             'zones_result': zones_result,

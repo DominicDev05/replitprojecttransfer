@@ -93,6 +93,229 @@ def _system_classify_mode(ai_mode, mode_signals, quality, timing):
     return ai_mode, None
 
 
+# ─────────────────────────────────────────────────────────────────────────
+# v1.6 (Apr 22, 2026): BUY-validator helpers
+# ─────────────────────────────────────────────────────────────────────────
+import re as _v16_re
+
+# Setups eligible per lifecycle phase (PART 5 of v1.6 prompt)
+_V16_PHASE_ELIGIBLE_SETUPS = {
+    'PRE_BOND': {'MOMENTUM_INITIATION'},
+    'JUST_BONDED': {'SUPPORT_BOUNCE', 'BREAKOUT'},
+    'POST_BOND_MATURE': {'SUPPORT_BOUNCE', 'BREAKOUT', 'CONTINUATION', 'MOMENTUM_INITIATION'},
+}
+
+# Structural terms that satisfy the "STRUCTURAL" reasoning criterion (PART 6).
+# Multi-word phrases stay as plain substrings; single words use word boundaries
+# below to avoid false positives like "channel" matching "hl".
+_V16_STRUCTURAL_PHRASES = (
+    'swing high', 'swing low', 'higher high', 'higher low',
+    'lower high', 'lower low',
+)
+_V16_STRUCTURAL_WORD_RE = _v16_re.compile(
+    r'\b(support|resistance|breakout|reaction|pullback|consolidation|'
+    r'range|reclaim|continuation|hh|hl|lh|ll)\b',
+    _v16_re.IGNORECASE,
+)
+
+# Patterns that satisfy the "EVIDENCE-BASED" reasoning criterion (PART 6)
+# - "1.5x", "2x" volume multiples
+# - "+15%", "12%" percentage moves
+# - "3 candles", "5 candles" candle counts
+_V16_EVIDENCE_RE = _v16_re.compile(
+    r'(\d+(?:\.\d+)?\s*x\b|\d+(?:\.\d+)?\s*%|\d+\s*candle|\d+\s*holder|\bvolume\s*\d)',
+    _v16_re.IGNORECASE,
+)
+
+# A specific price reference: either has a $ prefix (e.g. $0.12, $1.23, $48)
+# or has 3+ decimals indicating a memecoin price (e.g. 0.000048).
+_V16_PRICE_RE = _v16_re.compile(r'(\$\d+(?:\.\d+)?|\d*\.\d{3,})')
+
+
+def _v16_reason_is_specific(reasoning):
+    if not isinstance(reasoning, str) or not reasoning.strip():
+        return False
+    return bool(_V16_PRICE_RE.search(reasoning))
+
+
+def _v16_reason_is_structural(reasoning):
+    if not isinstance(reasoning, str):
+        return False
+    low = reasoning.lower()
+    if any(phrase in low for phrase in _V16_STRUCTURAL_PHRASES):
+        return True
+    return bool(_V16_STRUCTURAL_WORD_RE.search(low))
+
+
+def _v16_reason_has_evidence(reasoning):
+    if not isinstance(reasoning, str):
+        return False
+    return bool(_V16_EVIDENCE_RE.search(reasoning))
+
+
+def _v16_reason_has_banned_phrase(reasoning):
+    try:
+        from ai_prompt_templates import BANNED_REASONING_PHRASES
+    except Exception:
+        return False
+    if not isinstance(reasoning, str):
+        return False
+    low = reasoning.lower()
+    return any(phrase in low for phrase in BANNED_REASONING_PHRASES)
+
+
+def _v16_normalize_buy_fields(data):
+    """Coerce v1.6 fields into canonical types/casing.
+
+    setup_type → upper-case string in {SUPPORT_BOUNCE, BREAKOUT, CONTINUATION,
+                                       MOMENTUM_INITIATION, NONE} or None
+    lifecycle_phase → upper-case string in {PRE_BOND, JUST_BONDED,
+                                            POST_BOND_MATURE} or None
+    confluence_signals → list[str] of valid C1..C9 codes (de-duped, upper-case)
+    entry_price / stop_price → float or None
+    """
+    try:
+        from ai_prompt_templates import (
+            VALID_SETUP_TYPES, VALID_LIFECYCLE_PHASES, VALID_CONFLUENCE_CODES,
+        )
+    except Exception:
+        return
+
+    raw_setup = data.get('setup_type')
+    if isinstance(raw_setup, str):
+        s = raw_setup.upper().strip()
+        data['setup_type'] = s if s in VALID_SETUP_TYPES else None
+    else:
+        data['setup_type'] = None
+
+    raw_phase = data.get('lifecycle_phase')
+    if isinstance(raw_phase, str):
+        p = raw_phase.upper().strip()
+        data['lifecycle_phase'] = p if p in VALID_LIFECYCLE_PHASES else None
+    else:
+        data['lifecycle_phase'] = None
+
+    raw_codes = data.get('confluence_signals')
+    if isinstance(raw_codes, list):
+        cleaned = []
+        for c in raw_codes:
+            if not isinstance(c, str):
+                continue
+            cu = c.upper().strip()
+            if cu in VALID_CONFLUENCE_CODES and cu not in cleaned:
+                cleaned.append(cu)
+        data['confluence_signals'] = cleaned
+    else:
+        data['confluence_signals'] = []
+
+    for fld in ('entry_price', 'stop_price'):
+        v = data.get(fld)
+        if v is None:
+            data[fld] = None
+            continue
+        try:
+            f = float(v)
+            data[fld] = f if f > 0 else None
+        except (TypeError, ValueError):
+            data[fld] = None
+
+
+def _v16_check_buy(data):
+    """Run the 8 v1.6 BUY validators in priority order.
+
+    Returns (ok: bool, reason: Optional[str]). Caller is responsible for
+    coercing the decision when ok=False.
+    """
+    setup = data.get('setup_type')
+    phase = data.get('lifecycle_phase')
+    codes = data.get('confluence_signals') or []
+    reasoning = data.get('reasoning', '')
+    entry = data.get('entry_price')
+    stop = data.get('stop_price')
+
+    # 1. Setup must be present and not NONE
+    if not setup or setup == 'NONE':
+        return False, 'BUY_WITHOUT_SETUP'
+
+    # 2. No banned phrase in reasoning
+    if _v16_reason_has_banned_phrase(reasoning):
+        return False, 'BANNED_PHRASE_IN_BUY_REASONING'
+
+    # 3. Reasoning must be specific + structural + evidence-based (PART 6)
+    if not (_v16_reason_is_specific(reasoning)
+            and _v16_reason_is_structural(reasoning)
+            and _v16_reason_has_evidence(reasoning)):
+        return False, 'REASONING_NOT_SPECIFIC'
+
+    # 4. Lifecycle phase must be present
+    if not phase:
+        return False, 'MISSING_LIFECYCLE_PHASE'
+
+    # 5. Setup must be eligible for the lifecycle phase (PART 5)
+    eligible = _V16_PHASE_ELIGIBLE_SETUPS.get(phase, set())
+    if setup not in eligible:
+        return False, 'SETUP_PHASE_MISMATCH'
+
+    # 6. Confluence floor — FULL conviction needs ≥2 codes (PART 7),
+    #    HALF/QUARTER need ≥1.
+    pos_size = (data.get('position_size') or '').upper()
+    required_codes = 2 if pos_size == 'FULL' else 1
+    if len(codes) < required_codes:
+        return False, 'INSUFFICIENT_CONFLUENCE'
+
+    # 7. Entry and stop prices must be non-null positive floats
+    if entry is None or stop is None:
+        return False, 'MISSING_PRICE_LEVELS'
+
+    # 7b. Stop must be strictly below entry (long-only system).
+    if stop >= entry:
+        return False, 'STOP_DISTANCE_OUT_OF_BOUNDS'
+
+    # 8. Stop distance must be in [4%, 15%]
+    try:
+        stop_distance_pct = (entry - stop) / entry * 100.0
+    except (ZeroDivisionError, TypeError):
+        return False, 'MISSING_PRICE_LEVELS'
+    if stop_distance_pct < 4.0 or stop_distance_pct > 15.0:
+        return False, 'STOP_DISTANCE_OUT_OF_BOUNDS'
+
+    return True, None
+
+
+def _v16_coerce_buy_to_wait(data, reason):
+    """Demote a malformed BUY to WAIT, synthesizing minimal watch_details
+    so the WAIT validator accepts the response. If no plausible
+    invalidation_price can be synthesized, fall back to SKIP."""
+    data['_v16_override_reason'] = reason
+    data['original_decision'] = 'BUY'
+
+    entry = data.get('entry_price')
+    stop = data.get('stop_price')
+
+    invalidation = None
+    if isinstance(stop, (int, float)) and stop > 0:
+        invalidation = float(stop)
+    elif isinstance(entry, (int, float)) and entry > 0:
+        invalidation = float(entry) * 0.92  # default 8% below entry
+
+    if invalidation is None:
+        # Cannot synthesize — fall through to SKIP so the response stays
+        # well-formed for downstream consumers.
+        data['decision'] = 'SKIP'
+        return
+
+    data['decision'] = 'WAIT'
+    if not isinstance(data.get('watch_details'), dict):
+        data['watch_details'] = {}
+    data['watch_details'].setdefault('triggers', [{
+        'type': 'volume_expansion',
+        'price': float(entry) if isinstance(entry, (int, float)) else None,
+        'volume_req': '1.5x average',
+    }])
+    data['watch_details']['invalidation_price'] = invalidation
+    data['watch_details'].setdefault('max_wait_min', 20)
+
+
 def _parse_and_validate(response_text, mode_signals=None):
     from ai_prompt_templates import VALID_TRIGGER_TYPES
 
@@ -182,23 +405,23 @@ def _parse_and_validate(response_text, mode_signals=None):
     if 'grade' not in et:
         et['grade'] = _score_to_grade(et['score'])
 
-    if data['decision'] == 'WAIT' and tq['score'] >= 60 and et['score'] >= 50:
-        ms_check = mode_signals or {}
-        downtrend = ms_check.get('downtrend_detected', False)
-        if not downtrend:
-            logger.info(
-                f"WAIT_TO_BUY_UPGRADE: Q={tq['score']} T={et['score']} "
-                f"qualify for BUY — converting WAIT→BUY"
+    # 🆕 v1.6 (Apr 22, 2026): normalize new BUY-related fields BEFORE any
+    # decision validators run. The WAIT→BUY backend override (deleted in
+    # v1.6) used to live here — it created BUYs that bypassed the v1.6
+    # quality-of-reasoning and structural-evidence requirements.
+    _v16_normalize_buy_fields(data)
+
+    if data['decision'] == 'BUY':
+        v16_ok, v16_reason = _v16_check_buy(data)
+        if not v16_ok:
+            logger.warning(
+                f"V16_VALIDATOR_BLOCK: BUY → demoted | reason={v16_reason} | "
+                f"Q={tq['score']} T={et['score']} conf={data['confidence']} | "
+                f"setup={data.get('setup_type')} phase={data.get('lifecycle_phase')} "
+                f"confluence={data.get('confluence_signals')} "
+                f"entry={data.get('entry_price')} stop={data.get('stop_price')}"
             )
-            data['decision'] = 'BUY'
-            data['_override_reason'] = 'WAIT_UPGRADED_SCORES_QUALIFY'
-            if not data.get('position_size'):
-                if tq['score'] >= 75 and et['score'] >= 75:
-                    data['position_size'] = 'FULL'
-                elif tq['score'] >= 55 and et['score'] >= 55:
-                    data['position_size'] = 'HALF'
-                else:
-                    data['position_size'] = 'QUARTER'
+            _v16_coerce_buy_to_wait(data, v16_reason)
 
     if data['decision'] == 'BUY':
         if tq['score'] < 55:
@@ -511,7 +734,7 @@ def evaluate_token(data_packet, previous_eval=None, trigger_info=None):
             if attempt > 1:
                 messages.append({
                     "role": "user",
-                    "content": "Your previous response was not valid JSON. Return ONLY the JSON object with all required fields: token_quality, entry_timing, decision, confidence, reasoning."
+                    "content": "Your previous response was not valid JSON. Return ONLY the JSON object with all required fields: token_quality, entry_timing, lifecycle_phase, decision, setup_type, confluence_signals, confidence, reasoning. For BUY decisions also include entry_price and stop_price."
                 })
 
             response = client.chat.completions.create(
