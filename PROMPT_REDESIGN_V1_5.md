@@ -1,4 +1,4 @@
-# Prompt Redesign v1.5: From "Forced Buyer" to "Justified Buyer"
+![image](image.png)# Prompt Redesign v1.5: From "Forced Buyer" to "Justified Buyer"
 
 **To:** Dominic (external trading expert)
 **From:** System engineer + operator
