@@ -311,6 +311,36 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
                         if raw_conviction:  # Only log if non-empty
                             logger.info(f"📊 [AI LEARNING] Saving conviction breakdown: {list(raw_conviction.keys())}")
                 
+                # 🆕 v1.6 (Apr 22, 2026): Extract per-setup classification fields
+                # for /admin/setup_performance. Falls back across super_ai_result
+                # and token_data so we don't lose data if upstream wraps the AI
+                # response inconsistently.
+                def _v16_get(field, default=None):
+                    if super_ai_result is not None and super_ai_result.get(field) is not None:
+                        return super_ai_result.get(field)
+                    return token_data.get(field, default)
+
+                v16_setup_type = _v16_get('setup_type')
+                v16_lifecycle_phase = _v16_get('lifecycle_phase')
+                v16_tp_mode = _v16_get('tp_mode')
+                v16_conviction = _v16_get('position_size') or _v16_get('conviction')
+                v16_entry_planned = _v16_get('entry_price')
+                v16_stop_planned = _v16_get('stop_price')
+                v16_confluence_raw = _v16_get('confluence_signals')
+                v16_confluence_json = None
+                if isinstance(v16_confluence_raw, list):
+                    try:
+                        import json as _json_v16
+                        v16_confluence_json = _json_v16.dumps(v16_confluence_raw)
+                    except Exception:
+                        v16_confluence_json = None
+                logger.info(
+                    f"📐 [V16 SETUP] type={v16_setup_type} phase={v16_lifecycle_phase} "
+                    f"tp_mode={v16_tp_mode} conviction={v16_conviction} "
+                    f"entry={v16_entry_planned} stop={v16_stop_planned} "
+                    f"confluence={v16_confluence_raw}"
+                )
+
                 # 🆕 Dec 8, 2025: Extract entry metrics for AI learning chain
                 # These are captured at entry time and passed through to ExitSignal → TokenPerformance
                 entry_liquidity = float(token_data.get('liquidity') or token_data.get('liquidity_usd') or 0.0)
@@ -356,7 +386,21 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
                     entry_tweet_count=entry_tweet_count,
                     entry_unique_users=entry_unique_users,
                     entry_volume_24h=entry_volume_24h,
-                    entry_age_hours=entry_age_hours
+                    entry_age_hours=entry_age_hours,
+                    # 🆕 v1.6 (Apr 22, 2026): per-setup classification fields
+                    setup_type=v16_setup_type,
+                    lifecycle_phase=v16_lifecycle_phase,
+                    confluence_signals=v16_confluence_json,
+                    tp_mode=v16_tp_mode,
+                    conviction=v16_conviction,
+                    setup_entry_price=(
+                        float(v16_entry_planned)
+                        if isinstance(v16_entry_planned, (int, float)) else None
+                    ),
+                    setup_stop_price=(
+                        float(v16_stop_planned)
+                        if isinstance(v16_stop_planned, (int, float)) else None
+                    ),
                 )
                 db.session.add(signal_record)
                 db.session.flush()  # Get signal_id before commit
@@ -1399,6 +1443,14 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                 entry_conviction = entry_signal.conviction_score or token_data.get('conviction_score', 0)
                 entry_confidence = entry_signal.ai_confidence or token_data.get('ai_confidence', 0.0)
                 signal_category = token_data.get('signal_category') or 'UNKNOWN'
+                # 🆕 v1.6 (Apr 22, 2026): pull setup classification + planned levels
+                v16_setup_type = getattr(entry_signal, 'setup_type', None)
+                v16_lifecycle_phase = getattr(entry_signal, 'lifecycle_phase', None)
+                v16_confluence_signals = getattr(entry_signal, 'confluence_signals', None)
+                v16_tp_mode = getattr(entry_signal, 'tp_mode', None)
+                v16_conviction = getattr(entry_signal, 'conviction', None)
+                v16_setup_entry_price = getattr(entry_signal, 'setup_entry_price', None)
+                v16_setup_stop_price = getattr(entry_signal, 'setup_stop_price', None)
                 # 🔥 FIX Dec 9, 2025: Get monitoring_session_id from entry_signal if not in token_data
                 if not monitoring_session_id:
                     monitoring_session_id = entry_signal.monitoring_session_id
@@ -1417,6 +1469,15 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                 entry_conviction = token_data.get('conviction_score', 0)
                 entry_confidence = token_data.get('ai_confidence', 0.0)
                 signal_category = token_data.get('signal_category', 'UNKNOWN')
+                # 🆕 v1.6: no SignalHistory → can't reconstruct setup data,
+                # leave nulls so this row is excluded from setup_performance.
+                v16_setup_type = None
+                v16_lifecycle_phase = None
+                v16_confluence_signals = None
+                v16_tp_mode = None
+                v16_conviction = None
+                v16_setup_entry_price = None
+                v16_setup_stop_price = None
                 logger.warning(f"⚠️ [ENTRY DATA FALLBACK] No SignalHistory found - using token_data (may have defaults)")
             
             if entry_mcap > 0:
@@ -1496,6 +1557,28 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                 else:
                     ignition_bucket = "<55 (weak)"
             
+            # 🆕 v1.6 (Apr 22, 2026): compute realized R-multiple when both
+            # planned entry and planned stop are present and the stop is below
+            # entry. R = (exit_price - entry) / (entry - stop). This is the
+            # signed PnL in units of "1R = single-trade risk", which is the
+            # native unit for per-setup performance comparison.
+            v16_realized_r = None
+            try:
+                _exit_px = float(token_data.get('price') or 0.0)
+                if (v16_setup_entry_price and v16_setup_stop_price
+                        and v16_setup_entry_price > v16_setup_stop_price
+                        and _exit_px > 0):
+                    risk_per_unit = v16_setup_entry_price - v16_setup_stop_price
+                    v16_realized_r = (_exit_px - v16_setup_entry_price) / risk_per_unit
+                    logger.info(
+                        f"📐 [V16 R-MULTIPLE] entry=${v16_setup_entry_price} "
+                        f"stop=${v16_setup_stop_price} exit=${_exit_px} "
+                        f"→ {v16_realized_r:+.2f}R"
+                    )
+            except (TypeError, ValueError, ZeroDivisionError) as _r_err:
+                logger.warning(f"⚠️ [V16 R-MULTIPLE] could not compute: {_r_err}")
+                v16_realized_r = None
+
             exit_record = ExitSignal(
                 token_address=token_address,
                 token_name=token_name,
@@ -1536,7 +1619,16 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                 structure_type=structure_type,
                 ignition_score=ignition_score,
                 ignition_bucket=ignition_bucket,
-                exit_reason_detail=exit_reason_detail[:200] if exit_reason_detail else None
+                exit_reason_detail=exit_reason_detail[:200] if exit_reason_detail else None,
+                # 🆕 v1.6 (Apr 22, 2026): per-setup performance tracking
+                setup_type=v16_setup_type,
+                lifecycle_phase=v16_lifecycle_phase,
+                confluence_signals=v16_confluence_signals,
+                tp_mode=v16_tp_mode,
+                conviction=v16_conviction,
+                setup_entry_price=v16_setup_entry_price,
+                setup_stop_price=v16_setup_stop_price,
+                realized_r=v16_realized_r,
             )
             db.session.add(exit_record)
             logger.error(f"🔥 [TRACE-1] ABOUT TO FLUSH ExitSignal for {token_name}")

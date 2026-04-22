@@ -329,6 +329,12 @@ else:
 class SimpleApp:
     def __call__(self, environ, start_response):
         # Simple WSGI application for gunicorn
+        path = environ.get('PATH_INFO', '/')
+
+        # 🆕 v1.6 (Apr 22, 2026): admin route — per-setup performance breakdown
+        if path == '/admin/setup_performance':
+            return _serve_setup_performance(environ, start_response)
+
         try:
             summary = signal_tracker.generate_performance_summary(days=7)
             bot_status = get_bot_status()
@@ -356,6 +362,134 @@ class SimpleApp:
             headers = [('Content-type', 'text/plain')]
             start_response(status, headers)
             return [f"Error: {e}".encode()]
+
+
+def _serve_setup_performance(environ, start_response):
+    """v1.6 admin page: aggregates ExitSignal rows by (setup_type,
+    lifecycle_phase) and shows sample count, win rate, average R, total R.
+
+    Win rate is computed against realized_r (positive = win). Total R sums
+    every recorded R-multiple, so partial TPs each contribute their own R
+    capture — high-quality setups will show large positive total_r.
+    """
+    try:
+        from app import app as flask_app, db
+        from models import ExitSignal
+        from sqlalchemy import func, case as sa_case
+
+        with flask_app.app_context():
+            q = (
+                db.session.query(
+                    ExitSignal.setup_type,
+                    ExitSignal.lifecycle_phase,
+                    func.count(ExitSignal.id).label('n'),
+                    func.sum(
+                        sa_case((ExitSignal.realized_r > 0, 1), else_=0)
+                    ).label('wins'),
+                    func.avg(ExitSignal.realized_r).label('avg_r'),
+                    func.sum(ExitSignal.realized_r).label('total_r'),
+                    func.min(ExitSignal.realized_r).label('worst_r'),
+                    func.max(ExitSignal.realized_r).label('best_r'),
+                )
+                .filter(ExitSignal.realized_r.isnot(None))
+                .filter(ExitSignal.setup_type.isnot(None))
+                .group_by(ExitSignal.setup_type, ExitSignal.lifecycle_phase)
+                .order_by(func.sum(ExitSignal.realized_r).desc())
+            )
+            rows = q.all()
+
+            total_signals = (
+                db.session.query(func.count(ExitSignal.id))
+                .filter(ExitSignal.setup_type.isnot(None))
+                .scalar()
+            ) or 0
+
+        def _r_color(r):
+            if r is None:
+                return '#a0aec0'
+            return '#48bb78' if r > 0 else ('#f56565' if r < 0 else '#a0aec0')
+
+        rows_html = []
+        for r in rows:
+            n = r.n or 0
+            wins = r.wins or 0
+            winrate = (wins / n * 100.0) if n else 0.0
+            avg_r = r.avg_r
+            total_r = r.total_r
+            best_r = r.best_r
+            worst_r = r.worst_r
+            rows_html.append(
+                f"<tr>"
+                f"<td>{r.setup_type}</td>"
+                f"<td>{r.lifecycle_phase or '—'}</td>"
+                f"<td style='text-align:right'>{n}</td>"
+                f"<td style='text-align:right'>{winrate:.1f}%</td>"
+                f"<td style='text-align:right;color:{_r_color(avg_r)}'>"
+                f"{(avg_r if avg_r is not None else 0):+.2f}R</td>"
+                f"<td style='text-align:right;color:{_r_color(total_r)}'>"
+                f"{(total_r if total_r is not None else 0):+.2f}R</td>"
+                f"<td style='text-align:right;color:#48bb78'>"
+                f"{(best_r if best_r is not None else 0):+.2f}R</td>"
+                f"<td style='text-align:right;color:#f56565'>"
+                f"{(worst_r if worst_r is not None else 0):+.2f}R</td>"
+                f"</tr>"
+            )
+
+        if not rows_html:
+            rows_html.append(
+                "<tr><td colspan='8' style='text-align:center;padding:20px;"
+                "color:#a0aec0'>No v1.6-tagged exits recorded yet. Once "
+                "positions close on signals from the v1.6 prompt, this table "
+                "will populate.</td></tr>"
+            )
+
+        html = f"""<!DOCTYPE html>
+<html><head><title>v1.6 Setup Performance</title>
+<meta http-equiv="refresh" content="60">
+<style>
+body {{ font-family: -apple-system, Segoe UI, Arial, sans-serif;
+       margin: 30px; background: #0f1419; color: #e6e6e6; }}
+h1 {{ color: #00d4ff; margin-bottom: 4px; }}
+.sub {{ color: #a0aec0; margin-bottom: 20px; font-size: 13px; }}
+table {{ width: 100%; border-collapse: collapse; background: #1a1f2e;
+         border-radius: 8px; overflow: hidden; }}
+th, td {{ padding: 10px 14px; border-bottom: 1px solid #2d3748;
+          font-size: 14px; }}
+th {{ background: #2d3748; color: #00d4ff; text-align: left;
+      font-weight: 600; }}
+tr:hover td {{ background: #232936; }}
+.note {{ color: #718096; font-size: 12px; margin-top: 16px; }}
+</style></head><body>
+<h1>v1.6 Setup Performance</h1>
+<div class="sub">Realized R-multiples grouped by setup &times; lifecycle phase.
+Total v1.6-tagged exits: <b>{total_signals}</b>. Auto-refreshes every 60s.</div>
+<table>
+  <thead><tr>
+    <th>Setup</th><th>Phase</th><th>N</th><th>Win&nbsp;%</th>
+    <th>Avg&nbsp;R</th><th>Total&nbsp;R</th><th>Best&nbsp;R</th><th>Worst&nbsp;R</th>
+  </tr></thead>
+  <tbody>{''.join(rows_html)}</tbody>
+</table>
+<div class="note">
+  Sorted by Total R descending. R = (exit_price &minus; planned_entry) /
+  (planned_entry &minus; planned_stop). Each ExitSignal row contributes its
+  own R-capture, so partial TPs each count.
+</div>
+</body></html>"""
+
+        body = html.encode('utf-8')
+        start_response('200 OK', [
+            ('Content-type', 'text/html; charset=utf-8'),
+            ('Content-length', str(len(body))),
+        ])
+        return [body]
+    except Exception as e:
+        traceback.print_exc()
+        body = f"setup_performance error: {e}".encode('utf-8')
+        start_response('500 Internal Server Error',
+                       [('Content-type', 'text/plain'),
+                        ('Content-length', str(len(body)))])
+        return [body]
 
 app = SimpleApp()
 

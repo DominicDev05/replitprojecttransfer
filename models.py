@@ -194,7 +194,19 @@ class ExitSignal(db.Model):
     
     # Performance category
     outcome_category = db.Column(db.String(20))  # WIN, LOSS, BREAKEVEN
-    
+
+    # 🆕 v1.6 (Apr 22, 2026): per-setup performance tracking. Denormalized
+    # from the BUY's SignalHistory row so /admin/setup_performance can group
+    # without a join.
+    setup_type = db.Column(db.String(50), index=True)
+    lifecycle_phase = db.Column(db.String(30), index=True)
+    confluence_signals = db.Column(db.Text)  # JSON list of C1..C9 codes
+    tp_mode = db.Column(db.String(20))       # SCALP / SWING / RUNNER
+    conviction = db.Column(db.String(20))    # FULL / HALF / QUARTER
+    setup_entry_price = db.Column(db.Float)  # AI-proposed entry at BUY time
+    setup_stop_price = db.Column(db.Float)   # AI-proposed stop at BUY time
+    realized_r = db.Column(db.Float)         # (exit - entry) / (entry - stop)
+
     # 🔥 Jan 17, 2026: Trade Outcome Aggregation Fields (Expert recommendation)
     # These fields enable analysis by ignition bucket, mode, and structure type
     stop_mode = db.Column(db.String(20))  # MODE_A_HARD, MODE_B_SOFT, MODE_C_TRAILING
@@ -504,6 +516,16 @@ class SignalHistory(db.Model):
     
     # 🆕 Exit confluence data (Dec 29, 2025) - JSON data for confluence exit scoring
     exit_confluence_data = db.Column(db.Text)  # JSON: confluence exit scorer results
+
+    # 🆕 v1.6 (Apr 22, 2026): per-setup signal classification captured at BUY.
+    # Mirrored on the close into ExitSignal for /admin/setup_performance.
+    setup_type = db.Column(db.String(50), index=True)
+    lifecycle_phase = db.Column(db.String(30), index=True)
+    confluence_signals = db.Column(db.Text)   # JSON list of C1..C9 codes
+    tp_mode = db.Column(db.String(20))        # SCALP / SWING / RUNNER
+    conviction = db.Column(db.String(20))     # FULL / HALF / QUARTER
+    setup_entry_price = db.Column(db.Float)   # AI-proposed entry price
+    setup_stop_price = db.Column(db.Float)    # AI-proposed stop price
     
     # Indexes and constraints for fast lookups and duplicate prevention
     __table_args__ = (

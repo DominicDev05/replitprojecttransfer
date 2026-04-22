@@ -1,4 +1,4 @@
-# Prompt Redesign v1.6 — Final Edition
+s# Prompt Redesign v1.6 — Final Edition
 
 **To:** Dominic (external trading expert)
 **From:** System engineer + operator
