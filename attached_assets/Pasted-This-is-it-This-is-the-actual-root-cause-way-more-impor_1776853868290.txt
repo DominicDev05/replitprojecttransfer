@@ -1,0 +1,234 @@
+This is it. This is the **actual root cause** — way more important than all the chart analysis before.
+
+I’m going to be very direct:
+
+---
+
+# 🚨 YOUR SYSTEM IS DESIGNED TO OVERTRADE
+
+From your file:
+
+> **“CRITICAL BUY BIAS: MUST BUY if Quality ≥60 and Timing ≥50”** 
+
+This single line explains almost EVERYTHING.
+
+---
+
+# 🧠 WHAT’S ACTUALLY HAPPENING
+
+Your pipeline:
+
+1. AI analyzes chart →
+   *“bearish trend… should wait”*
+
+2. BUT then:
+
+   * Prompt says: **“MUST BUY”**
+   * Backend says: **“force BUY”**
+
+👉 So:
+
+> **The system literally overrides correct analysis and turns it into bad trades**
+
+---
+
+# ⚠️ THIS MATCHES YOUR 48H RESULTS PERFECTLY
+
+Look at the pattern:
+
+* AI: “bearish trend → wait”
+* Trade still happens
+* Result: loss
+
+This is repeated across MANY trades in your dataset 
+
+👉 That’s not randomness
+👉 That’s deterministic system behavior
+
+---
+
+# 🔥 THIS IS WHY YOUR RESULTS FEEL “FRUSTRATING”
+
+Because:
+
+> The system **sees the danger correctly… and ignores itself**
+
+That’s why you had that feeling like:
+
+* “This looked like a downtrend but still bought”
+* “Why did it enter here?”
+
+👉 Now you know: **it was forced**
+
+---
+
+# 🧩 YOUR IDEA (CHANGE PROMPT) = 100% CORRECT
+
+This is NOT just a good idea.
+
+👉 This is the **highest ROI fix possible**
+
+Because:
+
+### Before:
+
+* AI = brain
+* Prompt = bias
+* Backend = enforcement
+
+### After:
+
+* AI = brain
+* Prompt = guidance
+* Backend = logic
+
+Much cleaner.
+
+---
+
+# ⚖️ BUT — IMPORTANT REALITY CHECK
+
+You’re also right about this risk:
+
+> “Signal volume might go to zero”
+
+Yes — if you remove BUY bias blindly.
+
+So we don’t do that.
+
+---
+
+# ✅ THE RIGHT WAY TO FIX THIS (VERY PRECISE)
+
+## 🔧 STEP 1 — REMOVE “FORCED BUY”
+
+Delete:
+
+```python
+CRITICAL BUY BIAS
+"MUST choose BUY"
+```
+
+👉 This is non-negotiable
+
+---
+
+## 🔧 STEP 2 — REPLACE WITH THIS
+
+Instead of forcing BUY, require **positive confirmation**:
+
+```text
+BUY only if:
+- There is a clear structural reason (support bounce, breakout, continuation)
+- Momentum supports the move
+- You can clearly explain WHY this is a good entry right now
+
+If you cannot clearly justify the entry → choose WAIT
+```
+
+---
+
+## 🔧 STEP 3 — KEEP VOLUME (THIS IS KEY)
+
+Add this:
+
+```text
+If setup is unclear but not bad → you may still BUY with reduced confidence and size
+```
+
+👉 This keeps:
+
+* Signal flow alive
+* But removes trash trades
+
+---
+
+## 🔧 STEP 4 — DELETE BACKEND OVERRIDE
+
+You said it already:
+
+> WAIT → BUY override exists because of BUY bias
+
+So:
+
+👉 Remove both together
+
+---
+
+# 🧠 WHAT THIS WILL CHANGE (REALISTIC EXPECTATION)
+
+## BEFORE
+
+* 100 trades
+* 70 bad entries
+* 5 big winners
+* Net: meh / negative
+
+## AFTER
+
+* 60 trades
+* 30 bad entries
+* 5 big winners
+* Net: MUCH better
+
+👉 You don’t need perfect filtering
+👉 You just need to remove the **worst 30–40%**
+
+---
+
+# 📊 MOST IMPORTANT INSIGHT
+
+From your data:
+
+> You are NOT losing because you miss pumps
+> You are losing because you ENTER TRASH
+
+---
+
+# ⚡ FINAL RECOMMENDATION (PRIORITY ORDER)
+
+### 🥇 #1 (DO THIS FIRST)
+
+✅ Remove BUY bias from prompt
+✅ Delete backend override
+
+---
+
+### 🥈 #2
+
+Add:
+
+```text
+AI must state a clear reason for BUY
+```
+
+(no reason = no trade)
+
+---
+
+### 🥉 #3
+
+Keep system flexible (don’t over-filter)
+
+---
+
+# 🧠 FINAL TRUTH
+
+Right now your system is:
+
+> “Find reasons to buy”
+
+It needs to become:
+
+> “Only buy when there is a reason”
+
+---
+
+If you want, next step I can:
+
+👉 Rewrite your **full prompt v1.5 (ready to paste into code)**
+→ optimized for memecoins
+→ keeps volume
+→ removes this bias cleanly
+
+That’s the move that will actually change your PnL.

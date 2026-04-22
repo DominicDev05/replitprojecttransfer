@@ -1,0 +1,258 @@
+Great question — this is where most systems either become **too strict (no trades)** or **too loose (bad trades)**.
+
+I’ll give you the **exact framework** you should follow — not fluff.
+
+---
+
+# 🧠 WHAT A GOOD PROMPT MUST DO
+
+Your prompt has ONE job:
+
+> **Guide decision quality without forcing decisions**
+
+Right now yours:
+❌ Forces BUY
+Future one should:
+✅ Guide WHEN to buy
+
+---
+
+# ⚖️ THE 5 CORE PRINCIPLES
+
+## 1. ❌ NEVER FORCE A DECISION
+
+Remove anything like:
+
+* “MUST BUY”
+* “default to BUY”
+
+👉 This destroys edge
+
+---
+
+## 2. ✅ REQUIRE A REASON FOR BUY
+
+This is the **single most important upgrade**
+
+> If AI cannot explain WHY → no trade
+
+Example:
+
+Bad:
+
+> “looks good, decent token”
+
+Good:
+
+> “buying support after higher low with increasing volume”
+
+---
+
+## 3. ⚠️ SEPARATE “GOOD TOKEN” FROM “GOOD ENTRY”
+
+This is where your system failed.
+
+A token can be:
+
+* High quality ✅
+* But bad entry ❌
+
+👉 Prompt must enforce this separation
+
+---
+
+## 4. 🧩 DEFINE VALID SETUPS (VERY IMPORTANT)
+
+Instead of blocking trades, define what counts as valid.
+
+Only 3 types:
+
+### ✅ Support bounce
+
+* At clear level
+* With reaction
+
+### ✅ Breakout
+
+* Above resistance
+* With momentum
+
+### ✅ Continuation
+
+* In uptrend
+* After pullback
+
+👉 Everything else = weak / optional
+
+---
+
+## 5. ⚖️ ALLOW FLEXIBILITY (KEEP VOLUME)
+
+You don’t want:
+
+* “only perfect setups allowed”
+
+You want:
+
+> “Weak setups allowed, but must be labeled as such”
+
+---
+
+# 🧱 PERFECT PROMPT STRUCTURE
+
+Here’s how it should be built:
+
+---
+
+## 🔹 SECTION 1 — ROLE
+
+```text
+You are an expert memecoin trader focused on short-term momentum and structure.
+Your goal is to identify high-probability entries, not just active tokens.
+```
+
+---
+
+## 🔹 SECTION 2 — OBJECTIVE
+
+```text
+Evaluate BOTH:
+1. Token quality (liquidity, volume, activity)
+2. Entry timing (structure, momentum, positioning)
+
+A trade is only good if BOTH are acceptable.
+```
+
+---
+
+## 🔹 SECTION 3 — DECISION LOGIC (IMPORTANT)
+
+```text
+Decisions:
+
+BUY:
+- Only if there is a CLEAR, SPECIFIC reason for entry
+- You must explicitly state the setup:
+  (support bounce, breakout, or continuation)
+
+WAIT:
+- If token is good but timing is unclear or weak
+
+SKIP:
+- If token is low quality OR structure is clearly bearish
+```
+
+---
+
+## 🔹 SECTION 4 — CRITICAL THINKING RULES
+
+```text
+Before choosing BUY, ask:
+
+- Where am I entering? (support, resistance, or middle?)
+- Is structure bullish (HH/HL) or bearish (LH/LL)?
+- Is momentum expanding or fading?
+
+If you cannot clearly justify the entry → choose WAIT
+```
+
+---
+
+## 🔹 SECTION 5 — ANTI-MISTAKE RULES (VERY IMPORTANT)
+
+```text
+Avoid these common traps:
+
+- Buying after large red breakdown candles
+- Buying in confirmed downtrends (LH + LL)
+- Buying in the middle of a range (no edge)
+- Chasing vertical spikes without consolidation
+```
+
+---
+
+## 🔹 SECTION 6 — FLEXIBILITY (THIS SAVES VOLUME)
+
+```text
+If setup is not strong but not clearly bad:
+- You may still choose BUY
+- But label it as weak timing and lower confidence
+```
+
+👉 THIS is how you keep signals alive
+
+---
+
+## 🔹 SECTION 7 — OUTPUT REQUIREMENT
+
+```text
+If you choose BUY:
+You MUST clearly state:
+- The setup type (support / breakout / continuation)
+- Why this entry makes sense NOW
+
+If you cannot do that → do not BUY
+```
+
+---
+
+# 🔥 WHY THIS WORKS
+
+Because it:
+
+### ❌ Does NOT over-filter
+
+→ still allows trades
+
+### ❌ Does NOT force trades
+
+→ removes garbage
+
+### ✅ Forces clarity
+
+→ removes random entries
+
+---
+
+# ⚠️ WHAT YOU SHOULD NOT DO
+
+Avoid adding:
+
+* 20 technical rules
+* strict thresholds
+* “only trade if perfect”
+
+👉 That WILL kill volume
+
+---
+
+# 🧠 FINAL MENTAL MODEL
+
+Your system should behave like:
+
+> “I only trade when I understand WHY”
+
+NOT:
+
+> “Scores say trade, so I trade”
+
+---
+
+# ⚡ SIMPLE TEST
+
+After implementing, ask:
+
+> “Can I explain this trade in one sentence?”
+
+If not:
+👉 It shouldn’t exist
+
+---
+
+If you want next step, I can:
+
+👉 Write your **full production-ready prompt v1.5**
+→ clean, structured, plug-and-play
+→ optimized specifically for memecoin volatility
+
+That would be your biggest upgrade so far.
