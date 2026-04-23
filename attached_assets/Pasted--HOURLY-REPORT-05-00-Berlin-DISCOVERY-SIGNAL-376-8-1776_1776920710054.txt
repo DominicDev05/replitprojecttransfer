@@ -1,0 +1,140 @@
+📊 HOURLY REPORT
+⏰ 05:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+376 → 88 → 25 → 6 AI → 0 signals
+Security pass: 25/88 (28%) | AI→Signal: 0/6 (0%)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  16 (10 re-evals)
+  BUY: 0 | WAIT: 16 | SKIP: 0
+Avg scores:   Q=66 T=49 Conf=46
+Avg latency:  8203ms | Cost: $0.0227
+  WAIT resolved: →SKIP: 5 | Expired: 1 | Invalid: 3
+
+Recent decisions:
+  🟡 boobcoin [RE] Q=67 T=55 — WAIT: token quality is decent (B) but no clean setup — price
+  🟡 boobcoin Q=76 T=55 — WAIT: token quality is decent (B) but no clean setup — price
+  🟡 boobcoin [RE] Q=66 T=50 — WAIT: token quality decent (B) but no clean setup — price at
+  🟡 boobcoin [RE] Q=68 T=55 — WAIT: token quality decent (B) but no clean setup — price at
+  🟡 420 [RE] Q=67 T=50 — WAIT: price at $0.0004217 is near resistance (2.03% below re
+  🟡 420 [RE] Q=67 T=55 — WAIT: token quality is decent (B) but no clean setup — price
+  🟡 boobcoin Q=68 T=50 — WAIT: token quality decent (B) but no clean setup — price at
+  🟡 420 Q=62 T=50 — WAIT: token quality is decent (B) but no clean setup — price
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+🎯 Defer accuracy (24h, 3 resolved): ✅ 33% correct | ❌ 67% false positive | ❓ 0% unclear ⚠️
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 06:00
+📊 HOURLY REPORT
+⏰ 06:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+364 → 75 → 21 → 7 AI → 0 signals
+Security pass: 21/75 (28%) | AI→Signal: 0/7 (0%)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  16 (9 re-evals)
+  BUY: 0 | WAIT: 14 | SKIP: 2
+Avg scores:   Q=67 T=56 Conf=51
+Avg latency:  12228ms | Cost: $0.0226
+  WAIT resolved: →SKIP: 3 | Expired: 1
+
+Recent decisions:
+  🟡 boobcoin Q=67 T=50 — WAIT: price at $0.0003534 is near resistance at $0.0003548 w
+  🔴 boobcoin [RE] Q=0 T=0 — AI parse failure: WAIT_WITHOUT_TRIGGERS
+  🟡 SOCK Q=74 T=71 — WAIT: token quality is decent (B) but no clean setup — price
+  🟡 boobcoin [RE] Q=67 T=50 — WAIT: price at $0.0003201 is near resistance (1.19% below re
+  🔴 SOCK [RE] Q=62 T=68 — BUY: CONTINUATION at $0.0001562 — confirmed uptrend with hig
+  🟡 SOCK Q=77 T=68 — WAIT: token quality decent (B) but no clean setup — price at
+  🟡 boobcoin Q=62 T=50 — WAIT: token quality decent (B) but no clean setup — price at
+  🟡 boobcoin [RE] Q=64 T=50 — WAIT: price at $0.0002910 is near resistance at $0.0002979 w
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES (4h tracker, last hour)
+
+Win Rate: N/A — no signals resolved in last hour
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+🎯 Defer accuracy (24h, 3 resolved): ✅ 33% correct | ❌ 67% false positive | ❓ 0% unclear ⚠️
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 07:00
+📊 HOURLY REPORT
+⏰ 07:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 DISCOVERY → SIGNAL
+
+203 → 76 → 24 → 5 AI → 0 signals
+Security pass: 24/76 (31%) | AI→Signal: 0/5 (0%)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 AI AGENT (gpt-4o-mini)
+
+Evaluations:  7 (2 re-evals)
+  BUY: 0 | WAIT: 6 | SKIP: 1
+Avg scores:   Q=68 T=49 Conf=40
+Avg latency:  12682ms | Cost: $0.0098
+  WAIT resolved: →SKIP: 1 | Expired: 2 | Invalid: 2
+
+Recent decisions:
+  🟡 SOCK Q=66 T=50 — WAIT: token quality decent (B) but no clean setup — price at
+  🟡 CHAD Q=63 T=35 — WAIT: token quality decent (B) but no clean setup — price at
+  🔴 CHAD Q=0 T=0 — AI parse failure: WAIT_WITHOUT_TRIGGERS
+  🟡 SOCK Q=77 T=60 — WAIT: token quality decent (B) but no clean setup — price at
+  🟡 boobcoin Q=68 T=50 — WAIT: token quality decent (B) but no clean setup — price at
+  🟡 boobcoin [RE] Q=66 T=50 — WAIT: price at $0.0003636 is near resistance at $0.0003636 w
+  🟡 boobcoin [RE] Q=68 T=50 — WAIT: price at $0.0003636 is near resistance at $0.0003636 w
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 SIGNAL OUTCOMES — N/A (error)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ACCURACY (24h)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ NEXT: 08:00
