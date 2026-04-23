@@ -785,9 +785,31 @@ class DeferAuditLogger:
 
         return None
 
+    # ── T5 (Apr 23 2026): mode-aware shadow ladders ───────────────────────
+    # Defers happen BEFORE the AI sees the token, so DeferAuditLog has no
+    # AI tp_mode. We pick a ladder using setup_quality_score as a proxy:
+    #   <50  → SCALP   (tight TPs, fast SL — assume bad setup)
+    #   50-69 → SWING  (current/legacy ladder)
+    #   ≥70  → RUNNER  (wider TPs, looser trail — assume good setup)
+    # Each ladder defines: tp1_pct, tp1_size, tp2_pct, tp2_size, sl_pct,
+    # trail_drawdown_pct (after final TP).
+    _SHADOW_LADDERS = {
+        'SCALP':  {'tp1_pct': 10, 'tp1_size': 0.40, 'tp2_pct': 25,  'tp2_size': 0.35, 'sl_pct': -8,  'trail_pct': 6},
+        'SWING':  {'tp1_pct': 20, 'tp1_size': 0.30, 'tp2_pct': 55,  'tp2_size': 0.25, 'sl_pct': -15, 'trail_pct': 10},
+        'RUNNER': {'tp1_pct': 30, 'tp1_size': 0.25, 'tp2_pct': 100, 'tp2_size': 0.20, 'sl_pct': -15, 'trail_pct': 15},
+    }
+
+    def _shadow_mode_for(self, record) -> str:
+        q = record.setup_quality_score or 0
+        if q >= 70:
+            return 'RUNNER'
+        if q < 50:
+            return 'SCALP'
+        return 'SWING'
+
     def _compute_verdict(self, record) -> None:
         """
-        Apply simplified MODE B simulation over all tracked prices.
+        Apply mode-aware MODE B simulation over all tracked prices.
         Sets simulated_max_roi, simulated_exit_roi, verdict, root_causes_json,
         and verdict_detail on the record object (caller commits).
         """
@@ -804,7 +826,10 @@ class DeferAuditLogger:
         max_roi = max(rois)
         min_roi = min(rois)
 
-        # Simulate MODE B exit walk-through
+        mode    = self._shadow_mode_for(record)
+        ladder  = self._SHADOW_LADDERS[mode]
+
+        # Simulate MODE B exit walk-through using mode-specific ladder
         position   = 1.0
         exit_roi   = 0.0
         tp1_hit    = False
@@ -814,20 +839,20 @@ class DeferAuditLogger:
             if position <= 0:
                 break
 
-            # TP1: sell 30% at +20%
-            if not tp1_hit and roi >= 20:
+            # TP1
+            if not tp1_hit and roi >= ladder['tp1_pct']:
                 tp1_hit  = True
-                exit_roi += 0.30 * roi
-                position -= 0.30
+                exit_roi += ladder['tp1_size'] * roi
+                position -= ladder['tp1_size']
 
-            # TP2: sell 25% at +55%
-            if tp1_hit and not tp2_hit and roi >= 55:
+            # TP2
+            if tp1_hit and not tp2_hit and roi >= ladder['tp2_pct']:
                 tp2_hit  = True
-                exit_roi += 0.25 * roi
-                position -= 0.25
+                exit_roi += ladder['tp2_size'] * roi
+                position -= ladder['tp2_size']
 
-            # SL: -15% if TP1 never hit
-            if not tp1_hit and roi <= -15:
+            # SL if TP1 never hit
+            if not tp1_hit and roi <= ladder['sl_pct']:
                 exit_roi += position * roi
                 position  = 0
                 break
@@ -838,10 +863,10 @@ class DeferAuditLogger:
                 position  = 0
                 break
 
-            # Trailing -10% from peak after TP2
+            # Trailing drawdown from peak after TP2 (mode-specific)
             if tp2_hit:
                 peak = max(rois[:i + 1])
-                if roi <= peak - 10:
+                if roi <= peak - ladder['trail_pct']:
                     exit_roi += position * roi
                     position  = 0
                     break
@@ -1370,7 +1395,7 @@ class DeferAuditLogger:
         """
         Returns a one-line summary for the Berlin hourly report.
         Example:
-          🎯 Defer accuracy (24h, 12 resolved): ✅ 75% correct | ❌ 17% false positive | ❓ 8% unclear
+          🎯 Defer shadow-trade accuracy (last 4h hold, 12 resolved): ✅ 75% correct | ❌ 17% false positive | ❓ 8% unclear
         Returns empty string if no resolved records or on error.
         """
         try:
@@ -1397,7 +1422,7 @@ class DeferAuditLogger:
 
             flag = " ⚠️" if m_pct > 25 else ""
             return (
-                f"🎯 Defer accuracy (24h, {total} resolved): "
+                f"🎯 Defer shadow-trade accuracy (4h hold, {total} resolved): "
                 f"✅ {c_pct:.0f}% correct | "
                 f"❌ {m_pct:.0f}% false positive | "
                 f"❓ {u_pct:.0f}% unclear{flag}"

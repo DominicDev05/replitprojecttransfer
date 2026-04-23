@@ -108,13 +108,16 @@ _V16_PHASE_ELIGIBLE_SETUPS = {
 # Structural terms that satisfy the "STRUCTURAL" reasoning criterion (PART 6).
 # Multi-word phrases stay as plain substrings; single words use word boundaries
 # below to avoid false positives like "channel" matching "hl".
+# Apr 23, 2026: expanded vocab to include trend/momentum/bullish/bearish so
+# legit BUYs like "CONTINUATION at $X — confirmed uptrend" pass the validator.
 _V16_STRUCTURAL_PHRASES = (
     'swing high', 'swing low', 'higher high', 'higher low',
     'lower high', 'lower low',
 )
 _V16_STRUCTURAL_WORD_RE = _v16_re.compile(
     r'\b(support|resistance|breakout|reaction|pullback|consolidation|'
-    r'range|reclaim|continuation|hh|hl|lh|ll)\b',
+    r'range|reclaim|continuation|hh|hl|lh|ll|'
+    r'uptrend|downtrend|trend|bullish|bearish|momentum|reversal)\b',
     _v16_re.IGNORECASE,
 )
 
@@ -122,8 +125,14 @@ _V16_STRUCTURAL_WORD_RE = _v16_re.compile(
 # - "1.5x", "2x" volume multiples
 # - "+15%", "12%" percentage moves
 # - "3 candles", "5 candles" candle counts
+# Apr 23, 2026: also accept qualitative evidence terms (high volume,
+# strong volume, growing holders, expanding liquidity) since the model
+# often describes evidence without a numeric multiplier.
 _V16_EVIDENCE_RE = _v16_re.compile(
-    r'(\d+(?:\.\d+)?\s*x\b|\d+(?:\.\d+)?\s*%|\d+\s*candle|\d+\s*holder|\bvolume\s*\d)',
+    r'(\d+(?:\.\d+)?\s*x\b|\d+(?:\.\d+)?\s*%|\d+\s*candle|\d+\s*holder|'
+    r'\bvolume\s*\d|'
+    r'\b(?:high|strong|expanding|growing|spiking|surging|elevated)[-\s]+'
+    r'(?:volume|liquidity|holders?|buys?|interest|mcap|market\s*cap))',
     _v16_re.IGNORECASE,
 )
 
@@ -162,6 +171,22 @@ def _v16_reason_has_banned_phrase(reasoning):
         return False
     low = reasoning.lower()
     return any(phrase in low for phrase in BANNED_REASONING_PHRASES)
+
+
+def _tag_override_reasoning(data, override_tag):
+    """Prepend an [OVERRIDE: TAG] marker to reasoning so the override reason
+    surfaces in downstream consumers (hourly report, AIDecision DB row).
+    Apr 23, 2026: added so we can see WHICH validator killed each BUY without
+    grepping logs."""
+    try:
+        orig = (data.get('reasoning') or '').strip()
+        new_dec = data.get('decision', '?')
+        old_dec = data.get('original_decision') or 'BUY'
+        prefix = f"[{old_dec}→{new_dec}: {override_tag}] "
+        if not orig.startswith('[') or override_tag not in orig:
+            data['reasoning'] = prefix + orig
+    except Exception:
+        pass
 
 
 def _v16_normalize_buy_fields(data):
@@ -241,10 +266,18 @@ def _v16_check_buy(data):
     if _v16_reason_has_banned_phrase(reasoning):
         return False, 'BANNED_PHRASE_IN_BUY_REASONING'
 
-    # 3. Reasoning must be specific + structural + evidence-based (PART 6)
-    if not (_v16_reason_is_specific(reasoning)
-            and _v16_reason_is_structural(reasoning)
-            and _v16_reason_has_evidence(reasoning)):
+    # 3. Reasoning must satisfy at least 2 of 3 quality sub-checks (PART 6).
+    # Apr 23, 2026: relaxed from ALL-3 to 2-of-3. The 3-of-3 rule was killing
+    # legitimate BUYs (e.g. SOCK CONTINUATION at $X with high volume) where
+    # the reasoning had a price + structural term but lacked a numeric
+    # evidence multiplier. 2-of-3 keeps the discipline while allowing real
+    # signals through.
+    _reason_checks = [
+        _v16_reason_is_specific(reasoning),
+        _v16_reason_is_structural(reasoning),
+        _v16_reason_has_evidence(reasoning),
+    ]
+    if sum(1 for ok in _reason_checks if ok) < 2:
         return False, 'REASONING_NOT_SPECIFIC'
 
     # 4. Lifecycle phase must be present
@@ -302,6 +335,7 @@ def _v16_coerce_buy_to_wait(data, reason):
         # Cannot synthesize — fall through to SKIP so the response stays
         # well-formed for downstream consumers.
         data['decision'] = 'SKIP'
+        _tag_override_reasoning(data, reason)
         return
 
     data['decision'] = 'WAIT'
@@ -314,6 +348,7 @@ def _v16_coerce_buy_to_wait(data, reason):
     }])
     data['watch_details']['invalidation_price'] = invalidation
     data['watch_details'].setdefault('max_wait_min', 20)
+    _tag_override_reasoning(data, reason)
 
 
 def _parse_and_validate(response_text, mode_signals=None):
@@ -424,18 +459,21 @@ def _parse_and_validate(response_text, mode_signals=None):
             _v16_coerce_buy_to_wait(data, v16_reason)
 
     if data['decision'] == 'BUY':
+        _val_override = None
         if tq['score'] < 55:
             logger.warning(f"VALIDATION_OVERRIDE: AI said BUY but quality={tq['score']} < 55 | timing={et['score']} conf={data['confidence']} → SKIP")
-            data['decision'] = 'SKIP'
-            data['_override_reason'] = 'QUALITY_BELOW_55'
+            _val_override = 'QUALITY_BELOW_55'
         elif et['score'] < 50:
             logger.warning(f"VALIDATION_OVERRIDE: AI said BUY but timing={et['score']} < 50 | quality={tq['score']} conf={data['confidence']} → SKIP")
-            data['decision'] = 'SKIP'
-            data['_override_reason'] = 'TIMING_BELOW_50'
+            _val_override = 'TIMING_BELOW_50'
         elif data['confidence'] < 50:
             logger.warning(f"VALIDATION_OVERRIDE: AI said BUY but confidence={data['confidence']} < 50 | quality={tq['score']} timing={et['score']} → SKIP")
+            _val_override = 'CONFIDENCE_BELOW_50'
+        if _val_override:
+            data['original_decision'] = 'BUY'
             data['decision'] = 'SKIP'
-            data['_override_reason'] = 'CONFIDENCE_BELOW_50'
+            data['_override_reason'] = _val_override
+            _tag_override_reasoning(data, _val_override)
 
     if data['decision'] == 'BUY' and not data.get('position_size'):
         data['position_size'] = 'QUARTER'
@@ -603,8 +641,58 @@ def _parse_and_validate(response_text, mode_signals=None):
                         })
                 data['watch_details'] = wd
 
+        # ── T1 (Apr 23 2026): WAIT_WITHOUT_TRIGGERS salvage ────────────────
+        # Previously we returned None here, dropping the eval entirely. Now
+        # we synthesize a default volume_expansion trigger so the WAIT joins
+        # the wait queue and gets a chance to upgrade to BUY on real signal.
         if not wd or not wd.get('triggers'):
-            return None, "WAIT_WITHOUT_TRIGGERS"
+            reasoning_text = data.get('reasoning') or ''
+            current_price = data.get('current_price') or data.get('entry_price')
+            try:
+                current_price = float(current_price) if current_price else None
+            except (TypeError, ValueError):
+                current_price = None
+
+            price_match = _V16_PRICE_RE.search(reasoning_text)
+            extracted_price = None
+            if price_match:
+                try:
+                    extracted_price = float(price_match.group(1).lstrip('$'))
+                except (TypeError, ValueError):
+                    extracted_price = None
+            trigger_price = extracted_price or current_price
+
+            low_reason = reasoning_text.lower()
+            if 'resistance' in low_reason or 'breakout' in low_reason:
+                synth_type = 'breakout_above'
+            elif 'support' in low_reason or 'pullback' in low_reason or 'reclaim' in low_reason:
+                synth_type = 'pullback_to'
+            else:
+                synth_type = 'volume_expansion'
+            if synth_type not in VALID_TRIGGER_TYPES:
+                synth_type = next(iter(VALID_TRIGGER_TYPES))
+
+            inv_price = wd.get('invalidation_price') if wd else None
+            if inv_price is None and current_price:
+                inv_price = current_price * 0.92
+            if inv_price is None:
+                # truly no price context — cannot salvage
+                return None, "WAIT_WITHOUT_TRIGGERS"
+
+            wd = wd or {}
+            wd['triggers'] = [{
+                'type': synth_type,
+                'price': trigger_price,
+                'volume_req': '1.5x average',
+            }]
+            wd['invalidation_price'] = inv_price
+            wd.setdefault('max_wait_min', 20)
+            data['watch_details'] = wd
+            data['_wait_salvaged'] = True
+            logger.warning(
+                f"WAIT_WITHOUT_TRIGGERS_SALVAGED: synth_type={synth_type} "
+                f"price={trigger_price} inv={inv_price}"
+            )
         for trigger in wd['triggers']:
             raw_type = trigger.get('type', trigger.get('trigger', ''))
             if raw_type not in VALID_TRIGGER_TYPES:

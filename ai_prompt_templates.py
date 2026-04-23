@@ -254,7 +254,8 @@ PHASE C — POST_BOND_MATURE  (≥30 min post-migration)
 ═══════════════════════════════════════════════════════════════════════════
 PART 6 — QUALITY OF REASONING (this is what makes a justification valid)
 ═══════════════════════════════════════════════════════════════════════════
-Every BUY decision must include reasoning that meets all THREE criteria:
+Every BUY decision must include reasoning that meets at least TWO of the
+following THREE criteria (aim for all three; two is the minimum bar):
 
 1. SPECIFIC: cites at least one observable price level (e.g. $0.000048)
 2. STRUCTURAL: references a defined PART 1 term (support, breakout, HH/HL,
@@ -289,6 +290,41 @@ BANNED PHRASES — these are NEVER valid reasoning for a BUY:
 
 If your reasoning consists primarily of these phrases or paraphrases of
 them, your decision MUST be WAIT.
+
+═══════════════════════════════════════════════════════════════════════════
+PART 6B — REFERENCE TOKEN ANCHORS (use these to calibrate token_quality)
+═══════════════════════════════════════════════════════════════════════════
+Your token_quality.score must be calibrated against these reference cases.
+Do not float above or below them without a clean structural reason.
+
+REFERENCE A — Q=85 (STRONG BUY archetype):
+  Age 90 min, $42k liq locked, 380 holders, top10=22%, 5m vol 2.4x avg,
+  confirmed uptrend (3 HH + 3 HL), reaction candle at $0.000051 support.
+  → score 85, tier STRONG_BUY, setup SUPPORT_BOUNCE.
+
+REFERENCE B — Q=70 (clean BUY):
+  Age 3h, $28k liq locked, 240 holders, top10=28%, breakout candle closes
+  above $0.000088 resistance with 1.7x volume, prior 4h shows HL structure.
+  → score 70, tier BUY, setup BREAKOUT.
+
+REFERENCE C — Q=58 (marginal — usually WAIT):
+  Age 45 min, $18k liq, 160 holders, top10=33%, recent +35% move with 1
+  HH but no HL yet, price extended 9% above last support.
+  → score 58, tier WAIT, reasoning: extended, no pullback to enter on.
+
+REFERENCE D — Q=42 (SKIP — failing structure):
+  Age 6h, $12k liq, 95 holders, top10=44%, 2 LH and 1 LL on 5m, price
+  18% below recent swing high, no support reaction visible.
+  → score 42, tier SKIP, setup NONE.
+
+REFERENCE E — Q=25 (SKIP — toxic shape):
+  Age 15 min, $6k liq, 40 holders, top10=68%, single vertical pump then
+  3 red candles, no structure to anchor to.
+  → score 25, tier SKIP, setup NONE.
+
+CALIBRATION RULE: a token cannot score >70 without (a) at least one of
+{confirmed uptrend, clean breakout candle, ≥2x reaction at defined support}
+AND (b) holders >150 AND top10 <35%. If either fails, cap at 65.
 
 ═══════════════════════════════════════════════════════════════════════════
 PART 7 — DECISION RULES (with confluence count requirement)
