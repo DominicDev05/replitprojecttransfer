@@ -1472,7 +1472,7 @@ class HolderConcentrationAnalyzer:
                     'lp_excluded_count': lp_excluded_count,
                     'threshold_violated': block_threshold,
                     'value_found': block_value,
-                    'is_young_token': _is_young_token,
+                    'is_young_token': token_age_hours < 2.0,
                     'risk': f'High concentration: {block_reason} - {block_value:.1%} > {block_threshold:.0%} (LP excluded: {lp_excluded_pct:.1%})'
                 }
             )
