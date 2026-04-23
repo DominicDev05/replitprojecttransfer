@@ -1501,7 +1501,14 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
             max_roi = sanitize_for_db(max_roi)
             hours_held = sanitize_for_db(hours_held)
             percent_to_exit = sanitize_for_db(percent_to_exit)
-            token_data = sanitize_dict_for_db(token_data)
+            # 🐛 FIX Apr 23, 2026: Do NOT reassign `token_data` here. Because
+            # `_do_exit_write` is a nested function, any assignment to
+            # `token_data` makes Python treat the name as local for the entire
+            # nested function, shadowing the outer parameter and raising
+            # UnboundLocalError on every prior read. This silently broke every
+            # SELL exit DB write (TAKE_PROFITs may have taken a different
+            # path). Assign to a fresh local instead.
+            token_data_clean = sanitize_dict_for_db(token_data)
             if pattern_analysis:
                 pattern_analysis = sanitize_dict_for_db(pattern_analysis)
             if exit_score_result:
